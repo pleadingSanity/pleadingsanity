@@ -171,6 +171,25 @@
  return pick(OFFLINE[mood] || OFFLINE[currentMood] || OFFLINE.default);
  }
 
+ // ─── HONEST STATUS — never say "Ready" when the minds are proven down ───
+ // The page already fetches /api/arron/health on load (creator/owner check).
+ // That reply carries chain.providers: each mind's last result on this
+ // function instance. Only a recent all-failed result counts — "not tried",
+ // stale, or missing data never counts, so we never claim Arron is down
+ // without proof. The window is 10 minutes: Netlify keeps an instance warm
+ // only briefly, so an older failure may already be fixed.
+ const CHAIN_MINDS = ['openai', 'anthropic', 'gemini', 'grok'];
+ const CHAIN_DOWN_WINDOW_MS = 10 * 60 * 1000;
+ const CHAIN_DOWN_STATUS = "Arron's minds are down right now — he'll still listen, and crisis help is below.";
+ function chainProvenDown(providers, nowMs) {
+ if (!providers || typeof providers !== 'object') return false;
+ const now = typeof nowMs === 'number' ? nowMs : Date.now();
+ return CHAIN_MINDS.every((mind) => {
+ const s = providers[mind];
+ return s && s.ok === false && typeof s.at === 'string' && Date.parse(s.at) >= now - CHAIN_DOWN_WINDOW_MS;
+ });
+ }
+
  // ─── STATE — persisted so Arron picks up where you left off ───
  function newMemoryId() {
  if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, '');
@@ -831,11 +850,11 @@
  syncFromServer()
  .then(() => {
  setConn('online');
- setStatus(messages.length ? 'Welcome back. Arron remembers your conversation. ♥' : 'Ready. Say hello. ♥');
+ setStatus(messages.length ? 'Welcome back. Arron remembers your conversation. ♥' : "Say hello — Arron's here to listen. ♥");
  })
  .catch(() => {
  setConn(navigator.onLine === false ? 'offline' : 'reconnecting');
- setStatus(messages.length ? 'Showing your saved conversation from this device.' : 'Ready. Say hello. ♥');
+ setStatus(messages.length ? 'Showing your saved conversation from this device.' : "Say hello — Arron's here to listen. ♥");
  });
 
  // Show creator mode straight away for signed-in creators and admins.
@@ -849,8 +868,9 @@
  updatePresence();
  if (ownerMode) setStatus('Welcome home, Shane. Try "show me everything" or "review posts".');
  else if (member) setStatus(`Signed in as ${member.displayName}. Your history follows you on every device. ♥`);
+ else if (chainProvenDown(data.chain && data.chain.providers)) setStatus(CHAIN_DOWN_STATUS);
  })
  .catch(() => {});
 
- window.ArronCompanion = { handleInput, offlineResponse, detectMood };
+ window.ArronCompanion = { handleInput, offlineResponse, detectMood, chainProvenDown };
 })();

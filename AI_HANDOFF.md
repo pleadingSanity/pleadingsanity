@@ -1772,3 +1772,9 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - Change: each provider lab gets 15s (was 4.5s); a rejected/unpaid key tries the next env name for that lab (ARRON_*_KEY wins), then the next lab; a failed model tries the soul id; /api/arron/health adds per-provider key presence and errorClass. Chain order unchanged: GPT → Claude → Gemini → Grok → local fallback.
 - Honest limit: this does not by itself make Arron answer — OpenAI is quota-dead, Grok is credit-dead, Gemini's key looks invalid. A live model reply is not proven until Shane sets one funded key in Netlify env and redeploys.
 - Crisis numbers untouched. No secrets, keys or env values in this entry.
+
+## 2026-11-28 — Muse: fix/arron-honest-status merged to main by owner-authorised bypass
+- Local branch `fix/arron-honest-status` (commit be4d8ab, based on 4cbc6ed7) merged to main as local merge 8e2aec6 by direct push. Bypass reason: GitHub-side checks red for account/billing reasons, not code; local suite green. Owner Shane Cooper explicitly authorised this bypass on 28 Nov 2026, same route as PR #397.
+- Change: js/arron-companion.js gains chainProvenDown() — true only when the public health route proves all four minds failed within the last 10 minutes; the page's existing on-load health fetch then sets the status to "Arron's minds are down right now — he'll still listen, and crisis help is below." The default no-history status no longer promises readiness ("Ready. Say hello." → "Say hello — Arron's here to listen."). Owner/member status lines take priority and are untouched.
+- Honest limit: the "down" status can only be proven when a recent failure happened on that function instance — most first loads show the neutral "here to listen" line, which is honest but not a live status readout.
+- Crisis numbers untouched. No secrets, keys or env values in this entry.

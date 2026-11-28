@@ -60,3 +60,36 @@ test('app fallback: cached crisis override cannot replace the reviewed reply', (
   });
   assert.equal(result, replies(source).CRISIS_REPLY);
 });
+
+// Honest status: only a recent all-failed health result counts as the minds down.
+// Evidence shape is the live /api/arron/health reply of 28 Nov 2026 21:11 UTC:
+// every mind ok:false with a timestamp seconds before the check.
+const companionStatus = vm.runInNewContext(
+  `${sources.companion.slice(sources.companion.indexOf('const MOOD_WORDS ='), sources.companion.indexOf('// ─── STATE'))}\n({ chainProvenDown })`,
+  { currentMood: null, window: sharedCrisis.window });
+const PROBE_NOW = Date.parse('2026-11-28T21:11:35.000Z');
+const downProviders = () => ({
+  openai: { ok: false, status: 'HTTP 429 quota', at: '2026-11-28T21:11:34.919Z' },
+  anthropic: { ok: false, status: 'HTTP 400', at: '2026-11-28T21:11:35.077Z' },
+  gemini: { ok: false, status: 'HTTP 400', at: '2026-11-28T21:11:35.398Z' },
+  grok: { ok: false, status: 'HTTP 403 forbidden', at: '2026-11-28T21:11:35.463Z' },
+});
+test('honest status: recent all-failed providers count as down', () => {
+  assert.equal(companionStatus.chainProvenDown(downProviders(), PROBE_NOW), true);
+});
+test('honest status: "not tried", stale, or one mind up never counts as down', () => {
+  assert.equal(companionStatus.chainProvenDown(null, PROBE_NOW), false);
+  assert.equal(companionStatus.chainProvenDown({}, PROBE_NOW), false);
+  const oneUp = downProviders();
+  oneUp.gemini = { ok: true, status: 'ok', at: '2026-11-28T21:11:35.398Z' };
+  assert.equal(companionStatus.chainProvenDown(oneUp, PROBE_NOW), false);
+  const stale = downProviders();
+  for (const mind of Object.keys(stale)) stale[mind].at = '2026-11-28T20:00:00.000Z';
+  assert.equal(companionStatus.chainProvenDown(stale, PROBE_NOW), false);
+  const notTried = downProviders();
+  notTried.grok = { ok: null, status: 'not tried on this instance' };
+  assert.equal(companionStatus.chainProvenDown(notTried, PROBE_NOW), false);
+});
+test('honest status: page no longer promises "Ready" before a reply', () => {
+  assert.doesNotMatch(sources.companion, /Ready\. Say hello/);
+});
