@@ -1752,3 +1752,8 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - PR #408 `fix/fetchurl-and-tap-targets` (head e897865) merged to main as local merge a23aa43 by direct push. Bypass reason: GitHub-side checks red (Netlify deploy preview failed, 13 check runs failed 26 Nov 2026) for account/billing reasons, not code; local suite green 452/452. Owner Shane Cooper explicitly authorised this bypass on 28 Nov 2026, same route as PR #397.
 - Change: netlify/lib/arron-tools.ts no longer blocks the RFC 2544 benchmarking range (198.18.0.0/15) in the fetchUrl SSRF guard; arron-app.html loads tap-targets.css last. SSRF guard otherwise unchanged — owner security review welcome.
 - Crisis numbers untouched. No secrets, keys or env values in this entry.
+
+## 2026-11-28 — Muse: PR #409 merged to main by owner-authorised bypass
+- PR #409 `fix/offline-wording-and-tones` (head efcfdd95) merged to main as local merge 1df3e2a by direct push. Bypass reason: GitHub-side checks red (Netlify deploy preview failed) for account/billing reasons, not code; local suite green. Owner Shane Cooper explicitly authorised this bypass on 28 Nov 2026, same route as PR #397.
+- Change: tones corrected to Six everywhere (including "Ten soft tones" in frequencies.html); offline wording made honest in js/offline-note.js, offline.html and netlify/lib/ai-chain.ts ("I'm not going anywhere" → "I'm still here"). Note: this does not change the "Ready. Say hello." status line in js/arron-companion.js — that is the separate honest-status branch, next in this run.
+- Crisis numbers untouched. No secrets, keys or env values in this entry.
