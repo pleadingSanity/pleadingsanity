@@ -1748,6 +1748,15 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - `npm test`: 452 tests, 451 pass, 1 fail. The fail is the known tap-target order on `arron-app.html`, which matches main (`legion-buff.css` follows tap-targets). The homepage order passes. The three `fetchUrl` tests passed. `python3 scripts/audit-site.py` with no `node_modules`: 0 errors (94 HTML pages). Shane approved merging the tested fixes.
 - GitHub refused the merge onto main. Ruleset `P.S21` returned "Cannot update this protected ref" for a normal merge and for an admin merge. Required Actions checks failed in about 2 seconds with "your account is locked due to a billing issue." PR #397 is open and ready for review.
 
+## 2026-11-28 — Grok: immersive music room (draft, not merged)
+- Source main `4cbc6ed` (PR #397 is on main). Branch `feat/music-immersive-20261128`. Draft only. Dola merges after review. Not merged from this session.
+- Changed: `music/index.html`, `css/music-immersive.css`, `css/ps-radio-app.css`, `js/music-discover.js`, `js/ps-playlists.js`, `js/ps-radio-persist.js`, `data/ps-playlists.json`, `tests/music-immersive.test.mjs`. The two playlists and the existing player stay. Shane's Voice is still empty until he approves takes. The eight published AI files are unchanged.
+- Why: the music page needed a real listening room (hero, hand-picked mood/genre/BPM shelves, Human/AI badges, queue, keyboard, Media Session) without inventing tracks, tempos, plays or a recommendation feed.
+- Verified: `npm test` 456 tests, 455 pass, 1 fail. The fail is the known tap-target order on `arron-app.html`. `git checkout -- assets/icons` after the suite. `python3 scripts/audit-site.py` with no `node_modules`: 0 errors, 94 HTML pages. Headless Chrome on the local page: badges render, bassline shelf is an honest empty state, adding to the queue does not start audio. Screenshots at 390px and 1280px.
+- Not proven: a physical phone, lock-screen Media Session on iOS/Android, and audio-reactive glow while a track is actually audible (headless play was not treated as proof of sound). No BPM numbers were written; a file measurement was too unstable to publish.
+- Not touched: `crisis.html`, login, signup, reset-password, payments, `docs/MANIFESTO.md`, `netlify.toml`, Arron files.
+- Next: Dola reviews and merges. Shane approves his own vocal takes before they appear under Pleading Socially - Shane's Voice.
+
 ## 2026-11-28 — Grok: Arron answers on one valid provider key (draft, not merged)
 - Source main `2eb18dd`. Branch `fix/arron-live-providers-20261124`. Draft only. Shane merges. No paid provider call. Netlify env was not opened, so no key value was read.
 - Chain order was already GPT, Claude, Gemini, Grok, then the local reply. Soul ids checked against the labs' own pages on 28 Nov 2026 are still the current ones: `gpt-5.6-sol`, `claude-sonnet-5-5`, `gemini-3.8-flash`, `grok-4.7`. Grok's URL is still `https://api.x.ai/v1/chat/completions`. A Grok 403 is the xAI account (no credits, or the key is blocked), not a wrong URL or a retired `grok-4.7`.
