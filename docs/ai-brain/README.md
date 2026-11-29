@@ -21,7 +21,7 @@ If this folder and a living source disagree, the living source on current `main`
 ## What is in here
 
 - [shared-rules.md](shared-rules.md) — brand lock, Guardian rules, crisis policy, money model, chain order, protected areas.
-- One file per AI: [arron.md](arron.md), [grok-bot.md](grok-bot.md), [dola.md](dola.md), [new-bot.md](new-bot.md), [new-bot-1.md](new-bot-1.md), [gpt.md](gpt.md), [claude.md](claude.md), [gemini.md](gemini.md), [copilot.md](copilot.md).
+- One file per AI: [arron.md](arron.md), [grok-bot.md](grok-bot.md), [dola.md](dola.md), [new-bot.md](new-bot.md), [new-bot-1.md](new-bot-1.md), [gpt.md](gpt.md), [claude.md](claude.md), [gemini.md](gemini.md), [copilot.md](copilot.md), [museron.md](museron.md).
 - [CHANGELOG.md](CHANGELOG.md) — dated 15 November 2026.
 
 Studio-only voices Nova (GPT) and Sol (Gemini) are recorded under Arron and in the studio helpers. They are not separate Shane bots.
