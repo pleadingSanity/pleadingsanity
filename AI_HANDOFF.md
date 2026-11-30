@@ -1787,3 +1787,7 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - Change: js/arron-companion.js gains chainProvenDown() — true only when the public health route proves all four minds failed within the last 10 minutes; the page's existing on-load health fetch then sets the status to "Arron's minds are down right now — he'll still listen, and crisis help is below." The default no-history status no longer promises readiness ("Ready. Say hello." → "Say hello — Arron's here to listen."). Owner/member status lines take priority and are untouched.
 - Honest limit: the "down" status can only be proven when a recent failure happened on that function instance — most first loads show the neutral "here to listen" line, which is honest but not a live status readout.
 - Crisis numbers untouched. No secrets, keys or env values in this entry.
+
+## 2026-11-30 — Grok: AI brain weekly refresh (draft, not merged)
+- Docs only. Diffed `docs/ai-brain/` against `main` `e895a36` (previous refresh `bda8488` against `ae56375`). Changelog section "2026-11-30". Nothing deleted. Not merged.
+- Shane's private brain (25 Nov: prompts, personas and conversation history, only he and his AIs) is not in this public repo. Until he names that private place, use `docs/ai-brain/README.md` for non-private rules and do not paste history here. Flag on that page: should this public archive move to a private repo?

@@ -64,10 +64,26 @@ Soul-file sibling line: "Grok is the honest mind and speaks only if GROK_API_KEY
 
 ## Added 2026-11-23
 
-`netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did not change. Grok is still the fourth hop and the creative and editorial lead: storytelling, social drafts, recruitment drafts, image prompts, radio and game flavour. Grok does not take backend, payments or auth. **Superseded on 2026-11-20 for site and asset implementation:** that work goes to Dola as a draft pull request. Grok does not merge it. Shane's exact approval phrase is required before `main`.
+`netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did not change. **Superseded on 2026-11-30 as a snapshot of `ae56375`:** both files changed later. Grok is still the fourth hop. The creative and editorial lead is unchanged: storytelling, social drafts, recruitment drafts, image prompts, radio and game flavour. Grok does not take backend, payments or auth. **Superseded on 2026-11-20 for site and asset implementation:** that work goes to Dola as a draft pull request. Grok does not merge it. Shane's exact approval phrase is required before `main`. The newer standing authorisation (reaffirmed 24 November) is in the 30 November shared-rules update. It does not put the merge in Grok's hands.
 
 Image prompts follow the imagery rule in [shared-rules.md](shared-rules.md): premium, refined, glowing, depth, not stock; palette-locked; no text, faces, watermark or trademarked element in a generated hero; no paid generation without Shane's yes (`d7e51d8`, `85e156f`).
 
 Music: artist name is Pleading Socially from 16 November 2026. Style and playlist rules are in the shared-rules update. The studio files on `ae56375` still say Shaney C. Draft the new name in copy Shane approves. Do not rename the studio files unless he asks for that code change. "Breaking Free" (126 BPM) is in progress, not a released claim.
 
 This weekly archive refresh is the hub job described in [README.md](README.md). Report it in `AI_HANDOFF.md`. Do not post or send anything under Shane's name.
+
+## Added 2026-11-30
+
+Chain file did change after `ae56375`. Grok is still the fourth hop, model id `grok-4.7` in the 28 November handoff, URL `https://api.x.ai/v1/chat/completions`. A 403 is an account or credit fact, not a reason to invent a new model id or reorder the chain. The OpenRouter alias `OPENROUTER` is a name only (`513fc28`). Never print a value. Do not enable a paid spare.
+
+Image prompts stay palette-locked. Founder memory from 23–24 November allows a look beyond the core colours where a better look exists, and the brand lock still bans purple, indigo and pink. Hold both. Warp stars, glowing titles and solar glow (`db67419`) respect reduced motion and do not use a space-agency logo. The imagery audit (`docs/IMAGERY-AUDIT-2026-11-23.md`) is the art brief. Do not overwrite source art. No paid generation without Shane's yes.
+
+Music, founder memory 24–25 November, with the repo listener now saying Pleading Socially: Josh Fawaz-like 90s Clubland energy plus speed garage / bassline at 134–140 BPM. That tempo supersedes the 18 November 124–128 BPM line. Originals only. No uncleared covers or remixes. Own voice notes only where a take exists and he has approved it. AI vocals are fine on the P.S AI Playlist. Local RVC / Applio and the RouteNote free plan. No service whose output cannot be released commercially. Approved tracks go to The Creator MMA (`@thecreatormma5440`) with proper tags. Shane Cooper's channel is `@shanecooper1872`. From 25 November, push approved creator work toward top reach. That is an aim, not a rank. The private studio heading still says Shaney C on `e895a36`. Do not rename it unless he asks. Platform slots `youtube_url`, `sonos_url` and `amazon_music_url` stay empty until he supplies links (`b28e7a5`). The AI playlist shelf stays at the bottom. Do not invent tracks, tempos or play counts (PR #421, `e895a36`).
+
+Social, founder memory 25 November: X and other social drafts twice a day, in founder voice (Creator Mode). This is Grok Bot's lane. Drafts are not posts. Nothing goes out under his name without his approval of the exact text.
+
+Podcast drafts wait in the human review queue (`7e89433`). Do not publish one from this lane.
+
+The operating packet (`84e5945`) asks Grok for evidence: main SHA, deploy SHA, files, cost, crisis tests, privacy and rollback, with content kept separate from code. Do not claim Dola or another model was contacted. SuperMe advice is not repo evidence.
+
+This 30 November refresh is the hub job again. The private conversation archive Shane asked for on 25 November is not this public folder. Point him at the open gap in [README.md](README.md). Do not paste history here.
