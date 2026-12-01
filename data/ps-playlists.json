@@ -23,64 +23,11 @@
       "description": "Instrumentals and tracks made with AI tools for Pleading Sanity. Every track here is clearly labelled AI-generated and is never presented as Shane's voice.",
       "tracks": [
         {
-          "id": "ps-ai-01",
-          "title": "Yess, I Am Him",
-          "artist": "Pleading Socially",
-          "genre": "Grime",
-          "src": "/assets/audio/ps-ai/ps-ai-01-yess-i-am-him.mp3",
-          "approved": true,
-          "label": "AI-generated"
-        },
-        {
-          "id": "ps-ai-02",
-          "title": "Lights Go Down (Her Version)",
-          "artist": "Pleading Socially",
-          "genre": "Deep house",
-          "src": "/assets/audio/ps-ai/ps-ai-02-lights-go-down.mp3",
-          "approved": true,
-          "label": "AI-generated"
-        },
-        {
-          "id": "ps-ai-03",
-          "title": "Still Standing",
-          "artist": "Pleading Socially",
-          "genre": "UK garage",
-          "src": "/assets/audio/ps-ai/ps-ai-03-still-standing.mp3",
-          "approved": true,
-          "label": "AI-generated"
-        },
-        {
-          "id": "ps-ai-04",
-          "title": "Keep It Moving",
-          "artist": "Pleading Socially",
-          "genre": "Tech house",
-          "src": "/assets/audio/ps-ai/ps-ai-04-keep-it-moving.mp3",
-          "approved": true,
-          "label": "AI-generated"
-        },
-        {
-          "id": "ps-ai-05",
-          "title": "Feel the Rush",
-          "artist": "Pleading Socially",
-          "genre": "Hip-hop house",
-          "src": "/assets/audio/ps-ai/ps-ai-05-feel-the-rush.mp3",
-          "approved": true,
-          "label": "AI-generated"
-        },
-        {
-          "id": "ps-ai-06",
-          "title": "Nah, It's Me",
-          "artist": "Pleading Socially",
-          "genre": "UK garage / grime",
-          "src": "/assets/audio/ps-ai/ps-ai-06-nah-its-me.mp3",
-          "approved": true,
-          "label": "AI-generated"
-        },
-        {
           "id": "breaking-free-ai-guide",
           "title": "Breaking Free (AI guide vocal demo)",
           "artist": "Pleading Socially",
           "genre": "90s Clubland",
+          "durationSeconds": 150,
           "src": "/assets/audio/ps-ai/breaking-free-ai-guide-vocal-demo.mp3",
           "approved": true,
           "label": "AI-generated"
@@ -90,10 +37,72 @@
           "title": "Breaking Free (instrumental)",
           "artist": "Pleading Socially",
           "genre": "90s Clubland",
+          "durationSeconds": 150,
           "src": "/assets/audio/ps-ai/breaking-free-instrumental.mp3",
           "approved": true,
           "label": "AI-generated"
+        },
+        {
+          "id": "ps-ai-03",
+          "title": "Still Standing",
+          "artist": "Pleading Socially",
+          "genre": "UK garage",
+          "durationSeconds": 110,
+          "src": "/assets/audio/ps-ai/ps-ai-03-still-standing.mp3",
+          "approved": true,
+          "label": "AI-generated"
+        },
+        {
+          "id": "ps-ai-01",
+          "title": "Yess, I Am Him",
+          "artist": "Pleading Socially",
+          "genre": "Grime",
+          "durationSeconds": 120,
+          "src": "/assets/audio/ps-ai/ps-ai-01-yess-i-am-him.mp3",
+          "approved": true,
+          "label": "AI-generated"
+        },
+        {
+          "id": "ps-ai-02",
+          "title": "Lights Go Down (Her Version)",
+          "artist": "Pleading Socially",
+          "genre": "Deep house",
+          "durationSeconds": 120,
+          "src": "/assets/audio/ps-ai/ps-ai-02-lights-go-down.mp3",
+          "approved": true,
+          "label": "AI-generated"
+        },
+        {
+          "id": "ps-ai-05",
+          "title": "Feel the Rush",
+          "artist": "Pleading Socially",
+          "genre": "Hip-hop house",
+          "durationSeconds": 110,
+          "src": "/assets/audio/ps-ai/ps-ai-05-feel-the-rush.mp3",
+          "approved": true,
+          "label": "AI-generated"
+        },
+        {
+          "id": "ps-ai-04",
+          "title": "Keep It Moving",
+          "artist": "Pleading Socially",
+          "genre": "Tech house",
+          "durationSeconds": 110,
+          "src": "/assets/audio/ps-ai/ps-ai-04-keep-it-moving.mp3",
+          "approved": true,
+          "label": "AI-generated"
+        },
+        {
+          "id": "ps-ai-06",
+          "title": "Nah, It's Me",
+          "artist": "Pleading Socially",
+          "genre": "UK garage / grime",
+          "durationSeconds": 105,
+          "src": "/assets/audio/ps-ai/ps-ai-06-nah-its-me.mp3",
+          "approved": true,
+          "label": "AI-generated"
         }
+
       ]
     }
   ]
