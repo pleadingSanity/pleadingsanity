@@ -74,7 +74,7 @@ Draft PR #139 holds the privacy regression tests. Review it. Do not replace the 
 
 Refreshed 2026-11-10 from the real root `*.html` files on `main` (84 pages). Check the repo before trusting this list.
 
-Home and wayfinding: `index.html` `tools.html` `get-the-app.html` `app.html` `onboarding.html` `platform.html` `sanityhub.html` `offline.html` `404.html`
+Home and wayfinding: `index.html` `tools.html` `app.html` `onboarding.html` `platform.html` `sanityhub.html` `offline.html` `404.html`
 
 Arron and the family: `arron.html` `arron-app.html` `ai-family.html` `ai-ecosystem.html` `ai-studio.html` `ai-stories.html` `ai-social.html`
 
@@ -96,7 +96,7 @@ Retired pages, now 301s in `_redirects` (do not recreate them): `support.html` a
 
 `docs/deployment-status.html` is a document, not a public root page.
 
-App Hub is `get-the-app.html`. It is this house's shelf. It is not Google Play and not the Apple App Store.
+App Hub is `app.html`. It is this house's shelf. It is not Google Play and not the Apple App Store.
 
 ## The whole house — functions that exist
 

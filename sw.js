@@ -4,8 +4,8 @@
 // Evolution Not Erasure • One Source • One Consciousness • One Family
 // ==============================================================
 
-const VERSION = '5.13.0'; // v5.13.0: brand-locked teal app icons + maskable icons, navigation preload, bounded runtime cache. v5.12.64: one shared crisis phrase list (/js/crisis-phrases.js). v5.12.63: consolidated release — #245 netlify headers/caching + support-us + radio fix + #247 page consolidation + IndieWeb h-card/rel-me/webmention/h-entry.
-const STATIC_CACHE = 'pleading-sanity-static-v117'; // v117: new app icons and screenshots. v116: shared crisis phrase list. v115: v115: consolidated release. v114: homepage founder context and clearer feature descriptions.
+const VERSION = '5.13.1'; // v5.13.1: App Hub merged into app.html (get-the-app.html retired). v5.13.0: brand-locked teal app icons + maskable icons, navigation preload, bounded runtime cache. v5.12.64: one shared crisis phrase list (/js/crisis-phrases.js). v5.12.63: consolidated release — #245 netlify headers/caching + support-us + radio fix + #247 page consolidation + IndieWeb h-card/rel-me/webmention/h-entry.
+const STATIC_CACHE = 'pleading-sanity-static-v118'; // v118: App Hub precache now app.html, not get-the-app.html. v117: new app icons and screenshots. v116: shared crisis phrase list. v115: v115: consolidated release. v114: homepage founder context and clearer feature descriptions.
 const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
 const DYNAMIC_LIMIT = 180;
@@ -104,7 +104,7 @@ const PRECACHE_URLS = [
     '/js/finance.js',
     '/js/finance-engine.js',
     '/assets/images/finance/sane-finance-mark.svg',
-    '/get-the-app.html',
+    '/app.html',
     '/sanity-solitaire.html',
     '/poker.html',
     '/circle.html',

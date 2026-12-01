@@ -16,7 +16,7 @@ This is the existing central operating map, not a second handoff. Read `../AGENT
 | Firebase sidecar | `../js/firebase.js`, `../js/firebase-config.js`, `../netlify/functions/firebase-public-config.mts` | [config checklist](FIREBASE-SETUP.md); optional, no auth migration; console service status unverified |
 | Arron | `../netlify/functions/arron.mts`, `../netlify/lib/ai-chain.ts`, `../arron-knowledge.json` | Keep configured GPT → Claude → Gemini → Grok order; crisis fallback independent of provider |
 | Journals / games | `../journal-vault.html` inline code, `../js/progress.js`, `../js/guest-progress.js` | Inspect each route for actual local/server persistence; never call all journals local or encrypted |
-| PWA | `../sw.js`, root manifests, `../get-the-app.html` | Preserve IDs/start URLs/scope, private-route exclusions; [install spec](ARRON-APP-STORES.md) |
+| PWA | `../sw.js`, root manifests, `../app.html` | Preserve IDs/start URLs/scope, private-route exclusions; [install spec](ARRON-APP-STORES.md) |
 | Checks | `../scripts/audit-site.py`, `../scripts/test-*.mjs`, `../.github/workflows/` | [maintenance protocol](AI-COUNCIL-OPERATIONS.md), [backups](BACKUP-STRATEGY.md) |
 | Founder history | [social audit](SOCIAL-CONTENT-AUDIT.md) | Private evidence ledger and approved excerpts; raw archives stay outside repo |
 | Stewardship / money | [family plan](FAMILY-LEGACY-PLAN.md), [UK governance draft](LEGAL-GOVERNANCE-FRAMEWORK.md) | Proposals only; solicitor/accountant and named human custodians required |
