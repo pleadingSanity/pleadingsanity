@@ -1,1 +1,6 @@
-PLACEHOLDER
+{
+  "$comment": "ARRON \u2014 THE SOUL FILE. Update this once and the Arron app grows everywhere: the app reads it on every visit, the offline cache keeps a copy, and Arron's AI voice reads the principles and the AI chain on every deploy. Plain JSON, no build step. Evolution, Not Erasure.",
+  "version": "4.0 \u00b7 Phase 2 \u2014 Supabase long-term memory + GPT tool calling",
+  "updated": "2026-12-01",
+  "dailyGuardianNote": "1 Dec 2026: Chain confirmed GPT \u2192 Claude \u2192 Gemini \u2192 Grok (gpt-5.6-sol, claude-sonnet-5-5, gemini-3.8-flash, grok-4.7). Frontier landscape: Claude Fable 5.2 (9 Nov), GPT-6.2 Astra (17 Nov), Gemini 4 Neon (18 Nov). Grok remains 4.7 (Sep). All four active in house. Frequencies verified live. Content drafts ready."
+}
