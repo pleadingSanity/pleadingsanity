@@ -3,6 +3,7 @@
   'use strict';
   var tracks = [], index = 0, player = null, wanted = false, ready = false, loadedId = null;
   var loadTimer = null, progressTimer = null, fadeTimer = null, generation = 0, failures = 0;
+  var genreFilter = 'all';
   var STATE = {ENDED:0, PLAYING:1, PAUSED:2, BUFFERING:3, CUED:5};
   // ---- per-track like/dislike votes (device-local, ps_radio_vote_ prefix) ----
   // Disliked tracks are skipped in the continuous stream. Like is a saved favourite
@@ -56,6 +57,52 @@
     if (g === 'grime') return 'Grime';
     return g ? String(g).replace(/[-_]/g, ' ').replace(/\b\w/g, function (c) { return c.toUpperCase(); }) : '';
   }
+  /* Genre filter for the full track list (28 Nov 2026). Chips are built
+     once from the real genre counts in the library; picking one filters
+     the list below without touching the continuous "up next" stream.
+     Counts come from the data — never invented. */
+  function buildGenreFilter() {
+    var full = el('radio-tracklist');
+    if (!full || el('radio-genre-filter')) return;
+    var counts = {};
+    tracks.forEach(function (t) { var g = t.genre || ''; counts[g] = (counts[g] || 0) + 1; });
+    var genres = Object.keys(counts).sort();
+    if (genres.length < 2) return;
+    var wrap = document.createElement('div');
+    wrap.id = 'radio-genre-filter';
+    wrap.className = 'ps-genre-chips';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Filter the track list by genre');
+    function chip(label, value, count) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ps-genre-chip' + (genreFilter === value ? ' is-active' : '');
+      b.setAttribute('aria-pressed', genreFilter === value ? 'true' : 'false');
+      b.setAttribute('data-genre', value);
+      b.textContent = label + ' · ' + count;
+      b.addEventListener('click', function () {
+        genreFilter = value;
+        updateGenreFilterUI();
+        render();
+      });
+      return b;
+    }
+    wrap.appendChild(chip('All', 'all', tracks.length));
+    genres.forEach(function (g) {
+      wrap.appendChild(chip(genreLabel(g), g, counts[g]));
+    });
+    full.parentNode.insertBefore(wrap, full);
+  }
+  function updateGenreFilterUI() {
+    var wrap = el('radio-genre-filter');
+    if (!wrap) return;
+    var chips = wrap.querySelectorAll('.ps-genre-chip');
+    for (var i = 0; i < chips.length; i++) {
+      var on = chips[i].getAttribute('data-genre') === genreFilter;
+      chips[i].classList.toggle('is-active', on);
+      chips[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+  }
   function shareTrack(button, t) {
     button.setAttribute('data-ps-share', 'song');
     button.setAttribute('data-ps-title', t.title);
@@ -93,9 +140,17 @@
     var full = el('radio-tracklist');
     if (full) {
       var sumEl = el('radio-tracklist-summary');
-      if (sumEl) sumEl.textContent = 'All ' + tracks.length + ' tracks — tap any song to play';
-      full.replaceChildren();
+      var visible = [];
       for (var j = 0; j < tracks.length; j++) {
+        if (genreFilter === 'all' || tracks[j].genre === genreFilter) visible.push(j);
+      }
+      if (sumEl) {
+        sumEl.textContent = genreFilter === 'all'
+          ? 'All ' + tracks.length + ' tracks — tap any song to play'
+          : genreLabel(genreFilter) + ' · ' + visible.length + ' tracks — tap any song to play';
+      }
+      full.replaceChildren();
+      for (var v = 0; v < visible.length; v++) {
         (function (tj, targetIdx) {
           var li2 = document.createElement('li');
           var btn = document.createElement('button');
@@ -112,7 +167,7 @@
           });
           li2.appendChild(btn);
           full.appendChild(li2);
-        })(tracks[j], j);
+        })(tracks[visible[v]], visible[v]);
       }
     }
     var art = el('radio-art-title'); if (art) art.textContent = genreLabel(t.genre) || 'INSANE RADIO';
@@ -354,6 +409,7 @@
       var selected = new URLSearchParams(window.location.search).get('track');
       var selectedIndex = tracks.findIndex(function (t) { return valid(selected) && t.youtubeId === selected; });
       if (selectedIndex >= 0) index = selectedIndex;
+      buildGenreFilter();
       render(); injectVoteUI(); label('radio-status', 'Ready — press Play once for continuous listening');
       initYouTube();
     }).catch(function () { label('radio-status', 'Track list unavailable. Please try again later.'); });

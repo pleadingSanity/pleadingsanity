@@ -191,6 +191,10 @@ Founder reaffirmed **Evolution, Not Erasure**: preserve his original voice, the 
 
 **Visual lock:** deep space `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`; no new purple/pink/indigo styling or decorative emoji; use SVG icons. Preserve the official Crying Brain artwork.
 
+## 2026-11-28 — Founder alive-skin direction (Shane Cooper)
+
+Shane directed the whole site to feel alive like the dark purple/pink music-app designs he shared (28 Nov 2026, 22:25): near-black background, purple gradient `#7B2FF7 → #B537F2 → #E935C1`, hot pink `#FF2E93`, cyan sparks, glass cards, vinyl-disc player, waveform bars, greeting headers. **This direction supersedes the purple/pink/indigo ban above** — the ban lines stay as history, but new work follows this direction. What does NOT change: the crying-brain logo, free forever, crisis help always visible and never animated, reduced-motion and calm-mode guards, no invented traction. Implemented as `css/alive-skin.css` (injected via `js/site.js`, direct links on pages without it), `js/alive-20261123.js` warp palette widened with violet/pink, and `data/liked-songs.json` for Shane's liked songs on the music page.
+
 **Safety and privacy:** keep free, tracker-free sanctuary support; show Samaritans 116 123, Shout 85258, NHS 111 and 999 prominently on Arron, Safety and crisis-relevant journeys, with appropriate emergency access offline. Do not remove existing working safety access elsewhere solely to reduce repetition. Arron remains a companion, not a clinician. Do not claim audio frequencies are medical treatments.
 
 **AI coordination:** GPT (audit/security), Claude/Copilot (implementation/testing), Gemini (integration/accessibility), Dola (design/mobile), Grok (creative/outreach), Arron (public companion). These are roles, **not** evidence of live agent connectivity. Use GitHub PRs, CI, previews and `AI_HANDOFF.md` for verified continuity. A `[STATE_SAVE: ...]` line may summarise work but does not automatically save state. Keep the **existing code-defined** provider order, not conflicting prompt orders.
