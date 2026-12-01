@@ -141,6 +141,7 @@
     .game-thumb[data-mark] .badge{font-size:.8rem;color:#000;}
     .game-thumb[data-mark="sanity-solitaire"]{background-image:url("/assets/games/worlds/aurora-lakes-v2.webp")}
     .game-thumb[data-mark="night-table"]{background-image:url("/assets/games/worlds/forest-tavern-v2.webp")}
+    .game-thumb[data-mark="shed"]{background-image:url("/images/heroes/shed-card-game-hero.webp")}
     .game-thumb[data-mark="cosmic-focus"]{background-image:url("/assets/theme/cards/cosmic-focus.webp")}
     .game-thumb[data-mark="number-nebula"]{background-image:url("/assets/theme/cards/number-nebula.webp")}
     .game-thumb[data-mark="pattern-galaxy"]{background-image:url("/assets/theme/cards/pattern-galaxy.webp")}
@@ -526,7 +527,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
         </div>
         <ul class="hub-chips">
           <li> <b data-hub="streak">0</b> day streak</li>
-          <li> <b data-hub="badges">0 / 0</b> badges</li>
+          <li> <b data-hub="badges">0 / 29</b> badges</li>
           <li><button type="button" class="hub-sound" data-hub="sound" aria-pressed="false"> Game sounds off</button></li>
           <li><button type="button" class="hub-sound" id="ps-voice" data-voice>Speak challenges</button></li>
         </ul>
@@ -581,6 +582,27 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
           </div>
           <div class="btn-wrap">
             <a href="/poker.html" class="btn primary" aria-label="Play Night Table"> Play Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card reveal" data-game="shed">
+        <div class="game-thumb" data-mark="shed">
+          <span class="badge official">OFFICIAL</span>
+        </div>
+        <div class="game-content">
+          <h3>Shed</h3>
+          <p class="game-desc">Shed every card first against three cosmic opponents. 2s reset the pile, 10s burn it. Last one holding cards is the Shed.</p>
+          <div class="game-stats">
+            <span> 3 AI rivals</span>
+            <span> 2s reset · 10s burn</span>
+            <span> Offline</span>
+          </div>
+          <p class="game-pb" aria-live="polite"> Not played yet</p>
+          <p class="game-mastery" hidden> Mastered</p>
+          <div class="btn-wrap">
+            <a href="/shed-card-game.html" class="btn primary" aria-label="Play Shed"> Play Now</a>
+            <a href="journal-vault.html" class="btn secondary"> Log Score</a>
           </div>
         </div>
       </article>

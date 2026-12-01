@@ -54,13 +54,13 @@ test('empty searches expose a recoverable state and challenge link opens existin
   initGameDiscovery(f.doc);
   assert.equal(f.ids.get('games-discovery').dataset.ready, 'true');
 });
-test('all fourteen existing shelf entries remain in source, with valid catalogue controls', () => {
+test('all fifteen existing shelf entries remain in source, with valid catalogue controls', () => {
   const html = readFileSync(new URL('../games.html', import.meta.url), 'utf8');
   const ids = [...html.matchAll(/class="game-thumb" data-mark="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(ids.length, 14);
+  assert.equal(ids.length, 15);
   const sourceGames = ids.map(id => ({ id, text: id }));
   const categories = ['cards', 'puzzles', 'rhythm', 'calm'];
-  assert.equal(categories.reduce((n, category) => n + matchingGames(sourceGames, '', category).length, 0), 14);
+  assert.equal(categories.reduce((n, category) => n + matchingGames(sourceGames, '', category).length, 0), 15);
   assert.match(html, /id="games-discovery"[^>]*hidden/);
   for (const id of ['games-catalogue', 'games-calm-catalogue']) assert.match(html, new RegExp(`id="${id}"`));
 });
