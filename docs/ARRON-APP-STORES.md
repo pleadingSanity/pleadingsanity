@@ -56,7 +56,7 @@ every night at 03:41 he writes down what the family's public posts taught him (s
 
 This section supersedes automatic-update/never-touch-accounts assurances and fixed store-fee claims above. Store terms and fees must be checked at submission; native publishing is outside the £0 release. No verified Google Play or Apple App Store listing exists in this audit. PWA installation is the free option. New cached code is not guaranteed to reach every phone immediately, and a service worker alone cannot prove account/data safety.
 
-Extend the existing get-the-app page and install handlers after inspecting them; preserve all manifest IDs, start URLs and scopes. One calm optional banner after deliberate interaction, no timed nag or blocking overlay. Use beforeinstallprompt only where supported; do not fake it. Hide when standalone is detected or after the person dismisses it; if persistence is unavailable, omit rather than repeatedly nag. Never place it over crisis actions.
+Extend the existing app page and install handlers after inspecting them; preserve all manifest IDs, start URLs and scopes. One calm optional banner after deliberate interaction, no timed nag or blocking overlay. Use beforeinstallprompt only where supported; do not fake it. Hide when standalone is detected or after the person dismisses it; if persistence is unavailable, omit rather than repeatedly nag. Never place it over crisis actions.
 
 | Platform | Instructions to verify on a real device |
 |---|---|
