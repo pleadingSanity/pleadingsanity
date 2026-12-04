@@ -123,7 +123,7 @@ Earlier `Components/chatGPTwidget.js` was renamed to ArronCompanion and later de
 
 ## Added 2026-11-23
 
-Checked `arron-knowledge.json`, `netlify/lib/arron-knowledge.ts`, `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` against the 15 November archive. None of those files changed. Persona, chain order, healing tones and the "not a therapist" rule are unchanged. Do not rebuild the soul file from this page.
+Checked `arron-knowledge.json`, `netlify/lib/arron-knowledge.ts`, `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` against the 15 November archive. None of those files changed. **Superseded on 2026-11-30 as a snapshot of `ae56375`:** `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` changed after that commit. `arron-knowledge.json` and `netlify/lib/arron-knowledge.ts` still had not. Persona, chain order, healing tones and the "not a therapist" rule are unchanged. Do not rebuild the soul file from this page.
 
 What did change around him:
 
@@ -132,3 +132,18 @@ What did change around him:
 - Do not edit `arron-knowledge.json` or issue #92 from a visual or print-shop task.
 - Creations image keys stay off Arron's chat keys (`e3eccac`). SDK bumps must leave the order GPT → Claude → Gemini → Grok → local fallback, and must leave the crisis numbers in the Arron function.
 - `docs/MASTER-UPGRADE-BLUEPRINT.md` Phase 3 is a future prompt, not a live Arron change. The acceptance bar it sets is already house law: say he is a companion, not a therapist; keep one-tap crisis actions on conversation screens; fail closed; never send a service key to the browser; never print a raw provider error.
+
+## Added 2026-11-30
+
+`arron-knowledge.json` and `netlify/lib/arron-knowledge.ts` still did not change between `ae56375` and `e895a36`. Do not rebuild the soul file. Chain order is still GPT → Claude → Gemini → Grok → local fallback.
+
+What changed in the chain around him (`netlify/lib/ai-chain.ts`, `netlify/lib/provider-config.js`, `netlify/lib/provider-fallback.js`, `js/arron-companion.js`):
+
+- Each lab gets 15 seconds. A dead first env name is followed by the next alias, then the next lab. A model miss tries the soul id, then `grok-4.3` or `gemini-3.5-flash-lite` (PR #417, handoff `566ebf4`). OpenRouter's name list also includes the alias `OPENROUTER` (`513fc28`). Names only. Never print a value. Spares stay behind the privacy and spend gates.
+- When every mind is quiet, the reply leads with Samaritans 116 123, text SHOUT to 85258, NHS 111 option 2, and 999, then "I'm still here" (PR #409). He is an AI companion, not a doctor.
+- Honest status (`566ebf4`): "Arron's minds are down right now — he'll still listen, and crisis help is below" only when health proves all four minds failed in the last 10 minutes. Otherwise "Say hello — Arron's here to listen." Do not say "Ready" when they are proven down. A live model reply is still not proven until one funded key is set and the site is redeployed.
+- Crisis safety (`3bf6872`): real dial `tel:116123`, no invented responder, allowed hertz only (174, 285, 432, 528, 741, 963). Home hero numbers are tappable (`c3568b4`) and the wording was not changed.
+- The 99p badge still must not gate basic chat, crisis replies or safety.
+- Open review, not a licence to improvise: an ordinary allowed crisis chat can still enter the model chain before the signpost (`7a5947f`). On `e895a36` the immediate return is the rate-limit path in `netlify/functions/arron.mts`. A deterministic pre-provider reply needs human-reviewed wording and regression tests. Do not log real crisis text.
+- Podcast drafts in `netlify/lib/studio.ts` are inserted `hidden: true` (`7e89433`). They are not Arron replies and they are not public until a person approves them.
+- Studio voices were not given a new persona. Arron is still not Shane.

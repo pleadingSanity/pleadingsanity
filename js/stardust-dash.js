@@ -196,6 +196,10 @@
  campaign.completed = Math.max(campaign.completed, stageLevel);
  saveCampaign();
  var reward = PS.award(GID, st.score, { level: stageLevel, maxCombo: st.max });
+ // Weekly completion was never marked: award() records XP/best/badges
+ // but markWeekly() is a separate call (cf. Sanity Solitaire win(),
+ // sanity-solitaire.html:609, which calls both record() and markWeekly()).
+ PS.markWeekly(GID);
  paintLevels();
  levelSelect.value = Math.min(TARGET_LEVELS, stageLevel + 1);
  say('Level ' + stageLevel + ' complete. +' + reward.xp + ' XP. Progress saved on this device.');
@@ -220,6 +224,7 @@
  function endGame() {
  running = false; over = true; levelSelect.disabled = false; pauseBtn.disabled = true;
  var r = PS.award(GID, st.score, { level: stageLevel, maxCombo: st.max });
+ PS.markWeekly(GID); // see completeLevel() above: a finished run counts for the weekly challenge
  draw();
  var extra = (r.newBest ? ' New personal best!' : '') + (r.newBadges.length ? ' Badge: ' + r.newBadges.join(', ') + '.' : '');
  say('Round over. Score ' + st.score + ', best combo ' + st.max + '. +' + r.xp + ' XP. Another round is waiting.' + extra);

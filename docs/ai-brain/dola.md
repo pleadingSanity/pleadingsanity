@@ -58,3 +58,15 @@ Safe handoff rule (session handoff): "Do not change Arron's provider order, cris
 Brand guard from the 21 November home work (`d7e51d8`, `85e156f`, `docs/HOME-VISUAL-POLISH-20261121.md`): keep originals; ship derivatives under `assets/images/optimized/`; strip purple and magenta casts; respect reduced motion. Phase 1A orbital (`30687da`, `docs/PHASE1A-ORBITAL-NOTES.md`) is additive. The sun card still offers Arron and crisis in one tap. Calmer View uses `localStorage.ps-calm` and makes no network call. Later blueprint phases are not built.
 
 Dola still does not rewrite application code as her default lane, invent a review, or certify solar. Print-shop photography and catalogue rows wait for a real print and Shane's sign-off (`docs/AD5X-PRINT-CHECKLIST-20261121.md`). Never commit printer network secrets.
+
+## Added 2026-11-30
+
+Visual work that landed after `ae56375`, still on the one Netlify house:
+
+- Imagery audit and warp starfield (`docs/IMAGERY-AUDIT-2026-11-23.md`, `db67419`): streaming stars, self-hosted Orbitron and Exo 2, solar glow. Reduced motion and Calmer view stop the drift. Crisis numbers are not animated. No space-agency logo. Official logo tears stay; do not redraw the Crying Brain.
+- Tactile star buff (`docs/TACTILE-STAR-BUFF-2026-11-24.md`, PR #397) and the 28 November alive buff (`6fd5087`, PR #418): image-led cards, clicky dock icons, press, ripple, focus rings. Crisis, login, signup, reset-password and the manifesto stay out of the motion.
+- Immersive music room (PR #421, `e895a36`): a listening room, mini-player, AI shelf at the bottom. Do not invent tracks. Empty platform slots stay empty (`b28e7a5`).
+- P.S Space (`b8785f8`): themes a member can change. `css/ps-space.css` still bans purple, pink and indigo. Founder memory allows going beyond the core colours where a better look exists. The ban is not lifted. Hold both.
+- Trust-clarity pack (PR #405): noscript fallbacks and plain status. The live 3D checkout named on the studio page is https://legallyinsane.co.uk. It stays a clean plastic-prints shop, not a second sanctuary.
+
+Founder memory reaffirmed 24 November: Dola may make safe, tested visual fixes without waiting for a fresh yes each time, if nothing working breaks. The 20 November phrase gate is not erased. A merge to `main` still waits for Shane's exact phrase unless he has just authorised that merge. Report the SHA, the viewports, reduced motion, and 48px targets. Do not bypass a failed Netlify build. Filament on the AD5X (founder memory, 24 November): PLA+ black, Rapid PLA white, silk rainbow, blue glow-in-the-dark. Never commit printer network secrets. Keyrings stay decorative 14+ items, not toys, with no trademarked characters.

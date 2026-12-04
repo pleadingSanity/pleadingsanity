@@ -10,6 +10,16 @@ import { loadMe } from '/js/auth.js';
 const GAME = 'cosmic-connect';
 const DEFAULTS = { completed: { 6: 0, 8: 0, 12: 0 }, history: [], found: [], drawn: 0, size: 6 };
 
+// Shared progression: start the session on first play, not on page load,
+// so opening the page does not count as a played day (same pattern as
+// Cosmic Focus beginRun(), cosmic-focus.html:495).
+let sessionStarted = false;
+function startOnce() {
+  if (sessionStarted || !window.PSGames) return;
+  sessionStarted = true;
+  PSGames.startSession(GAME);
+}
+
 const SYMBOLS = [
  ['', 'crescent moon'], ['', 'star'], ['', 'ringed planet'], ['', 'comet'],
  ['', 'Milky Way'], ['', 'shooting star'], ['', 'Earth'], ['', 'blossom'],
@@ -141,6 +151,7 @@ function turnBack() {
 function flip(i) {
  const c = deck[i];
  if (!c || c.matched || c.up) return;
+ startOnce();
  if (up.length === 2) turnBack(); // a third tap simply moves things along
  c.up = true;
  up.push(i);
@@ -284,6 +295,7 @@ function paintStars() {
 function tapStar(i) {
  const c = CONSTELLATIONS[cIndex];
  if (lit >= c.pts.length || i < lit) return;
+ startOnce();
  if (i !== lit) {
  reveal.textContent = `That's star ${i + 1}. Look for star ${lit + 1} — it's glowing pink.`;
  return;
@@ -302,6 +314,7 @@ function tapStar(i) {
  save();
  if (window.PSGames) {
  PSGames.record('cosmic-connect', { score: 40, level: 1, maxCombo: 1 });
+ PSGames.markWeekly('cosmic-connect'); // a finished constellation counts for the weekly challenge, as a Memory finish does
  PSGames.confetti();
  PSGames.sfx('good', 1);
  PSGames.pulse(sky, 'good');
@@ -354,3 +367,6 @@ renderStats();
 renderPicker();
 newPuzzle();
 drawSky();
+
+// Shared profile bar (same mount as the other wired games, e.g. cosmic-focus.html:494)
+if (window.PSGames) PSGames.mountBar(document.getElementById('psBar'), GAME);

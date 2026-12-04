@@ -141,6 +141,7 @@
     .game-thumb[data-mark] .badge{font-size:.8rem;color:#000;}
     .game-thumb[data-mark="sanity-solitaire"]{background-image:url("/assets/games/worlds/aurora-lakes-v2.webp")}
     .game-thumb[data-mark="night-table"]{background-image:url("/assets/games/worlds/forest-tavern-v2.webp")}
+    .game-thumb[data-mark="shed"]{background-image:url("/images/heroes/shed-card-game-hero.webp")}
     .game-thumb[data-mark="cosmic-focus"]{background-image:url("/assets/theme/cards/cosmic-focus.webp")}
     .game-thumb[data-mark="number-nebula"]{background-image:url("/assets/theme/cards/number-nebula.webp")}
     .game-thumb[data-mark="pattern-galaxy"]{background-image:url("/assets/theme/cards/pattern-galaxy.webp")}
@@ -511,7 +512,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       <div class="games-filter-status"><p id="games-count" role="status" aria-live="polite" aria-atomic="true"></p><button type="button" id="games-reset" hidden>Clear filters</button></div>
       <p id="games-empty" hidden>No matches this time. Clear the filters or try another word.</p>
     </section>
-    <p data-progress-status role="status"></p>
+    <p data-progress-status role="status">No progress saved on this device yet — play a game and it will appear here. Progress stays on your phone unless you sign in.</p>
     <details class="games-progress" id="games-progress">
       <summary>Your progress, badges &amp; daily challenges</summary>
     <section id="psg-hub" class="hub" aria-label="Your player profile">
@@ -526,7 +527,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
         </div>
         <ul class="hub-chips">
           <li> <b data-hub="streak">0</b> day streak</li>
-          <li> <b data-hub="badges">0 / 0</b> badges</li>
+          <li> <b data-hub="badges">0</b> badges yet</li>
           <li><button type="button" class="hub-sound" data-hub="sound" aria-pressed="false"> Game sounds off</button></li>
           <li><button type="button" class="hub-sound" id="ps-voice" data-voice>Speak challenges</button></li>
         </ul>
@@ -561,6 +562,8 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
             <span>↩ Undo</span>
             <span> Own install</span>
           </div>
+          <p class="game-pb" aria-live="polite"> Not played yet</p>
+          <p class="game-mastery" hidden> Mastered</p>
           <div class="btn-wrap">
             <a href="/sanity-solitaire.html" class="btn primary" aria-label="Play Sanity Solitaire"> Play Now</a>
           </div>
@@ -579,8 +582,31 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
             <span> Same cards</span>
             <span> Gift in the shop</span>
           </div>
+          <p class="game-pb" aria-live="polite"> Not played yet</p>
+          <p class="game-mastery" hidden> Mastered</p>
           <div class="btn-wrap">
             <a href="/poker.html" class="btn primary" aria-label="Play Night Table"> Play Now</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="game-card reveal" data-game="shed">
+        <div class="game-thumb" data-mark="shed">
+          <span class="badge official">OFFICIAL</span>
+        </div>
+        <div class="game-content">
+          <h3>Shed</h3>
+          <p class="game-desc">Shed every card first against three cosmic opponents. 2s reset the pile, 10s burn it. Last one holding cards is the Shed.</p>
+          <div class="game-stats">
+            <span> 3 AI rivals</span>
+            <span> 2s reset · 10s burn</span>
+            <span> Offline</span>
+          </div>
+          <p class="game-pb" aria-live="polite"> Not played yet</p>
+          <p class="game-mastery" hidden> Mastered</p>
+          <div class="btn-wrap">
+            <a href="/shed-card-game.html" class="btn primary" aria-label="Play Shed"> Play Now</a>
+            <a href="journal-vault.html" class="btn secondary"> Log Score</a>
           </div>
         </div>
       </article>
@@ -740,11 +766,11 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       <!-- 7 SANITY STORIES — JOURNALING -->
       <article class="game-card reveal">
         <div class="game-thumb" data-mark="sanity-stories">
-          <span class="badge calm">HEALING</span>
+          <span class="badge calm">WRITING</span>
         </div>
         <div class="game-content">
           <h3>Sanity Stories</h3>
-          <p class="game-desc">Your words, safely yours. Write. Reflect. Release. Turn pain into purpose.</p>
+          <p class="game-desc">Journaling, not a game. Your words, safely yours. Write. Reflect. Release. Turn pain into purpose.</p>
           <div class="game-stats">
             <span> Private</span>
             <span> Yours</span>
@@ -780,7 +806,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
         </div>
       </article>
 
-      <article class="game-card reveal" data-sanctuary-game="cosmic-connect">
+      <article class="game-card reveal" data-game="cosmic-connect" data-sanctuary-game="cosmic-connect">
         <div class="game-thumb" data-mark="cosmic-connect">
           <span class="badge calm">GENTLE</span>
         </div>
@@ -792,13 +818,15 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
             <span> 8 Constellations</span>
             <span> No Timer</span>
           </div>
+          <p class="game-pb" aria-live="polite"> Not played yet</p>
+          <p class="game-mastery" hidden> Mastered</p>
           <div class="btn-wrap">
             <a href="/cosmic-connect.html" class="btn primary" aria-label="Play Cosmic Connect"> Play</a>
           </div>
         </div>
       </article>
 
-      <article class="game-card reveal" data-sanctuary-game="truth-tag">
+      <article class="game-card reveal" data-game="truth-tag" data-sanctuary-game="truth-tag">
         <div class="game-thumb" data-mark="truth-tag">
           <span class="badge calm">LEARN</span>
         </div>
@@ -810,6 +838,8 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
             <span> Experience</span>
             <span> Philosophy</span>
           </div>
+          <p class="game-pb" aria-live="polite"> Not played yet</p>
+          <p class="game-mastery" hidden> Mastered</p>
           <div class="btn-wrap">
             <a href="/truth-tag.html" class="btn primary" aria-label="Practise Truth Tag Practice"> Practise</a>
           </div>
@@ -880,7 +910,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
   <details class="ps-cast"><summary>Meet your game companions</summary><p>A little company for the journey. These are our story characters, not live players or extra game modes.</p><ul class="ps-cast-grid"><li><img src="/assets/games/characters/ollie-128.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><span>Ollie</span></li><li><img src="/assets/games/characters/zara-128.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><span>Zara</span></li><li><img src="/assets/games/characters/bruno-128.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><span>Bruno</span></li><li><img src="/assets/games/characters/blinky-128.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><span>Blinky</span></li><li><img src="/assets/games/characters/max-128.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><span>Max</span></li><li><img src="/assets/games/characters/mia-128.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><span>Mia</span></li><li><img src="/assets/games/characters/nova-128.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><span>Nova</span></li><li><img src="/assets/games/characters/pip-128.webp" alt="" width="128" height="128" loading="lazy" decoding="async"><span>Pip</span></li></ul></details>
 
   <!-- ===== Merged hub section (consolidation, Evolution Not Erasure) ===== -->
-  <p id="play-listing" class="muted" style="text-align:center">Want Pleading Sanity on your phone? It installs straight from your browser. See <a href="/get-the-app.html">the App Hub</a>.</p>
+  <p id="play-listing" class="muted" style="text-align:center">Want Pleading Sanity on your phone? It installs straight from your browser. See <a href="/app.html">the App Hub</a>.</p>
 
 </main>
 
