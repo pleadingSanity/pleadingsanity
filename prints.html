@@ -31,6 +31,71 @@ Catalogue: data/prints.json + creator-prints.html. Rules: netlify/lib/prints.ts.
   <meta name="twitter:title" content="P.S Prints — 3D Prints Made in Leicester" />
   <meta name="twitter:description" content="Black and white 3D prints made in Leicester by Pleading Sanity. The sanctuary stays free; prints help keep it running." />
   <meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png" />
+  <!-- Product schema mirrors the live items in data/prints.json — update both together when a price or product changes. -->
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Product",
+      "name": "BruceyBonus Bargain Toys Round Badge Keyring",
+      "description": "Round two-colour badge keyring with raised white BRUCEYBONUS BARGAIN TOYS lettering, badge artwork and a steel split ring. A chunky pug-head charm can be added. Made to order on the AD5X in Leicester; net proceeds support Pleading Sanity.",
+      "image": "https://pleadingsanity.co.uk/images/3d-prints/bruceybonus-round-keychain.jpg",
+      "url": "https://pleadingsanity.co.uk/prints.html",
+      "brand": { "@type": "Brand", "name": "Pleading Sanity" },
+      "material": "SUNLU PLA+ black with Flashforge Rapid PLA white",
+      "category": "keyring",
+      "audience": { "@type": "PeopleAudience", "suggestedMinAge": 14 },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "price": 6.5,
+        "availability": "https://schema.org/PreOrder",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": { "@id": "https://pleadingsanity.co.uk/#organization" }
+      }
+    },
+    {
+      "@type": "Product",
+      "name": "Cooper Sitting Pug Figurine — Black with White Chest Patch",
+      "description": "Sitting black pug figurine with the white chest blaze, wrinkled face and large sculpted eyes. Desk ornament in black PLA+ with a white chest accent; the matching chunky head keyring is sold separately. Made to order in Leicester.",
+      "image": "https://pleadingsanity.co.uk/images/3d-prints/cooper-pug-figurine.jpg",
+      "url": "https://pleadingsanity.co.uk/prints.html",
+      "brand": { "@type": "Brand", "name": "Pleading Sanity" },
+      "material": "SUNLU PLA+ black with white chest accent",
+      "category": "merch",
+      "audience": { "@type": "PeopleAudience", "suggestedMinAge": 14 },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "price": 12.5,
+        "availability": "https://schema.org/PreOrder",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": { "@id": "https://pleadingsanity.co.uk/#organization" }
+      }
+    },
+    {
+      "@type": "Product",
+      "name": "P.S Tracksuit Balaclava Figure — Black with White Accent Option",
+      "description": "Standing figure in a black hooded tracksuit and balaclava. Teeth-grill mask, P.S mark on the chest, two-lobe brain graphic with two drip marks on the back and P.S below it, black and white round display base. White colourway also printed. Made to order on the Flashforge AD5X in Leicester; proportions confirmed on the first test prints.",
+      "image": "https://pleadingsanity.co.uk/images/3d-prints/ps-tracksuit-figure-black.jpg",
+      "url": "https://pleadingsanity.co.uk/prints.html",
+      "brand": { "@type": "Brand", "name": "Pleading Sanity" },
+      "material": "SUNLU PLA+ black with Flashforge Rapid PLA white",
+      "category": "merch",
+      "audience": { "@type": "PeopleAudience", "suggestedMinAge": 14 },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "price": 14.99,
+        "availability": "https://schema.org/PreOrder",
+        "itemCondition": "https://schema.org/NewCondition",
+        "seller": { "@id": "https://pleadingsanity.co.uk/#organization" }
+      }
+    }
+  ]
+}
+</script>
   <style>
     .pr-wrap{max-width:1080px;margin:0 auto;padding:2rem 1.25rem 4rem;color:#c9dce5;line-height:1.65}
     .pr-wrap h1{font-size:clamp(2rem,5vw,2.8rem);line-height:1.12;color:#eef6ff;margin:1rem 0 .5rem;text-wrap:balance}
