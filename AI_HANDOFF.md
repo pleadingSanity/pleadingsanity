@@ -1787,3 +1787,13 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - Change: js/arron-companion.js gains chainProvenDown() — true only when the public health route proves all four minds failed within the last 10 minutes; the page's existing on-load health fetch then sets the status to "Arron's minds are down right now — he'll still listen, and crisis help is below." The default no-history status no longer promises readiness ("Ready. Say hello." → "Say hello — Arron's here to listen."). Owner/member status lines take priority and are untouched.
 - Honest limit: the "down" status can only be proven when a recent failure happened on that function instance — most first loads show the neutral "here to listen" line, which is honest but not a live status readout.
 - Crisis numbers untouched. No secrets, keys or env values in this entry.
+
+## 2026-12-01 — Meta Muse family integration (draft PR #425, not merged)
+- Draft pull request: https://github.com/pleadingSanity/pleadingsanity/pull/425 on branch `feature/muse-integration`. Do not merge until Shane reviews it.
+- Files: `ai-ecosystem.html` (new Meta Muse eco-card after Grok; invite paragraph now names Muse; existing cards, Arron chain and promises untouched); `docs/MUSE-CONTEXT.md` (portable public context for Muse, including start-of-work instructions, do-not-touch list, mission, brand/safety lock and verified product facts). This entry is the follow-up handoff commit on the same branch.
+- Head of the content commit: `46dd90e79e901c3c1d330dfb1e55bff8bb3e7fdf`. Local tree matched the remote tree before the PR was opened.
+- Local gates on that tree: `npm test` 465 passed, 0 failed; `python3 scripts/audit-site.py` (node_modules moved out) 0 errors, 94 HTML pages checked.
+- The requested `## Identity` portable memory snapshot was not found (Grok Bot, New Bot, New Bot 1, public repo, ps-ai-brain store copy). Dola's private chat was not readable from this run. `docs/MUSE-CONTEXT.md` has a clearly marked placeholder. Nothing was invented to fill the gap.
+- Verified Meta Muse facts used on the card and in the context file: US launch 8 September 2026; UK launch 24 November 2026 (18+, iOS, Android, muse.ai and WhatsApp, free with a usage limit). Official product page: https://ai.meta.com/muse/. This is not a Meta partnership or endorsement.
+- Note: this log already has entries signed Muse dated 28 November 2026. An unmerged branch `feat/muse-family-entry-20261126` describes a connected second engineer. This PR does not assume those are the same assistant as Meta Muse unless Shane confirms.
+- Crisis numbers, Arron soul files, PayPal, login/signup/reset-password, the manifesto and PR #92 were not touched. No secrets, keys or env values in this entry.
