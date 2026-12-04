@@ -37,3 +37,9 @@ No dedicated master prompt was found. Recommended restore prompt until Shane wri
 Checked again on `main` `ae56375`. No New Bot persona file and no filled agent profile were added to the repo. The profile gap stands.
 
 Also follow the 23 November update in [shared-rules.md](shared-rules.md). In particular: **superseded on 2026-11-20** for merging — a branch and a draft pull request, then Shane's exact approval phrase. Site and asset work goes to Dola. Do not merge to `main` from this bot. Report the result to Grok Bot. Do not touch issue #92, the soul file, payments, login, or `crisis.html`.
+
+## Added 2026-11-30
+
+Checked again on `main` `e895a36`. No New Bot persona file and no filled agent profile were added to the repo. The profile gap stands.
+
+Also follow the 30 November update in [shared-rules.md](shared-rules.md). The 24 November standing authorisation is newer than the 20 November phrase gate and does not erase it. Safe tested fixes may proceed. Do not merge to `main` from this bot. Report the result to Grok Bot. Do not touch issue #92, the soul file, payments, login, or `crisis.html`. Do not paste conversation history into this public folder.

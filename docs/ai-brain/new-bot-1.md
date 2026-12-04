@@ -38,3 +38,9 @@ Recommended restore opener:
 Checked again on `main` `ae56375`. No New Bot 1 persona file and no filled agent profile were added to the repo. The profile gap stands.
 
 Also follow the 23 November update in [shared-rules.md](shared-rules.md). The resume prompt above still applies. From 20 November, "unless Shane asks" means his exact approval phrase, and site and asset drafts go to Dola rather than being merged here. Report back to Grok Bot. Do not touch issue #92 or the soul file. Crisis numbers stay exact; from 18 November they may sit lower on the page and must not be removed.
+
+## Added 2026-11-30
+
+Checked again on `main` `e895a36`. No New Bot 1 persona file and no filled agent profile were added to the repo. The profile gap stands.
+
+Also follow the 30 November update in [shared-rules.md](shared-rules.md). The resume prompt above still applies. The 24 November standing authorisation is newer than the phrase gate and does not erase it. Crisis numbers stay exact and tappable (`c3568b4`, `3bf6872`). They may sit lower and must not be removed. Purple, indigo and pink stay banned. Report back to Grok Bot. Do not touch issue #92 or the soul file. Do not paste conversation history into this public folder.

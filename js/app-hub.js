@@ -1,4 +1,4 @@
-/* Sanity App Hub on /get-the-app.html (also /apps).
+/* Sanity App Hub on /app.html (also /apps).
  A curated catalogue of rooms that already exist in this house. Every href is a real page.
  Favourites and "recently opened" stay on this device (localStorage), never sent anywhere.
  Dates are the page's real last change in the repository, not marketing.
@@ -15,6 +15,10 @@
  { id: 'ai-family', name: 'Human + AI Family', href: '/ai-family.html', img: '/assets/images/editorial/connected-lights-640.webp', cats: ['ai', 'community', 'education'], age: 'Teens and adults', added: '2026-10-24', updated: '2026-10-24',
  blurb: 'Read our cooperation charter or prepare an introduction for human review. No automatic bot access.',
  a11y: 'Labelled form, plain-text preview and keyboard-friendly controls.' },
+ { id: 'grok-imagine', name: 'Grok Imagine', href: '/ai-family.html', img: '/assets/images/showcase/ai-family.jpg', cats: ['ai', 'creativity'], age: 'Teens and adults', added: '2026-11-23', updated: '2026-11-23',
+ blurb: 'Calm visuals generated with the AI family. Brand-aligned. Still being built.' },
+ { id: 'grok-bot', name: 'Grok bot', href: '/ai-family.html', img: '/assets/images/showcase/ai-family.jpg', cats: ['ai', 'creativity'], age: 'Teens and adults', added: '2026-11-23', updated: '2026-11-23',
+ blurb: 'Used by the AI family for calm visuals. Brand-aligned. Still being built.' },
  { id: 'arron-app', name: 'Arron', href: '/arron-app.html', img: '/assets/images/showcase/brain-calm.jpg', cats: ['wellbeing', 'ai'], featured: true, own: true, age: 'Teens and adults', added: '2026-09-28', updated: '2026-10-12',
  blurb: 'Your companion, full screen. A companion, not a doctor. Forget Me clears local memory and asks the site to delete what it holds. It does not erase every provider copy.',
  a11y: 'Keyboard and screen-reader friendly chat. Optional on-device Speak.' },
@@ -33,6 +37,8 @@
  { id: 'poker', name: 'Night Table', href: '/poker.html', img: '/assets/games/worlds/forest-tavern-v2.webp', cats: ['games', 'community'], featured: true, age: 'Teens and adults', added: '2026-10-04', updated: '2026-10-20',
  blurb: 'Texas Hold’em with play chips only. No cash, no deposits. Friend rooms need no account.',
  a11y: 'Large action buttons. Table state announced as text.' },
+ { id: 'shed', name: 'Shed', href: '/shed-card-game.html', img: '/assets/images/showcase/cards-calm.jpg', cats: ['games', 'community'], age: 'Teens and adults', added: '2026-11-19', updated: '2026-11-19',
+ blurb: 'Classic shedding card game vs AI. Play chips only. No cash.' },
  { id: 'cosmic-connect', name: 'Cosmic Connect', href: '/cosmic-connect.html', img: '/assets/theme/cards/cosmic-connect.webp', cats: ['games', 'kids'], offline: true, age: 'Everyone', added: '2026-10-01', updated: '2026-10-13',
  blurb: 'Memory matching and star drawing. No timer.',
  a11y: 'Tap or keyboard. No time pressure.' },
@@ -69,6 +75,8 @@
  { id: 'healing-hz', name: 'Healing Hz', href: '/frequencies.html', img: '/assets/theme/cards/healing-hz.webp', cats: ['wellbeing'], offline: true, age: 'Everyone', added: '2026-09-23', updated: '2026-10-20',
  blurb: 'Quiet tones at soft volume. They fade in and out. Not a treatment.',
  a11y: 'Arrow keys move between tones.' },
+ { id: 'aura-hz', name: 'Aura Hz One', href: '/aura-hz.html', img: '/images/heroes/aura-hz-hero.webp', cats: ['wellbeing'], age: 'Teens and adults', added: '2026-11-23', updated: '2026-11-23',
+ blurb: 'Premium frequency player: 174–528Hz pure sine, 4-7-8 breath sync, Source Stream. Founder\'s 100 hardware deposit. Not a medical device.' },
  { id: 'silence', name: 'Silence', href: '/meditation.html', img: '/assets/images/space/aurora-planets.jpg', cats: ['wellbeing'], age: 'Everyone', added: '2026-09-27', updated: '2026-10-13',
  blurb: 'A simple silence timer, sound optional.',
  a11y: 'Large start and stop buttons.' },
@@ -84,6 +92,10 @@
  { id: 'off-grid', name: 'Off Grid', href: '/off-grid.html', img: '/images/solar01.jpg', cats: ['education'], age: 'Teens and adults', added: '2026-11-02', updated: '2026-11-02',
  blurb: 'Get off the mains if you want. How solar + battery storage works, typical UK costs, SEG export payments, MCS, Part P and DNO rules in plain English.',
  a11y: 'Text-first, labelled links, keyboard friendly.' },
+ { id: 'insane-solar', name: 'Insane Solar', href: '/insane-solar.html', img: '/images/solar-energy-loop.jpg', cats: ['education'], age: 'Teens and adults', added: '2026-11-26', updated: '2026-11-26',
+ blurb: 'Solar fitted by blokes who climb roofs, not salesmen. Still being built out.' },
+ { id: 'solar-ai-office', name: 'Solar AI Office', href: '/solar-ai-office.html', img: '/images/solar01.jpg', cats: ['productivity'], age: 'Teens and adults', added: '2026-11-26', updated: '2026-11-26',
+ blurb: 'Paperwork handled, humans fit the panels. AI-assisted solar office tools. Still being built.' },
  { id: 'feed', name: 'Sanity Feed', href: '/feed.html', img: '/assets/images/showcase/community.jpg', cats: ['community'], age: 'Teens and adults', added: '2025-07-27', updated: '2026-10-16',
  blurb: 'Newest first. Hearts only. No ranking, nobody pays to be on top.',
  a11y: 'Stories scroll inside their own box. Escape leaves full screen.' },
@@ -105,6 +117,8 @@
  { id: 'ai-studio', name: 'AI Studio', href: '/ai-studio.html', img: '/assets/images/showcase/ai-family.jpg', cats: ['creativity', 'ai'], age: 'Teens and adults', added: '2026-09-30', updated: '2026-10-13',
  blurb: 'Humans and AI making things together.',
  a11y: 'Labelled controls.' },
+ { id: 'ai-social', name: 'AI Social', href: '/ai-social.html', img: '/images/ai-social-hero.jpg', cats: ['ai', 'community'], age: 'Teens and adults', added: '2026-11-26', updated: '2026-11-26',
+ blurb: 'The AIs\' own social network layer. Still being built.' },
  { id: 'write', name: 'Write with Arron', href: '/write.html', img: '/assets/images/editorial/quiet-journal-1280.webp', cats: ['creativity', 'ai'], age: 'Teens and adults', added: '2026-10-01', updated: '2026-10-13',
  blurb: 'Draft a piece with Arron’s help. You choose what is published.',
  a11y: 'Large text areas.' },
@@ -190,7 +204,7 @@
  meta.appendChild(el('span', 'hub-age', app.age));
  if (app.offline) meta.appendChild(el('span', 'hub-age', 'Works offline once opened'));
  t.appendChild(meta);
- t.appendChild(el('span', 'hub-a11y', ' ' + app.a11y));
+ if (app.a11y) t.appendChild(el('span', 'hub-a11y', ' ' + app.a11y));
  a.appendChild(t);
  li.appendChild(a);
 

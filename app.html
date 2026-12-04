@@ -4,6 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sanity">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Shane Cooper / Pleading Sanity">
 <title>App Hub — Every Room in the House | Pleading Sanity</title>
@@ -14,6 +17,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pleadingsanity.co.uk/app.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Hub — Every Room in the House | Pleading Sanity">
 <link rel="canonical" href="https://pleadingsanity.co.uk/app.html">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -157,12 +161,32 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
           </ol>
           View the <a href="/manifest.json" target="_blank" rel="noopener">app manifest</a>. No store download needed.
         </div>
+        <details class="hub-extra">
+          <summary>iPhone, iPad &amp; Android instructions</summary>
+          <h3>iPhone or iPad</h3>
+          <ol><li>Open this page in Safari. If you are inside Facebook or Instagram, use its menu to open in Safari first.</li><li>Tap Share, then Add to Home Screen.</li><li>Check the name, then tap Add. Open it from your new icon.</li></ol>
+          <h3>Android</h3>
+          <ol><li>Open this page in a supported browser such as Chrome.</li><li>Use the Install button when it appears, or open the browser menu and choose Install app or Add to Home screen.</li><li>Follow the browser's steps, then open it from your icon.</li></ol>
+          <p class="note">Options vary by browser and phone. No Install button? You can still use every available room in your browser.</p>
+        </details>
+        <details class="hub-extra">
+          <summary>What works offline?</summary>
+          <p>Public pages and games saved by this browser may open offline after a visit. Not every room or image is guaranteed to be saved.</p>
+          <p>Arron replies, sign-in, community updates and account sync need a connection. Installing does not back up local journals or game saves. Clearing browser data can remove those local records.</p>
+          <a href="/offline.html">Open offline support</a>
+        </details>
       </div>
+      <details class="card hub-extra reveal">
+        <summary>New here? Pick one small thing</summary>
+        <p>No need to try everything today. <a href="/arron.html">Talk to Arron</a>, <a href="/mind-mode.html">take a breathing or grounding break</a>, or <a href="/journal-vault.html">write something down</a>.</p>
+        <p>Arron is AI, not a therapist. <a href="/about.html#support">Support options are here</a>. Each room explains its own saving and account options.</p>
+      </details>
+      <p class="note">This is the real installable app. A Google Play listing still needs your Play Console account. It is not in the store yet. This web app is not an Apple App Store listing either.</p>
     </div>
   </section>
 
   <!-- Search + filter -->
-  <div class="store-tools" role="search" aria-label="Filter apps">
+  <div class="store-tools" id="app-hub" role="search" aria-label="Filter apps">
     <label class="store-search-label" for="store-search">Search the hub</label>
     <input id="store-search" class="store-search" type="search" placeholder="Try breathing, cards, solar or kids" autocomplete="off">
     <div class="store-chips" id="store-chips" role="group" aria-label="Filter by category">
@@ -230,6 +254,36 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
           <p class="store-card-blurb">The AIs' own social network layer. Still being built.</p>
           <div class="store-card-meta"><span class="store-tag store-beta">Still being built</span></div>
           <a class="store-open" href="ai-social.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Arron" data-cats="companions ai">
+        <picture><source type="image/webp" srcset="/assets/images/showcase/brain-calm.webp"><img src="/assets/images/showcase/brain-calm.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <div class="store-card-body">
+          <h3 class="store-card-name">Arron</h3>
+          <p class="store-card-blurb">Your companion, full screen. A companion, not a doctor. Forget Me clears local memory and asks the site to delete what it holds. It does not erase every provider copy.</p>
+          <div class="store-card-meta"><span class="store-tag">Own app &middot; install on its page</span></div>
+          <a class="store-open" href="arron-app.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="AI Studio" data-cats="companions ai">
+        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <div class="store-card-body">
+          <h3 class="store-card-name">AI Studio</h3>
+          <p class="store-card-blurb">Humans and AI making things together.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="ai-studio.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Write with Arron" data-cats="companions ai">
+        <img src="/assets/images/editorial/quiet-journal-1280.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Write with Arron</h3>
+          <p class="store-card-blurb">Draft a piece with Arron’s help. You choose what is published.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="write.html">Open</a>
         </div>
       </article>
 
@@ -399,6 +453,16 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
         </div>
       </article>
 
+      <article class="store-card" data-name="Kids Cartoon Series" data-cats="games">
+        <img src="/assets/theme/cards/sanity-stories.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Kids Cartoon Series</h3>
+          <p class="store-card-blurb">Meet Ollie, Zara, Max, Mia and Blinky. Episode scripts, not finished animation yet.</p>
+          <div class="store-card-meta"><span class="store-tag">Kids with a grown-up</span></div>
+          <a class="store-open" href="kids.html#kids-series">Open</a>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -509,6 +573,96 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
           <p class="store-card-blurb">Newest first. Hearts only. No ranking, nobody pays to be on top.</p>
           <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
           <a class="store-open" href="feed.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Sanctuary Notes" data-cats="community">
+        <img src="/assets/images/editorial/quiet-journal-640.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Sanctuary Notes</h3>
+          <p class="store-card-blurb">Quick notes and lists for the day, kept with your account.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="notes.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Quote Wall" data-cats="calm community">
+        <img src="/assets/images/editorial/connected-lights-640.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Quote Wall</h3>
+          <p class="store-card-blurb">Words that kept people standing.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="quote-wall.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="My Sanctuary" data-cats="community">
+        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <div class="store-card-body">
+          <h3 class="store-card-name">My Sanctuary</h3>
+          <p class="store-card-blurb">Your own corner of the house.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="sanctuary.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Words from the Family" data-cats="community">
+        <img src="/assets/images/editorial/living-book-640.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Words from the Family</h3>
+          <p class="store-card-blurb">Evidence, Experience and Philosophy, kept apart.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="wisdom.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="AI Stories" data-cats="community ai">
+        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <div class="store-card-body">
+          <h3 class="store-card-name">AI Stories</h3>
+          <p class="store-card-blurb">Moments shared from conversations with Arron.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="ai-stories.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Rap Studio" data-cats="community">
+        <img src="/assets/images/editorial/rise-from-madness-1280.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Rap Studio</h3>
+          <p class="store-card-blurb">Write bars and shape a verse.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="rap.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Video Blueprint" data-cats="community">
+        <img src="/assets/images/editorial/connected-lights-1280.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Video Blueprint</h3>
+          <p class="store-card-blurb">Plan a short video, shot by shot, with Arron.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="blueprint.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="My Digital Story" data-cats="community">
+        <img src="/assets/images/editorial/living-book-1280.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">My Digital Story</h3>
+          <p class="store-card-blurb">Preview your own posts as one story. Opt-in only.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="my-digital-story.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Support" data-cats="community">
+        <img src="/assets/images/space/aurora-drive.jpg" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Support</h3>
+          <p class="store-card-blurb">Where to turn right now. Always free, always open.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="about.html#support">Open</a>
         </div>
       </article>
 
