@@ -58,3 +58,14 @@ No new Gemini persona, and `docs/GEMINI-MASTER-CONTEXT.md` was not in the diff s
 - Mobile and motion: Calmer View and `prefers-reduced-motion` on the orbital slice (`30687da`). Showcase art must not carry a purple or magenta cast (`d7e51d8`).
 - Do not copy the owner phone number or mailbox out of `docs/SEO-LAUNCH-CHECKLIST-20261121.md`.
 - Firebase and the chain hop were not changed in this window. Do not retune them from the upgrade blueprint.
+
+## Added 2026-11-30
+
+No new Gemini persona. `docs/GEMINI-MASTER-CONTEXT.md` was not in the diff from `ae56375` to `e895a36`. Lane additions:
+
+- Home hero crisis numbers are tappable (`c3568b4`) without new wording. Peer support does not invent a responder (`3bf6872`). Numbers stay 999, 116 123, 85258 and 111.
+- Motion: warp stars and the tactile streaks stop for `prefers-reduced-motion` and Calmer view (`db67419`, PR #397). Crisis links are not animated. Touch targets stay at least 48px where the operating packet requires it. The tactile notes also mention 44px in one stylesheet comment; the packet's 48px bar still wins for new work.
+- Profile themes (`b8785f8`) may change the member's space. Purple, indigo and pink stay out (`css/ps-space.css`). Founder memory allows other looks beyond the core teal, amber and silver. That permission does not lift the ban.
+- Music and podcast empty states stay honest: no public episode until a human approves the draft (`7e89433`); Shane's Voice stays empty until he approves a take; platform destination slots stay blank (`b28e7a5`). Do not write "live" over an empty shelf.
+- Insights (`27b11e6`) and vitals (`c8ad95c`) need plain wording. Do not call them tracking-free until the retention review in the operating packet is done. Do not copy mailboxes or phone numbers off the trust-clarity pages.
+- The Gemini hop was not reordered. Do not add a second provider router.
