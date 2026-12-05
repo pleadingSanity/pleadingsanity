@@ -362,7 +362,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
       var cf=localStorage.getItem('cosmicFocus');
       if(cf){var d=JSON.parse(cf);if(d&&d.lvl)parts.push('Best level '+d.lvl);}
       var sd=localStorage.getItem('ps-progress-stardust-campaign');
-      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/12');}
+      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/30');}
       return parts.length?parts.join(' · '):'';
     }catch(e){return '';}
   }

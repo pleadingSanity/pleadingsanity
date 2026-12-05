@@ -138,7 +138,8 @@
     { id: 'peaks', name: 'Three peaks' },
     { id: 'klondike', name: 'Klondike' },
     { id: 'freecell', name: 'FreeCell' },
-    { id: 'pyramid', name: 'Pyramid' }
+    { id: 'pyramid', name: 'Pyramid' },
+    { id: 'spider', name: 'Spider' }
   ];
 
   var OCEAN_POOLS = {
@@ -387,6 +388,45 @@
       label: mode.name + ' · win the deal'
     };
   }
+
+  var SCENE = {
+    ocean: '/assets/games/worlds/ocean.svg',
+    shores: '/assets/games/worlds/shores.svg',
+    nebula: '/assets/games/worlds/nebula.svg',
+    summit: '/assets/games/worlds/summit.svg',
+    sanctuary: '/assets/games/worlds/summit.svg',
+    moon: '/assets/games/worlds/moon.svg',
+    starlight: '/assets/games/worlds/moon.svg',
+    asteroid: '/assets/games/worlds/asteroid.svg',
+    solar: '/assets/games/worlds/solar.svg',
+    chime: '/assets/games/worlds/summit.svg',
+    current: '/assets/games/worlds/nebula.svg',
+    silver: '/assets/games/worlds/summit.svg',
+    harbour: '/assets/games/worlds/ocean.svg',
+    waves: '/assets/games/worlds/ocean.svg',
+    shallows: '/assets/games/worlds/shores.svg',
+    reef: '/assets/games/worlds/ocean.svg',
+    deep: '/assets/games/worlds/ocean.svg',
+    abyss: '/assets/games/worlds/nebula.svg',
+    trench: '/assets/games/worlds/ocean.svg',
+    count: '/assets/games/worlds/nebula.svg',
+    take: '/assets/games/worlds/shores.svg',
+    times: '/assets/games/worlds/nebula.svg',
+    hunt: '/assets/games/worlds/summit.svg',
+    rules: '/assets/games/worlds/solar.svg',
+    spiral: '/assets/games/worlds/nebula.svg',
+    ring: '/assets/games/worlds/moon.svg',
+    cluster: '/assets/games/worlds/asteroid.svg',
+    field: '/assets/games/worlds/nebula.svg',
+    edge: '/assets/games/worlds/summit.svg',
+    'lantern-sky': '/assets/games/worlds/aurora-lakes-v2.webp',
+    'high-sky': '/assets/games/worlds/nebula.svg'
+  };
+  [FOCUS_WORLDS, NEBULA_WORLDS, PATTERN_WORLDS, OCEAN_WORLDS, RHYTHM_WORLDS, SHED_WORLDS, NIGHT_WORLDS, CONNECT_WORLDS, SOL_WORLDS, TRUTH_WORLDS].forEach(function (list) {
+    list.forEach(function (item) {
+      if (!item.art) item.art = SCENE[item.id] || '/assets/games/worlds/nebula.svg';
+    });
+  });
 
   var CATALOGS = {
     'cosmic-focus': { legacyKey: 'cosmicFocus', total: 30, level: focusLevel },

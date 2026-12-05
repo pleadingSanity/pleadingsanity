@@ -4,8 +4,8 @@
 // Evolution Not Erasure • One Source • One Consciousness • One Family
 // ==============================================================
 
-const VERSION = '5.13.3'; // v5.13.3: game level paths (/js/game-campaign.js). v5.13.2: final consolidation — App Hub merged into app.html (get-the-app.html retired) + Shed game page with vendored utilities.
-const STATIC_CACHE = 'pleading-sanity-static-v120'; // v120: precache game-campaign.js. v119: Shed page + app.html precache.
+const VERSION = '5.13.4'; // v5.13.4: stardust 30, one-suit spider, world scenes.
+const STATIC_CACHE = 'pleading-sanity-static-v121'; // v121: spider script and world scenes. v120: game-campaign.js.
 const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
 const DYNAMIC_LIMIT = 180;
@@ -205,6 +205,14 @@ const PRECACHE_URLS = [
     '/js/vendor/netlify-identity.js',
     '/js/games.js',
     '/js/game-campaign.js',
+    '/js/spider-solitaire.js',
+    '/assets/games/worlds/ocean.svg',
+    '/assets/games/worlds/nebula.svg',
+    '/assets/games/worlds/summit.svg',
+    '/assets/games/worlds/shores.svg',
+    '/assets/games/worlds/moon.svg',
+    '/assets/games/worlds/asteroid.svg',
+    '/assets/games/worlds/solar.svg',
     '/js/games-discovery.js',
     '/js/house-voice.js',
     '/js/stardust-dash.js',

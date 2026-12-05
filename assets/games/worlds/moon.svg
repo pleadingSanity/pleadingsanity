@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="A silver moon over a dark plain">
+<rect width="640" height="360" fill="#0b0f19"/>
+<circle cx="320" cy="130" r="70" fill="#e8eef7"/>
+<circle cx="348" cy="112" r="58" fill="#0b0f19"/>
+<rect y="260" width="640" height="100" fill="#101820"/>
+<path d="M40 260 L90 210 L140 260 Z M200 260 L270 170 L340 260 Z M420 260 L470 200 L530 260 Z" fill="#0b0f19"/>
+</svg>

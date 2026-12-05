@@ -93,6 +93,7 @@ test('solitaire is 70 real deals across the five designed worlds, and a wrong mo
   assert.equal(camp.level(70).world.guide, 'nova');
   assert.equal(camp.noteWin('klondike').matched, false);
   assert.equal(camp.state().frontier, 1);
+  assert.equal(camp.level(5).mode, 'spider');
   assert.equal(camp.noteWin('peaks').advanced, true);
   assert.equal(camp.playing(), 2);
   assert.equal(camp.spec().mode, 'klondike');
