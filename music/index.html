@@ -56,6 +56,103 @@
   "inLanguage": "en-GB"
 }
 </script>
+<!-- PRERENDER:music-jsonld:BEGIN -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "MusicRecording",
+      "name": "Breaking Free (AI guide vocal demo)",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Socially"
+      },
+      "genre": "90s Clubland",
+      "duration": "PT2M30S",
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/breaking-free-ai-guide-vocal-demo.mp3"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Breaking Free (instrumental)",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Socially"
+      },
+      "genre": "90s Clubland",
+      "duration": "PT2M30S",
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/breaking-free-instrumental.mp3"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Still Standing",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Socially"
+      },
+      "genre": "UK garage",
+      "duration": "PT1M50S",
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-03-still-standing.mp3"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Yess, I Am Him",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Socially"
+      },
+      "genre": "Grime",
+      "duration": "PT2M00S",
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-01-yess-i-am-him.mp3"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Lights Go Down (Her Version)",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Socially"
+      },
+      "genre": "Deep house",
+      "duration": "PT2M00S",
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-02-lights-go-down.mp3"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Feel the Rush",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Socially"
+      },
+      "genre": "Hip-hop house",
+      "duration": "PT1M50S",
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-05-feel-the-rush.mp3"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Keep It Moving",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Socially"
+      },
+      "genre": "Tech house",
+      "duration": "PT1M50S",
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-04-keep-it-moving.mp3"
+    },
+    {
+      "@type": "MusicRecording",
+      "name": "Nah, It's Me",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Socially"
+      },
+      "genre": "UK garage / grime",
+      "duration": "PT1M45S",
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-06-nah-its-me.mp3"
+    }
+  ]
+}
+</script>
+      <!-- PRERENDER:music-jsonld:END -->
 <link rel="stylesheet" href="/css/shard-radio-music.css">
 <link rel="stylesheet" href="/css/radio-icons.css">
 <link rel="stylesheet" href="/css/radio-persist.css">
@@ -157,7 +254,9 @@
       <p class="note">On this page, Space plays or pauses when you are not on a button or in a field. Left and Right seek five seconds. N is next, P is previous, Q opens the queue.</p>
     </details>
   </div>
-  <div id="ps-playlists-list" class="ps-pl-grid" aria-live="polite"><p class="ps-pl-soon">Loading the playlists.</p></div>
+  <div id="ps-playlists-list" class="ps-pl-grid" aria-live="polite"><!-- PRERENDER:ps-playlists:BEGIN -->
+<article class="ps-pl-card ps-pl-human" aria-labelledby="ps-pl-shanes-voice"><span class="ps-pl-badge">Shane's own voice</span><h3 id="ps-pl-shanes-voice">Pleading Socially - Shane's Voice</h3><p class="ps-pl-desc">Original tracks with Shane Cooper's own vocals. Written and voiced by Shane.</p><p class="ps-pl-soon">Coming soon. Nothing is published here until Shane approves it.</p><p class="ps-pl-studio-label">In the studio</p><ul class="ps-pl-studio"><li>Rose Up Out the Madness</li><li>Lights Go Down</li><li>Keep It Moving</li><li>Feel the Rush</li><li>Breaking Free</li></ul></article>
+      <!-- PRERENDER:ps-playlists:END --></div>
   <div id="ps-recent-shelves" class="ps-recent-shelves">
     <section id="ps-your-recent" aria-labelledby="ps-your-recent-title">
       <h3 id="ps-your-recent-title">Your recently played</h3>
@@ -216,7 +315,19 @@
     <span class="radio-kicker">MADE WITH AI · CLEARLY LABELLED</span>
     <h2 id="ps-ai-title">P.S AI Playlist</h2>
     <p class="note">Original AI-generated music from PLEADING SOCIALLY. Kept separate from Shane Cooper's own-voice recordings. Each track is labelled and plays only when you choose it.</p>
-    <div id="ps-ai-playlists-list" class="ps-pl-grid" aria-live="polite"></div>
+    <div id="ps-ai-playlists-list" class="ps-pl-grid" aria-live="polite"><!-- PRERENDER:ps-ai-playlists:BEGIN -->
+<article class="ps-pl-card ps-pl-ai" aria-labelledby="ps-pl-ps-ai"><span class="ps-pl-badge">AI-generated</span><h3 id="ps-pl-ps-ai">P.S AI Playlist</h3><p class="ps-pl-desc">Instrumentals and tracks made with AI tools for Pleading Sanity. Every track here is clearly labelled AI-generated and is never presented as Shane's voice.</p><ol class="ps-pl-tracks">
+<li><button type="button" class="ps-track-btn" data-track-id="breaking-free-ai-guide" aria-label="Play Breaking Free (AI guide vocal demo) (AI-generated)"><div class="ps-art ps-art-07" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Breaking Free (AI guide vocal demo) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="breaking-free-instrumental" aria-label="Play Breaking Free (instrumental) (AI-generated)"><div class="ps-art ps-art-08" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Breaking Free (instrumental) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-03" aria-label="Play Still Standing (AI-generated)"><div class="ps-art ps-art-03" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Still Standing (AI-generated)</span><span class="ps-track-sub">Pleading Socially · UK garage · 1:50</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-01" aria-label="Play Yess, I Am Him (AI-generated)"><div class="ps-art ps-art-01" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Yess, I Am Him (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Grime · 2:00</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-02" aria-label="Play Lights Go Down (Her Version) (AI-generated)"><div class="ps-art ps-art-02" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Lights Go Down (Her Version) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Deep house · 2:00</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-05" aria-label="Play Feel the Rush (AI-generated)"><div class="ps-art ps-art-05" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Feel the Rush (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Hip-hop house · 1:50</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-04" aria-label="Play Keep It Moving (AI-generated)"><div class="ps-art ps-art-04" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Keep It Moving (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Tech house · 1:50</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-06" aria-label="Play Nah, It's Me (AI-generated)"><div class="ps-art ps-art-06" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Nah, It's Me (AI-generated)</span><span class="ps-track-sub">Pleading Socially · UK garage / grime · 1:45</span></span></button></li>
+</ol></article>
+      <!-- PRERENDER:ps-ai-playlists:END --></div>
+    <noscript><p class="note">The track list above is the full P.S AI Playlist. JavaScript is needed for playback — press play in the player above to listen on this site.</p></noscript>
   </section>
 <aside class="ps-donate-strip" aria-label="Support the movement">
   <p class="ps-donate-strip-lead">Keep the AIs online &amp; the movement free — every bit helps.</p>

@@ -23,6 +23,15 @@
     return n;
   }
 
+  // Durations come from data/ps-playlists.json (durationSeconds, measured
+  // with ffprobe from the committed MP3s). The prerendered list in
+  // music/index.html renders the same "artist · genre · M:SS" sub-line;
+  // keep the two in sync via scripts/prerender-music.mjs.
+  function fmtDuration(s) {
+    s = Math.max(0, Math.round(Number(s) || 0));
+    return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+  }
+
   function radio() { return window.PSRadio || null; }
 
   function discover() { return window.PSDiscover || null; }
@@ -85,6 +94,7 @@
     if (track.genre) sub += ' · ' + track.genre;
     var tempo = discover() && discover().bpmValue(track);
     if (tempo !== null && tempo !== undefined) sub += ' · ' + tempo + ' BPM';
+    if (track.durationSeconds) sub += ' · ' + fmtDuration(track.durationSeconds);
     meta.appendChild(el('span', 'ps-track-sub', sub));
     btn.appendChild(meta);
     btn.addEventListener('click', function () {
