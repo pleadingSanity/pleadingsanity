@@ -369,6 +369,14 @@
   from = "/support"
   to = "/support-us.html"
   status = 301
+[[redirects]]
+  from = "/get-the-app"
+  to = "/app.html"
+  status = 301
+[[redirects]]
+  from = "/get-the-app.html"
+  to = "/app.html"
+  status = 301
 
 # Music Creator: user-triggered, same-origin capture only; other pages stay blocked.
 [[headers]]

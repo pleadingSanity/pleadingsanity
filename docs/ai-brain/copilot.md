@@ -58,3 +58,14 @@ Charter grant (2–3 November 2026), still in the charter: Copilot / the family 
 - Do not set a print `live` when it is a toy without compliance fields, and do not sell a mockup (`b075b7d`).
 - Image edits add a derivative. They do not overwrite the source file (`d7e51d8`).
 - `#000103` stays banned. The 20 November visual work uses `#0b0f19`.
+
+## Added 2026-11-30
+
+`.github/copilot-instructions.md` and `.github/AI-OPERATING-CHARTER.md` still did not change. Copilot still does the small first patch. Claude still checks it.
+
+- The 2–3 November merge grant stays superseded on 2026-11-20 for permission to merge. The 24 November standing authorisation is newer founder memory and sits beside that phrase gate. It allows a safe tested fix. It does not authorise Copilot to merge this refresh.
+- One small reversible change. Secret scan still includes printer serial, LAN address and check code, and never a real value. The OpenRouter change (`513fc28`) added a name, `OPENROUTER`, not a value. Do not add values in tests.
+- Do not animate or restyle crisis controls. `3bf6872` and `c3568b4` are the safety pattern: real numbers, real dial, no invented responder.
+- Image work adds a derivative. The warp, tactile and alive buffs are the current visual layer. Reduced motion must stop drift.
+- Do not mark a toy live. AD5X filament on hand (founder memory, 24 November) does not change the 14+ decorative rule or the ban on trademarked characters.
+- `#000103` stays banned. Purple, indigo and pink stay banned even where founder memory allows a look beyond the core palette.

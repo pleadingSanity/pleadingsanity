@@ -38,6 +38,12 @@ export function renderThemes(doc, themes) {
 
 export async function loadGallery(doc, fetcher) {
   const status = doc.getElementById('gallery-status');
+  const grid = doc.getElementById('artwork-grid');
+  // Server-rendered cards are already on the page: do not fetch and re-render.
+  if (grid && grid.children.length) {
+    status.textContent = `${grid.children.length} artwork${grid.children.length === 1 ? '' : 's'} · open a piece to see it in full.`;
+    return;
+  }
   try {
     const response = await fetcher(assetRoot + 'manifest.json');
     if (!response.ok) throw new Error('Artwork list unavailable');

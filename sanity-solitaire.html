@@ -414,6 +414,7 @@ body[data-theme] button:focus-visible, body[data-theme] a:focus-visible, body[da
     </div>
     <img width="256" height="256" class="ps-theme-pic ps-game-icon" src="/assets/theme/icons/sanity-solitaire.webp" alt="The starry brain for this game."  loading="lazy" decoding="async" />
     <h1 class="gradient-text">Sanity Solitaire</h1>
+    <div id="psBar" class="psg-bar-wrap"></div>
 <img class="ps-world-hero" src="/assets/games/worlds/aurora-lakes-v2.webp" width="1280" height="853" decoding="async" alt="Original moonlit mountain lake illustration for Sanity Solitaire" loading="eager" srcset="/assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-480.webp 480w, /assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-960.webp 960w, /assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-1280.webp 1280w" sizes="(max-width: 700px) 96vw, 960px"><details class="ps-worlds"><summary>Explore game modes, future worlds and extras</summary><h2>Your Journey Through Calm</h2><p>These five worlds are an art and progression plan, not 70 working levels. Existing gameplay stays available without unlocking.</p><div class="ps-world-grid"><div class="ps-world-card"><strong>Aurora Lakes</strong><p>Proposed levels 1–12 · Aurora skies, mountains and moonlit water</p><small>Current world artwork · no 12-level campaign engine</small></div><div class="ps-world-card"><strong>Whispering Woods</strong><p>Proposed levels 13–25 · Ancient trees and gentle mist</p><small>Coming soon — progression not implemented</small></div><div class="ps-world-card"><strong>Crystal Shores</strong><p>Proposed levels 26–40 · Gentle waves and glowing crystals</p><small>Coming soon — progression not implemented</small></div><div class="ps-world-card"><strong>Starlight Peaks</strong><p>Proposed levels 41–55 · Moonlight and quiet magic</p><small>Coming soon — progression not implemented</small></div><div class="ps-world-card"><strong>Eternal Sanctuary</strong><p>Proposed levels 56–70 · A peaceful celestial summit</p><small>Coming soon — progression not implemented</small></div></div><h2>Choose Your Space</h2><p>Use the existing Game selector to switch between the four working modes.</p><div class="ps-world-grid"><div class="ps-world-card"><strong>TriPeaks</strong><p>Three peaks</p></div><div class="ps-world-card"><strong>Klondike</strong><p>Classic solitaire</p></div><div class="ps-world-card"><strong>FreeCell</strong><p>Four free cells</p></div><div class="ps-world-card"><strong>Pyramid</strong><p>Pairs adding to thirteen</p></div><div class="ps-world-card"><strong>Spider</strong><p>Coming soon — no Spider engine</p></div></div><h2>More Ways to Grow</h2><div class="ps-world-grid"><div class="ps-world-card"><strong>Daily Challenge</strong><p>Existing Today button; verify its current behaviour in play.</p></div><div class="ps-world-card"><strong>Achievements</strong><p>Coming soon — no new achievement engine.</p></div><div class="ps-world-card"><strong>Skins</strong><p>Existing Table selector; no new unlockable skins.</p></div><div class="ps-world-card"><strong>Statistics</strong><p>Current level and calm score appear in the game HUD.</p></div><div class="ps-world-card"><strong>World Map</strong><p>Coming soon — concept worlds shown here.</p></div><div class="ps-world-card"><strong>How to Play</strong><p>Existing interactive How to Play guide.</p></div></div><p>No rush, no paid unlocks. Undo and hints follow the existing game rules.</p></details>
     <div class="ps-companions" aria-label="Your game companions"><div class="ps-companion"><img src="/assets/games/characters/ollie-v2.webp" alt="Ollie the Owl" width="72" height="80" loading="lazy" decoding="async"><span>Ollie says: one card at a time.</span></div><div class="ps-companion"><img src="/assets/games/characters/zara-v2.webp" alt="Zara the Squirrel" width="72" height="80" loading="lazy" decoding="async"><span>Zara says: keep your streak going!</span></div></div>
     <img class="suit-band" src="/assets/images/brand/suits-neon.jpg" alt="Neon spade, heart, diamond and club" width="800" height="180"  loading="lazy" decoding="async" />
@@ -540,6 +541,12 @@ window.PSTable = (function () {
     const suitArt={"\u2665":"/assets/theme/suits/heart.jpg","\u2660":"/assets/theme/suits/spade.jpg","\u2663":"/assets/theme/suits/club.jpg","\u2666":"/assets/theme/suits/diamond.jpg"};
     const val=(r)=>ranks.indexOf(r);
     const $=(id)=>document.getElementById(id);
+    // Shared progression: start the session on first play, not on page
+    // load, so opening the page does not count as a played day. The
+    // other three modes call this from their deal() (auto-deal on mode
+    // select, and their Deal buttons). startSession() itself is
+    // idempotent per day (js/games.js), so repeated calls are safe.
+    window.PSSolSession = function(){ if(window.PSGames) PSGames.startSession('solitaire'); };
     let deck,board,waste,calm,combo,wins,look,cleared,history,seatOn=false,seat=0,loseShown=false;
     function snap(){history.push(JSON.stringify({deck,board,waste,calm,combo,cleared})); if(history.length>40) history.shift();}
     function load(){wins=Math.max(Number(localStorage.getItem("ps-sol-wins")||0), (window.PSGames ? PSGames.stats("solitaire").bestLevel || 1 : 1) - 1);look=localStorage.getItem("ps-sol-look")||"night";}
@@ -603,9 +610,9 @@ window.PSTable = (function () {
       if (!cleared && board.every((c) => c.gone)) { cleared = true; win(); }
       else if (!cleared && !deck.length && !board.some(canPlay)) { $("status").textContent = "No plays and no draws left. Undo, or New peaks when you are ready."; if(!loseShown){ loseShown=true; if(window.PSShowResult) PSShowResult("peaks", calm, false); } }
     }
-    function play(card){ if(!canPlay(card)) return; snap(); card.gone=true; waste=card; combo+=1; calm+=10*combo; if (window.PSBook) PSBook.card("peaks"); board.forEach((c)=>{ if(!c.gone&&!covered(c.i)) c.up=true; }); const note=combo>1?combo+" in a row.":""; $("status").textContent = window.PSFriend ? PSFriend.pass(note) : note; if (window.PSTable) PSTable.play(); paint(); keepFocus(); if(window.PSGames){ PSGames.sfx("good", combo); PSGames.pulse($("waste"), "good"); } }
+    function play(card){ if(!canPlay(card)) return; if(window.PSSolSession) PSSolSession(); snap(); card.gone=true; waste=card; combo+=1; calm+=10*combo; if (window.PSBook) PSBook.card("peaks"); board.forEach((c)=>{ if(!c.gone&&!covered(c.i)) c.up=true; }); const note=combo>1?combo+" in a row.":""; $("status").textContent = window.PSFriend ? PSFriend.pass(note) : note; if (window.PSTable) PSTable.play(); paint(); keepFocus(); if(window.PSGames){ PSGames.sfx("good", combo); PSGames.pulse($("waste"), "good"); } }
     function keepFocus(){ const next = $("peaks").querySelector(".playable") || $("draw"); if (next && document.activeElement === document.body) next.focus({ preventScroll: true }); }
-    function draw(){ if(!deck.length){ $("status").textContent="No more draws. New peaks when you are ready."; return; } snap(); waste=deck.pop(); combo=0; if (window.PSTable) PSTable.draw(); paint(); if (window.PSFriend) $("status").textContent = PSFriend.pass("Drew."); }
+    function draw(){ if(!deck.length){ $("status").textContent="No more draws. New peaks when you are ready."; return; } if(window.PSSolSession) PSSolSession(); snap(); waste=deck.pop(); combo=0; if (window.PSTable) PSTable.draw(); paint(); if (window.PSFriend) $("status").textContent = PSFriend.pass("Drew."); }
     function win(){ wins+=1; localStorage.setItem("ps-sol-wins",String(wins)); if (window.PSGuest) PSGuest.record("solitaire", level()); if (window.PSBook) PSBook.win("peaks", calm); const flash=$("flash"); if(flash){ flash.textContent="Peaks clear. You rose."; flash.className="flash show"; } if (window.PSTable) PSTable.win(); $("status").textContent="You rose. Peaks clear. Level "+level()+". Another deal is waiting."; if(window.PSGames){ PSGames.record("solitaire",{score:calm,level:level(),maxCombo:combo}); PSGames.markWeekly("solitaire"); if(PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); } if(window.PSVoice) PSVoice.speak("You rose. Another deal is waiting."); if(window.PSShowResult) PSShowResult("peaks", calm, true); paintMeta(); }
     let deferred; window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferred=e; });
     $("newdeal").onclick=()=>fresh();
@@ -616,7 +623,7 @@ window.PSTable = (function () {
       if (flash) { flash.textContent = "Cleared. You rose."; flash.className = "flash show"; }
       if (window.PSTable) PSTable.win();
       if (window.PSVoice) PSVoice.speak("You rose.");
-      if (window.PSGames) { PSGames.record("solitaire", { score: score || 1, level: 1, maxCombo: 1 }); if (PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); }
+      if (window.PSGames) { PSGames.record("solitaire", { score: score || 1, level: 1, maxCombo: 1 }); PSGames.markWeekly("solitaire"); if (PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); }
       if (window.PSShowResult) PSShowResult(mode, score || 0, true);
     }; // Daily challenge glow: local only, no leaderboard. Glows until today's deal is opened.
     const dayKey=()=>{ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
@@ -633,6 +640,8 @@ window.PSTable = (function () {
       wins = Math.max(wins, (PSGames.stats('solitaire').bestLevel || 1) - 1);
       localStorage.setItem('ps-sol-wins', String(wins)); paintMeta();
     });
+    // Shared profile bar (same mount as the other wired games, e.g. cosmic-focus.html:494)
+    if (window.PSGames) PSGames.mountBar(document.getElementById('psBar'), 'solitaire');
     load(); fresh(); requestAnimationFrame(fit);
   </script>
 
@@ -658,6 +667,7 @@ window.PSTable = (function () {
   function snap() { hist.push(JSON.stringify({ stock, waste, found, tab, score })); if (hist.length > 40) hist.shift(); }
   let kwon = false;
   function deal() {
+    if (window.PSSolSession) PSSolSession();
     if (window.PSBook) PSBook.start("klondike"); kwon = false;
     const d = deck();
     tab = [[],[],[],[],[],[],[]];
@@ -772,6 +782,7 @@ window.PSTable = (function () {
   const fboard = document.getElementById("f-board"), fstatus = document.getElementById("f-status"), fscore = document.getElementById("f-score");
   let fwon = false;
   function fdeal() {
+    if (window.PSSolSession) PSSolSession();
     if (window.PSBook) PSBook.start("freecell"); fwon = false;
     const d = deck(); cols = [[], [], [], [], [], [], [], []];
     d.forEach((c, i) => cols[i % 8].push(c));
@@ -821,6 +832,7 @@ window.PSTable = (function () {
   const pboard = document.getElementById("p-board"), pstatus = document.getElementById("p-status");
   let pwon = false;
   function pdeal() {
+    if (window.PSSolSession) PSSolSession();
     if (window.PSBook) PSBook.start("pyramid"); pwon = false;
     const d = deck(); prow = []; let n = 0;
     for (let r = 0; r < 7; r++) { const row = []; for (let c = 0; c <= r; c++) row.push(d[n++]); prow.push(row); }

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0b0f19">
-<title>Pleading Sanity Music</title>
-<meta name="description" content="Original music from Shane Cooper, live radio and a route into new hip-hop, R&B and dance.">
+<title>Free Music &amp; Insane Radio | Pleading Sanity</title>
+<meta name="description" content="Free original music by Shane Cooper, Insane Radio and P.S AI tracks. Listen free, no account, no ads. Built from lived experience.">
 <link rel="canonical" href="https://pleadingsanity.co.uk/music/index.html">
 <link rel="manifest" href="/music/manifest.json">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -17,10 +17,12 @@
 <meta property="og:image:height" content="576">
 <meta property="og:image:alt" content="Silver headphones on the night desk by a teal ring light">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Free Music &amp; Insane Radio | Pleading Sanity">
+<meta name="twitter:description" content="Free original music by Shane Cooper, Insane Radio and P.S AI tracks. Listen free, no account, no ads. Built from lived experience.">
 <meta name="twitter:image" content="https://pleadingsanity.co.uk/images/heroes/music-hero.webp">
 
-<meta property="og:title" content="Pleading Sanity Music">
-<meta property="og:description" content="Original music from Shane Cooper, live radio and a route into new hip-hop, R&B and dance.">
+<meta property="og:title" content="Free Music &amp; Insane Radio | Pleading Sanity">
+<meta property="og:description" content="Free original music by Shane Cooper, Insane Radio and P.S AI tracks. Listen free, no account, no ads. Built from lived experience.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pleadingsanity.co.uk/music/index.html">
 <script type="application/ld+json">
@@ -276,6 +278,19 @@
     <svg class="ps-space-cta-go" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </a>
   </section>
+  <section id="browse-genres" class="ps-genre-browse" aria-labelledby="browse-genres-title">
+    <span class="radio-kicker">BROWSE BY GENRE</span>
+    <h2 id="browse-genres-title">Find your sound</h2>
+    <p class="note" id="genre-greeting">Pick a genre, or search for a song.</p>
+    <label class="ps-music-search-label" for="music-search">Search the music library</label>
+    <input id="music-search" class="ps-music-search" type="search" placeholder="Search songs and artists…" autocomplete="off" aria-describedby="genre-status">
+    <div id="genre-chips" class="ps-genre-chips" role="group" aria-label="Filter by genre"></div>
+    <div id="genre-cards" class="ps-genre-cards" role="group" aria-label="Genres with track counts"></div>
+    <p id="genre-status" class="note" role="status"></p>
+    <div id="genre-results" aria-live="polite">
+      <p class="note">Pick a genre above, or type a song or artist into the search box. The P.S AI Playlist, Liked Songs and the radio library stay separate — results are grouped, never mixed into one list.</p>
+    </div>
+  </section>
   <section class="music-discovery" aria-labelledby="discovery-title">
   <span class="radio-kicker">FOLLOW THE SOUND</span><h2 id="discovery-title">New music radar</h2>
   <p class="radio-note">Go straight to the broadcasters’ rolling selections for new hip-hop, R&amp;B and dance. Their playlists change on their sites; these cards are not a live chart feed. The links are chosen by hand. This page does not follow you onto their sites.</p>
@@ -329,6 +344,15 @@
       <!-- PRERENDER:ps-ai-playlists:END --></div>
     <noscript><p class="note">The track list above is the full P.S AI Playlist. JavaScript is needed for playback — press play in the player above to listen on this site.</p></noscript>
   </section>
+  <section id="liked-songs-section" class="ps-liked-section" aria-labelledby="liked-songs-title">
+    <span class="radio-kicker">SHANE'S LIKED SONGS</span>
+    <h2 id="liked-songs-title">Liked Songs</h2>
+    <p class="note">The songs Shane keeps coming back to — 379 named songs from his YouTube Music Liked list, read 28 Nov 2026, plus 13 verified picks from his own playlists that are not in that list. The playlist itself says 382 songs, but 3 counted songs do not appear as named rows, so they cannot be listed. Each one opens on YouTube: the verified picks play in the official YouTube player, the rest open a YouTube search for the song. Tap a genre chip to narrow the list, or tap the heart to keep a song in your own liked list on this device.</p>
+    <div id="liked-songs-genres" class="ps-genre-chips" role="group" aria-label="Filter liked songs by genre"></div>
+    <p id="liked-songs-count" class="note" role="status"></p>
+    <div id="liked-songs-list" aria-live="polite"><p class="note">Loading liked songs.</p></div>
+    <p class="note">More of Shane's mixes: <a href="https://music.youtube.com/playlist?list=PLYwYYbhm_674" target="_blank" rel="noopener noreferrer">Shane's main playlist ↗</a> · <a href="https://music.youtube.com/playlist?list=PLhZnPPln9EKVzn2CBtCscdniW7_NrB5r_" target="_blank" rel="noopener noreferrer">hop to the hippy ↗</a> · <a href="https://music.youtube.com/playlist?list=PLhZnPPln9EKXpOTYoX6GHt7MEATzJtxy9" target="_blank" rel="noopener noreferrer">my game music ↗</a></p>
+  </section>
 <aside class="ps-donate-strip" aria-label="Support the movement">
   <p class="ps-donate-strip-lead">Keep the AIs online &amp; the movement free — every bit helps.</p>
   <p class="ps-donate-strip-sub">Hosting, the AI companion and the free games run on community support. No paywall, no ads, no data sales.</p>
@@ -344,6 +368,9 @@
 <script src="/js/ps-radio-persist.js" defer data-ps-radio-persist></script>
 <script src="/js/music-discover.js" defer></script>
 <script src="/js/ps-playlists.js" defer></script>
+<script src="/js/music-genres.js" defer></script>
+<script src="/js/liked-songs.js" defer></script>
+<script src="/js/music-search.js" defer></script>
 <script src="/js/site.js" defer></script>
 <script defer src="/js/ps-boost.js"></script>
 <script src="/js/radio-share.js" defer></script>
