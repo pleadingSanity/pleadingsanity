@@ -37,6 +37,8 @@
  desc: 'Four solitaire games. Night cards. Your own app.' },
  { id: 'night-table', title: 'Night Table', icon: '♠', url: '/poker.html', skill: 'Patience',
  desc: 'Hold\'em with play chips. One table. No cash.' },
+ { id: 'shed', title: 'Shed', icon: '', url: '/shed-card-game.html', skill: 'Patience',
+ desc: 'Shed every card first against three cosmic opponents. 2s reset, 10s burn.' },
  { id: 'cosmic-connect', title: 'Cosmic Connect', icon: '', url: '/cosmic-connect.html', skill: 'Memory',
  desc: 'Turn two cards. No timer. Match the sky.' },
  { id: 'truth-tag', title: 'Truth Tag', icon: '', url: '/truth-tag.html', skill: 'Discernment',
@@ -157,6 +159,7 @@
  'stardust-dash': 'Catch the light. Leave the worries.',
  'solitaire': 'Three peaks, or another game. One card at a time.',
  'night-table': 'Play chips only. Your cards, then the board.',
+ 'shed': 'Shed every card first. Take your time.',
  'cosmic-connect': 'Turn two cards. Match the sky.',
  'truth-tag': 'Evidence, lived experience, or philosophy. Take your time.'
  };

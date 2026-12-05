@@ -5,7 +5,7 @@
 // ==============================================================
 
 const VERSION = '5.13.0'; // v5.13.0: brand-locked teal app icons + maskable icons, navigation preload, bounded runtime cache. v5.12.64: one shared crisis phrase list (/js/crisis-phrases.js). v5.12.63: consolidated release — #245 netlify headers/caching + support-us + radio fix + #247 page consolidation + IndieWeb h-card/rel-me/webmention/h-entry.
-const STATIC_CACHE = 'pleading-sanity-static-v117'; // v117: new app icons and screenshots. v116: shared crisis phrase list. v115: v115: consolidated release. v114: homepage founder context and clearer feature descriptions.
+const STATIC_CACHE = 'pleading-sanity-static-v118'; // v118: Shed game page + vendored shed utilities. v117: new app icons and screenshots. v116: shared crisis phrase list. v115: v115: consolidated release. v114: homepage founder context and clearer feature descriptions.
 const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
 const DYNAMIC_LIMIT = 180;
@@ -106,6 +106,8 @@ const PRECACHE_URLS = [
     '/assets/images/finance/sane-finance-mark.svg',
     '/get-the-app.html',
     '/sanity-solitaire.html',
+    '/shed-card-game.html',
+    '/css/shed-utilities.css',
     '/poker.html',
     '/circle.html',
     '/index.html',
