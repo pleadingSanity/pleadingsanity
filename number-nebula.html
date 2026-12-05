@@ -411,7 +411,7 @@
         streak++;run.max=Math.max(run.max,streak);
         const mult=PS.multiplier(streak),gain=Math.round(level*10*mult);
         score+=gain;run.score+=gain;scorePop(btnEl,gain,mult,streak);PS.sfx('good',streak);blip(520+streak*30,140);
-        var step=PSNebulaCamp?PSNebulaCamp.complete():{level:level,advanced:true,done:false};
+        var step=PSNebulaCamp?PSNebulaCamp.complete(level):{level:level,advanced:true,done:false};
         PS.record(GID,{score:gain,level:step.level,maxCombo:streak});
         if(PSNebulaCamp) level=PSNebulaCamp.playing(); else level+=1;
         PS.confetti();
@@ -438,7 +438,7 @@
         streak++;run.max=Math.max(run.max,streak);
         const mult=PS.multiplier(streak),gain=Math.round(level*15*mult);
         score+=gain;run.score+=gain;scorePop(document.getElementById('subBtn'),gain,mult,streak);PS.sfx('good',streak);PS.pulse(document.getElementById('subBtn'),'good');blip(520+streak*30,140);
-        var step=PSNebulaCamp?PSNebulaCamp.complete():{level:level,advanced:true,done:false};
+        var step=PSNebulaCamp?PSNebulaCamp.complete(level):{level:level,advanced:true,done:false};
         PS.record(GID,{score:gain,level:step.level,maxCombo:streak});
         if(PSNebulaCamp) level=PSNebulaCamp.playing(); else level+=1;
         PS.confetti();

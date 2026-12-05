@@ -641,8 +641,9 @@
         emit();
         return api.spec();
       },
-      complete: function () {
-        var n = state.playing;
+      complete: function (n) {
+        n = Math.floor(Number(n));
+        if (!(n >= 1 && n <= cat.total)) n = state.playing;
         if (state.cleared.indexOf(n) < 0) state.cleared.push(n);
         state.cleared.sort(function (a, b) { return a - b; });
         var advanced = false;
@@ -656,10 +657,12 @@
         render();
         return { level: n, next: state.playing, advanced: advanced, done: state.cleared.length >= cat.total, matched: true };
       },
-      noteWin: function (mode) {
-        var spec = cat.level(state.playing);
-        if (spec.mode && mode && spec.mode !== mode) return { matched: false, spec: spec, level: state.playing };
-        return api.complete();
+      noteWin: function (mode, n) {
+        n = Math.floor(Number(n));
+        if (!(n >= 1 && n <= cat.total)) n = state.playing;
+        var spec = cat.level(n);
+        if (spec.mode && mode && spec.mode !== mode) return { matched: false, spec: spec, level: n };
+        return api.complete(n);
       },
       syncFromPrefix: function (count) {
         count = Math.max(0, Math.min(cat.total, Math.floor(Number(count)) || 0));

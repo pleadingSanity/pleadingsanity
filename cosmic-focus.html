@@ -621,7 +621,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
  score+=gain;run.score+=gain;scorePop(t,gain,mult,streak);
  PS.pulse(t,'good'); PS.sfx('good', streak);
  PS.record(GID,{score:gain,level,maxCombo:streak});
- var step = PSFocusCamp ? PSFocusCamp.complete() : { level: level, advanced: true, done: false };
+ var step = PSFocusCamp ? PSFocusCamp.complete(level) : { level: level, advanced: true, done: false };
  if (PSFocusCamp) level = PSFocusCamp.playing(); else level += 1;
  PS.confetti();
  var clearedLine = step.done && !step.advanced ? 'All 30 worlds are clear. Replay any level.' : 'Level '+step.level+' is clear. Next is level '+level+'.';

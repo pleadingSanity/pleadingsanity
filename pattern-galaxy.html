@@ -308,7 +308,7 @@
  btn.classList.add('correct');
  streak++;run.max=Math.max(run.max,streak);const mult=PS.multiplier(streak),gain=Math.round(level*12*mult);score+=gain;run.score+=gain;scorePop(btn,gain,mult,streak);
  PS.pulse(btn,'good');PS.sfx('good',streak);blip(520+streak*30,140);
- var step=PSGalaxyCamp?PSGalaxyCamp.complete():{level:level,advanced:true,done:false};
+ var step=PSGalaxyCamp?PSGalaxyCamp.complete(level):{level:level,advanced:true,done:false};
  PS.record(GID,{score:gain,level:step.level,maxCombo:streak});
  if(PSGalaxyCamp) level=PSGalaxyCamp.playing(); else level+=1;
  PS.confetti();

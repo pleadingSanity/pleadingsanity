@@ -507,9 +507,11 @@ const rankVal = r => RANKS.indexOf(r) + 2;          // 2..14
 const isRed = s => (s === '\u2665' || s === '\u2666');
 let NAMES = ['You','Vega','Orion','Lyra'];
 const PSShedCamp = window.PSCampaign ? PSCampaign.open('shed') : null;
+var shedTableLevel = null; // table level captured when a game is dealt (applyShedTable), so a win is recorded against the table actually played
 if (PSShedCamp) { var _sh=document.getElementById('psCampaign'); if(_sh) PSShedCamp.mount(_sh); }
 function applyShedTable(){
   if(!PSShedCamp) return;
+  shedTableLevel = PSShedCamp.playing();
   var spec=PSShedCamp.spec();
   NAMES=['You'].concat(spec.opponents);
   var sel=document.getElementById('aiLevel');
@@ -632,7 +634,7 @@ function endGame(){
   const human = players[0];
   let win, title, msg, detail;
   var shedStep = null;
-  if(human.out && PSShedCamp) shedStep = PSShedCamp.complete();
+  if(human.out && PSShedCamp) shedStep = PSShedCamp.complete(shedTableLevel);
   if(human.out){
     win = true;
     title = 'YOU WIN';

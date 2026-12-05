@@ -339,7 +339,7 @@
         correct++;streak++;run.max=Math.max(run.max,streak);
         {const mult=PS.multiplier(streak),gain=Math.round(sequence.length*10*mult);run.score+=gain;scorePop(pad,gain,mult,streak);PS.sfx('good',streak);PS.record(GID,{score:gain,level,maxCombo:streak});}
         setStatus('Perfect resonance! Streak: '+streak+'.','success');
-        var step=PSRhythmCamp?PSRhythmCamp.complete():{level:level,advanced:true,done:false};
+        var step=PSRhythmCamp?PSRhythmCamp.complete(level):{level:level,advanced:true,done:false};
         if(PSRhythmCamp) level=PSRhythmCamp.playing(); else level+=1;
         correct=0;PS.confetti();
         if(run.score>bestScore){bestScore=run.score;localStorage.setItem(BEST_KEY,String(bestScore));}

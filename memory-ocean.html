@@ -298,7 +298,7 @@
  document.getElementById('best').textContent=bestScore;
  run={score:0,max:0,on:false};PS.confetti();
  if(window.PSVoice)PSVoice.speak('The sea is clear.');
- var step=PSOceanCamp?PSOceanCamp.complete():{level:level,advanced:true,done:false};
+ var step=PSOceanCamp?PSOceanCamp.complete(level):{level:level,advanced:true,done:false};
  if(PSOceanCamp) level=PSOceanCamp.playing(); else level+=1;
  var line=step.done&&!step.advanced?'All 30 depths are clear. Dive any level again.':'Level '+step.level+' is clear. Next is '+level+'.';
  setStatus('COMPLETE! '+line+' +'+r.xp+' XP'+(r.newBest?' New best!':''),'complete');save();
