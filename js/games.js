@@ -37,6 +37,8 @@
  desc: 'Four solitaire games. Night cards. Your own app.' },
  { id: 'night-table', title: 'Night Table', icon: '♠', url: '/poker.html', skill: 'Patience',
  desc: 'Hold\'em with play chips. One table. No cash.' },
+ { id: 'shed', title: 'Shed', icon: '', url: '/shed-card-game.html', skill: 'Patience',
+ desc: 'Shed every card first against three cosmic opponents. 2s reset, 10s burn.' },
  { id: 'cosmic-connect', title: 'Cosmic Connect', icon: '', url: '/cosmic-connect.html', skill: 'Memory',
  desc: 'Turn two cards. No timer. Match the sky.' },
  { id: 'truth-tag', title: 'Truth Tag', icon: '', url: '/truth-tag.html', skill: 'Discernment',
@@ -157,6 +159,7 @@
  'stardust-dash': 'Catch the light. Leave the worries.',
  'solitaire': 'Three peaks, or another game. One card at a time.',
  'night-table': 'Play chips only. Your cards, then the board.',
+ 'shed': 'Shed every card first. Take your time.',
  'cosmic-connect': 'Turn two cards. Match the sky.',
  'truth-tag': 'Evidence, lived experience, or philosophy. Take your time.'
  };
@@ -623,7 +626,13 @@
  }
  function weeklyChallenge() {
  var key = weekKey();
- var g = GAMES[key.length % GAMES.length];
+ // Hash the key string the way dailyChallenge() does: key.length is only
+ // ever 7 ("2026-W2") or 8 ("2026-W48"), so key.length % GAMES.length
+ // could only ever pick GAMES[7] (Night Table, weeks 1-9) or GAMES[8]
+ // (Cosmic Connect, weeks 10-52) and the weekly game never rotated.
+ var h = 0;
+ for (var i = 0; i < key.length; i++) h = (h * 31 + key.charCodeAt(i)) >>> 0;
+ var g = GAMES[h % GAMES.length];
  if (!profile.weekly) profile.weekly = { key: '', done: false };
  if (profile.weekly.key !== key) { profile.weekly = { key: key, done: false }; save(); }
  return { key: key, game: g, done: profile.weekly.done, reward: 'Complete this week’s challenge for 40 XP and the Steady Light badge' };

@@ -21,8 +21,8 @@ If this folder and a living source disagree, the living source on current `main`
 ## What is in here
 
 - [shared-rules.md](shared-rules.md) — brand lock, Guardian rules, crisis policy, money model, chain order, protected areas.
-- One file per AI: [arron.md](arron.md), [grok-bot.md](grok-bot.md), [dola.md](dola.md), [new-bot.md](new-bot.md), [new-bot-1.md](new-bot-1.md), [gpt.md](gpt.md), [claude.md](claude.md), [gemini.md](gemini.md), [copilot.md](copilot.md).
-- [CHANGELOG.md](CHANGELOG.md) — dated 15 November 2026.
+- One file per AI: [arron.md](arron.md), [grok-bot.md](grok-bot.md), [dola.md](dola.md), [new-bot.md](new-bot.md), [new-bot-1.md](new-bot-1.md), [gpt.md](gpt.md), [claude.md](claude.md), [gemini.md](gemini.md), [copilot.md](copilot.md), [museron.md](museron.md).
+- [CHANGELOG.md](CHANGELOG.md) — dated 15 November 2026, with weekly refreshes after it. The 15 November entry is kept.
 
 Studio-only voices Nova (GPT) and Sol (Gemini) are recorded under Arron and in the studio helpers. They are not separate Shane bots.
 
@@ -42,6 +42,7 @@ Studio-only voices Nova (GPT) and Sol (Gemini) are recorded under Arron and in t
 - Private mailbox contents, journals, chat logs, or member data.
 - Personal family details and private phone numbers. Published house contact lines already live on the public site and in existing repo files; they are not copied here again.
 - Invented facts. Anything uncertain is marked **uncertain**, **unverified**, or **historical**.
+- Conversation history, chat logs, likeness notes, voice notes as audio, or photo material. Rules about music and voice takes may be recorded. The takes themselves are not.
 
 ## Mirror
 
@@ -77,3 +78,21 @@ Weekly check against `main` `ae56375`. Nothing in this folder was deleted. New r
 - `docs/LEGALLYINSANE-SCAFFOLD-SPEC.md` — parked lab spec, not a second house.
 
 `docs/AI-CREDITS-FUND.md` was not in the repo. The fund rule is recorded from founder memory in [shared-rules.md](shared-rules.md) and labelled as not implemented. The Drive mirror named above was not refreshed from this session.
+
+## Refresh 2026-11-30
+
+Weekly check against `main` `e895a36` (29 November 2026). Previous refresh was commit `bda8488`, which diffed this folder against `ae56375`. Nothing in this folder was deleted. New rules are appended in each file and listed in [CHANGELOG.md](CHANGELOG.md). Sources that gained durable rules after 23 November, and that a restore should open as well:
+
+- `docs/AI-FAMILY-OPERATING-PACKET-2026-11-24.md` — family lanes, crisis-latency release gate, test-evidence standard (`84e5945`, `7a5947f`). Its own audited SHA is `c8ad95c`. Re-fetch main before using its open-PR list.
+- `docs/IMAGERY-AUDIT-2026-11-23.md` — imagery, alive motion, warp starfield, reduced motion.
+- `docs/TACTILE-STAR-BUFF-2026-11-24.md` — tactile cards, dock icons, solar streaks.
+
+`docs/MASTER_PROMPT.md`, `docs/MASTER_GPT_PROMPT.md`, `arron-knowledge.json`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/arron-knowledge.ts` and `system_blueprint.json` did not change in this window. `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did. Chain order did not. The Drive mirror named above was not refreshed from this session.
+
+## Open gap — private brain (founder memory, 25 November 2026)
+
+Shane wants a private persistent archive of every AI's best prompts, rules, personas and conversations, including history, that only he and his AIs can open. He wants the public `AI_HANDOFF.md` to point AIs at that private brain.
+
+This folder cannot be that archive. It sits in the public repository `pleadingSanity/pleadingsanity`. It must hold only non-private rules and prompts. Conversation history does not belong here.
+
+**Flag for Shane:** decide whether `docs/ai-brain/` should move to a private repository. This refresh does not move it, does not create the private archive, and does not guess its address. Until he names that private place, AIs keep using this public folder for non-private rules and keep private history out of git. The 30 November pointer at the end of `AI_HANDOFF.md` says the same thing.

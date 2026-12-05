@@ -6,15 +6,15 @@ import { readFileSync, existsSync } from 'node:fs';
 const root = new URL('../', import.meta.url);
 const read = p => readFileSync(new URL(p, root), 'utf8');
 
-test('games count: support-us matches the 14 games listed on the hub', () => {
+test('games count: support-us matches the 15 games listed on the hub', () => {
   const games = read('games.html');
   const cards = [...games.matchAll(/<article class="game-card/g)];
-  assert.equal(cards.length, 14);
+  assert.equal(cards.length, 15);
   const support = read('support-us.html');
-  assert.match(support, /14 free games/);
-  assert.match(support, /the 14 games free/);
-  assert.match(support, /the 14 games you can play/);
-  assert.doesNotMatch(support, /15 games/);
+  assert.match(support, /15 free games/);
+  assert.match(support, /the 15 games free/);
+  assert.match(support, /the 15 games you can play/);
+  assert.doesNotMatch(support, /14 games/);
 });
 
 test('prints noscript: the 3 live prints are readable without JavaScript', () => {

@@ -63,7 +63,7 @@ test('service worker: offline page, crisis list and new icons precached; preload
   for (const n of ['116 123', '85258', '111', '999']) assert.ok(offline.includes(n), 'offline page keeps ' + n);
 });
 test('home and App Hub carry iOS home-screen tags; /favicon.ico resolves', () => {
-  for (const page of ['index.html', 'get-the-app.html']) {
+  for (const page of ['index.html', 'app.html']) {
     const h = read(page).toString('utf8');
     assert.match(h, /rel="apple-touch-icon"/); assert.match(h, /apple-mobile-web-app-capable/); assert.match(h, /name="theme-color" content="#0b0f19"/);
   }

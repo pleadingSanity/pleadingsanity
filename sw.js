@@ -4,8 +4,8 @@
 // Evolution Not Erasure • One Source • One Consciousness • One Family
 // ==============================================================
 
-const VERSION = '5.13.1'; // v5.13.1: removed forbidden frequency precache entries (396/417/639/852), WebP radio covers; files kept on disk as fallbacks. // v5.13.0: brand-locked teal app icons + maskable icons, navigation preload, bounded runtime cache. v5.12.64: one shared crisis phrase list (/js/crisis-phrases.js). v5.12.63: consolidated release — #245 netlify headers/caching + support-us + radio fix + #247 page consolidation + IndieWeb h-card/rel-me/webmention/h-entry.
-const STATIC_CACHE = 'pleading-sanity-static-v118'; // v118: drop forbidden hz jpg precache; v117: new app icons and screenshots. v116: shared crisis phrase list. v115: v115: consolidated release. v114: homepage founder context and clearer feature descriptions.
+const VERSION = '5.13.3'; // v5.13.3: rebase of the final consolidation onto new main — App Hub merged into app.html (get-the-app.html retired), Shed game page with vendored utilities, WebP radio covers, forbidden frequency precache entries removed (396/417/639/852). v5.13.2: final consolidation. v5.13.1: WebP radio covers + forbidden frequency precache removal. v5.13.0: brand-locked teal app icons + maskable icons, navigation preload, bounded runtime cache. v5.12.64: one shared crisis phrase list (/js/crisis-phrases.js). v5.12.63: consolidated release — #245 netlify headers/caching + support-us + radio fix + #247 page consolidation + IndieWeb h-card/rel-me/webmention/h-entry.
+const STATIC_CACHE = 'pleading-sanity-static-v120'; // v120: rebase — Shed page + utilities precached, app.html precache (get-the-app.html removed), forbidden hz jpg precache dropped. v119: final consolidation. v118: App Hub precache now app.html, not get-the-app.html. v117: new app icons and screenshots. v116: shared crisis phrase list. v115: consolidated release. v114: homepage founder context and clearer feature descriptions.
 const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
 const DYNAMIC_LIMIT = 180;
@@ -104,8 +104,10 @@ const PRECACHE_URLS = [
     '/js/finance.js',
     '/js/finance-engine.js',
     '/assets/images/finance/sane-finance-mark.svg',
-    '/get-the-app.html',
+    '/app.html',
     '/sanity-solitaire.html',
+    '/shed-card-game.html',
+    '/css/shed-utilities.css',
     '/poker.html',
     '/circle.html',
     '/index.html',

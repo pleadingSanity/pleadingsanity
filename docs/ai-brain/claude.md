@@ -55,3 +55,16 @@ Living sources:
 - Creations image backend stays isolated from Arron chat keys (`e3eccac`). After a provider SDK bump, re-read `netlify/lib/ai-chain.ts` and confirm the crisis numbers in the Arron function.
 - Do not commit Flashforge AD5X network secrets. Do not mark a toy live without `compliance: true` and `compliance_ref` (`b075b7d`).
 - The 20 November audit found `creator-studio-music.html` and `music-creator.html` missing the literal `999` string. That gap is recorded. Do not "fix" it by weakening crisis UI on other pages, and do not touch the soul file.
+
+## Added 2026-11-30
+
+`CLAUDE.md` still did not change. The three passes still stand. Further practice from the repo, not a new persona:
+
+- Crisis safety (`3bf6872`, PR #416) is the pattern to keep: full UK numbers, `tel:116123` as a real dial, no invented responder, hertz limited to 174, 285, 432, 528, 741, 963. Home hero links (`c3568b4`) made the existing numbers tappable and did not change the words.
+- Do not close the crisis-latency gate (`7a5947f`) with a silent behaviour change. On `e895a36` the immediate signpost return in `netlify/functions/arron.mts` is the rate-limit branch. A pre-provider crisis reply needs reviewed wording and a regression test. Synthetic fixtures only.
+- Chain edits stay inside `netlify/lib/ai-chain.ts` and `netlify/lib/provider-config.js`. Order unchanged. `OPENROUTER` is an env name (`513fc28`), never a value in a commit, a log or a test. Health output is yes/no plus `errorClass`.
+- Podcast rows start `hidden: true` (`7e89433`, `netlify/lib/studio.ts`). A draft is not a publish.
+- Profile space (`b8785f8`) and the view counter (`27b11e6`) are account and count features. Do not log bodies, tokens or member ids. Vitals (`c8ad95c`) stay first-party; do not add a third party.
+- `netlify/lib/arron-tools.ts` stopped blocking the RFC 2544 range `198.18.0.0/15` (PR #408). The rest of the fetchUrl guard stayed. That change is on main by an owner-authorised bypass. It is not a reason to loosen the guard further from a docs task.
+- Gates for this house remain `npm test`, `python3 scripts/audit-site.py`, and `npm run audit:site` where the workflow uses it. The soul file and issue #92 stay untouched.
+- Standing authorisation reaffirmed 24 November allows a safe tested fix. The 20 November phrase gate is not erased. Claude still does not merge to `main` without Shane's phrase.

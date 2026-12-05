@@ -1,6 +1,6 @@
 /* Filter the existing games shelf. No accounts, tracking or save writes. */
 const categories = {
-  'sanity-solitaire': 'cards', 'night-table': 'cards',
+  'sanity-solitaire': 'cards', 'night-table': 'cards', 'shed': 'cards',
   'cosmic-focus': 'puzzles', 'number-nebula': 'puzzles',
   'pattern-galaxy': 'puzzles', 'memory-ocean': 'puzzles',
   'rhythm-resonance': 'rhythm', 'stardust-dash': 'rhythm',

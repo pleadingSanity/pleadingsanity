@@ -136,6 +136,16 @@ let round = [];
 let pos = 0;
 let matchedThisRound = 0;
 
+// Shared progression: start the session on first answer, not on page
+// load, so opening the page does not count as a played day (same
+// pattern as Cosmic Focus beginRun(), cosmic-focus.html:495).
+let sessionStarted = false;
+function startOnce() {
+  if (sessionStarted || !window.PSGames) return;
+  sessionStarted = true;
+  PSGames.startSession(GAME);
+}
+
 function newRound() {
  // Prefer statements not seen recently, so rounds feel fresh.
  const recent = new Set(state.recent);
@@ -166,6 +176,7 @@ function show() {
 }
 
 function answer(cat) {
+ startOnce();
  const [id, truth, , why] = round[pos];
  const right = cat === truth;
  state.practised += 1;
@@ -244,3 +255,6 @@ onProgressSync((games) => {
 
 renderStats();
 newRound();
+
+// Shared profile bar (same mount as the other wired games, e.g. cosmic-focus.html:494)
+if (window.PSGames) PSGames.mountBar(document.getElementById('psBar'), GAME);
