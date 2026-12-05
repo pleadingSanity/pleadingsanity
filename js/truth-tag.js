@@ -146,12 +146,22 @@ function startOnce() {
   PSGames.startSession(GAME);
 }
 
+const PSTruthCamp = window.PSCampaign ? PSCampaign.open('truth-tag') : null;
+if (PSTruthCamp) {
+ const host = document.getElementById('psCampaign');
+ if (host) PSTruthCamp.mount(host);
+}
+function packRows() {
+ if (!PSTruthCamp) return BANK;
+ const spec = PSTruthCamp.spec();
+ return spec.statements.map((row, i) => [spec.pack + '-' + i, row[0], row[1], row[2]]);
+}
 function newRound() {
- // Prefer statements not seen recently, so rounds feel fresh.
+ const source = packRows();
  const recent = new Set(state.recent);
- const fresh = shuffle(BANK.filter((b) => !recent.has(b[0])));
- const rest = shuffle(BANK.filter((b) => recent.has(b[0])));
- round = [...fresh, ...rest].slice(0, ROUND);
+ const fresh = shuffle(source.filter((b) => !recent.has(b[0])));
+ const rest = shuffle(source.filter((b) => recent.has(b[0])));
+ round = [...fresh, ...rest].slice(0, Math.min(ROUND, source.length));
  shuffle(round);
  pos = 0;
  matchedThisRound = 0;
@@ -162,7 +172,8 @@ function newRound() {
 
 function show() {
  const [, , text] = round[pos];
- progress.textContent = `Statement ${pos + 1} of ${ROUND}`;
+ const packName = PSTruthCamp ? PSTruthCamp.spec().world.name : 'Practice';
+ progress.textContent = packName + ' · statement ' + (pos + 1) + ' of ' + round.length;
  statement.textContent = text;
  statement.hidden = false;
  feedback.innerHTML = '';
@@ -201,20 +212,26 @@ function answer(cat) {
 
 function endRound() {
  state.rounds += 1;
+ const step = PSTruthCamp ? PSTruthCamp.complete() : null;
  save();
  progress.textContent = 'Round complete';
  statement.hidden = true;
  answers.forEach((b) => { b.hidden = true; });
- const others = ROUND - matchedThisRound;
+ const others = round.length - matchedThisRound;
  const line = others === 0
  ? 'Your tags matched ours every time. Lovely clear thinking.'
- : `Your tags matched ours on ${matchedThisRound} of ${ROUND}. The other ${others} are where the interesting nuance lives — that's where the learning happens.`;
- feedback.innerHTML = `<div class="tt-feedback"><h3>Thank you for practising ♥</h3><p></p></div>`;
- feedback.querySelector('p').textContent = `${line} This stays private to you. Another round is waiting.`;
+ : `Your tags matched ours on ${matchedThisRound} of ${round.length}. The other ${others} are where the interesting nuance lives — that is part of the practice, not a score.`;
+ const nextLine = step && step.done && !step.advanced
+ ? ' All six packs are open. Replay any of them.'
+ : step && step.advanced
+ ? ' The next pack is open whenever you want it.'
+ : ' Another round of this pack is waiting.';
+ feedback.innerHTML = '<div class="tt-feedback"><h3>Thank you for practising</h3><p></p></div>';
+ feedback.querySelector('p').textContent = line + ' This stays private to you.' + nextLine;
  nextBtn.hidden = true;
  restartBtn.hidden = false;
  if (window.PSGames) {
- PSGames.record('truth-tag', { score: matchedThisRound * 25, level: 1, maxCombo: matchedThisRound });
+ PSGames.record('truth-tag', { score: matchedThisRound * 25, level: step ? step.level : 1, maxCombo: matchedThisRound });
  PSGames.markWeekly('truth-tag');
  PSGames.confetti();
  PSGames.sfx('good', matchedThisRound);
@@ -232,6 +249,7 @@ nextBtn.addEventListener('click', () => {
  answers[0].focus();
 });
 restartBtn.addEventListener('click', () => { newRound(); answers[0].focus(); });
+if (PSTruthCamp) PSTruthCamp.onChange(() => { newRound(); answers[0].focus(); });
 
 function renderStats() {
  const items = [

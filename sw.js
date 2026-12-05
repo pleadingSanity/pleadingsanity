@@ -4,8 +4,9 @@
 // Evolution Not Erasure • One Source • One Consciousness • One Family
 // ==============================================================
 
-const VERSION = '5.13.2'; // v5.13.2: final consolidation — App Hub merged into app.html (get-the-app.html retired) + Shed game page with vendored utilities. v5.13.1: App Hub merged into app.html. v5.13.0: brand-locked teal app icons + maskable icons, navigation preload, bounded runtime cache. v5.12.64: one shared crisis phrase list (/js/crisis-phrases.js). v5.12.63: consolidated release — #245 netlify headers/caching + support-us + radio fix + #247 page consolidation + IndieWeb h-card/rel-me/webmention/h-entry.
-const STATIC_CACHE = 'pleading-sanity-static-v119'; // v119: final consolidation — Shed page + utilities precached, app.html precache (get-the-app.html removed). v118: App Hub precache now app.html, not get-the-app.html. v117: new app icons and screenshots. v116: shared crisis phrase list. v115: v115: consolidated release. v114: homepage founder context and clearer feature descriptions.const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
+const VERSION = '5.13.3'; // v5.13.3: game level paths (/js/game-campaign.js). v5.13.2: final consolidation — App Hub merged into app.html (get-the-app.html retired) + Shed game page with vendored utilities.
+const STATIC_CACHE = 'pleading-sanity-static-v120'; // v120: precache game-campaign.js. v119: Shed page + app.html precache.
+const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
 const DYNAMIC_LIMIT = 180;
 
@@ -203,6 +204,7 @@ const PRECACHE_URLS = [
     '/js/mood-journey.js',
     '/js/vendor/netlify-identity.js',
     '/js/games.js',
+    '/js/game-campaign.js',
     '/js/games-discovery.js',
     '/js/house-voice.js',
     '/js/stardust-dash.js',

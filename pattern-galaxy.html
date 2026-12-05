@@ -169,6 +169,7 @@
     <div id="fitWrap">
       <div class="game-card">
         <div id="psBar" class="psg-bar-wrap"></div>
+        <div id="psCampaign"></div>
         <div class="stats">
           <div class="stat"><div class="stat-label">Level</div><div class="stat-val level" id="lvl">1</div></div>
           <div class="stat"><div class="stat-label">Score</div><div class="stat-val" id="score">0</div></div>
@@ -209,6 +210,7 @@
     </div>
   </div>
   <script src="/js/games.js"></script>
+  <script src="/js/game-campaign.js"></script>
   <script>
  var GID='pattern-galaxy', BEST_KEY='ps_pattern-galaxy-best', THEME_KEY='ps_theme_'+GID;
  var THEMES=['cosmic','amber','deepspace','mono'];
@@ -265,14 +267,17 @@
  showModal('Round ended',msg,'XP earned: '+(r?r.xp:'')+(r&&r.newBest?' — New best!':'')+' · Best score: '+bestScore);
  }
  let level=1, score=0, streak=0, bestScore=0, isPlaying=false, current={}, canAnswer=false;
- const symbols=['◆','◇','○','●','△','▲','','','',''];
- function loadSave(){const s=localStorage.getItem('patternGalaxy');if(s){try{const d=JSON.parse(s);level=Number(d.lvl)||1;score=Number(d.score)||0;streak=Number(d.streak)||0;}catch(e){}}bestScore=Number(localStorage.getItem(BEST_KEY))||0;updateUI();}
- function save(){localStorage.setItem('patternGalaxy',JSON.stringify({lvl:level,score,streak,ts:Date.now()}));if(score>bestScore){bestScore=score;localStorage.setItem(BEST_KEY,String(bestScore));}}
- function updateUI(){lvl.textContent=level;$score.textContent=score;$streak.textContent=streak;document.getElementById('best').textContent=bestScore;var pct=((score%(level*120))/(level*120)*100||0);progress.style.width=pct+'%';var pb=document.querySelector('.progress-bar');if(pb)pb.setAttribute('aria-valuenow',Math.round(pct));}
+ const symbols=['\u25c6','\u25c7','\u25cb','\u25cf','\u25b3','\u25b2','\u25a1','\u25a0'];
+ var PSGalaxyCamp = window.PSCampaign ? PSCampaign.open('pattern-galaxy') : null;
+ if (PSGalaxyCamp) { var _gh=document.getElementById('psCampaign'); if(_gh) PSGalaxyCamp.mount(_gh); PSGalaxyCamp.onChange(function(){ if(!isPlaying){ level=PSGalaxyCamp.playing(); updateUI(); } }); }
+ function loadSave(){const s=localStorage.getItem('patternGalaxy');if(s){try{const d=JSON.parse(s);score=Number(d.score)||0;streak=Number(d.streak)||0;}catch(e){}}level=PSGalaxyCamp?PSGalaxyCamp.playing():1;bestScore=Number(localStorage.getItem(BEST_KEY))||0;updateUI();}
+ function save(){var prev=1;try{prev=Number(JSON.parse(localStorage.getItem('patternGalaxy')||'{}').lvl)||1;}catch(e){}localStorage.setItem('patternGalaxy',JSON.stringify({lvl:Math.max(level,prev),score,streak,ts:Date.now()}));if(score>bestScore){bestScore=score;localStorage.setItem(BEST_KEY,String(bestScore));}}
+ function updateUI(){lvl.textContent=level;$score.textContent=score;$streak.textContent=streak;document.getElementById('best').textContent=bestScore;var pct=PSGalaxyCamp?(PSGalaxyCamp.state().cleared.length/PSGalaxyCamp.total())*100:((score%(level*120))/(level*120)*100||0);progress.style.width=pct+'%';var pb=document.querySelector('.progress-bar');if(pb)pb.setAttribute('aria-valuenow',Math.round(pct));}
  function setStatus(msg,cls=''){$st.className='status '+cls;$st.textContent=msg;}
  function genPattern(){
  const types=['repeat','shift','grow','rotate','fade'];
- const t=types[Math.floor(Math.random()*Math.min(types.length,1+Math.floor(level/2)))];
+ var gspec=PSGalaxyCamp?PSGalaxyCamp.spec():null;
+ const t=gspec?gspec.type:types[Math.floor(Math.random()*Math.min(types.length,1+Math.floor(level/2)))];
  let seq=[],ans='',opts=[];
  const sym=symbols[Math.floor(Math.random()*symbols.length)];
  const sym2=symbols.filter(s=>s!==sym)[Math.floor(Math.random()*(symbols.length-1))];
@@ -303,13 +308,17 @@
  btn.classList.add('correct');
  streak++;run.max=Math.max(run.max,streak);const mult=PS.multiplier(streak),gain=Math.round(level*12*mult);score+=gain;run.score+=gain;scorePop(btn,gain,mult,streak);
  PS.pulse(btn,'good');PS.sfx('good',streak);blip(520+streak*30,140);
- if(score>=level*120){
- level++;PS.confetti();PS.record(GID,{score:gain,level,maxCombo:streak});setStatus('COSMIC LEVEL '+level+'! Your perception expands.','levelup');
- showModal('Level '+level+' reached','Your perception expands across galaxies.','Score: '+score+' · Best: '+Math.max(bestScore,score));
+ var step=PSGalaxyCamp?PSGalaxyCamp.complete():{level:level,advanced:true,done:false};
+ PS.record(GID,{score:gain,level:step.level,maxCombo:streak});
+ if(PSGalaxyCamp) level=PSGalaxyCamp.playing(); else level+=1;
+ PS.confetti();
+ var line=step.done&&!step.advanced?'All 30 patterns are clear. Replay any level.':'Level '+step.level+' is clear. Next is '+level+'.';
+ setStatus(line,'levelup');
+ showModal(step.done&&!step.advanced?'Worlds clear':'Level clear',line,'Score: '+score+' · Best: '+Math.max(bestScore,score));
  blip(880,250);
- if(window.PSVoice)PSVoice.speak('The pattern held. Level '+level+'.');
- }else{setStatus(PS.quip('correct')+' +'+gain+' points.','success');}
- save();updateUI();setTimeout(renderPattern,1400);
+ if(window.PSVoice)PSVoice.speak('The pattern held.');
+ save();updateUI();
+ setTimeout(function(){isPlaying=false;startBtn.disabled=false;startBtn.textContent='Next level';},400);
  }else{
  btn.classList.add('wrong');streak=0;
  endRun('The pattern repeats: '+(current.ans||'(blank)'));
