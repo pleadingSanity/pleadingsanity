@@ -12,6 +12,10 @@ const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 const DYNAMIC_LIMIT = 180;
 
 function putDynamic(request, response) {
+    // Never store a partial (206) response: a cached 206 served to a plain
+    // request (or a cached full 200 served to a Range request) breaks
+    // audio/video seeking and stalls playback on repeat visits.
+    if (response && response.status === 206) return Promise.resolve();
     return caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, response).then(() => cache.keys()).then(keys => {
         if (keys.length <= DYNAMIC_LIMIT) return;
         return Promise.all(keys.slice(0, keys.length - DYNAMIC_LIMIT).map(k => cache.delete(k)));
@@ -291,6 +295,13 @@ self.addEventListener('fetch', event => {
         return;
     }
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.netlify/')) return;
+
+    // Range requests (audio/video seeking) bypass the cache entirely: a
+    // cached full 200 answered to a Range request breaks seeking.
+    if (request.headers.get('range')) {
+        event.respondWith(fetch(request));
+        return;
+    }
 
     // Profile, member, journal, account: network only. Never stored.
     // Offline, the sanctuary page is /offline.html — not a cached copy of someone's private page.
