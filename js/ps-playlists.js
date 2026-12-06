@@ -12,7 +12,6 @@
   var queueSig = '';
   var lastDetail = null;
   var chipsBound = false;
-  var pulseArmed = false;
 
   function $(id) { return document.getElementById(id); }
 
@@ -97,10 +96,6 @@
     if (track.durationSeconds) sub += ' · ' + fmtDuration(track.durationSeconds);
     meta.appendChild(el('span', 'ps-track-sub', sub));
     btn.appendChild(meta);
-    btn.addEventListener('click', function () {
-      var r = radio();
-      if (r) r.play(track.id);
-    });
     var queue = document.createElement('button');
     queue.type = 'button';
     queue.className = 'ps-queue-add';
@@ -381,6 +376,14 @@
       play.textContent = detail && detail.playing ? 'Pause' : 'Play';
       play.setAttribute('aria-pressed', detail && detail.playing ? 'true' : 'false');
     }
+    var repeatBtn = $('ps-app-repeat');
+    if (repeatBtn && radio()) {
+      var repeating = !!(radio().isRepeatOne && radio().isRepeatOne());
+      repeatBtn.textContent = repeating ? 'Repeat one' : 'Repeat';
+      repeatBtn.setAttribute('aria-pressed', repeating ? 'true' : 'false');
+    }
+    var notice = $('ps-app-notice');
+    if (notice) notice.textContent = (detail && detail.notice) || '';
     if (radioBtn) radioBtn.setAttribute('aria-pressed', detail && detail.radio ? 'true' : 'false');
     if (seek && document.activeElement !== seek) {
       seek.max = detail && detail.duration ? String(Math.floor(detail.duration)) : '0';
@@ -408,6 +411,7 @@
     var prev = $('ps-app-prev');
     var next = $('ps-app-next');
     var radioBtn = $('ps-app-radio');
+    var repeatBtn = $('ps-app-repeat');
     var seek = $('ps-app-seek');
     var vol = $('ps-app-vol');
     var clear = $('ps-recent-clear');
@@ -417,6 +421,11 @@
     if (prev) prev.addEventListener('click', function () { r.prev(); });
     if (next) next.addEventListener('click', function () { r.next(); });
     if (radioBtn) radioBtn.addEventListener('click', function () { r.setRadio(!r.isRadio()); });
+    if (repeatBtn && r.setRepeatOne) {
+      repeatBtn.addEventListener('click', function () {
+        r.setRepeatOne(!(r.isRepeatOne && r.isRepeatOne()));
+      });
+    }
     if (seek) seek.addEventListener('change', function () { r.seek(Number(seek.value) || 0); });
     if (vol) vol.addEventListener('input', function () { r.setVolume(Number(vol.value) / 100); });
     if (clear) clear.addEventListener('click', function () { r.clearRecent(); renderYourRecent(); });
@@ -453,50 +462,25 @@
     }
   }
 
-  function bindPulse() {
-    if (pulseArmed) return;
-    pulseArmed = true;
-    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return;
-    var ctx = null;
-    var analyser = null;
-    var loop = false;
-    function arm() {
-      if (ctx) return;
-      var audio = $('ps-app-audio');
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!audio || !AC) return;
-      try {
-        ctx = new AC();
-        var src = ctx.createMediaElementSource(audio);
-        analyser = ctx.createAnalyser();
-        analyser.fftSize = 64;
-        src.connect(analyser);
-        analyser.connect(ctx.destination);
-      } catch (e) {
-        ctx = null;
+  var clicksBound = false;
+  function bindTrackClicks() {
+    if (clicksBound) return;
+    clicksBound = true;
+    document.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (!t || !t.closest) return;
+      if (t.closest('.ps-queue-add')) return;
+      var btn = t.closest('[data-track-id]');
+      if (!btn) return;
+      var id = btn.getAttribute('data-track-id');
+      if (!id) return;
+      var r = radio();
+      if (!r || !r.ready || !r.ready()) {
+        var note = $('ps-app-notice');
+        if (note) note.textContent = 'The playlist is still loading. Press the track again in a moment.';
+        return;
       }
-    }
-    function tick() {
-      if (!analyser || !loop) return;
-      var bins = new Uint8Array(analyser.frequencyBinCount);
-      analyser.getByteFrequencyData(bins);
-      var sum = 0;
-      for (var i = 0; i < bins.length; i++) sum += bins[i];
-      var level = bins.length ? (sum / (bins.length * 255)) : 0;
-      document.documentElement.style.setProperty('--ps-level', level.toFixed(3));
-      window.requestAnimationFrame(tick);
-    }
-    document.addEventListener('ps-radio', function (e) {
-      var playing = !!(e.detail && e.detail.playing);
-      loop = playing;
-      if (!playing) return;
-      arm();
-      if (ctx && ctx.state === 'suspended') {
-        var resumed = ctx.resume();
-        if (resumed && resumed.catch) resumed.catch(function () {});
-      }
-      if (analyser) window.requestAnimationFrame(tick);
+      r.play(id);
     });
   }
 
@@ -509,7 +493,7 @@
     bindChips();
     if (!bound) {
       bindTransport();
-      bindPulse();
+      bindTrackClicks();
       bound = true;
     }
     shelfKey = '';
@@ -525,6 +509,11 @@
 
   function boot() {
     whenReady(function () {
+      if (!bound) {
+        bindTransport();
+        bindTrackClicks();
+        bound = true;
+      }
       fetch(CREATOR_URL, { cache: 'no-cache' })
         .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
         .then(function (data) {
