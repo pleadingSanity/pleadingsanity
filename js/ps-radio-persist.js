@@ -29,6 +29,9 @@
   var queueOpen = false;
   var queuePanel = null;
   var queueList = null;
+  var repeatOne = false;
+  var notice = '';
+  var failStreak = 0;
 
   function quietPath(p) {
     p = String(p || '');
@@ -100,6 +103,8 @@
       duration: audio && isFinite(audio.duration) ? audio.duration : 0,
       volume: audio ? audio.volume : 0.85,
       radio: radioMode,
+      repeatOne: repeatOne,
+      notice: notice,
       recent: getRecent()
     };
     document.dispatchEvent(new CustomEvent('ps-radio', { detail: detail }));
@@ -215,9 +220,14 @@
 
   function play(id, opts) {
     opts = opts || {};
+    if (!opts.keepNotice) notice = '';
     if (id) {
       var i = findIndex(id);
-      if (i < 0) return;
+      if (i < 0) {
+        notice = 'That track is not in the library yet.';
+        emit();
+        return;
+      }
       index = i;
     }
     var t = current();
@@ -226,13 +236,23 @@
       else return;
     }
     loadSrc(t, opts.time);
+    if (audio) audio.preload = 'auto';
     remember(t);
     hidden = false;
     writeStore(K_HIDDEN, '0');
     document.dispatchEvent(new CustomEvent('ps-audio-focus', { detail: { source: 'ps-radio' } }));
     var req = audio.play();
     if (req && typeof req.catch === 'function') {
-      req.catch(function () { emit(); });
+      req.catch(function (err) {
+        var name = err && err.name;
+        if (name === 'AbortError') return;
+        if (name === 'NotAllowedError') {
+          notice = 'Press Play to start. This browser blocked automatic playback.';
+        } else {
+          notice = "Couldn't play this track — check your connection and try again.";
+        }
+        emit();
+      });
     }
     showBar();
     emit();
@@ -273,7 +293,7 @@
     if (!radioMode && queue.length) {
       var queued = queue.shift();
       if (findTrack(queued)) {
-        play(queued);
+        play(queued, { keepNotice: true });
         return;
       }
     }
@@ -281,11 +301,11 @@
     if (radioMode) {
       if (!shuffleBag.length) refillBag(current() && current().id);
       var id = shuffleBag.shift();
-      play(id);
+      play(id, { keepNotice: true });
       return;
     }
-    if (index < 0) { play(catalog[0].id); return; }
-    play(catalog[(index + 1) % catalog.length].id);
+    if (index < 0) { play(catalog[0].id, { keepNotice: true }); return; }
+    play(catalog[(index + 1) % catalog.length].id, { keepNotice: true });
   }
 
   function prev() {
@@ -306,6 +326,11 @@
   function setRadio(on) {
     radioMode = !!on;
     if (radioMode) refillBag(current() && current().id);
+    emit();
+  }
+
+  function setRepeatOne(on) {
+    repeatOne = !!on;
     emit();
   }
 
@@ -563,8 +588,9 @@
     if (root) return;
     audio = document.createElement('audio');
     audio.id = 'ps-app-audio';
-    audio.preload = 'none';
+    audio.preload = 'metadata';
     audio.setAttribute('playsinline', '');
+    audio.setAttribute('webkit-playsinline', '');
     audio.setAttribute('controlslist', 'nodownload');
 
     root = el('div', '');
@@ -680,7 +706,31 @@
       if (seekLock) return;
       emit();
     });
-    audio.addEventListener('ended', function () { next(); });
+    audio.addEventListener('playing', function () {
+      failStreak = 0;
+    });
+    audio.addEventListener('error', function () {
+      var t = current();
+      var title = t && t.title ? t.title : 'This track';
+      notice = title + ' did not load. Skipping to the next track.';
+      failStreak += 1;
+      if (!catalog.length || failStreak > catalog.length) {
+        notice = 'No track in this playlist could play right now.';
+        emit();
+        return;
+      }
+      emit();
+      next();
+    });
+    audio.addEventListener('ended', function () {
+      if (repeatOne) {
+        try { audio.currentTime = 0; } catch (e) {}
+        var req = audio.play();
+        if (req && typeof req.catch === 'function') req.catch(function () { emit(); });
+        return;
+      }
+      next();
+    });
     audio.addEventListener('volumechange', function () { saveState(); });
     audio.addEventListener('loadedmetadata', emit);
 
@@ -841,6 +891,8 @@
     setVolume: setVolume,
     setRadio: setRadio,
     isRadio: function () { return radioMode; },
+    setRepeatOne: setRepeatOne,
+    isRepeatOne: function () { return repeatOne; },
     current: current,
     catalog: function () { return catalog.slice(); },
     playlists: function () { return playlists; },
