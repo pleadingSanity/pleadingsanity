@@ -94,9 +94,12 @@
 }
 
 body.ps-is-playing .ps-cinema-glow {
-  animation: none;
-  opacity: calc(0.45 + var(--ps-level, 0) * 0.55);
-  transform: scale(calc(1 + var(--ps-level, 0) * 0.28));
+  animation: ps-level-pulse 1.8s ease-in-out infinite alternate;
+}
+
+@keyframes ps-level-pulse {
+  from { opacity: 0.45; transform: scale(1); }
+  to { opacity: 0.85; transform: scale(1.06); }
 }
 
 @keyframes ps-drift {

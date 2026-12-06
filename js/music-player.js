@@ -144,7 +144,7 @@
   iframe.style.cssText = 'position:fixed;width:0;height:0;border:0;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;';
   var ids = PLAYLIST.map(function (t) { return t.id; }).join(',');
   function buildSrc(startId, muted) {
-    return 'https://www.youtube.com/embed/' + startId +
+    return 'https://www.youtube-nocookie.com/embed/' + startId +
       '?autoplay=1&mute=' + (muted ? '1' : '0') +
       '&loop=1&playlist=' + ids +
       '&enablejsapi=1&rel=0&modestbranding=1&playsinline=1';
