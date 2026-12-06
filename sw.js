@@ -4,13 +4,18 @@
 // Evolution Not Erasure • One Source • One Consciousness • One Family
 // ==============================================================
 
-const VERSION = '5.13.3'; // v5.13.3: rebase of the final consolidation onto new main — App Hub merged into app.html (get-the-app.html retired), Shed game page with vendored utilities, WebP radio covers, forbidden frequency precache entries removed (396/417/639/852). v5.13.2: final consolidation. v5.13.1: WebP radio covers + forbidden frequency precache removal. v5.13.0: brand-locked teal app icons + maskable icons, navigation preload, bounded runtime cache. v5.12.64: one shared crisis phrase list (/js/crisis-phrases.js). v5.12.63: consolidated release — #245 netlify headers/caching + support-us + radio fix + #247 page consolidation + IndieWeb h-card/rel-me/webmention/h-entry.
-const STATIC_CACHE = 'pleading-sanity-static-v120'; // v120: rebase — Shed page + utilities precached, app.html precache (get-the-app.html removed), forbidden hz jpg precache dropped. v119: final consolidation. v118: App Hub precache now app.html, not get-the-app.html. v117: new app icons and screenshots. v116: shared crisis phrase list. v115: consolidated release. v114: homepage founder context and clearer feature descriptions.
+const VERSION = '5.13.5'; // v5.13.5: stardust 30, one-suit spider, world scenes + game level paths rebased onto new main. v5.13.4: game level paths (/js/game-campaign.js) rebased onto new main. v5.13.3: rebase of the final consolidation onto new main — App Hub merged into app.html (get-the-app.html retired), Shed game page with vendored utilities, WebP radio covers, forbidden frequency precache entries removed (396/417/639/852). v5.13.2: final consolidation.
+const STATIC_CACHE = 'pleading-sanity-static-v122'; // v122: spider script + world scenes + game-campaign.js precache (rebased #438). v121: precache game-campaign.js (rebased #438). v120: rebase — Shed page + utilities precached, app.html precache (get-the-app.html removed), forbidden hz jpg precache dropped. v119: final consolidation.
+
 const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
 const DYNAMIC_LIMIT = 180;
 
 function putDynamic(request, response) {
+    // Never store a partial (206) response: a cached 206 served to a plain
+    // request (or a cached full 200 served to a Range request) breaks
+    // audio/video seeking and stalls playback on repeat visits.
+    if (response && response.status === 206) return Promise.resolve();
     return caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, response).then(() => cache.keys()).then(keys => {
         if (keys.length <= DYNAMIC_LIMIT) return;
         return Promise.all(keys.slice(0, keys.length - DYNAMIC_LIMIT).map(k => cache.delete(k)));
@@ -204,6 +209,15 @@ const PRECACHE_URLS = [
     '/js/mood-journey.js',
     '/js/vendor/netlify-identity.js',
     '/js/games.js',
+    '/js/game-campaign.js',
+    '/js/spider-solitaire.js',
+    '/assets/games/worlds/ocean.svg',
+    '/assets/games/worlds/nebula.svg',
+    '/assets/games/worlds/summit.svg',
+    '/assets/games/worlds/shores.svg',
+    '/assets/games/worlds/moon.svg',
+    '/assets/games/worlds/asteroid.svg',
+    '/assets/games/worlds/solar.svg',
     '/js/games-discovery.js',
     '/js/house-voice.js',
     '/js/stardust-dash.js',
@@ -281,6 +295,13 @@ self.addEventListener('fetch', event => {
         return;
     }
     if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/.netlify/')) return;
+
+    // Range requests (audio/video seeking) bypass the cache entirely: a
+    // cached full 200 answered to a Range request breaks seeking.
+    if (request.headers.get('range')) {
+        event.respondWith(fetch(request));
+        return;
+    }
 
     // Profile, member, journal, account: network only. Never stored.
     // Offline, the sanctuary page is /offline.html — not a cached copy of someone's private page.

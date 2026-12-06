@@ -502,6 +502,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
       You vs three cosmic opponents. Shed every card first to win — get caught last and you're the Shed.
       2s reset, 10s burn, four-of-a-kind clears the table.
     </p>
+    <div id="psCampaign"></div>
     <label class="text-sm text-muted">Difficulty <select id="aiLevel" class="btn"><option value="easy">Easy</option><option value="fair" selected>Fair</option><option value="sharp">Sharp</option></select></label>
     <button id="startBtn" class="btn btn-primary text-base !px-8 !py-3">DEAL &amp; PLAY</button>
     <div class="mt-5 text-[10px] text-muted font-display tracking-wide">Pleading Sanity · play responsibly · it's only cards</div>
@@ -518,6 +519,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
 </div>
 <script src="/js/games.js"></script>
 <script src="/js/game-brains.js"></script>
+<script src="/js/game-campaign.js"></script>
 <script>
 (function(){
 "use strict";
@@ -528,7 +530,18 @@ const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 const SUITS = ['\u2660','\u2665','\u2666','\u2663']; // spade heart diamond club (text glyphs, not emoji)
 const rankVal = r => RANKS.indexOf(r) + 2;          // 2..14
 const isRed = s => (s === '\u2665' || s === '\u2666');
-const NAMES = ['You','Vega','Orion','Lyra'];
+let NAMES = ['You','Vega','Orion','Lyra'];
+const PSShedCamp = window.PSCampaign ? PSCampaign.open('shed') : null;
+var shedTableLevel = null; // table level captured when a game is dealt (applyShedTable), so a win is recorded against the table actually played
+if (PSShedCamp) { var _sh=document.getElementById('psCampaign'); if(_sh) PSShedCamp.mount(_sh); }
+function applyShedTable(){
+  if(!PSShedCamp) return;
+  shedTableLevel = PSShedCamp.playing();
+  var spec=PSShedCamp.spec();
+  NAMES=['You'].concat(spec.opponents);
+  var sel=document.getElementById('aiLevel');
+  if(sel && !sel.dataset.touched) sel.value=spec.difficulty;
+}
 let state = 'start';        // start | playing | ended
 let deck = [], pile = [];
 let players = [];           // {hand:[], faceUp:[c|null], faceDown:[c|null], out:bool}
@@ -562,6 +575,7 @@ function makeDeck(){
   return d;
 }
 function initGame(){
+  applyShedTable();
   deck = makeDeck();
   pile = [];
   players = [];
@@ -644,11 +658,15 @@ function endGame(){
   state = 'ended';
   const human = players[0];
   let win, title, msg, detail;
+  var shedStep = null;
+  if(human.out && PSShedCamp) shedStep = PSShedCamp.complete(shedTableLevel);
   if(human.out){
     win = true;
     title = 'YOU WIN';
     msg = 'You shed every card first.';
-    detail = 'The cosmic opponents are left holding the bag. Well played.';
+    detail = shedStep && shedStep.done && !shedStep.advanced
+      ? 'Every table is clear. Sit down at any of them again.'
+      : (shedStep ? 'Table '+shedStep.level+' is clear. The next table is waiting when you deal again.' : 'The cosmic opponents are left holding the bag. Well played.');
   } else {
     win = false;
     title = 'YOU\'RE THE SHED';
@@ -665,11 +683,12 @@ function endGame(){
   try { if(window.psBlip) window.psBlip(win ? 'win' : 'lose'); if(window.psShedEnd) window.psShedEnd(!!win); } catch(e){}
   // Shared progression (same pattern as Sanity Solitaire win(), sanity-solitaire.html:609):
   // one record per finished game. Score = cards the human shed + 50 for
-  // shedding out first; level 1 (Shed has no levels); maxCombo = most
-  // cards shed in a single turn. XP follows the shared formula in
+  // shedding out first. The table ladder lives in ps-campaign-v1-shed.
+  // maxCombo = most cards shed in a single turn. XP follows the shared formula in
   // js/games.js endRun(): 10 + round(sqrt(score) x 2) + 25 if new best.
   if(window.PSGames){
-    PSGames.record('shed', { score: humanShed + (win ? 50 : 0), level: 1, maxCombo: humanBestTurn });
+    var shedLevel = PSShedCamp ? PSShedCamp.playing() : 1;
+    PSGames.record('shed', { score: humanShed + (win ? 50 : 0), level: shedLevel, maxCombo: humanBestTurn });
     PSGames.markWeekly('shed');
     if(win && PSGames.confetti) PSGames.confetti();
   }
@@ -990,6 +1009,8 @@ els.playBtn.addEventListener('click', humanPlay);
 els.pickupBtn.addEventListener('click', humanPickup);
 els.newGameBtn.addEventListener('click', ()=>{ newGame(); });
 els.againBtn.addEventListener('click', ()=>{ els.endOverlay.classList.add('hidden'); newGame(); });
+var shedDiff=document.getElementById('aiLevel');
+if(shedDiff) shedDiff.addEventListener('change', function(){ shedDiff.dataset.touched='1'; });
 els.startBtn.addEventListener('click', ()=>{
   els.startOverlay.classList.add('hidden');
   newGame();
@@ -1007,6 +1028,7 @@ function newGame(){
   render();
 }
 // initial render of AI placeholders (before deal) so layout is warm
+applyShedTable();
 players = [];
 for(let i=0;i<4;i++) players.push({ hand:[], faceUp:[null,null,null], faceDown:[null,null,null], out:false });
 render();

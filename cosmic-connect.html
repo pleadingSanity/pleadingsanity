@@ -286,8 +286,9 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
 </section>
 
 <section class="panel sg-mode" data-panel="stars" aria-labelledby="cc-stars-h" hidden>
+<div id="psCampaign"></div>
 <h2 id="cc-stars-h">Constellations</h2>
-<p class="muted">Tap the stars in order, starting at 1. The next star glows pink. When the shape is complete, a message appears.</p>
+<p class="muted">Twelve shapes, one after another. Tap the stars in order, starting at 1. The next star glows amber. Nova keeps watch. No timer.</p>
 <div class="picker cc-picker" id="cc-const-pick" role="group" aria-label="Choose a constellation"></div>
 <svg class="cc-sky" id="cc-sky" viewBox="0 0 400 300" role="group" aria-labelledby="cc-sky-title">
 <title id="cc-sky-title">Night sky</title>
@@ -344,6 +345,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
 </footer>
 <script src="/js/house-voice.js"></script>
 <script src="/js/games.js"></script>
+<script src="/js/game-campaign.js"></script>
 <script src="/js/site.js" defer></script>
 <script type="module" src="/js/auth.js"></script>
 <script type="module" src="/js/cosmic-connect.js"></script>
@@ -391,7 +393,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
       var cf=localStorage.getItem('cosmicFocus');
       if(cf){var d=JSON.parse(cf);if(d&&d.lvl)parts.push('Best level '+d.lvl);}
       var sd=localStorage.getItem('ps-progress-stardust-campaign');
-      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/12');}
+      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/30');}
       return parts.length?parts.join(' · '):'';
     }catch(e){return '';}
   }

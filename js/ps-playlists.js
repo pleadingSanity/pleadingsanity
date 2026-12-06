@@ -503,8 +503,14 @@
   }
 
   function whenReady(fn) {
-    if (radio() && radio().ready()) fn();
-    else document.addEventListener('ps-radio-ready', fn, { once: true });
+    // Fallback re-check: if 'ps-radio-ready' fired before this listener
+    // attached, or the radio becomes ready without re-firing the event,
+    // mount() must not be missed. The timeout re-checks ready() once.
+    var done = false;
+    function run() { if (done) return; done = true; fn(); }
+    if (radio() && radio().ready()) { run(); return; }
+    document.addEventListener('ps-radio-ready', run, { once: true });
+    setTimeout(function () { if (radio() && radio().ready()) run(); }, 1500);
   }
 
   function boot() {

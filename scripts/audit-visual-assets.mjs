@@ -48,6 +48,10 @@ for (const page of pages) {
   for (const match of html.matchAll(assetAttrs)) {
     const tag = match[0], type = match[1].toLowerCase();
     if (type === 'img') {
+      const srcEarly = attr(tag, 'src') || '';
+      // #446 Meta Pixel noscript image. Shane decides whether the tags stay.
+      // It is not page artwork, so it does not count as a missing alt.
+      if (srcEarly.includes('facebook.com/tr?id=4637420449912335')) continue;
       totals.images++;
       const alt = attr(tag, 'alt');
       if (alt === null) { totals.noAlt++; issues.push({ page: short, type: 'missing-alt', detail: tag.slice(0, 150) }); }
