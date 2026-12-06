@@ -35,8 +35,15 @@
   function load(i, auto) {
     ensureFrame();
     var t = tracks[i];
-    frame.src = 'https://www.youtube.com/embed/' + t.id + '?autoplay=' + (auto ? '1' : '0') + '&mute=0&enablejsapi=1&rel=0&modestbranding=1&playsinline=1';
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + t.id + '?autoplay=' + (auto ? '1' : '0') + '&mute=0&enablejsapi=1&rel=0&modestbranding=1&playsinline=1';
     label.textContent = t.title;
+    frame.addEventListener('load', pushVol, { once: true });
+  }
+  function pushVol() {
+    if (!frame || !frame.contentWindow) return;
+    try {
+      frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func: 'setVolume', args: [vol] }), '*');
+    } catch (e) {}
   }
   btn.addEventListener('click', function () {
     if (!playing) {
@@ -55,5 +62,6 @@
   slider.addEventListener('input', function () {
     vol = parseInt(slider.value, 10) || 15;
     try { localStorage.setItem('psHomeVol', String(vol)); } catch (e) {}
+    pushVol();
   });
 })();
