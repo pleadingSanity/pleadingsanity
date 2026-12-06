@@ -94,6 +94,7 @@
   }
 
   function updateNow() {
+    if (!tracks.length) return;
     var t = tracks[index];
     if (nowTitle) nowTitle.textContent = t ? (t.title || 'Untitled track') : 'Nothing playing';
     if (nowArtist) nowArtist.textContent = t ? (t.artist || 'Shane Cooper') : 'Shane Cooper';
@@ -160,26 +161,87 @@
     playIndex(ni);
   }
 
+  function aiPlayer() {
+    return (window.PSRadio && window.PSRadio.ready && window.PSRadio.ready()) ? window.PSRadio : null;
+  }
+  function paintAiBar(detail) {
+    if (tracks.length) return;
+    detail = detail || {};
+    var t = detail.track;
+    if (nowTitle) nowTitle.textContent = t ? (t.title || 'P.S AI Playlist') : 'P.S AI Playlist';
+    if (nowArtist) nowArtist.textContent = t ? (t.artist || 'Pleading Socially') : 'Press Play';
+    if (btnPlay) {
+      var span = btnPlay.querySelector('span');
+      var playing = !!detail.playing;
+      if (span) span.textContent = playing ? 'Pause' : 'Play';
+      btnPlay.setAttribute('aria-pressed', playing ? 'true' : 'false');
+      btnPlay.disabled = false;
+    }
+    if (seek && detail.duration && !seekLock) {
+      seek.value = Math.round(((detail.time || 0) / detail.duration) * 1000);
+    }
+    if (detail.notice) status(detail.notice);
+  }
+  document.addEventListener('ps-radio', function (e) { paintAiBar(e.detail || {}); });
+
   if (btnPlay) btnPlay.addEventListener('click', function () {
-    if (!tracks.length) { status('No tracks yet.'); return; }
+    if (!tracks.length) {
+      var r = aiPlayer();
+      if (r && r.toggle) r.toggle();
+      else status('The playlist is still loading. Try the P.S AI Playlist below.');
+      return;
+    }
     if (!audio.src) { loadIndex(index, true); return; }
     if (audio.paused) { audio.play().catch(function () { status('Press Play to start.'); }); }
     else { audio.pause(); }
   });
-  if (btnPrev) btnPrev.addEventListener('click', function () { step(-1); });
-  if (btnNext) btnNext.addEventListener('click', function () { step(1); });
+  if (btnPrev) btnPrev.addEventListener('click', function () {
+    if (!tracks.length) { var r = aiPlayer(); if (r) r.prev(); return; }
+    step(-1);
+  });
+  if (btnNext) btnNext.addEventListener('click', function () {
+    if (!tracks.length) { var r = aiPlayer(); if (r) r.next(); return; }
+    step(1);
+  });
   if (btnShuffle) btnShuffle.addEventListener('click', function () {
+    if (!tracks.length) {
+      var r = aiPlayer();
+      if (!r) return;
+      r.setRadio(!r.isRadio());
+      btnShuffle.setAttribute('aria-pressed', r.isRadio() ? 'true' : 'false');
+      status(r.isRadio() ? 'Shuffle on. The P.S AI Playlist will mix.' : 'Shuffle off.');
+      return;
+    }
     shuffle = !shuffle;
     btnShuffle.setAttribute('aria-pressed', shuffle ? 'true' : 'false');
     status(shuffle ? 'Shuffle on.' : 'Shuffle off.');
   });
   if (btnRepeat) btnRepeat.addEventListener('click', function () {
+    if (!tracks.length) {
+      var r = aiPlayer();
+      if (!r || !r.setRepeatOne) return;
+      r.setRepeatOne(!r.isRepeatOne());
+      var on = r.isRepeatOne();
+      btnRepeat.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var span = btnRepeat.querySelector('span');
+      if (span) span.textContent = on ? 'Repeat one' : 'Repeat';
+      status(on ? 'Repeat one on.' : 'Repeat off.');
+      return;
+    }
     repeat = !repeat;
     btnRepeat.setAttribute('aria-pressed', repeat ? 'true' : 'false');
     status(repeat ? 'Repeat one on.' : 'Repeat off.');
   });
   if (btnQueue) btnQueue.addEventListener('click', function () {
-    if (!tracks.length) return;
+    if (!tracks.length) {
+      var r = aiPlayer();
+      var cur = r && r.current && r.current();
+      if (r && cur && r.enqueue) {
+        r.enqueue(cur.id);
+        status('Queued: ' + (cur.title || 'next track') + '.');
+      }
+      return;
+    }
     var ni = shuffle ? pickShuffle(index) : (index + 1) % tracks.length;
     if (ni >= 0 && ni !== index) { queue.push(ni); status('Queued: ' + (tracks[ni].title || 'next track') + '.'); }
   });
@@ -200,6 +262,14 @@
   if (seek) {
     seek.addEventListener('input', function () { seekLock = true; });
     seek.addEventListener('change', function () {
+      if (!tracks.length) {
+        var el = document.getElementById('ps-app-audio');
+        if (el && el.duration && window.PSRadio && window.PSRadio.seek) {
+          window.PSRadio.seek((seek.value / 1000) * el.duration);
+        }
+        seekLock = false;
+        return;
+      }
       if (audio.duration) audio.currentTime = (seek.value / 1000) * audio.duration;
       seekLock = false;
     });
@@ -299,9 +369,10 @@
     .then(function (j) {
       tracks = (j && Array.isArray(j.tracks)) ? j.tracks.filter(function (t) { return t && typeof t === 'object'; }) : [];
       if (!tracks.length) {
-        if (emptyNote) emptyNote.textContent = (j && j.note) ? j.note : 'No songs uploaded yet. Shane adds his own audio files from the Creators hub. Other artists\' songs are on Sanity\'s Songs (YouTube).';
-        if (btnPlay) btnPlay.disabled = true;
-        status('No tracks yet — nothing to play.');
+        if (emptyNote) emptyNote.textContent = ((j && j.note) ? j.note + ' ' : '') + 'Press Play to hear the P.S AI Playlist. It is labelled AI-generated and stays separate from Shane\'s own voice.';
+        if (btnPlay) btnPlay.disabled = false;
+        status('P.S AI Playlist is ready. Press Play.');
+        paintAiBar({});
       } else {
         renderList();
         updateNow();
