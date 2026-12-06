@@ -1966,6 +1966,7 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - Not touched: `netlify.toml`, `_redirects`, login, signup, reset-password, payments, `crisis.html`, manifesto. Crisis numbers on the music page unchanged.
 - Next: Shane reviews the PR. Production only updates after a green Netlify publish. The reported build failure is the dashboard `@netlify/plugin-nextjs` plugin, which is not in `netlify.toml`.
 - Fold note (Muse, 6 Dec 2026): PR #448 was NOT merged and NOT closed (Shane's call). Its changes were folded into PR #447's branch `game-levels-characters-908c-rebased2` instead (Shane: no new PRs). Two small additions on top of #448: `js/ps-playlists.js` `whenReady()` gained a 1500 ms fallback re-check so `mount()` cannot be missed, and `js/ps-radio-persist.js` `play()` now shows "Couldn't play this track — check your connection and try again." on a generic play failure. `music/index.html` was applied as #448's three hunks only (repeat button, notice element, audio preload), NOT #448's whole file, so #447's branch does not pick up main's GA4/Meta Pixel tags early. Crisis numbers untouched everywhere.
+- Later the same night, #448 was merged to main as `f086dc5`. This branch was updated onto that main. The playback fix is no longer unique to this branch. The games work and the generic play-failure notice stay here.
 
 ## 2026-12-06 — Grok: one tested merge of the safe open work (not merged)
 
@@ -1978,3 +1979,4 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - Daily crisis check: `tests/crisis-footer.test.mjs` passes. The scheduled Continuous quality audit on GitHub fails in a few seconds with no steps, which is the billing lock, not a broken number in the pages.
 - Not proven: a physical phone, lock-screen audio, a live Arron model reply, and a Netlify production deploy. Nothing here was merged.
 - Shane, to go live: fix GitHub billing so Actions can run, then merge this PR yourself. Netlify publishes main after that merge. Do not merge until you have read the tracking note and the `_redirects` note in the PR.
+- Update, same night: main moved to `f086dc5` when #448 was merged. GitHub Actions on this branch failed before they started ("account is locked due to a billing issue"). The Netlify deploy preview also failed; the log is behind the Netlify login, so the build error text was not readable from here.
