@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="A silver shore and teal water">
+<rect width="640" height="360" fill="#0b0f19"/>
+<path d="M0 180 L640 140 L640 360 L0 360 Z" fill="#12343c"/>
+<path d="M0 230 C120 200 200 260 320 220 C440 180 520 250 640 210 L640 360 L0 360 Z" fill="#38bdf8" opacity=".45"/>
+<path d="M0 300 C140 270 240 320 360 290 C480 260 560 310 640 290 L640 360 L0 360 Z" fill="#e8eef7" opacity=".2"/>
+</svg>

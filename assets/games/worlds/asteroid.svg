@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Silver rocks in a dark field">
+<rect width="640" height="360" fill="#0b0f19"/>
+<circle cx="120" cy="80" r="2" fill="#e8eef7"/><circle cx="400" cy="50" r="1.5" fill="#00fff0"/><circle cx="560" cy="100" r="1.5" fill="#e8eef7"/>
+<ellipse cx="180" cy="230" rx="70" ry="36" fill="#1a2430" stroke="#e8eef7" stroke-width="3"/>
+<ellipse cx="360" cy="200" rx="46" ry="28" fill="#142028" stroke="#38bdf8" stroke-width="3"/>
+<ellipse cx="500" cy="250" rx="80" ry="34" fill="#1a2430" stroke="#f59e0b" stroke-width="3"/>
+</svg>

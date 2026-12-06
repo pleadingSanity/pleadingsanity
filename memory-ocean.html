@@ -68,7 +68,7 @@
     .progress-bar{height:8px;background:rgba(255,255,255,.08);border-radius:4px;overflow:hidden;margin:10px 0 14px;}
     .progress-fill{height:100%;background:linear-gradient(90deg,var(--secondary),var(--accent));border-radius:4px;transition:width .4s ease;box-shadow:0 0 8px color-mix(in srgb, var(--accent) 50%, transparent);}
     .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0;}
-    .card{aspect-ratio:1;min-height:44px;border-radius:12px;border:2px solid color-mix(in srgb, var(--accent) 15%, transparent);background:color-mix(in srgb, var(--accent) 5%, transparent);cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--accent);font-family:inherit;touch-action:manipulation;}
+    .card{aspect-ratio:1;min-height:48px;border-radius:12px;border:2px solid color-mix(in srgb, var(--accent) 15%, transparent);background:color-mix(in srgb, var(--accent) 5%, transparent);cursor:pointer;transition:transform .2s ease,background .2s ease,border-color .2s ease;display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--accent);font-family:inherit;touch-action:manipulation;}
     .card:hover:not(.flipped):not(.matched):not(:disabled){transform:scale(1.05);border-color:color-mix(in srgb, var(--accent) 40%, transparent);background:color-mix(in srgb, var(--accent) 10%, transparent);}
     .card.flipped{background:color-mix(in srgb, var(--accent) 18%, transparent);border-color:var(--accent);color:#0b0f19;box-shadow:0 0 16px color-mix(in srgb, var(--accent) 30%, transparent);}
     .card.matched{background:linear-gradient(135deg,#34d399,#059669);border-color:#34d399;color:#0b0f19;box-shadow:0 0 20px rgba(52,211,153,.35);animation:glowPulse 1s ease-in-out infinite;cursor:default;}
@@ -161,6 +161,7 @@
     <div id="fitWrap">
       <div class="game-card">
         <div id="psBar" class="psg-bar-wrap"></div>
+        <div id="psCampaign"></div>
         <div class="stats">
           <div class="stat"><div class="stat-label">Level</div><div class="stat-val level" id="lvl">1</div></div>
           <div class="stat"><div class="stat-label">Pairs</div><div class="stat-val" id="pairs">0/0</div></div>
@@ -200,6 +201,7 @@
     </div>
   </div>
   <script src="/js/games.js"></script>
+  <script src="/js/game-campaign.js"></script>
   <script>
  var GID='memory-ocean', BEST_KEY='ps_memory-ocean-best', THEME_KEY='ps_theme_'+GID;
  var THEMES=['cosmic','amber','deepspace','mono'];
@@ -247,29 +249,43 @@
  PS.mountBar(document.getElementById('psBar'),GID);
  function beginRun(){if(!run.on){run={score:0,max:0,on:true};PS.startSession(GID);}}
  function scorePop(el,gain,mult,combo){PS.pop('+'+gain+(mult>1?' \u00d7'+mult:''),el,mult>1?'combo':'');PS.burst(el,{count:mult>1?28:14});PS.sfx('good',combo);}
- let combo=0, level=1, bestScore=0, pairsFound=0, totalPairs=0, moves=0, isPlaying=false, flipped=[], matched=[], canClick=true;
- const icons=['♠','♥','♦','♣','◆','◇','○','●','△','▲','',''];
- function loadSave(){const s=localStorage.getItem('memoryOcean');if(s){try{const d=JSON.parse(s);level=Number(d.lvl)||1;}catch(e){}}bestScore=Number(localStorage.getItem(BEST_KEY))||0;document.getElementById('best').textContent=bestScore;}
- function save(){localStorage.setItem('memoryOcean',JSON.stringify({lvl:level,ts:Date.now()}));}
+ let combo=0, level=1, bestScore=0, pairsFound=0, totalPairs=0, moves=0, isPlaying=false, flipped=[], matched=[], canClick=true, deck=[];
+ var PSOceanCamp = window.PSCampaign ? PSCampaign.open('memory-ocean') : null;
+ if (PSOceanCamp) { var _oh=document.getElementById('psCampaign'); if(_oh) PSOceanCamp.mount(_oh); PSOceanCamp.onChange(function(){ if(!isPlaying){ level=PSOceanCamp.playing(); } }); }
+ function loadSave(){level=PSOceanCamp?PSOceanCamp.playing():1;bestScore=Number(localStorage.getItem(BEST_KEY))||0;document.getElementById('best').textContent=bestScore;}
+ function save(){var prev=1;try{prev=Number(JSON.parse(localStorage.getItem('memoryOcean')||'{}').lvl)||1;}catch(e){}localStorage.setItem('memoryOcean',JSON.stringify({lvl:Math.max(level,prev),ts:Date.now()}));}
  function updateUI(){lvl.textContent=level;pairs.textContent=`${pairsFound}/${totalPairs}`;$moves.textContent=moves;var pct=(totalPairs?(pairsFound/totalPairs)*100:0);progress.style.width=pct+'%';var pb=document.querySelector('.progress-bar');if(pb)pb.setAttribute('aria-valuenow',Math.round(pct));}
  function setStatus(msg,cls=''){$st.className='status '+cls;$st.textContent=msg;}
+ function oceanCards(){
+ if(PSOceanCamp){var spec=PSOceanCamp.spec();return spec.cards.map(function(c){return {id:c.id,label:c.label,img:c.img||''};});}
+ return [{id:'shell',label:'Shell'},{id:'tide',label:'Tide'},{id:'gull',label:'Gull'},{id:'cove',label:'Cove'}];
+ }
+ function showFace(btn,data){
+ btn.textContent='';
+ if(data.img){var img=document.createElement('img');img.src=data.img;img.alt=data.label;img.width=48;img.height=48;btn.appendChild(img);}
+ else btn.textContent=data.label;
+ }
  function initLevel(){
- const pairCount=Math.min(4+level,12);totalPairs=pairCount;pairsFound=0;moves=0;combo=0;flipped=[];matched=[];
- const selected=icons.slice(0,pairCount);
- let deck=[...selected,...selected].sort(()=>Math.random()-.5);
- cardsArea.innerHTML=deck.map((icon,i)=>`<button type="button" class="card" data-i="${i}" data-icon="${icon}" aria-label="Face-down card ${i+1}">?</button>`).join('');
- cardsArea.querySelectorAll('.card').forEach(c=>c.onclick=flipCard);
+ const selected=oceanCards();totalPairs=selected.length;pairsFound=0;moves=0;combo=0;flipped=[];matched=[];
+ deck=[...selected,...selected].sort(()=>Math.random()-.5);
+ cardsArea.innerHTML='';
+ deck.forEach(function(card,i){
+ var b=document.createElement('button');
+ b.type='button';b.className='card';b.dataset.i=String(i);b.dataset.id=card.id;
+ b.setAttribute('aria-label','Face-down card '+(i+1));b.textContent='?';b.onclick=flipCard;
+ cardsArea.appendChild(b);
+ });
  updateUI();setTimeout(fitBoard,30);
  }
  async function flipCard(){
  if(!canClick||!isPlaying)return;
  const card=this;
  if(card.classList.contains('flipped')||card.classList.contains('matched'))return;
- card.classList.add('flipped');card.textContent=card.dataset.icon;card.setAttribute('aria-label','Card showing '+card.dataset.icon);flipped.push(card);PS.sfx('tap');blip(440,80);
+ card.classList.add('flipped');showFace(card,deck[Number(card.dataset.i)]);card.setAttribute('aria-label','Card showing '+deck[Number(card.dataset.i)].label);flipped.push(card);PS.sfx('tap');blip(440,80);
  if(flipped.length===2){
  canClick=false;moves++;
  const [a,b]=flipped;
- if(a.dataset.icon===b.dataset.icon){
+ if(a.dataset.id===b.dataset.id){
  await new Promise(r=>setTimeout(r,300));
  a.classList.add('matched');b.classList.add('matched');
  pairsFound++;combo++;run.max=Math.max(run.max,combo);
@@ -282,8 +298,11 @@
  document.getElementById('best').textContent=bestScore;
  run={score:0,max:0,on:false};PS.confetti();
  if(window.PSVoice)PSVoice.speak('The sea is clear.');
- level++;setStatus('COMPLETE! '+PS.quip('levelup')+' +'+r.xp+' XP'+(r.newBest?' New best!':'')+' Level '+level+' awaits.','complete');save();
- showModal('Ocean cleared — level '+level+' awaits','All pairs found in '+moves+' moves.','XP earned: '+r.xp+(r.newBest?' — New best!':'')+' · Best score: '+bestScore);
+ var step=PSOceanCamp?PSOceanCamp.complete(level):{level:level,advanced:true,done:false};
+ if(PSOceanCamp) level=PSOceanCamp.playing(); else level+=1;
+ var line=step.done&&!step.advanced?'All 30 depths are clear. Dive any level again.':'Level '+step.level+' is clear. Next is '+level+'.';
+ setStatus('COMPLETE! '+line+' +'+r.xp+' XP'+(r.newBest?' New best!':''),'complete');save();
+ showModal(step.done&&!step.advanced?'Ocean clear':line,'All pairs found in '+moves+' moves.','XP earned: '+r.xp+(r.newBest?' — New best!':'')+' · Best score: '+bestScore);
  blip(880,250);
  setTimeout(()=>{isPlaying=false;startBtn.disabled=false;startBtn.textContent='Dive Deeper';},2000);
  }else{setStatus('Found one! '+(combo>1?combo+' in a row! ':'')+PS.quip('correct'),'success');}

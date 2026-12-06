@@ -127,8 +127,8 @@
  transform:scale(1.08);
  }
  .tile.correct{
- background:linear-gradient(135deg,#00ff88,#00cc66);border-color:#00ff88;
- box-shadow:0 0 25px rgba(0,255,136,.4);animation:pop .3s ease;
+ background:linear-gradient(135deg,#00fff0,#38bdf8);border-color:#00fff0;
+ box-shadow:0 0 25px rgba(0,255,240,.4);animation:pop .3s ease;
  }
  .tile.wrong{
  background:linear-gradient(135deg,#f59e0b,#d97706);border-color:#f59e0b;
@@ -404,6 +404,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 <div class="game-card">
 <!-- STATS -->
 <div id="psBar" class="psg-bar-wrap"></div>
+<div id="psCampaign"></div>
 <div class="stats">
 <div class="stat">
 <div class="stat-label">Level</div>
@@ -487,6 +488,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 
 <script src="/js/house-voice.js"></script>
 <script src="/js/games.js"></script>
+<script src="/js/game-campaign.js"></script>
 <script>
  const GID='cosmic-focus',PS=window.PSGames;
  const $st=document.getElementById('status'),$score=document.getElementById('score'),$streak=document.getElementById('streak'),$moves=document.getElementById('moves');
@@ -504,16 +506,24 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
  }
  // GAME STATE — persists in browser
  let level=1, score=0, streak=0, seq=[], playerSeq=[], isPlaying=false, canClick=false;
+ let seqReverse=false, seqFlash=450, seqGap=350;
+ window.PSFocusCamp = window.PSCampaign ? PSCampaign.open('cosmic-focus') : null;
+ if (PSFocusCamp) { var _campHost=document.getElementById('psCampaign'); if(_campHost) PSFocusCamp.mount(_campHost); PSFocusCamp.onChange(function(){ if(!isPlaying){ level=PSFocusCamp.playing(); updateUI(); } }); }
  const tiles=document.querySelectorAll('.tile');
  const icons=['1','2','3','4','5','6','7','8','9'];
  
  // Load saved progress
  function loadSave(){
  const s=localStorage.getItem('cosmicFocus');
- if(s){const d=JSON.parse(s);level=Number(d.lvl)||1;score=Number(d.score)||0;streak=Number(d.streak)||0;updateUI();}
+ if(s){try{const d=JSON.parse(s);score=Number(d.score)||0;streak=Number(d.streak)||0;}catch(e){}}
+ if (PSFocusCamp) level = PSFocusCamp.playing();
+ else if (s) { try { level = Number(JSON.parse(s).lvl)||1; } catch(e){} }
+ updateUI();
  }
  function save(){
- localStorage.setItem('cosmicFocus',JSON.stringify({lvl:level,score,streak,ts:Date.now()}));
+ var prev=1;
+ try{ prev=Number(JSON.parse(localStorage.getItem('cosmicFocus')||'{}').lvl)||1; }catch(e){}
+ localStorage.setItem('cosmicFocus',JSON.stringify({lvl:Math.max(level, prev),score,streak,ts:Date.now()}));
  }
  
  // Update all displays
@@ -521,7 +531,8 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
  lvl.textContent=level;
  $score.textContent=score;
  $streak.textContent=String(streak);
- const pct=((score%100)/100)*100;
+ var pct=((score%100)/100)*100;
+ if (PSFocusCamp) pct = (PSFocusCamp.state().cleared.length / PSFocusCamp.total()) * 100;
  progress.style.width=pct+'%';
  }
  
@@ -539,25 +550,31 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
  }
  
  // Generate sequence based on level
+ function focusSpec(){
+ if (PSFocusCamp) return PSFocusCamp.spec();
+ return { len: Math.min(3+Math.floor(level/2),12), reverse:false, flash:450, gap:350, label:'' };
+ }
+ function targetAt(idx){ return seqReverse ? seq[seq.length-1-idx] : seq[idx]; }
  function genSeq(){
- const len=Math.min(3+Math.floor(level/2),12); // grows slowly
+ var spec=focusSpec();
+ seqReverse=!!spec.reverse; seqFlash=spec.flash||450; seqGap=spec.gap||350;
  seq=[];
- for(let i=0;i<len;i++) seq.push(Math.floor(Math.random()*9));
+ for(let i=0;i<spec.len;i++) seq.push(Math.floor(Math.random()*9));
  }
  
  // Show sequence to player
  async function showSeq(){
  canClick=false;
- setStatus(`Watch carefully — Level ${level}…`,'playing');
+ setStatus('Watch carefully — Level '+level+(seqReverse?' — then play it backwards.':'.'),'playing');
  startBtn.disabled=true;
  for(let i=0;i<seq.length;i++){
- await new Promise(r=>setTimeout(r,350));
- await flash(seq[i],450-Math.min(level*15,200)); // speeds slightly
+ await new Promise(r=>setTimeout(r,seqGap));
+ await flash(seq[i],seqFlash);
  }
  await new Promise(r=>setTimeout(r,400));
  playerSeq=[];
  canClick=true;
- setStatus('Your turn — repeat the sequence!','playing');
+ setStatus(seqReverse?'Your turn — play the sequence backwards.':'Your turn — repeat the sequence.','playing');
  startBtn.disabled=false;
  }
  
@@ -578,7 +595,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
  
  // Check correct so far
  const idx=playerSeq.length-1;
- if(playerSeq[idx]!==seq[idx]){
+ if(playerSeq[idx]!==targetAt(idx)){
  // WRONG
  t.classList.add('wrong');
  setTimeout(()=>t.classList.remove('wrong'),400);
@@ -604,12 +621,12 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
  score+=gain;run.score+=gain;scorePop(t,gain,mult,streak);
  PS.pulse(t,'good'); PS.sfx('good', streak);
  PS.record(GID,{score:gain,level,maxCombo:streak});
- if(score>=level*100){
- level++;PS.confetti();
- setStatus('Level up! Now at Level '+level+' — your mind is expanding! Another round is waiting.','levelup');if(window.PSShowResult){try{window.PSShowResult('Level up!','Now at Level '+level,'Best level '+level);}catch(e){}}
- }else{
- setStatus('Perfect! '+PS.quip('correct')+' Another round is waiting.','success');
- }
+ var step = PSFocusCamp ? PSFocusCamp.complete(level) : { level: level, advanced: true, done: false };
+ if (PSFocusCamp) level = PSFocusCamp.playing(); else level += 1;
+ PS.confetti();
+ var clearedLine = step.done && !step.advanced ? 'All 30 worlds are clear. Replay any level.' : 'Level '+step.level+' is clear. Next is level '+level+'.';
+ setStatus(clearedLine,'levelup');
+ if(window.PSShowResult){try{window.PSShowResult(step.done && !step.advanced ? 'Worlds clear' : 'Level clear', clearedLine, 'Level '+level+' of 30');}catch(e){}}
  save();
  updateUI();
  isPlaying=false;
@@ -670,7 +687,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
       var cf=localStorage.getItem('cosmicFocus');
       if(cf){var d=JSON.parse(cf);if(d&&d.lvl)parts.push('Best level '+d.lvl);}
       var sd=localStorage.getItem('ps-progress-stardust-campaign');
-      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/12');}
+      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/30');}
       return parts.length?parts.join(' · '):'';
     }catch(e){return '';}
   }
