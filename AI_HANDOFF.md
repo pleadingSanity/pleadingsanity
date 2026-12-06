@@ -1927,3 +1927,15 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - Checks: campaign tests 8/8. Headless Chrome at 1280 and 360: Stardust lists 30 levels and the crisis footer; Spider deals 54 cards, buttons 48px, no console exception, no sideways overflow.
 - Not merged. No secrets in this entry.
 
+
+## 2026-12-06 — Muse: rebase PR #438 (brain-games levels) onto new main + new PR #444 (Shane: "fix and add all needed, get GitHub fully locked in")
+- Source: Shane, 6 Dec 2026 00:01: "Fix and add all needed get github fully locked in and working for us". Explicit go-ahead to fix the repo state, run tests and push fix commits to branches and open PRs. No merge into main, no billing bypass, nothing deleted, crisis numbers unchanged.
+- PR #438 (branch cursor/game-levels-characters-908c, head 9bc3465) could not merge: its base was the stale PR #436 branch (final/consolidate-everything-20261201), closed unmerged 6 Dec 00:02, superseded by merged PR #441 (main now 5f7c439).
+- Rebased only the 4 #438 commits onto new main 5f7c439 (worktree ~/workspace/ps-438-rebase, branch rebase-438-onto-new-main) with `git rebase --onto main e2e6676` (skipped the #436 consolidation commits already in main via #441). Conflicts resolved, all game content kept:
+  * AI_HANDOFF.md: kept all entries (SEO 4 Dec, Grok level paths, rebase #436, Spider/Stardust) — append-only, nothing dropped.
+  * sw.js: bumped to 5.13.5 / static cache v122, comment combines both histories; precache keeps game-campaign.js, spider-solitaire.js and the world scenes.
+- Verified intact after rebase: the two #438 bug fixes (Night Table felt repaint in poker.html after unlock; wins recorded against the level actually played — complete(level) in all 5 calm games, Shed and Night Table; no global emit() in complete()), Stardust 30 stages + one-suit Spider (TARGET_LEVELS = 30), Stardust test expects 30, js/game-campaign.js, js/spider-solitaire.js, world SVGs.
+- Tests: scripts/test-game-campaign.mjs 8/8 pass. Full suite 471 pass / 4 fail (heading audit, music-creator missing cheerio, 2 visual-audit tests — all pre-existing on the unrebased branch, zero regressions; cheerio is missing from this worktree, an environment issue, not code).
+- Published as a NEW branch (no git credentials here, push_files cannot force-push): created cursor/game-levels-characters-908c-rebased from main, snapshot-pushed the 29 differing files (1.04 MiB, all text, no deletions), tree verified IDENTICAL to the local rebased head (0 files differ). New PR #444 created: https://github.com/pleadingSanity/pleadingsanity/pull/444 — mergeable True, state unstable (checks red from billing lock only, no conflicts). Supersedes PR #438 (still open; close it once #444 lands).
+- Still blocked: checks red repo-wide from the GitHub billing lock (ticket #5104308, $79.61, awaiting GitHub's reply). No message sent to GitHub Support. PR #444 can be merged by Shane on the website like #441.
+- Crisis numbers untouched. No secrets, keys or env values in this entry.
