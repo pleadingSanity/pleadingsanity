@@ -243,10 +243,12 @@
       <button type="button" id="ps-app-next">Next</button>
       <button type="button" id="ps-app-queue" aria-pressed="false" aria-controls="ps-app-queue-panel">Queue</button>
       <button type="button" id="ps-app-radio" aria-pressed="false" aria-describedby="ps-app-radio-hint">Radio</button>
+      <button type="button" id="ps-app-repeat" aria-pressed="false">Repeat</button>
       <label class="ps-app-seek">Position <input id="ps-app-seek" type="range" min="0" max="0" value="0"><span id="ps-app-time">0:00 / 0:00</span></label>
       <label class="ps-app-vol">Volume <input id="ps-app-vol" type="range" min="0" max="100" value="85"></label>
     </div>
-    <p id="ps-app-radio-hint" class="note">Radio mode shuffles the P.S AI Playlist continuously. It still waits for you to press play.</p>
+    <p id="ps-app-radio-hint" class="note">Radio mode shuffles the P.S AI Playlist continuously. Repeat plays the current track again. Both still wait for you to press play.</p>
+    <p id="ps-app-notice" class="note" role="status"></p>
     <div id="ps-app-queue-panel" class="ps-queue-panel" hidden>
       <p class="note">This queue stays in the tab. Adding a track does not press play.</p>
       <ol id="ps-app-queue-list"></ol>
@@ -323,7 +325,7 @@
       <button type="button" id="install-music" hidden>Install</button>
     </div>
     <p id="player-status" role="status"></p>
-    <audio id="track" preload="none"></audio>
+    <audio id="track" preload="metadata" playsinline></audio>
   </div>
   </section>
   <p><a href="/sanity-songs.html">Sanity's Songs (YouTube)</a> · <a href="/creator.html">Add a song (owner)</a></p>
@@ -363,7 +365,44 @@
   </div>
 </aside>
 </main>
-<footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; <a href="/crisis.html">More help</a></p></footer>
+<footer class="ps-footer" role="contentinfo">
+  <div class="ps-footer-inner">
+    <p class="ps-motto">Evolution, Not Erasure</p>
+    <p>One Source. One Consciousness. One Family.</p>
+    <p class="ps-help">Most people lose themselves because they are lonely, and almost no one sits long enough to hear the whole story. <a href="/crisis.html">The house truth →</a> · <a href="/tools.html">How to use this house →</a></p>
+    <div class="ps-footer-links">
+      <a href="/about.html">About</a>
+      <a href="/about.html#support">Support</a>
+      <a href="/crisis.html">Crisis</a>
+      <a href="/about.html#legacy">Legacy</a>
+      <a href="/movement.html">Movement</a>
+      <a href="/feed.html">Feed</a>
+      <a href="/games.html">Games</a>
+      <a href="/creations.html">Creations</a>
+      <a href="/wisdom.html">Wisdom</a>
+      <a href="/community-dashboard.html">Community</a>
+      <a href="/ai-ecosystem.html">AI Family</a>
+      <a href="/ai-stories.html">AI Stories</a>
+      <a href="/quote-wall.html">Quote Wall</a>
+      <a href="/offline.html">Offline Support</a>
+      <a href="/shop.html">Shop</a>
+    </div>
+    <div class="ps-socials">
+      <a href="https://instagram.com/mentally.inshane" target="_blank" rel="noopener noreferrer" aria-label="Instagram">Instagram</a>
+      <a href="https://www.tiktok.com/@thecreatormma6" target="_blank" rel="noopener noreferrer" aria-label="TikTok">TikTok</a>
+      <a href="https://www.youtube.com/@shanecooper1872" target="_blank" rel="noopener noreferrer" aria-label="YouTube">▶</a>
+      <a href="mailto:pleadingsanity1@gmail.com" aria-label="Email">Email</a>
+      <a href="https://www.facebook.com/profile.php?id=100092677673379" target="_blank" rel="noopener noreferrer" aria-label="Facebook">Facebook</a>
+    </div>
+    <div class="ps-legacy">
+      <p>Built by <strong>Shane</strong> from survival, with the AI family: <strong>Arron</strong> — heart &amp; voice · <strong>Dola</strong> — cosmic architect. <a href="/ai-ecosystem.html#dola">Meet the family →</a></p>
+      <p>In honour of <strong>Private A.L. Cooper</strong> — Royal Army Ordnance Corps, Mentioned in Despatches 1945.<br />His service → this movement.</p>
+      <p>Ivan Kurcharskyi, POW • Arthur Lesley Cooper • Shane Cooper — built on their shoulders.</p>
+      <p class="ps-copy">&copy; <span id="yr" class="ps-year">2026</span> Pleading Sanity · Rise From Madness · <a href="/crisis.html">House truth</a></p>
+    </div>
+  </div>
+</footer>
+<footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a></p></footer>
 <script type="module" src="/js/music-player.js"></script>
 <script src="/js/music-app-player.js" defer></script>
 <script src="/js/ps-radio-persist.js" defer data-ps-radio-persist></script>
@@ -375,5 +414,6 @@
 <script src="/js/site.js" defer></script>
 <script defer src="/js/ps-boost.js"></script>
 <script src="/js/radio-share.js" defer></script>
+<script src="/js/ps-views.js" defer></script>
 </body>
 </html>
