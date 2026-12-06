@@ -268,10 +268,12 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
       <button type="button" id="ps-app-next">Next</button>
       <button type="button" id="ps-app-queue" aria-pressed="false" aria-controls="ps-app-queue-panel">Queue</button>
       <button type="button" id="ps-app-radio" aria-pressed="false" aria-describedby="ps-app-radio-hint">Radio</button>
+      <button type="button" id="ps-app-repeat" aria-pressed="false">Repeat</button>
       <label class="ps-app-seek">Position <input id="ps-app-seek" type="range" min="0" max="0" value="0"><span id="ps-app-time">0:00 / 0:00</span></label>
       <label class="ps-app-vol">Volume <input id="ps-app-vol" type="range" min="0" max="100" value="85"></label>
     </div>
-    <p id="ps-app-radio-hint" class="note">Radio mode shuffles the P.S AI Playlist continuously. It still waits for you to press play.</p>
+    <p id="ps-app-radio-hint" class="note">Radio mode shuffles the P.S AI Playlist continuously. Repeat plays the current track again. Both still wait for you to press play.</p>
+    <p id="ps-app-notice" class="note" role="status"></p>
     <div id="ps-app-queue-panel" class="ps-queue-panel" hidden>
       <p class="note">This queue stays in the tab. Adding a track does not press play.</p>
       <ol id="ps-app-queue-list"></ol>
@@ -348,7 +350,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
       <button type="button" id="install-music" hidden>Install</button>
     </div>
     <p id="player-status" role="status"></p>
-    <audio id="track" preload="none"></audio>
+    <audio id="track" preload="metadata" playsinline></audio>
   </div>
   </section>
   <p><a href="/sanity-songs.html">Sanity's Songs (YouTube)</a> · <a href="/creator.html">Add a song (owner)</a></p>
