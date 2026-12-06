@@ -22,27 +22,27 @@
  // ─── GAME REGISTRY ───
  var GAMES = [
  { id: 'cosmic-focus', title: 'Cosmic Focus', icon: '', url: '/cosmic-focus.html', skill: 'Memory',
- desc: 'Watch the stars light up, then repeat the sequence. Combos build, calm wins.' },
+ desc: 'Thirty levels in five worlds with Ollie. Watch the stars, then repeat. Calm wins.' },
  { id: 'number-nebula', title: 'Number Nebula', icon: '', url: '/number-nebula.html', skill: 'Logic',
- desc: 'Quick-fire sums and sequences that ramp up gently. Your brain, but sparklier.' },
+ desc: 'Thirty levels in five worlds with Blinky. Sums, then patterns. No clock.' },
  { id: 'pattern-galaxy', title: 'Pattern Galaxy', icon: '', url: '/pattern-galaxy.html', skill: 'Perception',
- desc: 'Spot what comes next in the cosmic flow. Trains focus and intuition.' },
+ desc: 'Thirty levels in five galaxies with Zara. Spot what comes next.' },
  { id: 'memory-ocean', title: 'Memory Ocean', icon: '', url: '/memory-ocean.html', skill: 'Calm',
- desc: 'Flip and match in a peaceful sea of cards. No timers, just flow.' },
+ desc: 'Thirty depths with Mia, from the shallows to a trench of friends. No timers.' },
  { id: 'rhythm-resonance', title: 'Rhythm Resonance', icon: '', url: '/rhythm-resonance.html', skill: 'Listening',
- desc: 'Listen, feel, repeat. Soothing tones that settle a busy mind.' },
+ desc: 'Thirty rhythms with Max. Listen, then answer. No clock, no ranking.' },
  { id: 'stardust-dash', title: 'Stardust Dash', icon: '', url: '/stardust-dash.html', skill: 'Reflex',
- desc: 'Catch stars, dodge silly worries like "Did I leave the oven on?"' },
+ desc: 'Thirty stages with Nova across Nebula Drift, Aurora Rush and Silver Storm.' },
  { id: 'solitaire', title: 'Sanity Solitaire', icon: '', url: '/sanity-solitaire.html', skill: 'Patience',
- desc: 'Four solitaire games. Night cards. Your own app.' },
+ desc: 'Five solitaire games, including one-suit Spider, and a 70-deal journey across five worlds.' },
  { id: 'night-table', title: 'Night Table', icon: '♠', url: '/poker.html', skill: 'Patience',
- desc: 'Hold\'em with play chips. One table. No cash.' },
+ desc: 'Hold\'em with play chips. Five tables, three companions each. No cash.' },
  { id: 'shed', title: 'Shed', icon: '', url: '/shed-card-game.html', skill: 'Patience',
- desc: 'Shed every card first against three cosmic opponents. 2s reset, 10s burn.' },
+ desc: 'Twenty tables. Pip, Ollie, Zara and Blinky take turns opposite you. 2s reset, 10s burn.' },
  { id: 'cosmic-connect', title: 'Cosmic Connect', icon: '', url: '/cosmic-connect.html', skill: 'Memory',
- desc: 'Turn two cards. No timer. Match the sky.' },
+ desc: 'Match the sky, then draw 12 constellations with Nova. No timer.' },
  { id: 'truth-tag', title: 'Truth Tag', icon: '', url: '/truth-tag.html', skill: 'Discernment',
- desc: 'Evidence, lived experience, or philosophy. Learn the difference.' }
+ desc: 'Six packs of gentle practice with Ollie, Blinky, Max, Zara, Mia and Bruno. Nothing is ranked.' }
  ,{ id: 'healing-hz', title: 'Healing Hz', icon: '', url: '/frequencies.html', skill: 'Regulation', desc: 'Choose a gentle frequency and settle into a calmer pace.' }
  ,{ id: 'mind-mode', title: 'Mind Mode', icon: '', url: '/mind-mode.html', skill: 'Calm', desc: 'A guided reset for breathing, focus and quiet.' }
  ,{ id: 'mood-journey', title: 'Mood Journey', icon: '', url: '/mood-journey.html', skill: 'Reflection', desc: 'Check in, notice patterns and build a kinder picture of your days.' }

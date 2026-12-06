@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Silver peaks under an amber star">
+<rect width="640" height="360" fill="#0b0f19"/>
+<circle cx="480" cy="70" r="18" fill="#f59e0b"/>
+<path d="M0 280 L120 150 L200 230 L310 90 L430 220 L520 140 L640 250 L640 360 L0 360 Z" fill="#101820"/>
+<path d="M310 90 L360 170 L270 170 Z" fill="#e8eef7" opacity=".85"/>
+<path d="M0 300 L160 230 L280 280 L400 200 L520 270 L640 220 L640 360 L0 360 Z" fill="#0b0f19" opacity=".55"/>
+</svg>

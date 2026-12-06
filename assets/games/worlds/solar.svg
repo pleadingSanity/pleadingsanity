@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="An amber sun on a dark horizon">
+<rect width="640" height="360" fill="#0b0f19"/>
+<circle cx="320" cy="300" r="120" fill="#f59e0b"/>
+<circle cx="320" cy="300" r="78" fill="#0b0f19"/>
+<rect y="300" width="640" height="60" fill="#0b0f19"/>
+<path d="M0 300 L80 250 L160 300 L260 220 L360 300 L460 240 L560 300 L640 230 L640 300 Z" fill="#101820"/>
+</svg>
