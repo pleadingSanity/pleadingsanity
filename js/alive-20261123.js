@@ -1,6 +1,5 @@
 /* Pleading Sanity — new-gen alive motion, 23 Nov 2026. No libraries.
-   28 Nov 2026: warp palette widened with the violet/pink aurora from the
-   founder's alive-skin direction; teal/amber kept. */
+   6 Dec 2026: warp palette is teal, silver and amber only. */
 (function () {
   "use strict";
   var path = (location.pathname || "").replace(/\/+$/, "") || "/";
@@ -22,7 +21,7 @@
     document.head.appendChild(l);
   }
   /* Alive skin (28 Nov 2026): same injection path, so pages that load this
-     file directly also get the purple/pink aurora skin. */
+     file directly also get the teal and amber aurora skin. */
   if (!document.querySelector('link[href="/css/alive-skin.css"]')) {
     var l2 = document.createElement("link");
     l2.rel = "stylesheet";
@@ -65,7 +64,7 @@
       var mobile = (Math.min(screen.width, screen.height) < 760) || /Mobi|Android/i.test(navigator.userAgent || "");
       var n = mobile ? 64 : 120;
       var gap = 1000 / (mobile ? 30 : 45);
-      var cols = ["rgba(0,255,240,", "rgba(236,242,247,", "rgba(192,200,210,", "rgba(245,158,11,", "rgba(139,92,246,", "rgba(236,72,153,"];
+      var cols = ["rgba(0,255,240,", "rgba(236,242,247,", "rgba(192,200,210,", "rgba(245,158,11,", "rgba(56,189,248,", "rgba(203,213,225,"];
       var S = [];
       function birth(s, fresh) {
         s.x = Math.random() * 2 - 1;

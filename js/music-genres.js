@@ -11,21 +11,21 @@
   "use strict";
 
   var FALLBACK = [
-    { slug: "grime", label: "Grime", colour: "#a3e635" },
-    { slug: "hip-hop", label: "Hip-Hop", colour: "#7b2ff7" },
+    { slug: "grime", label: "Grime", colour: "#0ea5e9" },
+    { slug: "hip-hop", label: "Hip-Hop", colour: "#00fff0" },
     { slug: "uk-garage", label: "UK Garage", colour: "#22d3ee" },
-    { slug: "deep-house", label: "Deep House", colour: "#8b5cf6" },
-    { slug: "tech-house", label: "Tech House", colour: "#e935c1" },
-    { slug: "hip-hop-house", label: "Hip-Hop House", colour: "#ff2e93" },
+    { slug: "deep-house", label: "Deep House", colour: "#cbd5e1" },
+    { slug: "tech-house", label: "Tech House", colour: "#d97706" },
+    { slug: "hip-hop-house", label: "Hip-Hop House", colour: "#fcd34d" },
     { slug: "clubland", label: "90s Clubland", colour: "#f59e0b" },
     { slug: "dancehall", label: "Dancehall", colour: "#f97316" },
     { slug: "reggae", label: "Reggae", colour: "#22c55e" },
-    { slug: "rnb", label: "R&B", colour: "#ec4899" },
+    { slug: "rnb", label: "R&B", colour: "#5eead4" },
     { slug: "house", label: "House", colour: "#38bdf8" },
-    { slug: "electronic", label: "Electronic", colour: "#c084fc" },
-    { slug: "drum-and-bass", label: "Drum & Bass", colour: "#f43f5e" },
+    { slug: "electronic", label: "Electronic", colour: "#14b8a6" },
+    { slug: "drum-and-bass", label: "Drum & Bass", colour: "#dc2626" },
     { slug: "rock", label: "Rock", colour: "#ef4444" },
-    { slug: "pop", label: "Pop", colour: "#fb7185" },
+    { slug: "pop", label: "Pop", colour: "#94a3b8" },
     { slug: "soca", label: "Soca", colour: "#fbbf24" },
     { slug: "everything-else", label: "Everything else", colour: "#71717a" }
   ];
