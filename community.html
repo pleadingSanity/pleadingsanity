@@ -67,6 +67,7 @@ Evolution, Not Erasure. One Source. One Family.
 <link rel="pingback" href="https://webmention.io/pleadingsanity.co.uk/xmlrpc">
 <link rel="stylesheet" href="/css/legion-buff.css">
 <link rel="stylesheet" href="/css/tactile-20261124.css">
+<link rel="stylesheet" href="/css/ps-buff.css">
 </head>
 <body class="ps-page">
 
@@ -148,28 +149,40 @@ Evolution, Not Erasure. One Source. One Family.
 </nav>
 
  <main id="main-content" class="social-main wide">
- <header class="social-head fade-in">
+ <header class="social-head fade-in ps-reveal">
  <h1 class="gradient-text">Find Your People</h1>
 <p class="ps-context-intro" style="max-width:52rem;margin:1rem auto 1.6rem;padding:0 1rem;color:#d4e7ed;line-height:1.7">You're welcome here exactly as you are. Angry? That's okay. Hurting? That's okay. Not sure you believe any of this? That's okay too. We don't require positivity. We do require kindness — to each other and to yourself. Disagree with something? Say so — respectfully. The best ideas come from people who see things differently. Your voice matters here. Even — especially — when it's not a happy one.</p>
 <img width="1168" height="784" src="images/sanctuary-aurora-cabin.jpg" alt="Community — connect the survivors" loading="lazy" style="width:100%;height:auto;max-width:640px;margin:1.5rem auto;display:block;border-radius:12px;box-shadow:0 20px 60px -20px rgba(0,0,0,.6);">
  <p>Search by name, bio or interests. Connect through friend requests — no DMs, no pressure, block or report anytime.</p>
  </header>
- <figure class="ps-editorial-art ps-editorial-art-compact">
+ <figure class="ps-editorial-art ps-editorial-art-compact ps-reveal">
  <img src="/assets/images/editorial/connected-lights-1280.webp" srcset="/assets/images/editorial/connected-lights-640.webp 640w, /assets/images/editorial/connected-lights-1280.webp 1280w" sizes="(max-width: 600px) 92vw, (max-width: 1200px) 90vw, 1152px" width="1280" height="720" alt="Connected turquoise and violet lights forming a constellation." loading="lazy" decoding="async">
  </figure>
 
 
- <aside class="panel" aria-label="Separate community initiative" style="margin:1rem 0">
+ <figure class="ps-buff-figure ps-reveal">
+ <img src="/images/cards/community-card.webp" alt="Community artwork from Pleading Sanity" loading="lazy" decoding="async" data-ps-parallax>
+ <figcaption>Real stories, newest first. No algorithm, no ads, no paywall.</figcaption>
+ </figure>
+
+ <section class="ps-buff-card ps-reveal" aria-labelledby="community-rules-title">
+ <p class="ps-buff-eyebrow">How it works here</p>
+ <h2 id="community-rules-title">Three simple rules</h2>
+ <p>Be kind, even when you disagree, especially when you disagree. Nobody here has to fix anybody else, sometimes sitting with it is enough. And if someone crosses a line, report them or block them, blocking hides you from each other completely, no drama, no fuss.</p>
+ <p>Connect through friend requests, no DMs, no pressure. Search by name, bio or interests, and find the people who actually get it.</p>
+ </section>
+
+ <aside class="panel ps-reveal" aria-label="Separate community initiative" style="margin:1rem 0">
  <p style="margin:0"><strong>Power for Our People UK</strong> is a separate community initiative from the founder: ordinary people standing together across the UK, no politics, no division, just fairness. <a href="https://www.facebook.com/share/186ehv2U8R/" target="_blank" rel="noopener noreferrer">Find it on Facebook</a>.</p>
  </aside>
 
- <div class="tabs" role="tablist" aria-label="Community sections">
+ <div class="tabs ps-reveal" role="tablist" aria-label="Community sections">
  <button type="button" role="tab" id="tab-discover" aria-controls="panel-discover" aria-selected="true"> Discover</button>
  <button type="button" role="tab" id="tab-requests" aria-controls="panel-requests" aria-selected="false" tabindex="-1"> Requests <span id="req-count"></span></button>
  <button type="button" role="tab" id="tab-friends" aria-controls="panel-friends" aria-selected="false" tabindex="-1"> Friends</button>
  </div>
 
- <section id="panel-discover" role="tabpanel" aria-labelledby="tab-discover">
+ <section id="panel-discover" class="ps-reveal" role="tabpanel" aria-labelledby="tab-discover">
  <form class="panel" id="search-form" role="search">
  <div class="row" style="align-items:flex-end">
  <label class="field" style="flex:2;min-width:220px;margin:0"><span>Search survivors</span>
@@ -202,7 +215,7 @@ Evolution, Not Erasure. One Source. One Family.
  <div id="friends"></div>
  </section>
 
- <p class="center muted" style="margin-top:2rem"> Every profile has a report button. Blocking someone hides you from each other completely.</p>
+ <p class="center muted ps-reveal" style="margin-top:2rem"> Every profile has a report button. Blocking someone hides you from each other completely.</p>
  </main>
 
 <footer class="ps-footer" role="contentinfo">
@@ -245,5 +258,6 @@ Evolution, Not Erasure. One Source. One Family.
 <!-- Site music: Man on the Moon (Kid Cudi) — autoplay muted, unmutes on first gesture -->
 <script src="/js/music-player.js" defer></script>
 <script src="/js/reveal.js" defer></script>
-<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" role="contentinfo"><p style="margin:0"><strong>If you're in crisis:</strong> Call Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <strong>SHOUT to <a href="sms:85258">85258</a></strong> &middot; Emergency <a href="tel:999">999</a> &middot; NHS <a href="tel:111">111</a> &middot; <a href="/crisis.html">More help</a></p></footer></body>
+<script src="/js/ps-scroll-polish.js" defer></script>
+<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" role="contentinfo"><p style="margin:0"><strong>If you're in crisis:</strong> Call Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <strong>SHOUT to <a href="sms:85258">85258</a></strong> &middot; Emergency <a href="tel:999">999</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; Domestic Abuse Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a></p></footer></body>
 </html>

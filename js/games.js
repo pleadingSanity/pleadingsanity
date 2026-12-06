@@ -768,7 +768,9 @@
  st = profile.games[gid];
  if (out) out.textContent = st && st.plays ? 'Lv ' + (st.bestLevel || 1) + ' · Best ' + st.best + ' · ' + st.plays + ' play' + (st.plays === 1 ? '' : 's') : 'Lv 0 · not played yet';
  var mb = card.querySelector('.game-mastery');
- if (mb) mb.hidden = !profile.badges[id + '-master'];
+ // Badge keys use the registry id (e.g. 'solitaire-master'), while the hub
+ // card is data-game="sanity-solitaire" — check the aliased id, not the card id.
+ if (mb) mb.hidden = !profile.badges[gid + '-master'];
  card.classList.toggle('is-daily', id === dc.game.id);
  });
 

@@ -4,6 +4,8 @@
 //   PUT  /api/me/space                  save own space (owner only)
 //   GET  /api/profiles/:username/space  someone's space, same rules
 //                                       as their /@username page
+// Playlist: an ordered list of P.S AI track ids (space.playlist) that plays
+// on the member's profile via the profile playlist player. Never autoplays.
 // Stored as one small JSON blob per member (Netlify Blobs store
 // "profile-space", key = Identity user id), so no schema change.
 // Display name, bio, status line and page privacy reuse the
@@ -30,18 +32,20 @@ import {
   unauthorized,
 } from "../lib/social.js";
 
-export const THEMES = ["deep-space", "chrome", "aurora", "ember", "ice", "mono", "sunrise", "neon"] as const;
+export const THEMES = ["deep-space", "chrome", "aurora", "ember", "ice", "mono", "sunrise", "neon", "sanctuary-rose", "midnight-plum", "cosmic-lavender", "ocean-calm", "forest-calm", "sunset-blush", "galaxy-ink", "velvet-night"] as const;
 export const COVERS = ["brain-nebula", "midlands-night", "aurora-cabin", "observatory", "creator-stage", "my-banner"] as const;
 const YT_ID = /^[A-Za-z0-9_-]{11}$/;
 const TRACK_ID = /^[A-Za-z0-9_-]{1,64}$/;
+const PLAYLIST_TRACK_ID = /^[a-z0-9_-]{1,64}$/i;
+const MAX_PLAYLIST_TRACKS = 20;
 const TOP8 = /^(space|ai|track|user):[a-z0-9_-]{1,64}$/i;
 const MAX_BIO = 300;
 const MAX_STATUS = 280;
 
 type Song = { type: "library"; id: string } | { type: "youtube"; id: string; title: string; artist: string } | null;
-export type Space = { v: 2; theme: string; cover: string; song: Song; top8: string[]; links: string[] };
+export type Space = { v: 2; theme: string; cover: string; song: Song; top8: string[]; links: string[]; playlist: string[] };
 
-const DEFAULT_SPACE: Space = { v: 2, theme: "deep-space", cover: "brain-nebula", song: null, top8: ["ai:arron", "space:ps-radio", "space:healing-hz", "space:feed"], links: [] };
+const DEFAULT_SPACE: Space = { v: 2, theme: "deep-space", cover: "brain-nebula", song: null, top8: ["ai:arron", "space:ps-radio", "space:healing-hz", "space:feed"], links: [], playlist: [] };
 
 // Loopback, private, link-local and unique-local hosts are never stored as links:
 // 127/8, 10/8, 172.16/12, 192.168/16, 169.254/16, 0/8, 100.64/10, ::1, ::, fc00::/7, fe80::/10.
@@ -87,7 +91,12 @@ export function cleanSpace(v: unknown): Space {
     ? [...new Set(d.top8.filter((t): t is string => typeof t === "string" && TOP8.test(t)).map((t) => t.toLowerCase()))].slice(0, 8)
     : DEFAULT_SPACE.top8;
   const links = Array.isArray(d.links) ? [...new Set(d.links.map(safeLink).filter((x): x is string => !!x))].slice(0, 4) : [];
-  return { v: 2, theme, cover, song: cleanSong(d.song), top8, links };
+  // Profile playlist: P.S AI track ids only, lowercased, deduped, max 20.
+  // Older saves have no playlist field at all, so missing means [].
+  const playlist = Array.isArray(d.playlist)
+    ? [...new Set(d.playlist.filter((t): t is string => typeof t === "string" && PLAYLIST_TRACK_ID.test(t)).map((t) => t.toLowerCase()))].slice(0, MAX_PLAYLIST_TRACKS)
+    : DEFAULT_SPACE.playlist;
+  return { v: 2, theme, cover, song: cleanSong(d.song), top8, links, playlist };
 }
 
 const store = () => getStore("profile-space");

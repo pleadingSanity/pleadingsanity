@@ -662,7 +662,7 @@ function endGame(){
   // maxCombo = most cards shed in a single turn. XP follows the shared formula in
   // js/games.js endRun(): 10 + round(sqrt(score) x 2) + 25 if new best.
   if(window.PSGames){
-    var shedLevel = PSShedCamp ? PSShedCamp.playing() : 1;
+    var shedLevel = (typeof shedTableLevel === 'number' && shedTableLevel) ? shedTableLevel : (PSShedCamp ? PSShedCamp.playing() : 1);
     PSGames.record('shed', { score: humanShed + (win ? 50 : 0), level: shedLevel, maxCombo: humanBestTurn });
     PSGames.markWeekly('shed');
     if(win && PSGames.confetti) PSGames.confetti();

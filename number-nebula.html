@@ -354,7 +354,9 @@
     function loadSave(){
       const s=localStorage.getItem('numberNebula');
       if(s){try{const d=JSON.parse(s);score=Number(d.score)||0;streak=Number(d.streak)||0;}catch(e){}}
-      level = PSNebulaCamp ? PSNebulaCamp.playing() : (s ? (Number(JSON.parse(s).lvl)||1) : 1);
+      if (PSNebulaCamp) level = PSNebulaCamp.playing();
+      else if (s) { try { level = Number(JSON.parse(s).lvl) || 1; } catch (e) { level = 1; } }
+      else level = 1;
       bestScore=Number(localStorage.getItem(BEST_KEY))||0;updateUI();
     }
     function save(){
@@ -413,6 +415,7 @@
         score+=gain;run.score+=gain;scorePop(btnEl,gain,mult,streak);PS.sfx('good',streak);blip(520+streak*30,140);
         var step=PSNebulaCamp?PSNebulaCamp.complete(level):{level:level,advanced:true,done:false};
         PS.record(GID,{score:gain,level:step.level,maxCombo:streak});
+        PS.markWeekly(GID); // a cleared level counts for the weekly challenge
         if(PSNebulaCamp) level=PSNebulaCamp.playing(); else level+=1;
         PS.confetti();
         var line=step.done&&!step.advanced?'All 30 levels are clear. Replay any of them.':'Level '+step.level+' is clear. Next is '+level+'.';
@@ -440,6 +443,7 @@
         score+=gain;run.score+=gain;scorePop(document.getElementById('subBtn'),gain,mult,streak);PS.sfx('good',streak);PS.pulse(document.getElementById('subBtn'),'good');blip(520+streak*30,140);
         var step=PSNebulaCamp?PSNebulaCamp.complete(level):{level:level,advanced:true,done:false};
         PS.record(GID,{score:gain,level:step.level,maxCombo:streak});
+        PS.markWeekly(GID); // a cleared level counts for the weekly challenge
         if(PSNebulaCamp) level=PSNebulaCamp.playing(); else level+=1;
         PS.confetti();
         var line=step.done&&!step.advanced?'All 30 levels are clear. Replay any of them.':'Level '+step.level+' is clear. Next is '+level+'.';

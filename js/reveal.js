@@ -1,6 +1,7 @@
 /* =====================================================
    PLEADING SANITY — REVEAL ON SCROLL
    Opt-in: add class "reveal" to any element.
+   Also handles "ps-reveal" (full-works polish, Dec 2026) the same way.
    - Initial hidden state is applied ONLY when JS is active
      (we add .reveal-js to <html> first), so no-JS users see
      all content normally — nothing gets stuck invisible.
@@ -26,7 +27,7 @@
   document.documentElement.classList.add('reveal-js');
 
   function init() {
-    var els = document.querySelectorAll('.reveal');
+    var els = document.querySelectorAll('.reveal, .ps-reveal');
     if (!els.length) return;
 
     var observer = new IntersectionObserver(function (entries) {

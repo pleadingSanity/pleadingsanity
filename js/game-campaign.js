@@ -605,6 +605,34 @@
       section.appendChild(guideRow);
       section.appendChild(progress);
       section.appendChild(nav);
+      // Level grid: every level at a glance, with a star for each one
+      // cleared, a lock for levels not reached yet, and the level you are
+      // on highlighted. Same unlock rules as the dropdown above it.
+      var grid = document.createElement('div');
+      grid.className = 'ps-camp-grid';
+      grid.setAttribute('role', 'group');
+      grid.setAttribute('aria-label', 'Choose a level');
+      var n2;
+      for (n2 = 1; n2 <= cat.total; n2 += 1) {
+        var item = cat.level(n2);
+        var done = state.cleared.indexOf(n2) >= 0;
+        var locked = n2 > state.frontier;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ps-camp-lvl' + (done ? ' is-done' : '') + (n2 === state.playing ? ' is-now' : '');
+        b.disabled = locked;
+        b.setAttribute('aria-label', 'Level ' + n2 + ', ' + item.world.name + (done ? ', cleared' : locked ? ', locked' : n2 === state.playing ? ', current level' : ''));
+        var num = document.createElement('span');
+        num.textContent = String(n2);
+        var mark = document.createElement('small');
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = done ? '\u2605' : locked ? '\uD83D\uDD12' : n2 === state.playing ? '\u25B6' : '\u00B7';
+        b.appendChild(num);
+        b.appendChild(mark);
+        (function (lvl) { b.addEventListener('click', function () { api.select(lvl); }); })(n2);
+        grid.appendChild(b);
+      }
+      section.appendChild(grid);
       if (spec.world.art) {
         var art = document.createElement('img');
         art.className = 'ps-camp-art';
@@ -704,6 +732,14 @@
       '.ps-camp-nav button:disabled{opacity:.45}',
       '.ps-camp-nav label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:#e8eef7;flex:1 1 160px}',
       '.ps-camp-art{display:block;width:100%;max-height:140px;object-fit:cover;border-radius:12px;margin-top:10px;border:1px solid #38bdf8}',
+      '.ps-camp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin-top:12px}',
+      '.ps-camp-lvl{min-height:48px;min-width:44px;padding:6px 2px;border-radius:12px;border:1px solid rgba(168,85,247,.45);background:#12101f;color:#e8eef7;font:700 .9rem/1.2 system-ui,sans-serif;cursor:pointer}',
+      '.ps-camp-lvl small{display:block;font-size:.68rem;color:#f0abfc;font-weight:600}',
+      '.ps-camp-lvl.is-done{border-color:#ec4899;background:linear-gradient(135deg,rgba(168,85,247,.35),rgba(236,72,153,.35))}',
+      '.ps-camp-lvl.is-done small{color:#fbcfe8}',
+      '.ps-camp-lvl.is-now{border-color:#f0abfc;box-shadow:0 0 0 2px rgba(236,72,153,.55);background:rgba(168,85,247,.3)}',
+      '.ps-camp-lvl:disabled{opacity:.45;cursor:not-allowed}',
+      '.ps-camp-lvl:focus-visible{outline:3px solid #ec4899;outline-offset:2px}',
       '@media (prefers-reduced-motion:reduce){.ps-camp,.ps-camp *{animation:none!important;transition:none!important}}'
     ].join('');
     document.head.appendChild(style);

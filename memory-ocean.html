@@ -294,6 +294,7 @@
  if(pairsFound===totalPairs){
  run.score+=Math.max(0,totalPairs*3-moves)*10;
  const r=PS.award(GID,run.score,{level,maxCombo:run.max});
+PS.markWeekly(GID); // a cleared depth counts for the weekly challenge
  if(run.score>bestScore){bestScore=run.score;localStorage.setItem(BEST_KEY,String(bestScore));}
  document.getElementById('best').textContent=bestScore;
  run={score:0,max:0,on:false};PS.confetti();

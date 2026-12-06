@@ -364,7 +364,7 @@ body{background:#0b0f19!important;background-image:radial-gradient(ellipse at 50
   <script src="/js/game-brains.js"></script>
   <script type="module">
     import { RANKS, judge, better, label } from "/js/holdem-eval.js";
-    const SUIT = ["", "", "", ""];
+    const SUIT = ["\u2660", "\u2665", "\u2666", "\u2663"]; // spades, hearts, diamonds, clubs — cards must show their suit
     const $ = (id) => document.getElementById(id);
     const log = (t) => { $("log").textContent = t; };
     let deck, seats, board, pot, street, turn, toAct, currentBet, handOver, shown = false, minRaise = 20, button = 0, sbSeat = 0, bbSeat = 1, hands = 0, roomSeed = 0;
@@ -670,7 +670,10 @@ body{background:#0b0f19!important;background-image:radial-gradient(ellipse at 50
       } else if (!handOver) nudge();
     }
     function applyRoom(data) {
-      if (!data) return;
+      if (!data || typeof data !== 'object') return;
+      // A failed or empty room reply must never reset a live hand: only
+      // act when the server actually sent room state.
+      if (!Array.isArray(data.players) && !Array.isArray(data.seats) && !data.seed && !Array.isArray(data.actions) && !data.hand) return;
       if (Array.isArray(data.players) && data.players.length) roomPlayers = data.players;
       else if (Array.isArray(data.seats)) roomPlayers = data.seats;
       const who = seatName();
