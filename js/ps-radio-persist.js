@@ -248,6 +248,8 @@
         if (name === 'AbortError') return;
         if (name === 'NotAllowedError') {
           notice = 'Press Play to start. This browser blocked automatic playback.';
+        } else {
+          notice = "Couldn't play this track — check your connection and try again.";
         }
         emit();
       });

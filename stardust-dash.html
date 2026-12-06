@@ -445,10 +445,11 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
 <div class="game-card">
 <div id="psBar" class="psg-bar-wrap"></div>
 <label>Choose a level<select id="dash-level" aria-label="Stardust Dash level"></select></label>
+<img src="/assets/games/characters/nova-128.webp" alt="Nova the Space Cat, your pilot" width="64" height="64" decoding="async" style="width:64px;height:64px;border-radius:12px;border:1px solid #00fff0;object-fit:cover">
 <p id="dash-target" role="status">Level 1 · 0 / 8 stars</p>
 <div class="stats">
 <div class="stat"><div class="stat-label">Score</div><div class="stat-val" id="score">0</div></div>
-<div class="stat"><div class="stat-label">Lives</div><div class="stat-val level" id="lives" aria-label="3 lives">♥♥♥</div></div>
+<div class="stat"><div class="stat-label">Lives</div><div class="stat-val level" id="lives" aria-label="3 lives">3</div></div>
 <div class="stat"><div class="stat-label">Combo</div><div class="stat-val streak" id="combo">×1</div></div>
 </div>
 
@@ -560,7 +561,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
       var cf=localStorage.getItem('cosmicFocus');
       if(cf){var d=JSON.parse(cf);if(d&&d.lvl)parts.push('Best level '+d.lvl);}
       var sd=localStorage.getItem('ps-progress-stardust-campaign');
-      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/12');}
+      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/30');}
       return parts.length?parts.join(' · '):'';
     }catch(e){return '';}
   }

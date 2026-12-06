@@ -232,6 +232,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
     <div id="fitWrap">
       <div class="game-card">
         <div id="psBar" class="psg-bar-wrap"></div>
+        <div id="psCampaign"></div>
         <div class="stats">
           <div class="stat"><div class="stat-label">Level</div><div class="stat-val level" id="lvl">1</div></div>
           <div class="stat"><div class="stat-label">Score</div><div class="stat-val" id="score">0</div></div>
@@ -270,13 +271,14 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
     <div class="ps-modal-card">
       <h2 id="helpModalTitle">How to play</h2>
       <p>Find the pattern, calculate the answer, take your time. No rush — calm focus beats speed.</p>
-      <p>Levels 1–7 give you options. Level 8+ you type the answer freely. Build streaks for multipliers.</p>
+      <p>Thirty levels in five worlds. Early worlds offer choices. Pattern Hunt and Rule Lights ask you to type the answer. No clock.</p>
       <p>Your progress and best score are saved on this device.</p>
       <div class="ps-modal-actions"><button class="btn primary" id="helpModalClose" aria-label="Close help">Got it</button></div>
     </div>
   </div>
 
   <script src="/js/games.js"></script>
+  <script src="/js/game-campaign.js"></script>
   <script>
     var GID='number-nebula', BEST_KEY='ps_number-nebula-best', THEME_KEY='ps_theme_'+GID;
     var THEMES=['cosmic','amber','deepspace','mono'];
@@ -372,32 +374,38 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
       showModal('Round ended', msg, 'XP earned: '+(r?r.xp:'')+(r&&r.newBest?' — New best!':'')+' · Best: '+bestScore);
     }
     let level=1, score=0, streak=0, bestScore=0, isPlaying=false, current={}, canAnswer=false;
+    var PSNebulaCamp = window.PSCampaign ? PSCampaign.open('number-nebula') : null;
+    if (PSNebulaCamp) { var _nh=document.getElementById('psCampaign'); if(_nh) PSNebulaCamp.mount(_nh); PSNebulaCamp.onChange(function(){ if(!isPlaying){ level=PSNebulaCamp.playing(); updateUI(); } }); }
     function loadSave(){
       const s=localStorage.getItem('numberNebula');
-      if(s){try{const d=JSON.parse(s);level=Number(d.lvl)||1;score=Number(d.score)||0;streak=Number(d.streak)||0;}catch(e){}}
+      if(s){try{const d=JSON.parse(s);score=Number(d.score)||0;streak=Number(d.streak)||0;}catch(e){}}
+      level = PSNebulaCamp ? PSNebulaCamp.playing() : (s ? (Number(JSON.parse(s).lvl)||1) : 1);
       bestScore=Number(localStorage.getItem(BEST_KEY))||0;updateUI();
     }
     function save(){
-      localStorage.setItem('numberNebula',JSON.stringify({lvl:level,score,streak,ts:Date.now()}));
+      var prev=1; try{ prev=Number(JSON.parse(localStorage.getItem('numberNebula')||'{}').lvl)||1; }catch(e){}
+      localStorage.setItem('numberNebula',JSON.stringify({lvl:Math.max(level, prev),score,streak,ts:Date.now()}));
       if(score>bestScore){bestScore=score;localStorage.setItem(BEST_KEY,String(bestScore));}
     }
     function updateUI(){
       lvl.textContent=level;$score.textContent=score;$streak.textContent=streak;
       document.getElementById('best').textContent=bestScore;
-      var pct=((score%(level*100))/(level*100)*100||0);
+      var pct=PSNebulaCamp ? (PSNebulaCamp.state().cleared.length / PSNebulaCamp.total()) * 100 : ((score%(level*100))/(level*100)*100||0);
       progress.style.width=pct+'%';
       var pb=document.querySelector('.progress-bar');if(pb)pb.setAttribute('aria-valuenow',Math.round(pct));
     }
     function setStatus(msg,cls=''){$st.className='status '+cls;$st.textContent=msg;}
+    function nebulaSpec(){ return PSNebulaCamp ? PSNebulaCamp.spec() : { type:'add', span:10+level*2, free:false }; }
     function genQuestion(){
-      const types=['add','subtract','multiply','pattern','sequence'];
-      const t=types[Math.floor(Math.random()*Math.min(types.length,1+Math.floor(level/2)))];
+      var spec=nebulaSpec();
+      const t=spec.type;
+      const span=Math.max(4, spec.span||8);
       let q='',ans=0,opts=[];
-      if(t==='add'){const max=10+(level*5);const a=Math.floor(Math.random()*max)+1;const b=Math.floor(Math.random()*max)+1;q=`${a} + ${b} = ?`;ans=a+b;}
-      else if(t==='subtract'){const max=10+(level*5);const b=Math.floor(Math.random()*max)+1;const a=b+Math.floor(Math.random()*max)+1;q=`${a} − ${b} = ?`;ans=a-b;}
-      else if(t==='multiply'){const max=2+Math.floor(level/2);const a=Math.floor(Math.random()*max)+2;const b=Math.floor(Math.random()*max)+2;q=`${a} × ${b} = ?`;ans=a*b;}
-      else if(t==='pattern'){const diff=Math.floor(Math.random()*level)+1;const start=Math.floor(Math.random()*10)+1;const seq=Array.from({length:4},(_,i)=>start+(diff*i));ans=start+(diff*4);q=`${seq.join(' → ')} → ?`;}
-      else{const rules=[{fn:n=>n+2,label:'+2'},{fn:n=>n*2,label:'×2'},{fn:n=>n+5,label:'+5'}];const r=rules[Math.floor(Math.random()*Math.min(rules.length,1+level))];const start=Math.floor(Math.random()*5)+1;const seq=Array.from({length:4},(_,i)=>{let v=start;for(let j=0;j<i;j++)v=r.fn(v);return v;});ans=r.fn(seq.at(-1));q=`${seq.join(' → ')} → ?`;}
+      if(t==='add'){const max=span;const a=Math.floor(Math.random()*max)+1;const b=Math.floor(Math.random()*max)+1;q=`${a} + ${b} = ?`;ans=a+b;}
+      else if(t==='subtract'){const max=span;const b=Math.floor(Math.random()*max)+1;const a=b+Math.floor(Math.random()*max)+1;q=`${a} − ${b} = ?`;ans=a-b;}
+      else if(t==='multiply'){const max=Math.min(8, 2+Math.floor(span/4));const a=Math.floor(Math.random()*max)+2;const b=Math.floor(Math.random()*max)+2;q=`${a} × ${b} = ?`;ans=a*b;}
+      else if(t==='pattern'){const diff=1+Math.floor(Math.random()*Math.min(6,span));const start=Math.floor(Math.random()*8)+1;const seq=Array.from({length:4},(_,i)=>start+(diff*i));ans=start+(diff*4);q=`${seq.join(' → ')} → ?`;}
+      else{const rules=[{fn:n=>n+2,label:'+2'},{fn:n=>n*2,label:'×2'},{fn:n=>n+5,label:'+5'}];const r=rules[Math.floor(Math.random()*rules.length)];const start=Math.floor(Math.random()*4)+1;const seq=Array.from({length:4},(_,i)=>{let v=start;for(let j=0;j<i;j++)v=r.fn(v);return v;});ans=r.fn(seq.at(-1));q=`${seq.join(' → ')} → ?`;}
       opts=[ans];
       while(opts.length<4){const d=ans+Math.floor(Math.random()*10)-5;if(d>0&&!opts.includes(d))opts.push(d);}
       opts=opts.sort(()=>Math.random()-.5);
@@ -407,7 +415,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
       current=genQuestion();
       question.textContent=current.q;
       answersArea.innerHTML='';
-      if(level>=8){
+      if(nebulaSpec().free){
         answersArea.innerHTML=`<div class="input-mode"><input type="number" class="answer-input" id="ansIn" placeholder="Your answer…" aria-label="Your answer" inputmode="numeric" /><button class="btn primary" style="flex:0 0 auto;width:auto;padding:12px 20px;" id="subBtn" aria-label="Submit answer">Submit</button></div>`;
         document.getElementById('subBtn').onclick=submitFree;
         document.getElementById('ansIn').onkeydown=e=>e.key==='Enter'&&submitFree();document.getElementById('ansIn').focus();
@@ -428,14 +436,17 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
         streak++;run.max=Math.max(run.max,streak);
         const mult=PS.multiplier(streak),gain=Math.round(level*10*mult);
         score+=gain;run.score+=gain;scorePop(btnEl,gain,mult,streak);PS.sfx('good',streak);blip(520+streak*30,140);
-        if(score>=level*150){
-          level++;PS.confetti();PS.record(GID,{score:gain,level,maxCombo:streak});
-          setStatus('NEBULA LEVEL '+level+'! Your mind is expanding.','levelup');
-          showModal('Level '+level+' reached','Your mind is expanding across the cosmos.','Score: '+score+' · Best: '+Math.max(bestScore,score));
-          blip(880,250);
-          if(window.PSVoice)PSVoice.speak('That one landed. Level '+level+'.');
-        }else{setStatus(PS.quip('correct')+' +'+gain+' points.','success');}
-        save();updateUI();setTimeout(renderQuestion,1400);
+        var step=PSNebulaCamp?PSNebulaCamp.complete(level):{level:level,advanced:true,done:false};
+        PS.record(GID,{score:gain,level:step.level,maxCombo:streak});
+        if(PSNebulaCamp) level=PSNebulaCamp.playing(); else level+=1;
+        PS.confetti();
+        var line=step.done&&!step.advanced?'All 30 levels are clear. Replay any of them.':'Level '+step.level+' is clear. Next is '+level+'.';
+        setStatus(line,'levelup');
+        showModal(step.done&&!step.advanced?'Worlds clear':'Level clear', line, 'Score: '+score+' · Best: '+Math.max(bestScore,score));
+        blip(880,250);
+        if(window.PSVoice)PSVoice.speak('That one landed.');
+        save();updateUI();
+        setTimeout(function(){isPlaying=false;startBtn.disabled=false;startBtn.textContent='Next level';},400);
       }else{
         btnEl.classList.add('wrong');streak=0;
         endRun('Not quite! Answer: '+current.ans);
@@ -452,14 +463,17 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
         streak++;run.max=Math.max(run.max,streak);
         const mult=PS.multiplier(streak),gain=Math.round(level*15*mult);
         score+=gain;run.score+=gain;scorePop(document.getElementById('subBtn'),gain,mult,streak);PS.sfx('good',streak);PS.pulse(document.getElementById('subBtn'),'good');blip(520+streak*30,140);
-        if(score>=level*150){
-          level++;PS.confetti();PS.record(GID,{score:gain,level,maxCombo:streak});
-          setStatus('NEBULA LEVEL '+level+'! Pure calculation power.','levelup');
-          showModal('Level '+level+' reached','Pure calculation power.','Score: '+score+' · Best: '+Math.max(bestScore,score));
-          blip(880,250);
-          if(window.PSVoice)PSVoice.speak('That one landed. Level '+level+'.');
-        }else{setStatus(PS.quip('correct')+' +'+gain+' points.','success');}
-        save();updateUI();setTimeout(renderQuestion,1400);
+        var step=PSNebulaCamp?PSNebulaCamp.complete(level):{level:level,advanced:true,done:false};
+        PS.record(GID,{score:gain,level:step.level,maxCombo:streak});
+        if(PSNebulaCamp) level=PSNebulaCamp.playing(); else level+=1;
+        PS.confetti();
+        var line=step.done&&!step.advanced?'All 30 levels are clear. Replay any of them.':'Level '+step.level+' is clear. Next is '+level+'.';
+        setStatus(line,'levelup');
+        showModal(step.done&&!step.advanced?'Worlds clear':'Level clear', line, 'Score: '+score+' · Best: '+Math.max(bestScore,score));
+        blip(880,250);
+        if(window.PSVoice)PSVoice.speak('That one landed.');
+        save();updateUI();
+        setTimeout(function(){isPlaying=false;startBtn.disabled=false;startBtn.textContent='Next level';},400);
       }else{
         streak=0;endRun('Answer: '+current.ans);save();updateUI();
         setTimeout(()=>{isPlaying=false;startBtn.disabled=false;startBtn.textContent='Try Again';},1600);

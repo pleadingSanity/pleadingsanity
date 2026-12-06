@@ -21,15 +21,20 @@
  var dpr = 1, k = 1, running = false, paused = false, over = false, last = 0, raf = 0;
  var campaign = { completed: 0 };
  try { campaign = JSON.parse(localStorage.getItem('ps-progress-stardust-campaign')) || campaign; } catch (e) {}
- campaign = { completed: Math.max(0, Math.min(12, Math.floor(Number(campaign.completed) || 0))) };
+ campaign = { completed: Math.max(0, Math.min(30, Math.floor(Number(campaign.completed) || 0))) };
  var levelSelect = document.getElementById('dash-level');
- var stageLevel = 1, TARGET_LEVELS = 12;
+ var stageLevel = 1, TARGET_LEVELS = 30;
+ function worldFor(n) {
+ if (n <= 10) return { name: 'Nebula Drift', drift: 0, sky: '#0b0f19' };
+ if (n <= 20) return { name: 'Aurora Rush', drift: 36, sky: '#071820' };
+ return { name: 'Silver Storm', drift: 64, sky: '#10141c' };
+ }
  function paintLevels() {
  var chosen = Number(levelSelect.value) || Math.min(TARGET_LEVELS, campaign.completed + 1);
  levelSelect.innerHTML = '';
  for (var n = 1; n <= TARGET_LEVELS; n++) {
  var option = document.createElement('option'); option.value = n;
- option.textContent = 'Level ' + n + ' · ' + (6 + n * 2) + ' stars' + (n <= campaign.completed ? ' ' : '');
+ option.textContent = 'Level ' + n + ' · ' + worldFor(n).name + ' · ' + (6 + n * 2) + ' stars';
  option.disabled = n > campaign.completed + 1; levelSelect.appendChild(option);
  }
  levelSelect.value = Math.min(chosen, campaign.completed + 1, TARGET_LEVELS);
@@ -42,7 +47,7 @@
  window.addEventListener('ps-progress-sync', function (e) {
  if (!e.detail.includes('stardust-campaign')) return;
  try { campaign = JSON.parse(localStorage.getItem('ps-progress-stardust-campaign')) || campaign; } catch (err) {}
- campaign = { completed: Math.max(0, Math.min(12, Math.floor(Number(campaign.completed) || 0))) };
+ campaign = { completed: Math.max(0, Math.min(30, Math.floor(Number(campaign.completed) || 0))) };
  if (!running) paintLevels();
  });
  paintLevels();
@@ -70,8 +75,7 @@
  function hud() {
  elScore.textContent = st.score;
  document.getElementById('dash-target').textContent = 'Level ' + stageLevel + ' · ' + st.caught + ' / ' + (6 + stageLevel * 2) + ' stars';
- var h = ''; for (var i = 0; i < 3; i++) h += i < st.lives ? '♥' : '♡';
- elLives.textContent = h; elLives.setAttribute('aria-label', st.lives + ' lives');
+ elLives.textContent = String(st.lives); elLives.setAttribute('aria-label', st.lives + ' lives');
  elCombo.textContent = '×' + PS.multiplier(st.combo) + (st.combo > 1 ? ' (' + st.combo + ')' : '');
  }
 
@@ -90,6 +94,8 @@
  }
  it.x = 8 + it.w / 2 + Math.random() * (W - 16 - it.w);
  it.v = speedNow() * (0.85 + Math.random() * 0.3);
+ it.vx = (Math.random() < 0.5 ? -1 : 1) * worldFor(stageLevel).drift * (0.4 + Math.random() * 0.6);
+ if (stageLevel % 10 === 0 && Math.random() < 0.18) { it.boss = true; it.w = 42; it.type = 'star'; }
  st.items.push(it);
  }
 
@@ -105,7 +111,8 @@
  if (st.spawn <= 0) { addItem(); st.spawn = Math.max(0.28, 0.85 - st.t * 0.01) * (0.7 + Math.random() * 0.6); }
  for (var i = st.items.length - 1; i >= 0; i--) {
  var it = st.items[i];
- it.y += it.v * dt; it.rot += dt * 2;
+ it.y += it.v * dt; it.x += (it.vx || 0) * dt; it.rot += dt * 2;
+ if (it.x < it.w / 2 + 8 || it.x > W - it.w / 2 - 8) it.vx = -(it.vx || 0);
  var h = it.type === 'thought' ? 26 : 26;
  var hitY = Math.abs(it.y - st.y) < (h / 2 + 16);
  var hitX = Math.abs(it.x - st.x) < (it.w / 2 + 16 - (it.type === 'thought' ? 6 : 0));
@@ -119,9 +126,9 @@
  else { return endGame(); }
  }
  } else if (it.type === 'heart') {
- st.lives = Math.min(3, st.lives + 1); hud(); say('A kind thought! +1 life ♥'); PS.pop('+1 ♥', pt(it.x, it.y), 'gold'); PS.sfx('level');
+ st.lives = Math.min(3, st.lives + 1); hud(); say('A kind thought. One life returns.'); PS.pop('+1', pt(it.x, it.y), 'gold'); PS.sfx('level');
  } else {
- st.combo++; st.max = Math.max(st.max, st.combo); st.caught++;
+ st.combo++; st.max = Math.max(st.max, st.combo); st.caught += it.boss ? 3 : 1;
  var m = PS.multiplier(st.combo), gain = 10 * m;
  st.score += gain; hud();
  var p = pt(it.x, it.y);
@@ -153,21 +160,23 @@
  }
  function draw() {
  ctx.clearRect(0, 0, W, H);
- ctx.fillStyle = '#fff';
+ ctx.fillStyle = worldFor(stageLevel).sky;
+ ctx.fillRect(0, 0, W, H);
+ ctx.fillStyle = '#e8eef7';
  stars.forEach(function (s) { ctx.globalAlpha = .35 + s.s / 4; ctx.fillRect(s.x, s.y, s.s, s.s); });
  ctx.globalAlpha = 1;
  st.items.forEach(function (it) {
  if (it.type === 'star') {
- ctx.save(); ctx.shadowColor = '#ffd700'; ctx.shadowBlur = 14; ctx.fillStyle = '#ffd700';
- starPath(it.x, it.y, 14, reduced ? 0 : it.rot * 0.5); ctx.fill(); ctx.restore();
+ ctx.save(); ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = reduced ? 0 : 14; ctx.fillStyle = it.boss ? '#00fff0' : '#f59e0b';
+ starPath(it.x, it.y, it.boss ? 22 : 14, reduced ? 0 : it.rot * 0.5); ctx.fill(); ctx.restore();
  } else if (it.type === 'heart') {
- ctx.save(); ctx.shadowColor = '#00fff0'; ctx.shadowBlur = 12; ctx.fillStyle = '#00fff0'; ctx.font = '26px system-ui,sans-serif';
- ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('♥', it.x, it.y); ctx.restore();
+ ctx.save(); ctx.shadowColor = '#00fff0'; ctx.shadowBlur = reduced ? 0 : 12; ctx.fillStyle = '#00fff0';
+ ctx.beginPath(); ctx.arc(it.x, it.y, 12, 0, Math.PI * 2); ctx.fill(); ctx.restore();
  } else {
  ctx.save(); ctx.shadowColor = '#f59e0b'; ctx.shadowBlur = 10;
  rrect(it.x - it.w / 2, it.y - 13, it.w, 26, 13);
  ctx.fillStyle = 'rgba(11,15,25,.92)'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = '#f59e0b'; ctx.stroke(); ctx.shadowBlur = 0;
- ctx.fillStyle = '#ffd9ff'; ctx.font = '600 12px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+ ctx.fillStyle = '#e8eef7'; ctx.font = '600 12px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
  ctx.fillText(it.text, it.x, it.y + 1, it.w - 12); ctx.restore();
  }
  });
@@ -203,7 +212,7 @@
  paintLevels();
  levelSelect.value = Math.min(TARGET_LEVELS, stageLevel + 1);
  say('Level ' + stageLevel + ' complete. +' + reward.xp + ' XP. Progress saved on this device.');
- showOverlay(stageLevel === TARGET_LEVELS ? 'All 12 levels complete!' : 'Level ' + stageLevel + ' complete!',
+ showOverlay(stageLevel === TARGET_LEVELS ? 'All 30 levels complete!' : worldFor(stageLevel).name + ' · level ' + stageLevel + ' complete',
  st.score + ' points · +' + reward.xp + ' XP. Take a break or keep exploring.', stageLevel === TARGET_LEVELS ? 'Play again' : 'Next level');
  PS.confetti();
  }
@@ -217,8 +226,8 @@
  levelSelect.disabled = true;
  st = fresh(); over = false; running = true; paused = false; pointerX = null;
  PS.startSession(GID);
- overlay.hidden = true; pauseBtn.disabled = false; pauseBtn.textContent = '⏸ Pause';
- hud(); say(PS.quip('start')); cv.focus && cv.blur(); last = performance.now();
+ overlay.hidden = true; pauseBtn.disabled = false; pauseBtn.textContent = 'Pause';
+ hud(); say(worldFor(stageLevel).name + '. ' + PS.quip('start')); cv.focus && cv.blur(); last = performance.now();
  if (!raf) raf = requestAnimationFrame(frame);
  }
  function endGame() {
@@ -235,8 +244,8 @@
  }
  function setPause(p) {
  if (!running || over) return;
- paused = p; pauseBtn.textContent = p ? '▶ Resume' : '⏸ Pause';
- if (p) { cancelAnimationFrame(raf); raf = 0; keys.l = keys.r = false; pointerX = null; say('Paused. Take a breath. ♥'); showOverlay('Paused', 'Breathe in… and out. Resume whenever you are ready.', '▶ Resume'); }
+ paused = p; pauseBtn.textContent = p ? 'Resume' : 'Pause';
+ if (p) { cancelAnimationFrame(raf); raf = 0; keys.l = keys.r = false; pointerX = null; say('Paused. Take a breath.'); showOverlay('Paused', 'Breathe in, and out. Resume whenever you are ready.', 'Resume'); }
  else { overlay.hidden = true; last = performance.now(); if (!raf) raf = requestAnimationFrame(frame); say('Back in the dash!'); }
  }
 
