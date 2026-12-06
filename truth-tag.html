@@ -250,6 +250,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 <p><a class="sbtn small ghost" href="/post.html">Share something with a truth tag</a></p>
 </section>
 
+<div id="psCampaign"></div>
 <section class="panel" aria-labelledby="tt-play-h" id="tt-play">
 <h2 id="tt-play-h">Which tag fits?</h2>
 <p class="tt-progress" id="tt-progress"></p>
@@ -313,6 +314,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 </footer>
 <script src="/js/house-voice.js"></script>
 <script src="/js/games.js"></script>
+<script src="/js/game-campaign.js"></script>
 <script src="/js/site.js" defer></script>
 <script type="module" src="/js/auth.js"></script>
 <script type="module" src="/js/truth-tag.js"></script>
@@ -360,7 +362,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
       var cf=localStorage.getItem('cosmicFocus');
       if(cf){var d=JSON.parse(cf);if(d&&d.lvl)parts.push('Best level '+d.lvl);}
       var sd=localStorage.getItem('ps-progress-stardust-campaign');
-      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/12');}
+      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/30');}
       return parts.length?parts.join(' · '):'';
     }catch(e){return '';}
   }
