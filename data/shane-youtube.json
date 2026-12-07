@@ -1,0 +1,2954 @@
+{
+  "updated": "2026-12-07",
+  "note": "Public music playlists from @shanecooper1872 and @thecreatormma5440, checked with oEmbed on 7 Dec 2026. Other artists play only in the official YouTube player. Gameplay, food, training, photography, documentaries and how-to playlists were skipped.",
+  "channels": [
+    {
+      "id": "UC3q3UpppLMXrq45czZT4_HQ",
+      "handle": "@shanecooper1872",
+      "title": "Shane Cooper"
+    },
+    {
+      "id": "UCd0EWsXYuXh3F4LSIQijwBA",
+      "handle": "@thecreatormma5440",
+      "title": "The Creator MMA"
+    }
+  ],
+  "likedVideos": {
+    "public": false,
+    "favouritesPublic": true,
+    "checked": [
+      "https://www.youtube.com/playlist?list=LL",
+      "https://www.youtube.com/playlist?list=FL3q3UpppLMXrq45czZT4_HQ"
+    ],
+    "reason": "YouTube Liked videos (LL) is private and was not readable, so that list was not invented. The public Favourites playlist FL3q3UpppLMXrq45czZT4_HQ was readable on 7 Dec 2026. Its music videos that allow embedding are in likedEmbeds. Talks, trance journeys and how-to clips were left out."
+  },
+  "playlists": [
+    {
+      "id": "PLTPhGvqiR_c-RxcDAFOcFAbgXRHgqEs2C",
+      "title": "Music",
+      "channelId": "UC3q3UpppLMXrq45czZT4_HQ",
+      "url": "https://www.youtube.com/playlist?list=PLTPhGvqiR_c-RxcDAFOcFAbgXRHgqEs2C",
+      "videos": [
+        {
+          "id": "hg90Okk0fhw",
+          "title": "Bugzy Malone – Moving (Official Video)",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/hg90Okk0fhw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=hg90Okk0fhw"
+        },
+        {
+          "id": "a7uhNjgqzlE",
+          "title": "Bugzy Malone - M.E.N (Official Video) | @TheBugzyMalone | Link Up TV",
+          "artist": "Link Up TV",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/a7uhNjgqzlE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=a7uhNjgqzlE"
+        },
+        {
+          "id": "lNx19-cyhuU",
+          "title": "Bugzy Malone – Pain (Official Video)",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/lNx19-cyhuU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=lNx19-cyhuU"
+        },
+        {
+          "id": "DbrXNrXEho8",
+          "title": "Fire in the Booth – Bugzy Malone Part 2",
+          "artist": "BBC Radio 1Xtra",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/DbrXNrXEho8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=DbrXNrXEho8"
+        },
+        {
+          "id": "RR8-b6pftEA",
+          "title": "Bugzy Malone – Watch Your Mouth (Official Video)",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/RR8-b6pftEA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=RR8-b6pftEA"
+        },
+        {
+          "id": "WKvBmgawmT8",
+          "title": "Bugzy Malone - Confessions [Music Video]",
+          "artist": "JDZmedia",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/WKvBmgawmT8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=WKvBmgawmT8"
+        },
+        {
+          "id": "2VuyQuRAsHI",
+          "title": "Livin' Joy - Dreamer",
+          "artist": "eurodancerulz",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/2VuyQuRAsHI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=2VuyQuRAsHI"
+        },
+        {
+          "id": "oXfMoXIWfcI",
+          "title": "Vybz Kartel ft Spice - Rompin' Shop (Dirty)",
+          "artist": "XtendaMix",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/oXfMoXIWfcI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=oXfMoXIWfcI"
+        },
+        {
+          "id": "uDwraXBUHgs",
+          "title": "Wyclef Jean - Perfect Gentleman ft. Hope",
+          "artist": "Wyclef Jean",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/uDwraXBUHgs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=uDwraXBUHgs"
+        },
+        {
+          "id": "XWJrPzAUzAs",
+          "title": "Shaggy - Angel ft. Rayvon",
+          "artist": "shaggymedia",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/XWJrPzAUzAs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=XWJrPzAUzAs"
+        },
+        {
+          "id": "FQR91Flg4VE",
+          "title": "Vybz Kartel-Virginity",
+          "artist": "mabycolombiana",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/FQR91Flg4VE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=FQR91Flg4VE"
+        },
+        {
+          "id": "CITU4KH93aU",
+          "title": "Vybz Kartel - Summertime [Official Video]",
+          "artist": "RBFilmsja",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/CITU4KH93aU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=CITU4KH93aU"
+        },
+        {
+          "id": "4pMsOLcdfdE",
+          "title": "Ice Cube & The Notorious B.I.G. - Hello Vs. Party & Bullshit (Matoma Remix)",
+          "artist": "TOP Mixes",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/4pMsOLcdfdE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=4pMsOLcdfdE"
+        },
+        {
+          "id": "5zCMIS5UmUI",
+          "title": "Popcaan - Only Man She Want (Official Music Video) \"Dancehall\" [HD]",
+          "artist": "Kingston Signals Official",
+          "genre": "dancehall",
+          "shelf": "dancehall",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/5zCMIS5UmUI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=5zCMIS5UmUI"
+        },
+        {
+          "id": "O6SeD1xE7NA",
+          "title": "Gyptian - Hold You | Official Music Video",
+          "artist": "VP Records",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/O6SeD1xE7NA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=O6SeD1xE7NA"
+        },
+        {
+          "id": "rGqfKfrYlaw",
+          "title": "Serani- No Games (lyrics)",
+          "artist": "bestmuzzic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/rGqfKfrYlaw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=rGqfKfrYlaw"
+        },
+        {
+          "id": "er1vbzb4Cxk",
+          "title": "Sean Paul Ft. Blu Cantrell  - Breathe ( ORIGINAL )",
+          "artist": "ChrisHwi",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/er1vbzb4Cxk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=er1vbzb4Cxk"
+        },
+        {
+          "id": "IMxBrNgphLk",
+          "title": "Vybz Kartel She Nah Let Go",
+          "artist": "Mvado21",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/IMxBrNgphLk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=IMxBrNgphLk"
+        },
+        {
+          "id": "N9djIgkO3v8",
+          "title": "Sean Paul - Give It Up To Me (feat. Keyshia Cole) [Official Video]",
+          "artist": "Atlantic Records",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/N9djIgkO3v8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=N9djIgkO3v8"
+        },
+        {
+          "id": "CvJi8INoyUw",
+          "title": "Wayne Wonder - No Letting Go",
+          "artist": "Sandra / Abnehmen & Wohlfühlen",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/CvJi8INoyUw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=CvJi8INoyUw"
+        },
+        {
+          "id": "xlCmQcRPtRg",
+          "title": "Damian Marley - Welcome To Jamrock",
+          "artist": "Mango Cango",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/xlCmQcRPtRg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=xlCmQcRPtRg"
+        },
+        {
+          "id": "levujjwt_SY",
+          "title": "Dj Luck & Mc Neat - Im Sorry",
+          "artist": "Nay1996x",
+          "genre": "hip-hop",
+          "shelf": "90s-hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/levujjwt_SY/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=levujjwt_SY"
+        },
+        {
+          "id": "VfP2cCaFetA",
+          "title": "T2 ft. Jodie - Heartbroken",
+          "artist": "Janine",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/VfP2cCaFetA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=VfP2cCaFetA"
+        },
+        {
+          "id": "VcP96KbFIIU",
+          "title": "Ja Rule - Mesmerize ft. Ashanti (Official Music Video) ft. Ashanti",
+          "artist": "Ja Rule",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/VcP96KbFIIU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=VcP96KbFIIU"
+        },
+        {
+          "id": "51SpkITaACU",
+          "title": "Bugzy Malone - Warning (Official Video)",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/51SpkITaACU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=51SpkITaACU"
+        },
+        {
+          "id": "mPd2nQnOSb8",
+          "title": "Shinobi Ninja - What If Times (Official) (SHOT ON A CELL PHONE!!!)",
+          "artist": "Shinobi Ninja",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/mPd2nQnOSb8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=mPd2nQnOSb8"
+        },
+        {
+          "id": "Cgob2KfQl8Y",
+          "title": "Easy Life - Nightmares | Later... with Jools Holland",
+          "artist": "BBC Music",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Cgob2KfQl8Y/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Cgob2KfQl8Y"
+        },
+        {
+          "id": "3W83tto4wbs",
+          "title": "Young Jeezy Ft. Beenie Man, Ty Dolla $ign - Link Up [HQ]",
+          "artist": "bestsongs14",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/3W83tto4wbs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=3W83tto4wbs"
+        },
+        {
+          "id": "MUKhQX_7ijU",
+          "title": "Scorcher - It's All Love Official Remix ft Kano, Bashy Wretch32 and Talay Riley",
+          "artist": "ScorcherSkywalker",
+          "genre": "hip-hop",
+          "shelf": "uk-rap",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/MUKhQX_7ijU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=MUKhQX_7ijU"
+        },
+        {
+          "id": "lAErYNVfMN4",
+          "title": "Scorcher- It's My Time (Official)",
+          "artist": "ScorcherSkywalker",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/lAErYNVfMN4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=lAErYNVfMN4"
+        },
+        {
+          "id": "-1tScwQYmxg",
+          "title": "Young Jeezy   soul survivor FT Akon Explicit",
+          "artist": "CrashAdams66",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/-1tScwQYmxg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=-1tScwQYmxg"
+        },
+        {
+          "id": "14PgWitIbSk",
+          "title": "Akon - Locked Up (Official Music Video) ft. Styles P",
+          "artist": "Akon",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/14PgWitIbSk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=14PgWitIbSk"
+        },
+        {
+          "id": "lPJ1Dtud34A",
+          "title": "Akon feat - Biggie Smalls & Tupac - Ghetto Remix (LYRICS)",
+          "artist": "ALOW WORLD",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/lPJ1Dtud34A/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=lPJ1Dtud34A"
+        },
+        {
+          "id": "ZsoCT4GcPbk",
+          "title": "Ice Cube & The Notorious B.I.G. - Hello Vs. Party & Bullshit (Matoma Remix)",
+          "artist": "Chill Masters",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ZsoCT4GcPbk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ZsoCT4GcPbk"
+        },
+        {
+          "id": "Ip4XtvqoEFg",
+          "title": "2Pac ft. Notorious B.I.G, DMX & Ed Sheeran - I See Fire (Shota Edit)",
+          "artist": "NodaMixMusic™",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Ip4XtvqoEFg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Ip4XtvqoEFg"
+        },
+        {
+          "id": "awuOd6JHVRc",
+          "title": "Bugzy Malone ~ Childhood Memories [OFFICIAL MUSIC VIDEO]",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/awuOd6JHVRc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=awuOd6JHVRc"
+        },
+        {
+          "id": "uesSzFhE2Jw",
+          "title": "Bugzy Malone feat Tom Grennan - Memory Lane (Official Video)",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/uesSzFhE2Jw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=uesSzFhE2Jw"
+        },
+        {
+          "id": "-3ZoCNp9TD8",
+          "title": "BUGZY MALONE - SECTION 8(1) - CHAPTER 2 (Facing Time)",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/-3ZoCNp9TD8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=-3ZoCNp9TD8"
+        },
+        {
+          "id": "bwQvH6bGC5Y",
+          "title": "Bugzy Malone ~ Troubled & Tormented [OFFICIAL MUSIC VIDEO]",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/bwQvH6bGC5Y/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=bwQvH6bGC5Y"
+        },
+        {
+          "id": "OrUKe99-akk",
+          "title": "Bugzy Malone ~ Rainmaker [OFFICIAL MUSIC VIDEO]",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/OrUKe99-akk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=OrUKe99-akk"
+        },
+        {
+          "id": "O948A4AMXOQ",
+          "title": "Bugzy Malone Feat. Maverick Sabre - Separation ( Official Audio )",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/O948A4AMXOQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=O948A4AMXOQ"
+        },
+        {
+          "id": "m5mylDZI-pc",
+          "title": "Bugzy Malone ft. Potter Payper - Let It Go (Music Video)",
+          "artist": "UkDrill Daily",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/m5mylDZI-pc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=m5mylDZI-pc"
+        },
+        {
+          "id": "BmFCSEmzKA4",
+          "title": "Bugzy Malone | Ballad Of A Lone Soldier | The Journal Of An Evil Genius Volume 2",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/BmFCSEmzKA4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=BmFCSEmzKA4"
+        },
+        {
+          "id": "GIcQBFD6sb8",
+          "title": "Nines | Yay [Music Video]: SBTV",
+          "artist": "SBTV: Music",
+          "genre": "hip-hop",
+          "shelf": "uk-rap",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/GIcQBFD6sb8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=GIcQBFD6sb8"
+        },
+        {
+          "id": "3wx_4wKLsFs",
+          "title": "Eminem - Beautiful (uncensored)",
+          "artist": "Uncensored Music",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/3wx_4wKLsFs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=3wx_4wKLsFs"
+        },
+        {
+          "id": "Uux6tw45HBk",
+          "title": "\"Ghetto (remix)\" Akon feat. Biggie & 2Pac",
+          "artist": "render3006",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Uux6tw45HBk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Uux6tw45HBk"
+        },
+        {
+          "id": "krTjD78-8y4",
+          "title": "LIL DURK ( A  CRY OF A GANGSTER ) FT KING VON",
+          "artist": "DurkyVibes",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/krTjD78-8y4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=krTjD78-8y4"
+        },
+        {
+          "id": "qEkcYsqu6MU",
+          "title": "Rocko - U.O.E.N.O.  ft. Future, Rick Ross",
+          "artist": "ROCKO BROWN",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/qEkcYsqu6MU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=qEkcYsqu6MU"
+        },
+        {
+          "id": "vgequkAmwWE",
+          "title": "Polo G - If I Die, Don’t Cry (Official Music Video)",
+          "artist": "Jay Raspy",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/vgequkAmwWE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=vgequkAmwWE"
+        },
+        {
+          "id": "RgKAFK5djSk",
+          "title": "Wiz Khalifa - See You Again ft. Charlie Puth [Official Video] Furious 7 Soundtrack",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/RgKAFK5djSk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=RgKAFK5djSk"
+        },
+        {
+          "id": "itHGrTQfdQ8",
+          "title": "Wiz khalifa - So High",
+          "artist": "Ganesh Elix",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/itHGrTQfdQ8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=itHGrTQfdQ8"
+        },
+        {
+          "id": "hXM0w1DPL3I",
+          "title": "Wiz Khalifa ft. Chevy Woods and Neako - Reefer Party",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/hXM0w1DPL3I/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=hXM0w1DPL3I"
+        },
+        {
+          "id": "pL5UY-58hLo",
+          "title": "Tyga & Wiz Khalifa, Juicy J, Nicki Minaj, 50 Cent - Go Hard (Music Video)",
+          "artist": "9inetySix",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/pL5UY-58hLo/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=pL5UY-58hLo"
+        },
+        {
+          "id": "JsHdxHCuO7I",
+          "title": "Wiz khalifa – Indica Eyes [Official music video]",
+          "artist": "Kush Vault",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/JsHdxHCuO7I/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=JsHdxHCuO7I"
+        },
+        {
+          "id": "wTnuE3JAmaA",
+          "title": "Fredo - When I'm Gone (ft. Stormzy) Music Video",
+          "artist": "UKDrill Nation",
+          "genre": "hip-hop",
+          "shelf": "uk-rap",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/wTnuE3JAmaA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=wTnuE3JAmaA"
+        },
+        {
+          "id": "sioT0DxjfT0",
+          "title": "50 Cent - Mama I'm a Criminal (2026)",
+          "artist": "D2T US and Compton Bred Music",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/sioT0DxjfT0/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=sioT0DxjfT0"
+        },
+        {
+          "id": "h1kZA_DXExI",
+          "title": "Roddy Ricch - Conversations with Myself ( 2026 Official Music Video)",
+          "artist": "Worldwide Music",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/h1kZA_DXExI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=h1kZA_DXExI"
+        },
+        {
+          "id": "dRUi8_tSb_M",
+          "title": "Kirko Bangz Ft. Big Sean, Wale and Bun B - What Yo Name Iz? (Remix) [Official Music Video]",
+          "artist": "KirkoBangzMusic",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/dRUi8_tSb_M/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=dRUi8_tSb_M"
+        },
+        {
+          "id": "-wQLSsLVlt4",
+          "title": "Vybz Kartel - Yuh Love - OFFICIAL VIDEO (Produced by Dre Skull)",
+          "artist": "Mixpak",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/-wQLSsLVlt4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=-wQLSsLVlt4"
+        },
+        {
+          "id": "ETXwv5Aat0U",
+          "title": "Fredo - God, I Feel So Numb (ft. Stormzy) Music Video",
+          "artist": "UKDrill Nation",
+          "genre": "hip-hop",
+          "shelf": "uk-rap",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ETXwv5Aat0U/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ETXwv5Aat0U"
+        },
+        {
+          "id": "bLHs0nUDGck",
+          "title": "The Thrill - Wiz Khalifa",
+          "artist": "weedmarket",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/bLHs0nUDGck/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=bLHs0nUDGck"
+        },
+        {
+          "id": "4CV4PJS9FPQ",
+          "title": "Tinie Tempah - Wifey (Official Video)",
+          "artist": "JAZDEEP",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/4CV4PJS9FPQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=4CV4PJS9FPQ"
+        },
+        {
+          "id": "QZKz_NSHaio",
+          "title": "wifey for lifey",
+          "artist": "jessbabe1995",
+          "genre": "hip-hop",
+          "shelf": "90s-hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/QZKz_NSHaio/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=QZKz_NSHaio"
+        },
+        {
+          "id": "8ZEkcHurz-I",
+          "title": "Tinie Tempah 'Tears' Official Video",
+          "artist": "TinieTempahTV",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/8ZEkcHurz-I/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=8ZEkcHurz-I"
+        },
+        {
+          "id": "LJsVDH-3b3Y",
+          "title": "Tinchy Stryder - Number 1 ft. N-Dubz",
+          "artist": "Tinchy Stryder",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/LJsVDH-3b3Y/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=LJsVDH-3b3Y"
+        },
+        {
+          "id": "5gpBIfqvojA",
+          "title": "Griminal - Invincible (OFFICIAL VIDEO - HD)",
+          "artist": "360 Records",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/5gpBIfqvojA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=5gpBIfqvojA"
+        },
+        {
+          "id": "Sb3XfrCtjVU",
+          "title": "The Notorious BIG ft. Ja Rule - Old Thing Back (Matoma Remix)",
+          "artist": "Chill Masters",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Sb3XfrCtjVU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Sb3XfrCtjVU"
+        },
+        {
+          "id": "YpkAPK5Y8gg",
+          "title": "Imperial Squad - Just A Link (Official Video)",
+          "artist": "imperialsquadtv",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/YpkAPK5Y8gg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=YpkAPK5Y8gg"
+        },
+        {
+          "id": "GGlktsJC1VQ",
+          "title": "Playing With Fire",
+          "artist": "N-Dubz",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/GGlktsJC1VQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=GGlktsJC1VQ"
+        },
+        {
+          "id": "fCPMcSg_XDw",
+          "title": "50 Cent - I'm Back (2026)",
+          "artist": "D2T US",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/fCPMcSg_XDw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=fCPMcSg_XDw"
+        },
+        {
+          "id": "i2VrxrGcWl8",
+          "title": "Future - I Won (Official Music Video) ft. Kanye West",
+          "artist": "Future",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/i2VrxrGcWl8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=i2VrxrGcWl8"
+        },
+        {
+          "id": "F6VfsJ7LAlE",
+          "title": "A$AP Rocky - Fashion Killa (Explicit - Official Video)",
+          "artist": "ASAPROCKYUPTOWN",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/F6VfsJ7LAlE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=F6VfsJ7LAlE"
+        },
+        {
+          "id": "8xdmFpNb8EI",
+          "title": "It's Not so Bad • (Dido - Thank You) • Trap Remix",
+          "artist": "Faze Beats",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/8xdmFpNb8EI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=8xdmFpNb8EI"
+        },
+        {
+          "id": "8-qi5ZLK8RY",
+          "title": "Wiz Khalifa - Ready or Not (Official Music Video)",
+          "artist": "SoundScope and 2 more",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/8-qi5ZLK8RY/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=8-qi5ZLK8RY"
+        },
+        {
+          "id": "XyvruvgpMuc",
+          "title": "Wiz Khalifa - Midnight Smoke (Official Music Video) ",
+          "artist": "Pulse Sounds ",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/XyvruvgpMuc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=XyvruvgpMuc"
+        },
+        {
+          "id": "mNfgk00rio4",
+          "title": "Cleffy - Meet you at the Graveyard",
+          "artist": "REV & RHYTHM GANG",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/mNfgk00rio4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=mNfgk00rio4"
+        },
+        {
+          "id": "1cQh1ccqu8M",
+          "title": "Nickelback - How You Remind Me",
+          "artist": "Nickelback",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/1cQh1ccqu8M/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=1cQh1ccqu8M"
+        },
+        {
+          "id": "juoggmbU1qw",
+          "title": "50 Cent - Hustler's Ambition",
+          "artist": "50 Cent",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/juoggmbU1qw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=juoggmbU1qw"
+        },
+        {
+          "id": "jOOpNgUqWyE",
+          "title": "Bugzy Malone – Make or Break (Official Video)",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/jOOpNgUqWyE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=jOOpNgUqWyE"
+        },
+        {
+          "id": "E78N6Fu8eWA",
+          "title": "Lil Baby ft. Lil Durk - Not Guilty (Official Music Video)",
+          "artist": "Sound Vibes",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/E78N6Fu8eWA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=E78N6Fu8eWA"
+        }
+      ]
+    },
+    {
+      "id": "PLYwYYbhm_674",
+      "title": "music",
+      "channelId": "UC3q3UpppLMXrq45czZT4_HQ",
+      "url": "https://www.youtube.com/playlist?list=PLYwYYbhm_674",
+      "videos": [
+        {
+          "id": "VWqeGiFh41o",
+          "title": "TAlk tO Me",
+          "artist": "Tory Lanez",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/VWqeGiFh41o/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=VWqeGiFh41o"
+        },
+        {
+          "id": "CPqKh4N6YjI",
+          "title": "California",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/CPqKh4N6YjI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=CPqKh4N6YjI"
+        },
+        {
+          "id": "BwV6UchilEM",
+          "title": "The Plan (feat. Juicy J)",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/BwV6UchilEM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=BwV6UchilEM"
+        },
+        {
+          "id": "GFihxPQMuTM",
+          "title": "In The Word",
+          "artist": "K.B.W",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/GFihxPQMuTM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=GFihxPQMuTM"
+        },
+        {
+          "id": "eDmVtp08mVs",
+          "title": "Ice Cream Man",
+          "artist": "Tyga",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/eDmVtp08mVs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=eDmVtp08mVs"
+        },
+        {
+          "id": "JTf9Bgmamqk",
+          "title": "Bad B*tch",
+          "artist": "French Montana",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/JTf9Bgmamqk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=JTf9Bgmamqk"
+        },
+        {
+          "id": "ghiSpmZu6tk",
+          "title": "ZEZE (feat. Travis Scott & Offset)",
+          "artist": "Kodak Black",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ghiSpmZu6tk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ghiSpmZu6tk"
+        },
+        {
+          "id": "v_5qP1YukCA",
+          "title": "She Will",
+          "artist": "Lil Wayne",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/v_5qP1YukCA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=v_5qP1YukCA"
+        },
+        {
+          "id": "LBqD-oiFiWw",
+          "title": "Around the World (La La La)",
+          "artist": "MysticDreamer - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/LBqD-oiFiWw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=LBqD-oiFiWw"
+        },
+        {
+          "id": "ZjODWsHFo5Y",
+          "title": "Trap Queen",
+          "artist": "Harlem Fetty",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ZjODWsHFo5Y/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ZjODWsHFo5Y"
+        },
+        {
+          "id": "bxAFip569SI",
+          "title": "Cashin' Out",
+          "artist": "CASHOUT",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/bxAFip569SI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=bxAFip569SI"
+        },
+        {
+          "id": "zGl0LJqUZoY",
+          "title": "What They Want",
+          "artist": "Russ",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/zGl0LJqUZoY/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=zGl0LJqUZoY"
+        },
+        {
+          "id": "oUvMv_MxMxQ",
+          "title": "Right Above It",
+          "artist": "Lil Wayne",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/oUvMv_MxMxQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=oUvMv_MxMxQ"
+        },
+        {
+          "id": "kCMP09NSVyc",
+          "title": "Who Do You Love?",
+          "artist": "YG",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/kCMP09NSVyc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=kCMP09NSVyc"
+        },
+        {
+          "id": "IiISgdEwfis",
+          "title": "Never Been",
+          "artist": "Taylor Gang - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/IiISgdEwfis/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=IiISgdEwfis"
+        },
+        {
+          "id": "Y9C0GUffj9c",
+          "title": "Bluffin (feat. Berner)",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Y9C0GUffj9c/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Y9C0GUffj9c"
+        },
+        {
+          "id": "hVWSkcnH6v0",
+          "title": "Paperbond",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/hVWSkcnH6v0/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=hVWSkcnH6v0"
+        },
+        {
+          "id": "QTeKdT_8iYU",
+          "title": "Intro",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/QTeKdT_8iYU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=QTeKdT_8iYU"
+        },
+        {
+          "id": "3rT1TCZTa-U",
+          "title": "Medicated (feat. Chevy Woods & Juicy J)",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/3rT1TCZTa-U/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=3rT1TCZTa-U"
+        },
+        {
+          "id": "FVyWw3ZzAsg",
+          "title": "I'm Not Dax, Joyner or Donq",
+          "artist": "Scru Face Jean - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/FVyWw3ZzAsg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=FVyWw3ZzAsg"
+        },
+        {
+          "id": "xIQpLlYC8xA",
+          "title": "Houdini",
+          "artist": "EminemMusic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/xIQpLlYC8xA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=xIQpLlYC8xA"
+        },
+        {
+          "id": "7M_jIY55S54",
+          "title": "Mc Pat Flynn - Only You (Mc Remix)",
+          "artist": "OfficialMcPatFlynn",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/7M_jIY55S54/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=7M_jIY55S54"
+        },
+        {
+          "id": "cIjMAgoZUow",
+          "title": "LT - I'm Ok",
+          "artist": "L T",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/cIjMAgoZUow/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=cIjMAgoZUow"
+        },
+        {
+          "id": "eIgKxDG0N34",
+          "title": "Conor McGregor",
+          "artist": "Snidez - Motoring & Music",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/eIgKxDG0N34/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=eIgKxDG0N34"
+        },
+        {
+          "id": "yQBGdXGCUbA",
+          "title": "Killshot",
+          "artist": "EminemMusic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/yQBGdXGCUbA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=yQBGdXGCUbA"
+        },
+        {
+          "id": "qNPVyc-E3SU",
+          "title": "Perkys Calling",
+          "artist": "Future",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/qNPVyc-E3SU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=qNPVyc-E3SU"
+        },
+        {
+          "id": "jkIA-HvokQQ",
+          "title": "Make Or Break",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/jkIA-HvokQQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=jkIA-HvokQQ"
+        },
+        {
+          "id": "lhPMO2hUvJQ",
+          "title": "Lil Blak - Brighton Town - Directed By Peter G Booth",
+          "artist": "killamole1975",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/lhPMO2hUvJQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=lhPMO2hUvJQ"
+        },
+        {
+          "id": "YuItr3J7C9Y",
+          "title": "Glitta",
+          "artist": "Tyga",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/YuItr3J7C9Y/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=YuItr3J7C9Y"
+        },
+        {
+          "id": "JEE--KveU14",
+          "title": "Empire From Nothing",
+          "artist": "AIZENxSKEE MUSIC",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/JEE--KveU14/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=JEE--KveU14"
+        },
+        {
+          "id": "NajmHZ6kcUg",
+          "title": "Love Me",
+          "artist": "Lil Wayne",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/NajmHZ6kcUg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=NajmHZ6kcUg"
+        },
+        {
+          "id": "8HBcV0MtAQg",
+          "title": "No Role Modelz",
+          "artist": "J. Cole",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/8HBcV0MtAQg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=8HBcV0MtAQg"
+        },
+        {
+          "id": "d1wy6LWfHAs",
+          "title": "Psycho",
+          "artist": "Post Malone",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/d1wy6LWfHAs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=d1wy6LWfHAs"
+        },
+        {
+          "id": "Z8ipB-qqbUI",
+          "title": "Hopeless Romantic (feat. Swae Lee)",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Z8ipB-qqbUI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Z8ipB-qqbUI"
+        },
+        {
+          "id": "44OfXPEbAg8",
+          "title": "Been Real",
+          "artist": "Berner415",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/44OfXPEbAg8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=44OfXPEbAg8"
+        },
+        {
+          "id": "aNKtQadvvsM",
+          "title": "I REMEMBER FACES (MOW)",
+          "artist": "MAFIA ON WHEELS",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/aNKtQadvvsM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=aNKtQadvvsM"
+        },
+        {
+          "id": "SQjF1ORAEQs",
+          "title": "Perfect Pint",
+          "artist": "Mike WiLL Made-It",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/SQjF1ORAEQs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=SQjF1ORAEQs"
+        },
+        {
+          "id": "0cHvTDrNvL4",
+          "title": "The Cookout",
+          "artist": "The Game ",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/0cHvTDrNvL4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=0cHvTDrNvL4"
+        },
+        {
+          "id": "NP_7J8ShZxM",
+          "title": "Mary 3x",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/NP_7J8ShZxM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=NP_7J8ShZxM"
+        },
+        {
+          "id": "GDGPEEy3SYk",
+          "title": "Double Up (feat. Belly and Dom Kennedy)",
+          "artist": "Nipsey Hussle",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/GDGPEEy3SYk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=GDGPEEy3SYk"
+        },
+        {
+          "id": "v1Rnmrh6z6Q",
+          "title": "Keep Your Head Up",
+          "artist": "Yung Dre - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/v1Rnmrh6z6Q/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=v1Rnmrh6z6Q"
+        },
+        {
+          "id": "y-dB3skVUEg",
+          "title": "PRBLMS",
+          "artist": "6LACK",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/y-dB3skVUEg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=y-dB3skVUEg"
+        },
+        {
+          "id": "evMR4aZMpjM",
+          "title": "No Sleep",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/evMR4aZMpjM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=evMR4aZMpjM"
+        },
+        {
+          "id": "_70E84p3rCM",
+          "title": "President Carter",
+          "artist": "Lil Wayne",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/_70E84p3rCM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=_70E84p3rCM"
+        },
+        {
+          "id": "LWwhOnge6NQ",
+          "title": "Built Like This",
+          "artist": "BigXPipeline",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/LWwhOnge6NQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=LWwhOnge6NQ"
+        },
+        {
+          "id": "jpFvl-_H4pI",
+          "title": "Played",
+          "artist": "West Coast 4 Life - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/jpFvl-_H4pI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=jpFvl-_H4pI"
+        },
+        {
+          "id": "o5TaKZRA00c",
+          "title": "Hopes & Dreams",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/o5TaKZRA00c/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=o5TaKZRA00c"
+        },
+        {
+          "id": "WWz9Oku8_wU",
+          "title": "Make It Work",
+          "artist": "Tyga",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/WWz9Oku8_wU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=WWz9Oku8_wU"
+        },
+        {
+          "id": "N4GkD4hu0l4",
+          "title": "Bombay and Lemonade",
+          "artist": "Taylor Gang - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/N4GkD4hu0l4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=N4GkD4hu0l4"
+        },
+        {
+          "id": "NxQSEb1Tfm4",
+          "title": "Here We Go",
+          "artist": "JEEZY",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/NxQSEb1Tfm4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=NxQSEb1Tfm4"
+        }
+      ]
+    },
+    {
+      "id": "PLTPhGvqiR_c9bxFce_u2it2StN5sLrWr0",
+      "title": "wind and grinde",
+      "channelId": "UC3q3UpppLMXrq45czZT4_HQ",
+      "url": "https://www.youtube.com/playlist?list=PLTPhGvqiR_c9bxFce_u2it2StN5sLrWr0",
+      "videos": [
+        {
+          "id": "vlvtAdxmC_E",
+          "title": "Lady Saw - Heels On - Sept 2012",
+          "artist": "Akam Entertainment",
+          "genre": "dancehall",
+          "shelf": "dancehall",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/vlvtAdxmC_E/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=vlvtAdxmC_E"
+        },
+        {
+          "id": "hRLpwZcxPVE",
+          "title": "I Can Cook With You - 26 - Pepper Boats",
+          "artist": "Hector Valdes",
+          "genre": "dancehall",
+          "shelf": "dancehall",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/hRLpwZcxPVE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=hRLpwZcxPVE"
+        }
+      ]
+    },
+    {
+      "id": "PLTPhGvqiR_c_0aca8Ealfda59ORo-WBJN",
+      "title": "wind and grinde",
+      "channelId": "UC3q3UpppLMXrq45czZT4_HQ",
+      "url": "https://www.youtube.com/playlist?list=PLTPhGvqiR_c_0aca8Ealfda59ORo-WBJN",
+      "videos": [
+        {
+          "id": "vlvtAdxmC_E",
+          "title": "Lady Saw - Heels On - Sept 2012",
+          "artist": "Akam Entertainment",
+          "genre": "dancehall",
+          "shelf": "dancehall",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/vlvtAdxmC_E/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=vlvtAdxmC_E"
+        },
+        {
+          "id": "q1hXYMfNwAw",
+          "title": "Postman Pat | Pat's Clifftop Adventure | Postman Pat Full Episodes",
+          "artist": "Postman Pat Official",
+          "genre": "dancehall",
+          "shelf": "dancehall",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/q1hXYMfNwAw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=q1hXYMfNwAw"
+        }
+      ]
+    },
+    {
+      "id": "PLhZnPPln9EKVzn2CBtCscdniW7_NrB5r_",
+      "title": "hop to the hippy",
+      "channelId": "UCd0EWsXYuXh3F4LSIQijwBA",
+      "url": "https://www.youtube.com/playlist?list=PLhZnPPln9EKVzn2CBtCscdniW7_NrB5r_",
+      "videos": [
+        {
+          "id": "ZsoCT4GcPbk",
+          "title": "Ice Cube & The Notorious B.I.G. - Hello Vs. Party & Bullshit (Matoma Remix)",
+          "artist": "Chill Masters",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ZsoCT4GcPbk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ZsoCT4GcPbk"
+        },
+        {
+          "id": "BwV6UchilEM",
+          "title": "The Plan (feat. Juicy J)",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/BwV6UchilEM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=BwV6UchilEM"
+        },
+        {
+          "id": "FVyWw3ZzAsg",
+          "title": "I'm Not Dax, Joyner or Donq",
+          "artist": "Scru Face Jean - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/FVyWw3ZzAsg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=FVyWw3ZzAsg"
+        },
+        {
+          "id": "RnkShwdXfyc",
+          "title": "Love The Way You Lie",
+          "artist": "EminemMusic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/RnkShwdXfyc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=RnkShwdXfyc"
+        },
+        {
+          "id": "kOn-HdEg6AQ",
+          "title": "Beat It",
+          "artist": "Michael Jackson",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/kOn-HdEg6AQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=kOn-HdEg6AQ"
+        },
+        {
+          "id": "IiISgdEwfis",
+          "title": "Never Been",
+          "artist": "Taylor Gang - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/IiISgdEwfis/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=IiISgdEwfis"
+        },
+        {
+          "id": "28jp-30w8Lg",
+          "title": "Paparazzi",
+          "artist": "Lady Gaga",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/28jp-30w8Lg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=28jp-30w8Lg"
+        },
+        {
+          "id": "I_7Xul0VD74",
+          "title": "Dame Tu Cosita",
+          "artist": "El Chombo",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/I_7Xul0VD74/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=I_7Xul0VD74"
+        },
+        {
+          "id": "WZNDI8Wwxno",
+          "title": "Hookah",
+          "artist": "Tyga",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/WZNDI8Wwxno/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=WZNDI8Wwxno"
+        },
+        {
+          "id": "kCMP09NSVyc",
+          "title": "Who Do You Love?",
+          "artist": "YG",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/kCMP09NSVyc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=kCMP09NSVyc"
+        },
+        {
+          "id": "iVNbiYgyoSA",
+          "title": "I'm On One (Explicit Version)",
+          "artist": "DJ Khaled",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/iVNbiYgyoSA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=iVNbiYgyoSA"
+        },
+        {
+          "id": "oUvMv_MxMxQ",
+          "title": "Right Above It",
+          "artist": "Lil Wayne",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/oUvMv_MxMxQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=oUvMv_MxMxQ"
+        },
+        {
+          "id": "QdKIrntD6jg",
+          "title": "F**kin' Problems",
+          "artist": "ASAPROCKYUPTOWN",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/QdKIrntD6jg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=QdKIrntD6jg"
+        },
+        {
+          "id": "zGl0LJqUZoY",
+          "title": "What They Want",
+          "artist": "Russ",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/zGl0LJqUZoY/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=zGl0LJqUZoY"
+        },
+        {
+          "id": "ha8Z72fs27I",
+          "title": "Love Sosa",
+          "artist": "BigGucci Sosa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ha8Z72fs27I/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ha8Z72fs27I"
+        },
+        {
+          "id": "ufCaQrNCUC4",
+          "title": "Ashke",
+          "artist": "Karan Aujla",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ufCaQrNCUC4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ufCaQrNCUC4"
+        },
+        {
+          "id": "bxAFip569SI",
+          "title": "Cashin' Out",
+          "artist": "CASHOUT",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/bxAFip569SI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=bxAFip569SI"
+        },
+        {
+          "id": "_5-Dzam3jPU",
+          "title": "Great Expectation",
+          "artist": "SIENNA SPIRO",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/_5-Dzam3jPU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=_5-Dzam3jPU"
+        },
+        {
+          "id": "GFihxPQMuTM",
+          "title": "In The Word",
+          "artist": "K.B.W",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/GFihxPQMuTM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=GFihxPQMuTM"
+        },
+        {
+          "id": "eDmVtp08mVs",
+          "title": "Ice Cream Man",
+          "artist": "Tyga",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/eDmVtp08mVs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=eDmVtp08mVs"
+        },
+        {
+          "id": "JTf9Bgmamqk",
+          "title": "Bad B*tch",
+          "artist": "French Montana",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/JTf9Bgmamqk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=JTf9Bgmamqk"
+        },
+        {
+          "id": "ghiSpmZu6tk",
+          "title": "ZEZE (feat. Travis Scott & Offset)",
+          "artist": "Kodak Black",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ghiSpmZu6tk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ghiSpmZu6tk"
+        },
+        {
+          "id": "v_5qP1YukCA",
+          "title": "She Will",
+          "artist": "Lil Wayne",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/v_5qP1YukCA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=v_5qP1YukCA"
+        },
+        {
+          "id": "LBqD-oiFiWw",
+          "title": "Around the World (La La La)",
+          "artist": "MysticDreamer - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/LBqD-oiFiWw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=LBqD-oiFiWw"
+        },
+        {
+          "id": "VWqeGiFh41o",
+          "title": "TAlk tO Me",
+          "artist": "Tory Lanez",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/VWqeGiFh41o/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=VWqeGiFh41o"
+        },
+        {
+          "id": "ZjODWsHFo5Y",
+          "title": "Trap Queen",
+          "artist": "Harlem Fetty",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ZjODWsHFo5Y/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ZjODWsHFo5Y"
+        },
+        {
+          "id": "CPqKh4N6YjI",
+          "title": "California",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/CPqKh4N6YjI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=CPqKh4N6YjI"
+        },
+        {
+          "id": "Y9C0GUffj9c",
+          "title": "Bluffin (feat. Berner)",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Y9C0GUffj9c/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Y9C0GUffj9c"
+        },
+        {
+          "id": "hVWSkcnH6v0",
+          "title": "Paperbond",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/hVWSkcnH6v0/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=hVWSkcnH6v0"
+        },
+        {
+          "id": "QTeKdT_8iYU",
+          "title": "Intro",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/QTeKdT_8iYU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=QTeKdT_8iYU"
+        },
+        {
+          "id": "3rT1TCZTa-U",
+          "title": "Medicated (feat. Chevy Woods & Juicy J)",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/3rT1TCZTa-U/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=3rT1TCZTa-U"
+        },
+        {
+          "id": "xIQpLlYC8xA",
+          "title": "Houdini",
+          "artist": "EminemMusic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/xIQpLlYC8xA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=xIQpLlYC8xA"
+        },
+        {
+          "id": "7M_jIY55S54",
+          "title": "Mc Pat Flynn - Only You (Mc Remix)",
+          "artist": "OfficialMcPatFlynn",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/7M_jIY55S54/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=7M_jIY55S54"
+        },
+        {
+          "id": "cIjMAgoZUow",
+          "title": "LT - I'm Ok",
+          "artist": "L T",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/cIjMAgoZUow/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=cIjMAgoZUow"
+        },
+        {
+          "id": "eIgKxDG0N34",
+          "title": "Conor McGregor",
+          "artist": "Snidez - Motoring & Music",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/eIgKxDG0N34/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=eIgKxDG0N34"
+        },
+        {
+          "id": "yQBGdXGCUbA",
+          "title": "Killshot",
+          "artist": "EminemMusic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/yQBGdXGCUbA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=yQBGdXGCUbA"
+        },
+        {
+          "id": "qNPVyc-E3SU",
+          "title": "Perkys Calling",
+          "artist": "Future",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/qNPVyc-E3SU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=qNPVyc-E3SU"
+        },
+        {
+          "id": "jkIA-HvokQQ",
+          "title": "Make Or Break",
+          "artist": "Bugzy Malone",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/jkIA-HvokQQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=jkIA-HvokQQ"
+        },
+        {
+          "id": "lhPMO2hUvJQ",
+          "title": "Lil Blak - Brighton Town - Directed By Peter G Booth",
+          "artist": "killamole1975",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/lhPMO2hUvJQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=lhPMO2hUvJQ"
+        },
+        {
+          "id": "YuItr3J7C9Y",
+          "title": "Glitta",
+          "artist": "Tyga",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/YuItr3J7C9Y/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=YuItr3J7C9Y"
+        },
+        {
+          "id": "JEE--KveU14",
+          "title": "Empire From Nothing",
+          "artist": "AIZENxSKEE MUSIC",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/JEE--KveU14/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=JEE--KveU14"
+        },
+        {
+          "id": "NajmHZ6kcUg",
+          "title": "Love Me",
+          "artist": "Lil Wayne",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/NajmHZ6kcUg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=NajmHZ6kcUg"
+        },
+        {
+          "id": "8HBcV0MtAQg",
+          "title": "No Role Modelz",
+          "artist": "J. Cole",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/8HBcV0MtAQg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=8HBcV0MtAQg"
+        },
+        {
+          "id": "d1wy6LWfHAs",
+          "title": "Psycho",
+          "artist": "Post Malone",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/d1wy6LWfHAs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=d1wy6LWfHAs"
+        },
+        {
+          "id": "Z8ipB-qqbUI",
+          "title": "Hopeless Romantic (feat. Swae Lee)",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Z8ipB-qqbUI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Z8ipB-qqbUI"
+        },
+        {
+          "id": "44OfXPEbAg8",
+          "title": "Been Real",
+          "artist": "Berner415",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/44OfXPEbAg8/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=44OfXPEbAg8"
+        },
+        {
+          "id": "aNKtQadvvsM",
+          "title": "I REMEMBER FACES (MOW)",
+          "artist": "MAFIA ON WHEELS",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/aNKtQadvvsM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=aNKtQadvvsM"
+        },
+        {
+          "id": "SQjF1ORAEQs",
+          "title": "Perfect Pint",
+          "artist": "Mike WiLL Made-It",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/SQjF1ORAEQs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=SQjF1ORAEQs"
+        },
+        {
+          "id": "0cHvTDrNvL4",
+          "title": "The Cookout",
+          "artist": "The Game ",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/0cHvTDrNvL4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=0cHvTDrNvL4"
+        },
+        {
+          "id": "NP_7J8ShZxM",
+          "title": "Mary 3x",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/NP_7J8ShZxM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=NP_7J8ShZxM"
+        },
+        {
+          "id": "GDGPEEy3SYk",
+          "title": "Double Up (feat. Belly and Dom Kennedy)",
+          "artist": "Nipsey Hussle",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/GDGPEEy3SYk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=GDGPEEy3SYk"
+        },
+        {
+          "id": "v1Rnmrh6z6Q",
+          "title": "Keep Your Head Up",
+          "artist": "Yung Dre - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/v1Rnmrh6z6Q/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=v1Rnmrh6z6Q"
+        },
+        {
+          "id": "y-dB3skVUEg",
+          "title": "PRBLMS",
+          "artist": "6LACK",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/y-dB3skVUEg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=y-dB3skVUEg"
+        },
+        {
+          "id": "evMR4aZMpjM",
+          "title": "No Sleep",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/evMR4aZMpjM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=evMR4aZMpjM"
+        },
+        {
+          "id": "_70E84p3rCM",
+          "title": "President Carter",
+          "artist": "Lil Wayne",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/_70E84p3rCM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=_70E84p3rCM"
+        },
+        {
+          "id": "LWwhOnge6NQ",
+          "title": "Built Like This",
+          "artist": "BigXPipeline",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/LWwhOnge6NQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=LWwhOnge6NQ"
+        },
+        {
+          "id": "jpFvl-_H4pI",
+          "title": "Played",
+          "artist": "West Coast 4 Life - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/jpFvl-_H4pI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=jpFvl-_H4pI"
+        },
+        {
+          "id": "o5TaKZRA00c",
+          "title": "Hopes & Dreams",
+          "artist": "Wiz Khalifa",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/o5TaKZRA00c/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=o5TaKZRA00c"
+        },
+        {
+          "id": "WWz9Oku8_wU",
+          "title": "Make It Work",
+          "artist": "Tyga",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/WWz9Oku8_wU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=WWz9Oku8_wU"
+        },
+        {
+          "id": "N4GkD4hu0l4",
+          "title": "Bombay and Lemonade",
+          "artist": "Taylor Gang - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/N4GkD4hu0l4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=N4GkD4hu0l4"
+        },
+        {
+          "id": "NxQSEb1Tfm4",
+          "title": "Here We Go",
+          "artist": "JEEZY",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/NxQSEb1Tfm4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=NxQSEb1Tfm4"
+        },
+        {
+          "id": "ucbBDcpi-g4",
+          "title": "Bad (feat. Tiara Thomas)",
+          "artist": "Wale",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ucbBDcpi-g4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ucbBDcpi-g4"
+        },
+        {
+          "id": "mh3pPPSdhkc",
+          "title": "Whats Love",
+          "artist": "Mazza_l20",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/mh3pPPSdhkc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=mh3pPPSdhkc"
+        },
+        {
+          "id": "ItklVYBDbog",
+          "title": "Pac, Takeoff, Pop Smoke - GANG (Nipsey Hussle x Young Dolph)",
+          "artist": "Leana - Topic",
+          "genre": "pop",
+          "shelf": "pop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ItklVYBDbog/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ItklVYBDbog"
+        },
+        {
+          "id": "GjJddXCZsiU",
+          "title": "Scouse remix (feat. Ruger.0151, Vinny.0151 & DJ G-A-Z)",
+          "artist": "Lil azz - Topic",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/GjJddXCZsiU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=GjJddXCZsiU"
+        },
+        {
+          "id": "b60aZ2GlM88",
+          "title": "2Pac - Ride for me (Remix 2022)",
+          "artist": "Hip-Hop Never die",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/b60aZ2GlM88/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=b60aZ2GlM88"
+        },
+        {
+          "id": "Vq5v-51Dc-0",
+          "title": "2Pac & The Notorious B.I.G. - Cause I Had To Struggle Everyday (Matoma Remix)",
+          "artist": "Hippo Hop",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Vq5v-51Dc-0/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Vq5v-51Dc-0"
+        },
+        {
+          "id": "zKF0Gt_1Zc4",
+          "title": "What's Luv? (Remix)",
+          "artist": "Hiko",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/zKF0Gt_1Zc4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=zKF0Gt_1Zc4"
+        },
+        {
+          "id": "yy7_tRUi9VA",
+          "title": "REHAB",
+          "artist": "Blair Muir",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/yy7_tRUi9VA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=yy7_tRUi9VA"
+        },
+        {
+          "id": "SmkSR1zJOO0",
+          "title": "Just a Little (Radio Mix)",
+          "artist": "PACHE",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/SmkSR1zJOO0/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=SmkSR1zJOO0"
+        },
+        {
+          "id": "apiYYN_gYl0",
+          "title": "Still Deep (Gangsta Remix)",
+          "artist": "DJ Belite",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/apiYYN_gYl0/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=apiYYN_gYl0"
+        },
+        {
+          "id": "WTgyWoGIgcA",
+          "title": "{FREE} Silky x RM x TeeDee Type Beat \"Stay\" | Deep House Instrumental 2024",
+          "artist": "alexkirschmusic",
+          "genre": "deep-house",
+          "shelf": "deep-house-clubland",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/WTgyWoGIgcA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=WTgyWoGIgcA"
+        },
+        {
+          "id": "XaAHxSCzE-M",
+          "title": "Playing Games",
+          "artist": "Silky",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/XaAHxSCzE-M/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=XaAHxSCzE-M"
+        },
+        {
+          "id": "OYzyantZRbs",
+          "title": "Take My Hand",
+          "artist": "Kav - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/OYzyantZRbs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=OYzyantZRbs"
+        },
+        {
+          "id": "lpnz-sDLwaI",
+          "title": "Mazza L20 ft. Aitch - New Money (Sluggy Beats Remix)",
+          "artist": "Sluggy Beats",
+          "genre": "hip-hop",
+          "shelf": "uk-rap",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/lpnz-sDLwaI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=lpnz-sDLwaI"
+        },
+        {
+          "id": "wnLlwlxvSlU",
+          "title": "I Need Your Loving",
+          "artist": "MR Z",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/wnLlwlxvSlU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=wnLlwlxvSlU"
+        },
+        {
+          "id": "8_hT0NN98e0",
+          "title": "In My House",
+          "artist": "Marky B",
+          "genre": "house",
+          "shelf": "deep-house-clubland",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/8_hT0NN98e0/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=8_hT0NN98e0"
+        },
+        {
+          "id": "ppL8WrgnaVE",
+          "title": "Say You Love Me",
+          "artist": "YA",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ppL8WrgnaVE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ppL8WrgnaVE"
+        },
+        {
+          "id": "7QPBYmlZJ3k",
+          "title": "Toxic",
+          "artist": "RM - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/7QPBYmlZJ3k/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=7QPBYmlZJ3k"
+        },
+        {
+          "id": "yuH0YF-_dQM",
+          "title": "Wanna Be",
+          "artist": "Silky",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/yuH0YF-_dQM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=yuH0YF-_dQM"
+        },
+        {
+          "id": "EmuQmnJ99Fs",
+          "title": "Meekz x Say something @DJFLIPZ04",
+          "artist": "DJ FLIPZ ",
+          "genre": "hip-hop",
+          "shelf": "uk-rap",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/EmuQmnJ99Fs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=EmuQmnJ99Fs"
+        },
+        {
+          "id": "KB9k4sb3YaI",
+          "title": "Black Beemer",
+          "artist": "Marky B",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/KB9k4sb3YaI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=KB9k4sb3YaI"
+        },
+        {
+          "id": "NWEq8VF7tOA",
+          "title": "Fool Me Twice",
+          "artist": "Sugar Shane - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/NWEq8VF7tOA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=NWEq8VF7tOA"
+        },
+        {
+          "id": "ZrsPFVZX1pk",
+          "title": "Lululemon",
+          "artist": "Silky",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ZrsPFVZX1pk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ZrsPFVZX1pk"
+        },
+        {
+          "id": "cTRvZdgLWZU",
+          "title": "Tom Zanetti Ft MC Innes BEST IS YET TO COME",
+          "artist": "Bassline Bangerz",
+          "genre": "uk-garage",
+          "shelf": "speed-garage-bassline",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/cTRvZdgLWZU/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=cTRvZdgLWZU"
+        },
+        {
+          "id": "ZkTOXwzj1sE",
+          "title": "Raindrops",
+          "artist": "Marky B",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/ZkTOXwzj1sE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=ZkTOXwzj1sE"
+        },
+        {
+          "id": "w5xt0shqzus",
+          "title": "Tunde - Lockdown Freestyle x Say To Me - House Remix (Official Audio) #rapalchemy",
+          "artist": "Rap Alchemy 🧙‍♂️",
+          "genre": "house",
+          "shelf": "deep-house-clubland",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/w5xt0shqzus/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=w5xt0shqzus"
+        },
+        {
+          "id": "FvyMtMPj_sQ",
+          "title": "Peaches & Cream",
+          "artist": "Silky",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/FvyMtMPj_sQ/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=FvyMtMPj_sQ"
+        },
+        {
+          "id": "IgkMH9_4ZhA",
+          "title": "Loyal",
+          "artist": "Josh Fawaz",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/IgkMH9_4ZhA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=IgkMH9_4ZhA"
+        },
+        {
+          "id": "KL1UnsuijfE",
+          "title": "Thorpe Edge Anthem",
+          "artist": "Marky B",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/KL1UnsuijfE/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=KL1UnsuijfE"
+        },
+        {
+          "id": "AIec0pfNOcg",
+          "title": "Kwengface x Free [House Remix] | CarlosTN",
+          "artist": "CarlosTN",
+          "genre": "house",
+          "shelf": "deep-house-clubland",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/AIec0pfNOcg/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=AIec0pfNOcg"
+        },
+        {
+          "id": "Yhnljvf2eEw",
+          "title": "Touch",
+          "artist": "ManLikeTwin",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/Yhnljvf2eEw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=Yhnljvf2eEw"
+        }
+      ]
+    },
+    {
+      "id": "PLhZnPPln9EKXpOTYoX6GHt7MEATzJtxy9",
+      "title": "my game music",
+      "channelId": "UCd0EWsXYuXh3F4LSIQijwBA",
+      "url": "https://www.youtube.com/playlist?list=PLhZnPPln9EKXpOTYoX6GHt7MEATzJtxy9",
+      "videos": [
+        {
+          "id": "S-sJp1FfG7Q",
+          "title": "Migos - Bad and Boujee ft Lil Uzi Vert [Official Video]",
+          "artist": "Migos ATL",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/S-sJp1FfG7Q/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=S-sJp1FfG7Q"
+        },
+        {
+          "id": "zfgOdObj6nw",
+          "title": "Tyga - Cash Money (Official Video)",
+          "artist": "TygaVEVO",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/zfgOdObj6nw/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=zfgOdObj6nw"
+        },
+        {
+          "id": "vfMTu__b_xY",
+          "title": "Peppa Pig's Best Halloween Party! 🎃 | Peppa Pig Official Minisodes",
+          "artist": "Peppa Pig - Official Channel",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/vfMTu__b_xY/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=vfMTu__b_xY"
+        },
+        {
+          "id": "5Z0-Tr_m1qk",
+          "title": "Alive - Take You [Grime Instrumental]",
+          "artist": "Everyday Grime UK",
+          "genre": "grime",
+          "shelf": "grime",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/5Z0-Tr_m1qk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=5Z0-Tr_m1qk"
+        },
+        {
+          "id": "e6ztG5kjUZo",
+          "title": "Just Can’t Get Enough",
+          "artist": "The Black Eyed Peas - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/e6ztG5kjUZo/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=e6ztG5kjUZo"
+        },
+        {
+          "id": "IVfrErM11ps",
+          "title": "Me Love",
+          "artist": "Sean Kingston - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/IVfrErM11ps/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=IVfrErM11ps"
+        },
+        {
+          "id": "5Fxu332IhKA",
+          "title": "Wonderman (feat. Ellie Goulding)",
+          "artist": "Tinie Tempah - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/5Fxu332IhKA/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=5Fxu332IhKA"
+        },
+        {
+          "id": "9KaWEN8STrM",
+          "title": "Truth Hurts",
+          "artist": "Mazza_l20 - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/9KaWEN8STrM/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=9KaWEN8STrM"
+        },
+        {
+          "id": "LJPfugxKARs",
+          "title": "New Money",
+          "artist": "Mazza_l20 - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/LJPfugxKARs/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=LJPfugxKARs"
+        },
+        {
+          "id": "_7s6WovDwPY",
+          "title": "What It Gone Be",
+          "artist": "Lil Mase - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/_7s6WovDwPY/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=_7s6WovDwPY"
+        },
+        {
+          "id": "YnjklzJ3Tfk",
+          "title": "Cant Stop Clocks",
+          "artist": "B_real.11 - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/YnjklzJ3Tfk/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=YnjklzJ3Tfk"
+        },
+        {
+          "id": "eLPNv2SSNs4",
+          "title": "A New Day Has Come",
+          "artist": "Mason Trent - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/eLPNv2SSNs4/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=eLPNv2SSNs4"
+        },
+        {
+          "id": "-bqDquKTfMc",
+          "title": "Nico & Vinz - Am I Wrong (Lumine & Felix remix)",
+          "artist": "Lumine",
+          "genre": "electronic",
+          "shelf": "electronic",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/-bqDquKTfMc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=-bqDquKTfMc"
+        },
+        {
+          "id": "BChHUGtRrGI",
+          "title": "Ibiza (no sleep tonight)",
+          "artist": "Lion - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/BChHUGtRrGI/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=BChHUGtRrGI"
+        },
+        {
+          "id": "mh3pPPSdhkc",
+          "title": "Whats Love",
+          "artist": "Mazza_l20 - Topic",
+          "genre": "hip-hop",
+          "shelf": "hip-hop",
+          "embed": true,
+          "thumbnail": "https://i.ytimg.com/vi/mh3pPPSdhkc/hqdefault.jpg",
+          "watch": "https://www.youtube.com/watch?v=mh3pPPSdhkc"
+        }
+      ]
+    }
+  ],
+  "likedEmbeds": [
+    {
+      "id": "9Zr1nKYN-Vg",
+      "title": "Learn This, and You'll Never Be The Same! (Use This!)",
+      "artist": "YouAreCreators",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/9Zr1nKYN-Vg/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=9Zr1nKYN-Vg",
+      "source": "public-favourites"
+    },
+    {
+      "id": "qNcILWszZlQ",
+      "title": "Tory Lanez - Super Freaky ft. Rick Ross",
+      "artist": "Rap City",
+      "genre": "hip-hop",
+      "shelf": "hip-hop",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/qNcILWszZlQ/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=qNcILWszZlQ",
+      "source": "public-favourites"
+    },
+    {
+      "id": "Wgh05DYN63o",
+      "title": "Jerome Price - Me Minus You",
+      "artist": "Selected.",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/Wgh05DYN63o/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=Wgh05DYN63o",
+      "source": "public-favourites"
+    },
+    {
+      "id": "CxnaPa8ohmM",
+      "title": "G-Eazy - I Mean It (Official Music Video) ft. Remo",
+      "artist": "GEazyMusicVEVO",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/CxnaPa8ohmM/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=CxnaPa8ohmM",
+      "source": "public-favourites"
+    },
+    {
+      "id": "yvHYWD29ZNY",
+      "title": "Lil Dicky - $ave Dat Money feat. Fetty Wap and Rich Homie Quan (Official Music Video)",
+      "artist": "Lil Dicky",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/yvHYWD29ZNY/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=yvHYWD29ZNY",
+      "source": "public-favourites"
+    },
+    {
+      "id": "6RtmetiP1DI",
+      "title": "Dj Ironik - I Wanna Be Your Man (Lyrics) (NEW)",
+      "artist": "Raspberryxo",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/6RtmetiP1DI/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=6RtmetiP1DI",
+      "source": "public-favourites"
+    },
+    {
+      "id": "htlYxsxPdSE",
+      "title": "Dj Ironik - So Amazing (With Lyrics)",
+      "artist": "Maxine carman",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/htlYxsxPdSE/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=htlYxsxPdSE",
+      "source": "public-favourites"
+    },
+    {
+      "id": "OIdApbEXL5U",
+      "title": "Dj Ironik -  Stay With Me && Lyrics",
+      "artist": "babeerachel",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/OIdApbEXL5U/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=OIdApbEXL5U",
+      "source": "public-favourites"
+    },
+    {
+      "id": "oCpyfQykuG8",
+      "title": "everytime we touch - dj ironik and voltage lyrics",
+      "artist": "graceakaluscious",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/oCpyfQykuG8/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=oCpyfQykuG8",
+      "source": "public-favourites"
+    },
+    {
+      "id": "fBTypN7ELY0",
+      "title": "Ironik - Wifey",
+      "artist": "AndItshKirstie",
+      "genre": "everything-else",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/fBTypN7ELY0/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=fBTypN7ELY0",
+      "source": "public-favourites"
+    },
+    {
+      "id": "BwV6UchilEM",
+      "title": "The Plan (feat. Juicy J)",
+      "artist": "Wiz Khalifa",
+      "genre": "hip-hop",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/BwV6UchilEM/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=BwV6UchilEM",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "CxnaPa8ohmM",
+      "title": "I Mean It ft. Remo",
+      "artist": "G-Eazy",
+      "genre": "hip-hop",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/CxnaPa8ohmM/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=CxnaPa8ohmM",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "yvHYWD29ZNY",
+      "title": "$ave Dat Money feat. Fetty Wap and Rich Homie Quan",
+      "artist": "Lil Dicky",
+      "genre": "hip-hop",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/yvHYWD29ZNY/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=yvHYWD29ZNY",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "hg90Okk0fhw",
+      "title": "Moving",
+      "artist": "Bugzy Malone",
+      "genre": "grime",
+      "shelf": "grime",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/hg90Okk0fhw/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=hg90Okk0fhw",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "lNx19-cyhuU",
+      "title": "Pain",
+      "artist": "Bugzy Malone",
+      "genre": "grime",
+      "shelf": "grime",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/lNx19-cyhuU/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=lNx19-cyhuU",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "RR8-b6pftEA",
+      "title": "Watch Your Mouth",
+      "artist": "Bugzy Malone",
+      "genre": "grime",
+      "shelf": "grime",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/RR8-b6pftEA/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=RR8-b6pftEA",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "a7uhNjgqzlE",
+      "title": "M.E.N",
+      "artist": "Bugzy Malone",
+      "genre": "grime",
+      "shelf": "grime",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/a7uhNjgqzlE/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=a7uhNjgqzlE",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "DbrXNrXEho8",
+      "title": "Fire in the Booth Part 2",
+      "artist": "Bugzy Malone",
+      "genre": "grime",
+      "shelf": "grime",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/DbrXNrXEho8/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=DbrXNrXEho8",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "WKvBmgawmT8",
+      "title": "Confessions",
+      "artist": "Bugzy Malone",
+      "genre": "grime",
+      "shelf": "grime",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/WKvBmgawmT8/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=WKvBmgawmT8",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "uDwraXBUHgs",
+      "title": "Perfect Gentleman ft. Hope",
+      "artist": "Wyclef Jean",
+      "genre": "hip-hop",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/uDwraXBUHgs/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=uDwraXBUHgs",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "XWJrPzAUzAs",
+      "title": "Angel ft. Rayvon",
+      "artist": "Shaggy",
+      "genre": "dancehall",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/XWJrPzAUzAs/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=XWJrPzAUzAs",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "CITU4KH93aU",
+      "title": "Summertime",
+      "artist": "Vybz Kartel",
+      "genre": "dancehall",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/CITU4KH93aU/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=CITU4KH93aU",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "5zCMIS5UmUI",
+      "title": "Only Man She Want",
+      "artist": "Popcaan",
+      "genre": "dancehall",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/5zCMIS5UmUI/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=5zCMIS5UmUI",
+      "source": "verified-liked-or-favourites"
+    },
+    {
+      "id": "O6SeD1xE7NA",
+      "title": "Hold You",
+      "artist": "Gyptian",
+      "genre": "reggae",
+      "shelf": "everything-else",
+      "embed": true,
+      "thumbnail": "https://i.ytimg.com/vi/O6SeD1xE7NA/hqdefault.jpg",
+      "watch": "https://www.youtube.com/watch?v=O6SeD1xE7NA",
+      "source": "verified-liked-or-favourites"
+    }
+  ],
+  "skippedPlaylists": [
+    {
+      "id": "PLTPhGvqiR_c8bZPdqOiAmH24Em-XsUd6N",
+      "title": "Photography",
+      "reason": "Playlist title is not music (Photography)."
+    },
+    {
+      "id": "PLTPhGvqiR_c9CPEeInoy2fHl0i0ZiUHdj",
+      "title": "Meditation",
+      "reason": "Playlist title is not music (Meditation)."
+    },
+    {
+      "id": "PLTPhGvqiR_c_PufI4x35xUvEUa_C7rEoN",
+      "title": "Joe rogan",
+      "reason": "Playlist title is not music (Joe rogan)."
+    },
+    {
+      "id": "PLTPhGvqiR_c_pM0aGaJ_ub2ImK57TOlMY",
+      "title": "Intelligence docs",
+      "reason": "Playlist title is not music (Intelligence docs)."
+    },
+    {
+      "id": "PLhZnPPln9EKXmP6kO2C56-APNtHRPMWTr",
+      "title": "mma me",
+      "reason": "Playlist title is not music (mma me)."
+    },
+    {
+      "id": "FL3q3UpppLMXrq45czZT4_HQ",
+      "title": "Favorites",
+      "reason": "Favourites list was readable and its music videos are merged into My Liked Mix. It is not shown as its own shelf."
+    },
+    {
+      "id": "PLhZnPPln9EKUePkFvE0rFXsxxpzzq2S1_",
+      "title": "E cig juice making",
+      "reason": "Not music: how-to clips, not songs."
+    }
+  ],
+  "skippedVideos": [
+    {
+      "id": "ILhtit9wM5Y",
+      "title": "How to make Cannabis e Cig Juice with Kief - Cannabasics #7",
+      "playlist": "E cig juice making",
+      "reason": "Not a music title."
+    },
+    {
+      "id": "BjfIynXpV78",
+      "title": "How to make wax from your stems (easy and simple at home)",
+      "playlist": "E cig juice making",
+      "reason": "Not a music title."
+    },
+    {
+      "id": "37QEzFOxKPo",
+      "title": "Should You Believe What Psychics and Astrologers Say? | LOA Q&A",
+      "playlist": "Favorites",
+      "reason": "Not a music title."
+    },
+    {
+      "id": "DgD1oruX6WE",
+      "title": "Go into a DEEP TRANCE : Shamanic DRUM JOURNEY (28 min.)",
+      "playlist": "Favorites",
+      "reason": "Not a music title."
+    },
+    {
+      "id": "xfSLm7swfp4",
+      "title": "Celebrities talk, \"The Law Of Attraction\" (So Inspiring!)",
+      "playlist": "Favorites",
+      "reason": "Not a music title."
+    }
+  ],
+  "uploadsSkipped": [
+    {
+      "id": "HUifzhezhJw",
+      "title": "Boardman mht 8.8 2020 first look (blue)",
+      "channel": "@shanecooper1872",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "XlTjYjvhhYc",
+      "title": "Don't you just hate this type! ufc2",
+      "channel": "@shanecooper1872",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "Q1lFXhXM0To",
+      "title": "@fighttips heres another bro  EA SPORTS™ UFC® 2",
+      "channel": "@shanecooper1872",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "oc8B4MZkvVk",
+      "title": "EA SPORTS™ UFC® 2_20170415140446",
+      "channel": "@shanecooper1872",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "aFGkOXGKhO4",
+      "title": "EA SPORTS™ UFC® 2  i'm new to this. But this is the game.",
+      "channel": "@shanecooper1872",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "AH8HLrwIQec",
+      "title": "Kid eats jalapeño. Very funny. MUST WATCH!",
+      "channel": "@shanecooper1872",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "eHP_ki2dOUc",
+      "title": "JRN & @super_cooperman",
+      "channel": "@shanecooper1872",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "r_FpTRi0fEM",
+      "title": "Street fight with a pro boxer vs amature mma",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "m__pIj3I4Ug",
+      "title": "MMA bagwork and music",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "9CVABTM5Xgk",
+      "title": "MMA Bagwork round 2, checking my movement. - Modern Jesus",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "UREjWvLCVA8",
+      "title": "MMA Bagwork, 1st round Fail - Modern Jesus",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "T_rI73bWVHI",
+      "title": "sunshine and music. I don't talk much, but you can feel my energy.",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "Lm_HdTnxISc",
+      "title": "MMA bag work ( mixed martial arts ) full video on my page.",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "ijma3UBMGJQ",
+      "title": "MMA bag work ( mixed martial arts )",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "oZoZvcpYaSM",
+      "title": "Private Bodygaurd Available",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "2h183NqPYp4",
+      "title": "Footwork on a punch bag",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "dBWPSyqRJDI",
+      "title": "Conor Mcgregor : Jesus's 1st time on a speed ball",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "wwa2Udp43Ng",
+      "title": "Bagwork Play",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "wUwrnUo2ECU",
+      "title": "Mma Bag Play",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "5fEMVOlmr0o",
+      "title": "1 round of bagwork",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "3d6Woc2Qk-g",
+      "title": "IBA Semi Pro Boxing",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    },
+    {
+      "id": "qH5IxCXSqvU",
+      "title": "Just a little free style spar play, we all have things we need to work on. mma boxing bjj",
+      "channel": "@thecreatormma5440",
+      "reason": "Channel upload, not a music-playlist track. Kept out so gameplay, food and training clips are not mixed into the shelves."
+    }
+  ]
+}

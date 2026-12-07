@@ -82,6 +82,10 @@
     btn.type = 'button';
     btn.className = 'ps-track-btn';
     btn.setAttribute('data-track-id', track.id);
+    btn.setAttribute('data-ps-share', 'song');
+    btn.setAttribute('data-ps-title', track.title || '');
+    btn.setAttribute('data-ps-artist', track.artist || 'Pleading Socially');
+    btn.setAttribute('data-ps-url', 'https://pleadingsanity.co.uk/music/index.html?track=' + encodeURIComponent(track.id));
     var label = track.title + (track.label ? ' (' + track.label + ')' : '');
     if (extraLabel) label += ' — ' + extraLabel;
     var origin = badgeInfo(track);

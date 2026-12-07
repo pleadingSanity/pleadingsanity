@@ -31,6 +31,26 @@
   var queueList = null;
   var repeatOne = false;
   var notice = '';
+  var userVol = 0.85;
+  var buddy = null;
+  var DESK_KEY = 'ps-music-desk-v1';
+
+  function desk() {
+    try {
+      var value = JSON.parse(localStorage.getItem(DESK_KEY) || '{}');
+      return value && typeof value === 'object' ? value : {};
+    } catch (e) { return {}; }
+  }
+  function deskSpeed() {
+    var speed = Number(desk().speed);
+    if (!isFinite(speed)) return 1;
+    return Math.max(0.5, Math.min(1.5, speed));
+  }
+  function deskFade() {
+    var fade = Number(desk().crossfade);
+    if (!isFinite(fade) || fade <= 0) return 0;
+    return Math.min(12, fade);
+  }
   var failStreak = 0;
 
   function quietPath(p) {
@@ -101,7 +121,7 @@
       playing: !!(audio && !audio.paused && !audio.ended),
       time: audio ? audio.currentTime || 0 : 0,
       duration: audio && isFinite(audio.duration) ? audio.duration : 0,
-      volume: audio ? audio.volume : 0.85,
+      volume: userVol,
       radio: radioMode,
       repeatOne: repeatOne,
       notice: notice,
@@ -117,7 +137,7 @@
     writeJson(K_STATE, {
       id: t ? t.id : '',
       time: audio ? Math.floor((audio.currentTime || 0) * 10) / 10 : 0,
-      volume: audio ? audio.volume : 0.85,
+      volume: userVol,
       radio: radioMode
     });
   }
@@ -250,7 +270,11 @@
       else return;
     }
     loadSrc(t, opts.time);
-    if (audio) audio.preload = 'auto';
+    if (audio) {
+      audio.preload = 'auto';
+      try { audio.playbackRate = deskSpeed(); } catch (e) {}
+      if (!buddy) audio.volume = userVol;
+    }
     remember(t);
     hidden = false;
     writeStore(K_HIDDEN, '0');
@@ -348,9 +372,21 @@
     emit();
   }
 
+  function peekNextId() {
+    if (!catalog.length) return '';
+    if (radioMode) {
+      if (!shuffleBag.length) return catalog[(index + 1) % catalog.length].id;
+      return shuffleBag[0];
+    }
+    if (index < 0) return catalog[0].id;
+    return catalog[(index + 1) % catalog.length].id;
+  }
+
   function setVolume(v) {
     v = Math.max(0, Math.min(1, Number(v)));
-    if (audio) audio.volume = v;
+    if (!isFinite(v)) v = 0.85;
+    userVol = v;
+    if (audio && !buddy) audio.volume = v;
     emit();
   }
 
@@ -718,6 +754,28 @@
     audio.addEventListener('pause', emit);
     audio.addEventListener('timeupdate', function () {
       if (seekLock) return;
+      var fade = deskFade();
+      if (fade && audio && isFinite(audio.duration) && !repeatOne && desk().autoplayNext !== false) {
+        var left = audio.duration - audio.currentTime;
+        if (!buddy && left < fade && left > 0.2) {
+          var nextId = peekNextId();
+          var upcoming = findTrack(nextId);
+          if (upcoming && upcoming.id !== (current() && current().id)) {
+            buddy = new Audio();
+            buddy.preload = 'auto';
+            buddy.src = upcoming.src;
+            buddy.volume = 0;
+            buddy._id = upcoming.id;
+            var started = buddy.play();
+            if (started && typeof started.catch === 'function') started.catch(function () { buddy = null; });
+          }
+        }
+        if (buddy) {
+          var progress = 1 - Math.max(0, Math.min(1, left / fade));
+          audio.volume = userVol * (1 - progress);
+          buddy.volume = userVol * progress;
+        }
+      }
       emit();
     });
     audio.addEventListener('playing', function () {
@@ -743,11 +801,28 @@
         if (req && typeof req.catch === 'function') req.catch(function () { emit(); });
         return;
       }
+      if (buddy && buddy._id) {
+        var handoff = buddy._id;
+        var at = buddy.currentTime || 0;
+        try { buddy.pause(); } catch (e) {}
+        buddy = null;
+        audio.volume = userVol;
+        play(handoff, { time: at, keepNotice: true });
+        return;
+      }
+      if (desk().autoplayNext === false) {
+        notice = 'Autoplay next is off.';
+        emit();
+        return;
+      }
       next();
     });
     audio.addEventListener('volumechange', function () { saveState(); });
     audio.addEventListener('loadedmetadata', emit);
 
+    document.addEventListener('ps-music-desk', function () {
+      if (audio) { try { audio.playbackRate = deskSpeed(); } catch (e) {} }
+    });
     document.addEventListener('ps-audio-stop', function () { pause(); });
     document.addEventListener('ps-audio-focus', function (e) {
       if (!e || !e.detail || e.detail.source === 'ps-radio') return;
@@ -762,8 +837,8 @@
 
   function restore() {
     var state = readJson(K_STATE, null);
-    if (audio && state && typeof state.volume === 'number') audio.volume = state.volume;
-    else if (audio) audio.volume = 0.85;
+    if (state && typeof state.volume === 'number') userVol = state.volume;
+    if (audio) audio.volume = userVol;
     if (state && state.radio) radioMode = true;
     if (state && state.id && findTrack(state.id)) {
       index = findIndex(state.id);
@@ -941,6 +1016,14 @@
     });
     buildMini();
     restore();
+    var deepTrack = '';
+    try { deepTrack = new URLSearchParams(location.search).get('track') || ''; } catch (e) { deepTrack = ''; }
+    if (deepTrack && findTrack(deepTrack)) {
+      index = findIndex(deepTrack);
+      loadSrc(current(), 0);
+      notice = 'Ready — press play. A shared link never starts the sound.';
+      showBar();
+    }
     bindPjax();
     ready = true;
     document.dispatchEvent(new CustomEvent('ps-radio-ready'));

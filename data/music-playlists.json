@@ -20,7 +20,25 @@
       "name": "my game music",
       "youtube_playlist_id": "PLhZnPPln9EKXpOTYoX6GHt7MEATzJtxy9",
       "url": "https://music.youtube.com/playlist?list=PLhZnPPln9EKXpOTYoX6GHt7MEATzJtxy9",
-      "description": "Shane's game music picks — public playlist from his YouTube channel."
+      "description": "Shane's game music picks — public playlist from his YouTube channel. The videos are songs, checked for embedding."
+    },
+    {
+      "name": "Music",
+      "youtube_playlist_id": "PLTPhGvqiR_c-RxcDAFOcFAbgXRHgqEs2C",
+      "url": "https://www.youtube.com/playlist?list=PLTPhGvqiR_c-RxcDAFOcFAbgXRHgqEs2C",
+      "description": "Public music playlist on Shane Cooper's channel. Plays in the official YouTube player."
+    },
+    {
+      "name": "wind and grinde",
+      "youtube_playlist_id": "PLTPhGvqiR_c9bxFce_u2it2StN5sLrWr0",
+      "url": "https://www.youtube.com/playlist?list=PLTPhGvqiR_c9bxFce_u2it2StN5sLrWr0",
+      "description": "Public dancehall playlist on Shane Cooper's channel."
+    },
+    {
+      "name": "wind and grinde (second list)",
+      "youtube_playlist_id": "PLTPhGvqiR_c_0aca8Ealfda59ORo-WBJN",
+      "url": "https://www.youtube.com/playlist?list=PLTPhGvqiR_c_0aca8Ealfda59ORo-WBJN",
+      "description": "Second public wind and grinde list on Shane Cooper's channel."
     },
     {
       "name": "Shane's YouTube Music channel",

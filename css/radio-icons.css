@@ -37,6 +37,10 @@
 .ps-share-playlist:hover{background:rgba(251,191,36,.18);border-color:var(--psr-amber);box-shadow:0 0 14px rgba(251,191,36,.3);}
 .ps-share-playlist .ps-share-icon{color:var(--psr-amber);}
 .ps-share-on-card{margin-top:.5rem;align-self:flex-start;}
+.ps-share-sheet{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:80;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;max-width:calc(100% - 1rem);padding:.8rem;border-radius:14px;border:1px solid rgba(0,255,240,.45);background:#0b0f19;color:#e8eef7;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.ps-share-sheet p{margin:0;flex:1 1 100%}
+.ps-share-sheet a,.ps-share-sheet button{min-height:48px;display:inline-flex;align-items:center;padding:.4rem .8rem;border-radius:12px;border:1px solid rgba(0,255,240,.45);background:#111827;color:#e8eef7;font:inherit;font-weight:700;text-decoration:none}
+.ps-share-sheet a:focus-visible,.ps-share-sheet button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 /* track rows: make play button + share button sit together */
 .radio-upnext li, .radio-tracklist li{display:flex;align-items:center;gap:.35rem;}
 .radio-upnext li > button, .radio-tracklist li > button{flex:1 1 auto;min-width:0;}

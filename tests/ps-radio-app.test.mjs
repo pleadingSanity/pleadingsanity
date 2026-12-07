@@ -30,7 +30,7 @@ test('two separate playlists: Shane\'s Voice and the P.S AI Playlist', () => {
   assert.match(page, /Coming soon|ps-playlists-list/);
 });
 
-test('AI tracks are approved, labelled, and the audio files exist under 4MB', () => {
+test('AI tracks are approved, labelled, and the 320k masters stay under 7MB', () => {
   assert.ok(approved.length >= 8, 'expected the six AI demos plus both Breaking Free takes');
   const ids = approved.map((t) => t.id);
   assert.ok(ids.includes('ps-ai-01') && ids.includes('breaking-free-ai-guide') && ids.includes('breaking-free-instrumental'));
@@ -40,7 +40,7 @@ test('AI tracks are approved, labelled, and the audio files exist under 4MB', ()
     const rel = t.src.slice(1);
     assert.ok(existsSync(resolve(root, rel)), rel);
     const bytes = statSync(resolve(root, rel)).size;
-    assert.ok(bytes < 4 * 1024 * 1024, rel + ' is ' + bytes);
+    assert.ok(bytes < 7 * 1024 * 1024, rel + ' is ' + bytes);
   }
   const breaking = approved.find((t) => t.id === 'breaking-free-ai-guide');
   assert.equal(breaking.title, 'Breaking Free (AI guide vocal demo)');
