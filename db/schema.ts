@@ -117,6 +117,7 @@ export const posts = pgTable(
   (t) => [
     index("posts_created_at_idx").on(t.createdAt),
     index("posts_author_idx").on(t.authorId, t.createdAt),
+    index("posts_visibility_idx").on(t.visibility, t.status, t.hidden, t.createdAt),
   ],
 );
 
@@ -172,6 +173,73 @@ export const friends = pgTable(
     index("friends_status_idx").on(t.status),
     index("friends_addressee_idx").on(t.addresseeId, t.status),
   ],
+);
+
+// One-way follows. Separate from `friends` (mutual, request → accept):
+// following someone needs no request and no accept, and unfollowing is instant.
+// Ported from Firebase `follows/{followerId_followingId}` (PR #452, PARKED).
+export const follows = pgTable(
+  "follows",
+  {
+    id: serial().primaryKey(),
+    followerId: text("follower_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    followingId: text("following_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+  },
+  (t) => [
+    uniqueIndex("follows_pair_idx").on(t.followerId, t.followingId),
+    index("follows_following_idx").on(t.followingId, t.createdAt),
+  ],
+);
+
+// Scheduled live sessions. Ported from Firebase `lives` (PR #452, PARKED).
+// No video is ingested or relayed here: the creator streams on YouTube/Twitch
+// and pastes the public URL, exactly as live.html already does. This table
+// only makes the schedule, the Live Now state and the replay link cross-device.
+export const lives = pgTable(
+  "lives",
+  {
+    id: serial().primaryKey(),
+    creatorId: text("creator_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    title: text().notNull().default(""),
+    streamUrl: text("stream_url").notNull().default(""),
+    startsAt: timestamp("starts_at"),
+    // scheduled | live | ended
+    status: text().notNull().default("scheduled"),
+    replayUrl: text("replay_url").notNull().default(""),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    updatedAt: timestamp("updated_at").defaultNow().notNull(),
+  },
+  (t) => [
+    index("lives_creator_idx").on(t.creatorId, t.startsAt),
+    index("lives_status_idx").on(t.status, t.startsAt),
+  ],
+);
+
+// Creator applications. Ported from Firebase `creator_applications` (PR #452, PARKED).
+// Anyone may apply (signed-in or guest); only the Owner/admin ever reads them.
+// Approving flips the status — granting the creator role stays with the existing
+// admin flow (member_roles); this table never grants a role by itself.
+export const creatorApplications = pgTable(
+  "creator_applications",
+  {
+    id: serial().primaryKey(),
+    userId: text("user_id").references(() => users.id, { onDelete: "set null" }),
+    name: text().notNull(),
+    email: text().notNull(),
+    about: text().notNull().default(""),
+    // pending | approved | rejected
+    status: text().notNull().default("pending"),
+    createdAt: timestamp("created_at").defaultNow().notNull(),
+    reviewedAt: timestamp("reviewed_at"),
+  },
+  (t) => [index("creator_applications_status_idx").on(t.status, t.createdAt)],
 );
 
 export const reports = pgTable(
@@ -358,7 +426,10 @@ export const siteContent = pgTable(
     createdAt: timestamp("created_at").defaultNow().notNull(),
     publishedAt: timestamp("published_at"),
   },
-  (t) => [index("site_content_status_idx").on(t.status, t.kind, t.id)],
+  (t) => [
+    index("site_content_status_idx").on(t.status, t.kind, t.id),
+    index("site_content_published_idx").on(t.status, t.kind, t.publishedAt),
+  ],
 );
 
 // Private game progress — one JSON blob per member per game, so it follows them across devices.
