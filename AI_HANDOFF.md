@@ -1992,3 +1992,50 @@ Verify after a new key (a new deploy or env change takes effect on the next func
 - **Daily Guardian source:** not in the repo. No workflow or function writes arron-knowledge.json or commits to GitHub. The 1-4 Dec Guardian commits (20:54-20:55 UK) are authored and committed as Shane Cooper via pleadingsanity1@gmail.com, so they come from an outside routine using Shane's GitHub connector. The last one is 19a1c53 on 4 Dec. None on 5 or 6 Dec. Only 3ae08a7 (1 Dec) truncated the file; the later ones touched 2 lines. Stop or fix it where it is scheduled, not in the repo.
 - **Open PRs at review time:** #415 Muse brain entry (conflicts AI_HANDOFF.md and docs/ai-brain/CHANGELOG.md), #414 staged funding page (merges cleanly), #391 glob 15.0.0 (merges cleanly, glob is not imported anywhere, tests same as main). #420, #435 closed unmerged 6 Dec; #425 merged 4 Dec; #453 merged 7 Dec 00:57 UTC; #92 closed 2 Nov.
 - **Live site, 7 Dec:** all 77 sitemap URLs return 200. About 340 internal link and image targets checked, no real 404s. No banned colours in html/css/js. Homepage tappable numbers: footer has tel:999, tel:116123, sms:85258, tel:111, 0800 1111, 0808 2000 247. The hero has only a Crisis help link to /crisis.html. That is deliberate and locked by `tests/crisis-footer.test.mjs` since #441, which overwrote the #419 hero links, so not changed here. Shane may want to decide whether numbers should sit near the top.
+
+## 2026-11-26 — Muse public-safe family entry (additive draft PR; not merged)
+
+Branch `feat/muse-family-entry-20261126` off `origin/main` `2eb18dd`. Additive only; zero deletion; no push to `main`; Shane decides merge or hold.
+
+### Changed files (allowlist)
+- **Added** `docs/ai-brain/muse.md` — public-safe Muse persona matching the `grok-bot.md` / `dola.md` style: approved facts only, `shared-rules.md` pointer, role, lane separation, rules and working method. No keys, private workspace paths, mailboxes, printer identifiers or ownership details.
+- **Modified** `docs/ai-brain/CHANGELOG.md` — inserted one dated `2026-11-26` section; existing entries left in place and unordered as before.
+- **Modified** `ai-ecosystem.html` — one additive `<article class="eco-card eco-muse reveal">` after the existing cards; empty `aria-hidden` avatar, `h3` Muse, `p.eco-role` "Connected second engineer · reviewed additive changes", one honest paragraph; no button (no fitting existing safe target); no new CSS.
+- **Modified** `ai-family.html` — one additive lane-separation sentence after the existing provider paragraph; intro form, charter and existing copy untouched.
+- **Modified** `system_blueprint.json` — added `names.muse` only. `aiNodes` unchanged; Arron chain `openai → anthropic → gemini → grok` unchanged; JSON valid.
+- **Modified** `DOLA_MEMORY.md` — one dated shard line in the existing format.
+
+### Gate outputs (actual, this branch)
+- `node scripts/validate-build.cjs` → exit 0; output: "arron-knowledge.json validated. Build safety checks passed."
+- `python3 scripts/audit-site.py` → exit 1 with **12 error lines, all `node_modules/` doc HTML** (missing title/description/canonical and two "not a whole HTML page" guards). House-guard subset (crisis strings, provider order, manifest ids, local hrefs, duplicate ids): **zero errors**. Summary unchanged: "Checked 99 HTML pages, static href/src targets, duplicate IDs, and 336 external/inline JavaScript and TypeScript blocks." Baseline on `main` has the same node_modules-only failure; this diff adds none.
+- `npm test` → **452 tests, 451 pass, 1 fail**. The single failure is `#422 tap-target layer loads last on the homepage and the Arron app` (`tests/tap-targets.test.mjs`), pre-existing on this base; the homepage/Arron-app stylesheet files are outside this allowlist and were not edited. Same 452/451/1 totals before and after this diff; no new failures.
+- `node --check js/*.js` → exit 0 (no JavaScript file changed by this diff).
+- `node scripts/audit-ecosystem.mjs --strict` → `HTML pages: 95 Files: 1353 Errors: 0 Warnings: 0 Info: 1`.
+- Secret/private scan on changed/new text: no key/token patterns, no banned palette hexes, no owner phone/mailbox additions, no printer identifiers, no ownership-percentage text. Existing pre-existing public strings on untouched lines were not copied.
+
+### Meta-hygiene audit (observed only; pages untouched)
+- `creator-prints.html`, `creator-studio-music.html`, `insights.html` and `404.html` remain without new social meta; gated/noindex/private pages were not given open-graph tags. `sitemap.xml` unchanged. No new social tags added by this diff.
+
+### Skipped and why
+- `docs/ai-brain/README.md` file-list line for Muse — outside the requested allowlist; optional follow-up if Shane wants the index updated.
+- No `aiNodes.muse` entry — `aiNodes` tracks the studio/chain set; the task requested `names` only and the Arron chain must stay untouched.
+- No fix for test #422 (touches `arron-app.html` / homepage stylesheet order, outside this allowlist; addressed separately on draft PR #406).
+- Imagery/WebP/radio/service-worker/Netlify-config work belongs to draft PR #406 and was not touched here.
+
+### Shane-only blockers carried forward (unchanged by this entry)
+- Supabase `/api/supabase-health` `connect_failed` — dashboard Network Restrictions fix, not code.
+- PayPal `PAYPAL_CLIENT_ID` / `SECRET` / `MERCHANT_ID` still unset.
+- IndieWeb: profile backlinks and `webmention.io` signup are manual steps.
+- Fine-grained PAT lacks `workflow` scope; workflow-file Dependabot PRs may block.
+- Open conflict `#397`; rulings still awaited on drafts `#406` and `#397`.
+- Netlify preview builds fail account-wide (exit code / 404); production pages were 200 on the last check.
+
+Requested decision: merge this draft or hold. No merge, force-push or `main` push was performed. Never-touch list unchanged: login/signup/reset markup, PayPal code, `crisis.html`, exact crisis numbers, manifesto and closed #92 untouched.
+
+## 2026-12-07 — Dola: #454 final fold-in (Shane t49u/t50u: "Merge #391 and #414 and any we've missed that we can fix into #454 ... go full works")
+- #454 branch brought up to date with main `e457058` (#455 themes and artwork) by GitHub's merge-main-in (`9599013`), no force-push or rebase.
+- **#391** glob 15.0.0 (head `9695292`): `package.json` + `package-lock.json` folded in by merge. glob is not imported anywhere in the repo.
+- **#414** staged funding page (head `d7c143b`): folded in `funding.html` (new, noindex/nofollow, PayPal not wired, three `[TO FILL — Shane only]` markers intact, not in sitemap) and the `support-us.html` cross-links, applied as a 3-way patch so main's newer `support-us.html` content is kept. **Left out: the `about.html` hunk** (18 changed lines). It swaps the live "The Offer / One billion" text on an indexed page for visible `[DRAFT — Shane only: ...]` placeholder text and removes the tweet and copy buttons. The PR itself says Shane must approve the About wording at go-live. Still open for Shane: write the final About wording, then add it.
+- **#415** Muse public-safe entry (head `a7464ef`): merged in. `AI_HANDOFF.md` and `docs/ai-brain/CHANGELOG.md` conflicts resolved by keeping both sides (nothing removed, its entries appended). New `docs/ai-brain/muse.md`, `DOLA_MEMORY.md` note, `names.muse` in `system_blueprint.json`, one lane sentence in `ai-family.html`. **Left out: its second `eco-muse` card on `ai-ecosystem.html`**, because main already carries the Muse card from #425 (`id="muse"`), so adding it would show Muse twice.
+- Other open PRs: none besides #391, #414, #415 and this one.
+- **Two precise fixes found in the final audit:** (1) main's `themes.html` (from #455) loaded `/js/site.js` without `/css/site.css`, which failed `scripts/audit-site.py` HOUSE GUARD on main `e457058`; added the stylesheet link before the page's own inline style so page rules still win (headless Chrome before/after: same layout). (2) `funding.html` footer now carries `class="ps-crisis-footer"` so the every-page crisis footer test passes; its four core numbers were already there and tappable.
