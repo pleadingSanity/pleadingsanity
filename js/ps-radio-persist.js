@@ -160,6 +160,19 @@
     emit();
   }
 
+  // 7 Dec 2026: per-track cover for the lock screen / car display (same art as the tiles).
+  var COVERS = {
+    'ps-ai-01': '/images/radio/cover-uk-grime.webp',
+    'ps-ai-02': '/assets/images/optimized/auto/assets__theme__hz__432-480.webp',
+    'ps-ai-03': '/images/radio/cover-nowplaying.webp',
+    'ps-ai-04': '/assets/images/optimized/auto/assets__theme__hz__963-480.webp',
+    'ps-ai-05': '/assets/images/optimized/auto/assets__theme__hz__528-480.webp',
+    'ps-ai-06': '/assets/images/optimized/auto/assets__images__space__aurora-streaks-480.webp',
+    'breaking-free-ai-guide': '/images/radio/cover-eclectic.webp',
+    'breaking-free-instrumental': '/assets/images/optimized/auto/assets__images__space__aurora-planets-480.webp'
+  };
+  function coverFor(id) { return COVERS[id] || '/images/heroes/music-hero.webp'; }
+
   function setMediaSession(track, playing) {
     if (!('mediaSession' in navigator) || !track) return;
     try {
@@ -168,6 +181,7 @@
         artist: track.artist || 'Pleading Socially',
         album: track.kind === 'human' ? "Pleading Socially - Shane's Voice" : 'P.S AI Playlist',
         artwork: [
+          { src: coverFor(track.id), sizes: '480x480', type: 'image/webp' },
           { src: '/images/heroes/music-hero.webp', sizes: '1024x576', type: 'image/webp' },
           { src: '/assets/favicon.svg', sizes: '512x512', type: 'image/svg+xml' }
         ]
