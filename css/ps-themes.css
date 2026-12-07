@@ -3,6 +3,14 @@
    Shane's direction: DARK, near-black, purple-and-pink, alive.
    The warm off-white / dusty-teal / amber palette is NOT used here.
 
+   DOLA THREE-LAYER LOCK (Dec 2026): each theme changes ONLY three
+   variables — --ps-bg, --ps-surface, --ps-accent. Text colours are
+   the SAME three values on every theme (body #F0E6F8, heading
+   #E8D4F2, muted #C9B8E0) and every pair clears WCAG 2.1 AA 4.5:1.
+   Theme accents were audited as text on their page background:
+   min 6.78:1 (galaxy-ink #818cf8). Picker shows three-colour
+   swatches (js/ps-space.js) = [page, card, accent] per theme.
+
    Applied with [data-ps-theme="..."] on <html>. The value comes from
    the member's P.S Space (GET /api/me/space or
    GET /api/profiles/:username/space), with a localStorage fallback
@@ -18,83 +26,60 @@
 /* Default = deep-space, so a page without a theme still looks right. */
 :root,
 html[data-ps-theme="deep-space"] {
-  --ps-bg: #0b0f19;
-  --ps-surface: #131a2b;
-  --ps-text: #eef6ff;
-  --ps-muted: #a9bccf;
-  --ps-accent: #c084fc;
-  --ps-accent2: #f472b6;
+  /* DOLA LOCK (Dec 2026): text colours are FIXED across all 16 themes.
+     Body #F0E6F8, headings #E8D4F2, muted #C9B8E0 — every pair clears
+     WCAG 2.1 AA 4.5:1 on every theme's page + card backgrounds
+     (worst case: body on aurora card 7.97:1; accent as text min 6.78:1). */
+  --ps-bg: #231A30;
+  --ps-surface: #2F2440;
+  --ps-text: #F0E6F8;
+  --ps-muted: #C9B8E0;
+  --ps-heading: #E8D4F2;
+  --ps-accent: #E88FB8;
+  --ps-accent2: #F472B6;
   --ps-border: rgba(192, 132, 252, 0.35);
 }
 
 html[data-ps-theme="chrome"] {
   --ps-bg: #0d1014;
   --ps-surface: #1a2029;
-  --ps-text: #f1f5f9;
-  --ps-muted: #9ca3af;
   --ps-accent: #e5e7eb;
-  --ps-accent2: #c084fc;
-  --ps-border: rgba(229, 231, 235, 0.3);
 }
 
 html[data-ps-theme="aurora"] {
   --ps-bg: #03140f;
   --ps-surface: #0a2e26;
-  --ps-text: #ecfdf5;
-  --ps-muted: #a7f3d0;
   --ps-accent: #34d399;
-  --ps-accent2: #c084fc;
-  --ps-border: rgba(52, 211, 153, 0.35);
 }
 
 html[data-ps-theme="ember"] {
   --ps-bg: #140a04;
   --ps-surface: #2a1a0c;
-  --ps-text: #fff7ed;
-  --ps-muted: #fde68a;
   --ps-accent: #f59e0b;
-  --ps-accent2: #f472b6;
-  --ps-border: rgba(245, 158, 11, 0.35);
 }
 
 html[data-ps-theme="ice"] {
   --ps-bg: #06121c;
   --ps-surface: #0e2438;
-  --ps-text: #f0f9ff;
-  --ps-muted: #bae6fd;
   --ps-accent: #7dd3fc;
-  --ps-accent2: #c084fc;
-  --ps-border: rgba(125, 211, 252, 0.35);
 }
 
 html[data-ps-theme="mono"] {
   --ps-bg: #050607;
   --ps-surface: #17191d;
-  --ps-text: #f8fafc;
-  --ps-muted: #94a3b8;
   --ps-accent: #e2e8f0;
-  --ps-accent2: #f472b6;
-  --ps-border: rgba(226, 232, 240, 0.28);
 }
 
 html[data-ps-theme="sunrise"] {
   --ps-bg: #170d05;
   --ps-surface: #33200f;
-  --ps-text: #fff7ed;
-  --ps-muted: #fdba74;
   --ps-accent: #fb923c;
-  --ps-accent2: #f472b6;
-  --ps-border: rgba(251, 146, 60, 0.35);
 }
 
 html[data-ps-theme="neon"] {
   --ps-bg: #0b0f19;
   --ps-surface: #101a2e;
-  --ps-text: #eef6ff;
-  --ps-muted: #a5c4e8;
   --ps-accent: #38bdf8;
-  --ps-accent2: #e879f9;
-  --ps-border: rgba(56, 189, 248, 0.4);
 }
 
 /* --- NEW themes: purple-and-pink forward, all near-black --- */
@@ -102,81 +87,49 @@ html[data-ps-theme="neon"] {
 html[data-ps-theme="sanctuary-rose"] {
   --ps-bg: #160a12;
   --ps-surface: #2b1224;
-  --ps-text: #fdf2f8;
-  --ps-muted: #f5c6dd;
   --ps-accent: #f472b6;
-  --ps-accent2: #c084fc;
-  --ps-border: rgba(244, 114, 182, 0.4);
 }
 
 html[data-ps-theme="midnight-plum"] {
   --ps-bg: #0e0716;
   --ps-surface: #1e0f33;
-  --ps-text: #f5f3ff;
-  --ps-muted: #c4b5fd;
   --ps-accent: #a78bfa;
-  --ps-accent2: #f472b6;
-  --ps-border: rgba(167, 139, 250, 0.4);
 }
 
 html[data-ps-theme="cosmic-lavender"] {
   --ps-bg: #0d0a1a;
   --ps-surface: #1c1538;
-  --ps-text: #f5f3ff;
-  --ps-muted: #c7c2f5;
   --ps-accent: #c4b5fd;
-  --ps-accent2: #f9a8d4;
-  --ps-border: rgba(196, 181, 253, 0.4);
 }
 
 html[data-ps-theme="ocean-calm"] {
   --ps-bg: #04121a;
   --ps-surface: #0a2432;
-  --ps-text: #ecfeff;
-  --ps-muted: #a5f3fc;
   --ps-accent: #22d3ee;
-  --ps-accent2: #f472b6;
-  --ps-border: rgba(34, 211, 238, 0.35);
 }
 
 html[data-ps-theme="forest-calm"] {
   --ps-bg: #07130c;
   --ps-surface: #122b1c;
-  --ps-text: #f0fdf4;
-  --ps-muted: #bbf7d0;
   --ps-accent: #4ade80;
-  --ps-accent2: #f9a8d4;
-  --ps-border: rgba(74, 222, 128, 0.35);
 }
 
 html[data-ps-theme="sunset-blush"] {
   --ps-bg: #180a10;
   --ps-surface: #2e1420;
-  --ps-text: #fff1f2;
-  --ps-muted: #fecdd3;
   --ps-accent: #fb7185;
-  --ps-accent2: #c084fc;
-  --ps-border: rgba(251, 113, 133, 0.4);
 }
 
 html[data-ps-theme="galaxy-ink"] {
   --ps-bg: #070510;
   --ps-surface: #150f2e;
-  --ps-text: #eef2ff;
-  --ps-muted: #c7d2fe;
   --ps-accent: #818cf8;
-  --ps-accent2: #e879f9;
-  --ps-border: rgba(129, 140, 248, 0.4);
 }
 
 html[data-ps-theme="velvet-night"] {
   --ps-bg: #0f0613;
   --ps-surface: #220d24;
-  --ps-text: #fdf4ff;
-  --ps-muted: #e9d5ff;
   --ps-accent: #e879f9;
-  --ps-accent2: #a78bfa;
-  --ps-border: rgba(232, 121, 249, 0.4);
 }
 
 /* --- Apply the theme to the page itself --- */
@@ -207,4 +160,11 @@ html[data-ps-theme] a {
   height: 44px;
   border-radius: 10px;
   border: 1px solid var(--ps-border, rgba(255, 255, 255, 0.2));
+}
+
+/* --- DOLA LOCK: headings take the fixed heading colour on every theme --- */
+html[data-ps-theme] h1,
+html[data-ps-theme] h2,
+html[data-ps-theme] h3 {
+  color: var(--ps-heading);
 }
