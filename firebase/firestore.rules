@@ -28,7 +28,8 @@ service cloud.firestore {
     // ── profiles/{uid} — public display info. ──────────────
     // isCreator / verified are set by you in the Console, never by the user.
     match /profiles/{uid} {
-      allow read: if true;
+      // Private profiles are readable by their owner only.
+      allow read: if resource.data.get('isPrivate', false) == false || isMe(uid);
       allow create: if isMe(uid)
         && shortText(incoming().displayName, 60)
         && incoming().get('isCreator', false) == false
@@ -67,13 +68,22 @@ service cloud.firestore {
     // ── posts/{postId} — community feed. ────────────────────
     match /posts/{postId} {
       // To take a harmful post down, delete it in the Console.
-      allow read: if true;
+      // Anyone may read live public posts; the author may always read their own.
+      // Note: list queries must filter visibility == 'public' to pass this rule.
+      allow read: if (resource.data.get('visibility', 'public') == 'public'
+          && resource.data.get('hidden', false) == false
+          && resource.data.get('status', 'live') == 'live')
+        || (signedIn() && resource.data.authorId == request.auth.uid);
       allow create: if signedIn()
         && incoming().authorId == request.auth.uid
-        && shortText(incoming().text, 2000);
+        && shortText(incoming().text, 2000)
+        && incoming().get('visibility', 'public') in ['public', 'members', 'private']
+        && incoming().get('hidden', false) == false
+        && incoming().get('pinned', false) == false;
       allow update: if signedIn()
         && resource.data.authorId == request.auth.uid
         && unchanged('authorId') && unchanged('createdAt')
+        && unchanged('hidden') && unchanged('pinned')
         && shortText(incoming().text, 2000);
       allow delete: if signedIn() && resource.data.authorId == request.auth.uid;
     }
@@ -105,6 +115,29 @@ service cloud.firestore {
         && shortText(incoming().get('title', ''), 120)
         && shortText(incoming().content, 10000)
         && incoming().content.size() > 0;
+    }
+
+    // ── site_content/{id} — published stories/quotes (showcase). ─
+    // Read-only for everyone; written only by the server/admin migration.
+    match /site_content/{id} {
+      allow read: if resource.data.get('status', '') == 'published';
+      allow write: if false;
+    }
+
+    // ── showcase/{doc} — public catalogue (original music, games). ─
+    // Read-only; managed from the Console or Admin SDK only.
+    match /showcase/{doc=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ── game_progress/{uid}/games/{gameId} — private progress. ─
+    match /game_progress/{uid}/games/{gameId} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid)
+        && gameId.size() <= 60
+        && incoming().keys().hasOnly(['state', 'updatedAt'])
+        && incoming().state is map;
     }
 
     // ── everything else: closed. ────────────────────────────
