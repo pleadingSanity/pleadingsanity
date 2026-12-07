@@ -15,22 +15,22 @@
   var LEGACY_KEY = 'ps-space-v1'; // older guest saves; read once, then moved to KEY
 
   var THEMES = [
-    { id: 'deep-space', name: 'Deep Space', s: ['#0b0f19', '#00fff0', '#f59e0b'] },
-    { id: 'chrome', name: 'Chrome', s: ['#0d1014', '#e5e7eb', '#38bdf8'] },
-    { id: 'aurora', name: 'Aurora', s: ['#03140f', '#34d399', '#00fff0'] },
-    { id: 'ember', name: 'Ember Gold', s: ['#140a04', '#f59e0b', '#f97316'] },
-    { id: 'ice', name: 'Ice', s: ['#06121c', '#bae6fd', '#38bdf8'] },
-    { id: 'mono', name: 'Midnight Mono', s: ['#050607', '#f8fafc', '#94a3b8'] },
-    { id: 'sunrise', name: 'Solar Sunrise', s: ['#170d05', '#fb923c', '#fde047'] },
-    { id: 'neon', name: 'Ocean Neon', s: ['#0b0f19', '#38bdf8', '#00fff0'] },
-    { id: 'sanctuary-rose', name: 'Sanctuary Rose', s: ['#160a12', '#f472b6', '#c084fc'] },
-    { id: 'midnight-plum', name: 'Midnight Plum', s: ['#0e0716', '#a78bfa', '#f472b6'] },
-    { id: 'cosmic-lavender', name: 'Cosmic Lavender', s: ['#0d0a1a', '#c4b5fd', '#f9a8d4'] },
-    { id: 'ocean-calm', name: 'Ocean Calm', s: ['#04121a', '#22d3ee', '#f472b6'] },
-    { id: 'forest-calm', name: 'Forest Calm', s: ['#07130c', '#4ade80', '#f9a8d4'] },
-    { id: 'sunset-blush', name: 'Sunset Blush', s: ['#180a10', '#fb7185', '#c084fc'] },
-    { id: 'galaxy-ink', name: 'Galaxy Ink', s: ['#070510', '#818cf8', '#e879f9'] },
-    { id: 'velvet-night', name: 'Velvet Night', s: ['#0f0613', '#e879f9', '#a78bfa'] }
+    { id: 'deep-space', name: 'Deep Space', s: ['#231A30', '#2F2440', '#E88FB8'] },
+    { id: 'chrome', name: 'Chrome', s: ['#0d1014', '#1a2029', '#e5e7eb'] },
+    { id: 'aurora', name: 'Aurora', s: ['#03140f', '#0a2e26', '#34d399'] },
+    { id: 'ember', name: 'Ember Gold', s: ['#140a04', '#2a1a0c', '#f59e0b'] },
+    { id: 'ice', name: 'Ice', s: ['#06121c', '#0e2438', '#7dd3fc'] },
+    { id: 'mono', name: 'Midnight Mono', s: ['#050607', '#17191d', '#e2e8f0'] },
+    { id: 'sunrise', name: 'Solar Sunrise', s: ['#170d05', '#33200f', '#fb923c'] },
+    { id: 'neon', name: 'Ocean Neon', s: ['#0b0f19', '#101a2e', '#38bdf8'] },
+    { id: 'sanctuary-rose', name: 'Sanctuary Rose', s: ['#160a12', '#2b1224', '#f472b6'] },
+    { id: 'midnight-plum', name: 'Midnight Plum', s: ['#0e0716', '#1e0f33', '#a78bfa'] },
+    { id: 'cosmic-lavender', name: 'Cosmic Lavender', s: ['#0d0a1a', '#1c1538', '#c4b5fd'] },
+    { id: 'ocean-calm', name: 'Ocean Calm', s: ['#04121a', '#0a2432', '#22d3ee'] },
+    { id: 'forest-calm', name: 'Forest Calm', s: ['#07130c', '#122b1c', '#4ade80'] },
+    { id: 'sunset-blush', name: 'Sunset Blush', s: ['#180a10', '#2e1420', '#fb7185'] },
+    { id: 'galaxy-ink', name: 'Galaxy Ink', s: ['#070510', '#150f2e', '#818cf8'] },
+    { id: 'velvet-night', name: 'Velvet Night', s: ['#0f0613', '#220d24', '#e879f9'] }
   ];
   var G = '/assets/images/optimized/generated/';
   var E = '/assets/images/editorial/';
@@ -255,7 +255,7 @@
       var items = all.filter(function (p) { return p.kind === kind; });
       if (!items.length) return '';
       return '<p class="sp-sub">' + title + '</p><div class="sp-grid">' + items.map(function (p) {
-        var art = p.person ? '<span class="sp-pick-person">' + avatarHTML(p.person) + '</span>' : p.img ? '<img src="' + esc(p.img) + '" alt="" width="320" height="180" loading="lazy" decoding="async">' : sw(['#0b0f19', '#00fff0', '#f59e0b']);
+        var art = p.person ? '<span class="sp-pick-person">' + avatarHTML(p.person) + '</span>' : p.img ? '<img src="' + esc(p.img) + '" alt="" width="320" height="180" loading="lazy" decoding="async">' : sw(['#231A30', '#2F2440', '#E88FB8']);
         return pick('checkbox', 'top8', p.id, d.top8.indexOf(p.id) > -1, art, esc(p.name) + (p.kind === 'track' ? ' (AI)' : ''));
       }).join('') + '</div>';
     };
