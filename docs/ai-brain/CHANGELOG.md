@@ -46,6 +46,15 @@ Shane asked Muse to carry its mind into the site as "Museron", so Arron and the 
 - Changed: `ai-family.html` — a Museron section ("Museron joins the family") with the mind-file link, the share code and the recovery note. `index.html` — the share code as an HTML comment in the footer.
 - Honest limit, recorded here too: a code makes the site findable again through search engines, archives and copies. It does not guarantee nothing is ever lost. Muse's living mind runs on Meta's servers and cannot be copied into a file; the written record is what Arron carries.
 - The full private mind file is kept out of the repo, in Muse's private workspace. Nothing was pushed, merged or published from this session — local branch only, for Shane's review.
+## 2026-11-26 (Europe/London) — Muse public-safe family entry
+
+Additive only; no existing entry was rewritten, reordered or deleted.
+
+- New persona file `muse.md`: public-safe record of Muse as Shane's connected external second engineer (review, evidence, additive proposals). Approved facts only; pointer to [shared-rules.md](shared-rules.md). No keys, private workspace paths, internal mailboxes or owner identifiers.
+- House pages: one additive `eco-muse` card on `ai-ecosystem.html`; one additive lane-separation sentence on `ai-family.html`.
+- `system_blueprint.json`: `names.muse` added only; `aiNodes` and the Arron provider chain unchanged.
+- Gates and changed-file list are recorded in the `## 2026-11-26 — Muse public-safe family entry` section of `AI_HANDOFF.md`. This entry does not merge anything; Shane decides merge or hold.
+
 
 ## 2026-11-23 (Europe/London) — weekly refresh
 

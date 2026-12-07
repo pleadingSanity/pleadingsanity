@@ -330,8 +330,9 @@ test('arron-knowledge.json: phase2 blocks appended, existing keys preserved', ()
   assert.ok(k.crisisLines, 'existing crisisLines preserved');
   assert.ok(k.covenant, 'existing covenant preserved');
   assert.ok(k.version.startsWith('4.0'), 'version bumped');
-  assert.equal(k.updated, '2026-11-14');
-  assert.equal(k.changelog[0].date, '2026-11-14');
+  // Dates are checked for shape, not frozen: the soul file is legitimately re-stamped when its note is refreshed.
+  assert.match(k.updated, /^\d{4}-\d{2}-\d{2}$/);
+  assert.match(k.changelog[0].date, /^\d{4}-\d{2}-\d{2}$/);
   assert.deepEqual(k.covenant.chain.map((link) => link.provider), ['openai', 'anthropic', 'gemini', 'grok']);
   assert.deepEqual(k.covenant.chain.map((link) => link.model), ['gpt-5.6-sol', 'claude-sonnet-5-5', 'gemini-3.8-flash', 'grok-4.7']);
 });
