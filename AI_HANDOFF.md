@@ -2047,3 +2047,14 @@ Requested decision: merge this draft or hold. No merge, force-push or `main` pus
 - **Crisis:** Per Shane (relayed 7 Dec 01:42), crisis info stays in the footer in small text. No crisis strip added; `tests/crisis-footer.test.mjs`, #441 footer-only setup, crisis lines and `crisis.html` untouched.
 - Checks (local, GitHub Actions is billing-locked): `npm test` 506/506, `scripts/audit-site.py` passed (96 pages), `scripts/validate-build.cjs` passed, `audit-ecosystem --strict` 0 errors, no banned colours in the diff.
 - Not touched: login/signup/reset-password/payments, PayPal, soul file, manifesto, #92, the Arron files.
+
+## 2026-12-07 — Dola: #456 v2, pictures and icons on every click (Shane t58u; still DRAFT, not merged)
+- Branch `feature/homepage-join-us-20261207`, on top of `14cbf0f`. main unchanged at `7f92dd2`, so no merge-in was needed.
+- **Picture headers (9 images, 18 webp files at 640w + 320w, 172 KB total, all lazy with width/height):** `assets/images/clicks/`, committed as base64 in `binary-src/assets/images/clicks/` (materialised by `validate-build.cjs` / before `npm test`).
+  - Existing art, cropped and resized: arron-talk (images/heroes/arron-hero), mind-panda (theme card mind-mode), games-play (images/cards/games-card), explore-path (images/heroes/onboarding-hero), radio-wave (images/heroes/insane-radio-hero).
+  - Newly generated (no text, no real people, brand palette): support-hands, community-people, legacy-poppies, tools-fox.
+  - Used on: the 6 "Start here" cards (now 2 columns on phones), the two doors (Talk to Arron, Our Legacy), the Insane Radio feature and the 3 Join us tiles on index, about, games, new-gen-bible and mind-mode.
+- **Icons:** Lucide v1.88.0 (ISC, attribution comment in `css/site.css`), 41 icons as CSS mask data URIs, no CDN and no JS. They're mapped by link target in index.html for the hero buttons, quick links, profile links, founder link, tool-card buttons, support strip, orbit core, all planet links, the "Browse every app" link and the prints drop. Crisis links are excluded (`:not([href*="crisis"])`) and look exactly as before.
+- **Design:** rounded 16px cards, soft depth shadow, teal/amber glow on hover and focus, `prefers-reduced-motion` respected. `.ps-radio-feature` class kept exactly (radio-integrity test).
+- Checks: `npm test` 506/506, `audit-site.py` passed, `validate-build` passed, `audit-ecosystem --strict` 0 errors, no banned colours in the diff, 0% purple/violet pixels in the new images.
+- Screenshots: `/workspace/join-us-shots/v2/` on the box (compare-375-a/b, compare-1280-a/b, join-pages-*, contact-sheet-click-images.png).
