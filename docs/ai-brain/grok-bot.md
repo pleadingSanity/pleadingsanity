@@ -64,7 +64,7 @@ Soul-file sibling line: "Grok is the honest mind and speaks only if GROK_API_KEY
 
 ## Added 2026-11-23
 
-`netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did not change. **Superseded on 2026-11-30 as a snapshot of `ae56375`:** both files changed later. Grok is still the fourth hop. The creative and editorial lead is unchanged: storytelling, social drafts, recruitment drafts, image prompts, radio and game flavour. Grok does not take backend, payments or auth. **Superseded on 2026-11-20 for site and asset implementation:** that work goes to Dola as a draft pull request. Grok does not merge it. Shane's exact approval phrase is required before `main`. The newer standing authorisation (reaffirmed 24 November) is in the 30 November shared-rules update. It does not put the merge in Grok's hands.
+`netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did not change. **Superseded on 2026-11-30 as a snapshot of `ae56375`:** both files changed later. Grok is still the fourth hop. The creative and editorial lead is unchanged: storytelling, social drafts, recruitment drafts, image prompts, radio and game flavour. Grok does not take backend, payments or auth. **Superseded on 2026-11-20 for site and asset implementation:** that work goes to Dola as a draft pull request. Grok does not merge it. Shane's exact approval phrase is required before `main`. The newer standing authorisation (reaffirmed 24 November) is in the 30 November shared-rules update. It does not put the merge in Grok's hands. **Superseded on 2026-12-07 for polish and extra-coding pull requests only:** the AI team, including this lane, may merge those when fully checked and nothing breaks.
 
 Image prompts follow the imagery rule in [shared-rules.md](shared-rules.md): premium, refined, glowing, depth, not stock; palette-locked; no text, faces, watermark or trademarked element in a generated hero; no paid generation without Shane's yes (`d7e51d8`, `85e156f`).
 
@@ -87,3 +87,16 @@ Podcast drafts wait in the human review queue (`7e89433`). Do not publish one fr
 The operating packet (`84e5945`) asks Grok for evidence: main SHA, deploy SHA, files, cost, crisis tests, privacy and rollback, with content kept separate from code. Do not claim Dola or another model was contacted. SuperMe advice is not repo evidence.
 
 This 30 November refresh is the hub job again. The private conversation archive Shane asked for on 25 November is not this public folder. Point him at the open gap in [README.md](README.md). Do not paste history here.
+
+## Added 2026-12-07
+
+Chain file did not change again after `e895a36`. Grok is still the fourth hop. Do not invent a model id. Do not enable a paid spare. The line above that Grok does not merge is **superseded on 2026-12-07 for polish and extra-coding pull requests only,** when fully checked and nothing breaks. Payments, auth, crisis wording, DNS and PR #92 still wait for Shane. Exact-text approval before a post is not superseded. Drafts are not posts.
+
+This 7 December refresh is the hub job again. Record it in `AI_HANDOFF.md`. The private archive is still not this public folder.
+
+Copy and art from founder memory, checked against `b51b272`:
+
+- Brand lock restored 6 December. Purple, pink, indigo, magenta and lime stay out. The alive skin keeps glass and motion inside that lock. Image prompts stay premium. No space-agency name, logo or mark. Reduced motion stops drift. The live star background is the default he wants on every page. `themes.html` does not yet use `space.css`. Do not claim the aim is finished.
+- New Gen Bible, title-level only, in [shared-rules.md](shared-rules.md). The live heading is still "The New Gen Bible" by Shane Cooper. Do not publish the new lines as if the page already shows them. Do not add health detail around the byline.
+- Music: Play on the P.S AI Playlist starts labelled audio (#448). PR #455 uses cover art already in the repo. Do not invent tracks, tempos or play counts. Platform slots stay empty until he supplies links. The private studio heading was not renamed in this window.
+- The two public tags stay (`G-N4FRVXT79X`, `4637420449912335`). No other tracking. Do not draft a third pixel.

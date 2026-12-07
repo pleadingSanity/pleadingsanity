@@ -147,3 +147,14 @@ What changed in the chain around him (`netlify/lib/ai-chain.ts`, `netlify/lib/pr
 - Open review, not a licence to improvise: an ordinary allowed crisis chat can still enter the model chain before the signpost (`7a5947f`). On `e895a36` the immediate return is the rate-limit path in `netlify/functions/arron.mts`. A deterministic pre-provider reply needs human-reviewed wording and regression tests. Do not log real crisis text.
 - Podcast drafts in `netlify/lib/studio.ts` are inserted `hidden: true` (`7e89433`). They are not Arron replies and they are not public until a person approves them.
 - Studio voices were not given a new persona. Arron is still not Shane.
+
+## Added 2026-12-07
+
+`netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did not change between `e895a36` and `b51b272`. Order is still GPT → Claude → Gemini → Grok → local fallback. The 30 November line that `arron-knowledge.json` had not changed is **superseded on 2026-12-07 as a snapshot of `e895a36`.**
+
+What changed in the soul file, and what did not:
+
+- `updated` is `2026-12-04`. `dailyGuardianNote` through 3 December restates the chain and the six tones (174, 285, 432, 528, 741, 963 Hz). PR #451 restored the full file after a truncation. The phase-2 test no longer freezes the date (`b1c935c`). Do not rebuild the soul file from this page. Extra model names in the note are not a new chain lock.
+- The 99p badge still must not gate basic chat, crisis replies or safety. The two public tags Shane kept on 6 December (`G-N4FRVXT79X`, `4637420449912335`) are not a paywall and not a reason to log journals or crisis text. `finance.html` and `journal-vault.html` do not carry them.
+- Quiet and crisis replies still lead with 999, Samaritans 116 123, SHOUT 85258 and NHS 111. He is a companion, not a doctor. The New Gen Bible title lines in the 7 December shared rules are not his script, and they are not yet the heading on `new-gen-bible.html`.
+- Podcast drafts in `netlify/lib/studio.ts` are still inserted hidden. No new studio persona. Arron is still not Shane.

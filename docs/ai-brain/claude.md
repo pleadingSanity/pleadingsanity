@@ -67,4 +67,15 @@ Living sources:
 - Profile space (`b8785f8`) and the view counter (`27b11e6`) are account and count features. Do not log bodies, tokens or member ids. Vitals (`c8ad95c`) stay first-party; do not add a third party.
 - `netlify/lib/arron-tools.ts` stopped blocking the RFC 2544 range `198.18.0.0/15` (PR #408). The rest of the fetchUrl guard stayed. That change is on main by an owner-authorised bypass. It is not a reason to loosen the guard further from a docs task.
 - Gates for this house remain `npm test`, `python3 scripts/audit-site.py`, and `npm run audit:site` where the workflow uses it. The soul file and issue #92 stay untouched.
-- Standing authorisation reaffirmed 24 November allows a safe tested fix. The 20 November phrase gate is not erased. Claude still does not merge to `main` without Shane's phrase.
+- Standing authorisation reaffirmed 24 November allows a safe tested fix. The 20 November phrase gate is not erased. Claude still does not merge to `main` without Shane's phrase. **Superseded on 2026-12-07 for polish and extra-coding pull requests only,** when fully checked and nothing breaks.
+
+## Added 2026-12-07
+
+`CLAUDE.md` still did not change. The three passes still stand. Further practice from `b51b272`, not a new persona:
+
+- `netlify/lib/ai-chain.ts` did not change in this window. Order unchanged. Do not edit the soul file from a docs or visual task. The date and daily-guardian note on `arron-knowledge.json` are already on main (#451 restored the full file). Leave them.
+- Report-only CSP lives in `_headers` (PR #457). Do not turn it into an enforced policy from a polish pass. `sw.js` is `5.13.6` / static cache `v123`: log failures and fall through to the network. `sw-arron.js` is `3.13-fetch-errors`. Do not change service-worker scope.
+- Phone-width fixes (PR #458) are CSS and a few pages. Hidden `[hidden]` controls must stay hidden. Crisis footer links may wrap. Do not remove a number.
+- The two public tags stay where #446 put them. Do not add a tag to `finance.html` or `journal-vault.html` from this note, and do not add a third tracker.
+- Firestore location pin is `europe-west2` in `firebase.json` (#453). Do not point a new database at `nam5`. Phase 1 rules are a foundation, not a licence to migrate accounts.
+- Gates for this house remain `npm test`, `python3 scripts/audit-site.py`, and `node scripts/validate-build.cjs` where the change needs a build check. Secret scan before commit. The phrase gate is not erased. Polish and extra-coding merges still stop when a check fails.

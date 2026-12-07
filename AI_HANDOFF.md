@@ -2092,3 +2092,8 @@ Requested decision: merge this draft or hold. No merge, force-push or `main` pus
 ## 2026-12-07 — New Bot: merged origin/main (#457) into fix/phone-width-dec7
 - Merged `origin/main` `314019c` (#457 performance and audit fixes, report-only CSP, titles, images, service worker, plus #456 Join us / click pictures) into this branch with a normal merge. Conflicts were `css/site.css` (both the Join us styles and the phone-width fixes kept; Join us first, layout fixes last) and `AI_HANDOFF.md` (both entries kept). #457's perf, CSP and SW work is unchanged. No CSP, analytics tag, crisis number or core page was removed.
 
+## 2026-12-07 — Grok: AI brain weekly refresh
+- Docs only. Diffed the living charter files from `e895a36` to `main` `b51b272` (PR #458). Changelog section "2026-12-07". Nothing deleted. Files: `docs/ai-brain/` and this pointer.
+- Founder memory recorded there: the two public tags kept (6 Dec, `G-N4FRVXT79X` and `4637420449912335` only); polish and extra-coding merges when fully checked (7 Dec), beside the 20 Nov phrase gate and the 10 Nov standing authorisation; New Gen Bible title-level lines (the live heading is still the older one); live star background as the default, with reduced motion and the premium imagery rules; tell Shane when Firebase, GitHub, Netlify or another project connector drops. This session did not probe those logins.
+- The private brain he asked for on 25 Nov is still not this public folder. No secrets, private history, health detail or third-party personal data in this entry.
+

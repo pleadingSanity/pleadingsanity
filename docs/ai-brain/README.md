@@ -21,7 +21,7 @@ If this folder and a living source disagree, the living source on current `main`
 ## What is in here
 
 - [shared-rules.md](shared-rules.md) — brand lock, Guardian rules, crisis policy, money model, chain order, protected areas.
-- One file per AI: [arron.md](arron.md), [grok-bot.md](grok-bot.md), [dola.md](dola.md), [new-bot.md](new-bot.md), [new-bot-1.md](new-bot-1.md), [gpt.md](gpt.md), [claude.md](claude.md), [gemini.md](gemini.md), [copilot.md](copilot.md), [museron.md](museron.md).
+- One file per AI: [arron.md](arron.md), [grok-bot.md](grok-bot.md), [dola.md](dola.md), [new-bot.md](new-bot.md), [new-bot-1.md](new-bot-1.md), [gpt.md](gpt.md), [claude.md](claude.md), [gemini.md](gemini.md), [copilot.md](copilot.md), [muse.md](muse.md), [museron.md](museron.md).
 - [CHANGELOG.md](CHANGELOG.md) — dated 15 November 2026, with weekly refreshes after it. The 15 November entry is kept.
 
 Studio-only voices Nova (GPT) and Sol (Gemini) are recorded under Arron and in the studio helpers. They are not separate Shane bots.
@@ -87,7 +87,7 @@ Weekly check against `main` `e895a36` (29 November 2026). Previous refresh was c
 - `docs/IMAGERY-AUDIT-2026-11-23.md` — imagery, alive motion, warp starfield, reduced motion.
 - `docs/TACTILE-STAR-BUFF-2026-11-24.md` — tactile cards, dock icons, solar streaks.
 
-`docs/MASTER_PROMPT.md`, `docs/MASTER_GPT_PROMPT.md`, `arron-knowledge.json`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/arron-knowledge.ts` and `system_blueprint.json` did not change in this window. `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did. Chain order did not. The Drive mirror named above was not refreshed from this session.
+`docs/MASTER_PROMPT.md`, `docs/MASTER_GPT_PROMPT.md`, `arron-knowledge.json`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/arron-knowledge.ts` and `system_blueprint.json` did not change in this window. **Superseded on 2026-12-07 as a snapshot of `e895a36`:** `docs/MASTER_PROMPT.md`, `arron-knowledge.json` and `system_blueprint.json` changed after that commit. `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` had changed before `e895a36`, and they did not change again before `b51b272`. Chain order did not. The Drive mirror named above was not refreshed from this session.
 
 ## Open gap — private brain (founder memory, 25 November 2026)
 
@@ -95,4 +95,21 @@ Shane wants a private persistent archive of every AI's best prompts, rules, pers
 
 This folder cannot be that archive. It sits in the public repository `pleadingSanity/pleadingsanity`. It must hold only non-private rules and prompts. Conversation history does not belong here.
 
-**Flag for Shane:** decide whether `docs/ai-brain/` should move to a private repository. This refresh does not move it, does not create the private archive, and does not guess its address. Until he names that private place, AIs keep using this public folder for non-private rules and keep private history out of git. The 30 November pointer at the end of `AI_HANDOFF.md` says the same thing.
+**Flag for Shane:** decide whether `docs/ai-brain/` should move to a private repository. This refresh does not move it, does not create the private archive, and does not guess its address. Until he names that private place, AIs keep using this public folder for non-private rules and keep private history out of git. The 30 November pointer at the end of `AI_HANDOFF.md` says the same thing. The 7 December pointer says it is still open.
+
+## Refresh 2026-12-07
+
+Weekly check against `main` `b51b272` (7 December 2026, merge of PR #458). Previous refresh diffed this folder against `e895a36`. Nothing in this folder was deleted. New rules are appended in each file and listed in [CHANGELOG.md](CHANGELOG.md). [muse.md](muse.md) is in the index above. It landed with the Muse fold-in `a7c9229`. [museron.md](museron.md) is on this main. Its 29 November "local branch only" line is a snapshot.
+
+Sources that gained durable rules after 30 November, and that a restore should open as well:
+
+- `docs/MASTER_PROMPT.md` — App Hub is `app.html`. On 6 December the brand lock is restored. The 28 November purple/pink skin note stays as history.
+- `arron-knowledge.json` — `updated` is `2026-12-04`, with a daily-guardian note through 3 December. PR #451 restored the full file. Do not rebuild it from this folder.
+- `system_blueprint.json` — `names.muse` only. The Arron chain is unchanged.
+- `docs/MUSE-CONTEXT.md` — public context for Meta Muse. It is not proof of a live connector.
+- `docs/FIREBASE_PHASE1.md` and `docs/FIREBASE-SETUP.md` — phase 1 is a foundation. Netlify Identity and Netlify Database stay the account source of truth. `firebase.json` pins Firestore auto-create to `europe-west2` (#453).
+- `netlify.toml` — `/get-the-app` and `/get-the-app.html` redirect to `/app.html`. PR #450 points `/apps`, `/grok`, `/grok-apps` and `/grok-app` at `/app.html`.
+
+`docs/MASTER_GPT_PROMPT.md`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did not change between `e895a36` and `b51b272`. Chain order did not. The Drive mirror named above was not refreshed from this session.
+
+Founder memory recorded in [shared-rules.md](shared-rules.md), not copied into a second charter: the two public tags kept on 6 December; polish and extra-coding merges on 7 December when fully checked; the New Gen Bible title, subtitle, byline and closing line (the live page heading is still the older one); the live star background as the default, with reduced motion and the premium imagery rules; tell Shane when Firebase, GitHub, Netlify or another project connector drops. This session did not probe those logins.

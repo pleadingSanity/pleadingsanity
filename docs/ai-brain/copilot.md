@@ -68,4 +68,14 @@ Charter grant (2–3 November 2026), still in the charter: Copilot / the family 
 - Do not animate or restyle crisis controls. `3bf6872` and `c3568b4` are the safety pattern: real numbers, real dial, no invented responder.
 - Image work adds a derivative. The warp, tactile and alive buffs are the current visual layer. Reduced motion must stop drift.
 - Do not mark a toy live. AD5X filament on hand (founder memory, 24 November) does not change the 14+ decorative rule or the ban on trademarked characters.
-- `#000103` stays banned. Purple, indigo and pink stay banned even where founder memory allows a look beyond the core palette.
+- `#000103` stays banned. Purple, indigo and pink stay banned even where founder memory allows a look beyond the core palette. **Superseded on 2026-12-06 for the "beyond the core palette" permission:** Shane restored the brand lock. Magenta and lime stay out as well. See the 7 December update.
+
+## Added 2026-12-07
+
+`.github/copilot-instructions.md` and `.github/AI-OPERATING-CHARTER.md` still did not change. Copilot still does the small first patch. Claude still checks it.
+
+- The 24 November line that this refresh must not be merged by Copilot is **superseded on 2026-12-07 for polish and extra-coding pull requests only,** when fully checked and nothing breaks. A failed check stays open. Payments, auth, crisis wording, DNS and PR #92 still need Shane's yes.
+- Do not add a tracker beyond `G-N4FRVXT79X` and `4637420449912335`. Do not remove those two. Do not put them on `finance.html` or `journal-vault.html` from this note.
+- One small reversible change. Secret scan still bans key prefixes and printer network values. Never paste a real value. The public tag ids are not keys.
+- Do not animate crisis controls. Reduced motion still stops drift. Light mode may hide the star layers. That is the 7 December readability fix, not a missing background.
+- `#000103` stays banned. Do not reintroduce the 28 November purple and pink skin.
