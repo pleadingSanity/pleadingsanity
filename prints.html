@@ -120,6 +120,10 @@ Catalogue: data/prints.json + creator-prints.html. Rules: netlify/lib/prints.ts.
     #pr-paypal{max-width:360px;margin:1rem 0 0}
     .pr-crisis{margin-top:3rem;border-top:1px solid rgba(192,200,208,.18);padding-top:1rem}
     .pr-crisis a{color:#38bdf8;margin-right:14px;white-space:nowrap}
+    .pr-crisis p{display:flex;flex-wrap:wrap;gap:8px 0}
+    /* The no-JS cards sit in a <noscript>. display:contents lets them join the grid when scripting is off; when scripting is on the browser keeps the markup as raw text, so hide it (it was printing the page source and widening the page to 613px). */
+    .pr-grid>noscript{display:contents}
+    @media (scripting:enabled){.pr-grid>noscript{display:none!important}}
     @media (max-width:600px){.pr-form{grid-template-columns:1fr}}
     @media (prefers-reduced-motion:reduce){.pr-card{transition:none}.pr-card:hover{transform:none}}
     [hidden]{display:none !important}
@@ -209,7 +213,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
       <a class="pr-btn" style="background:transparent;color:#38bdf8;border:1px solid #38bdf8" href="#pr-reviews">Reviews</a>
     </div>
   </article>
-      <noscript style="display:contents">
+      <noscript>
         <article class="pr-card">
           <img src="/images/3d-prints/bruceybonus-round-keychain.jpg" alt="Round black and white BruceyBonus Bargain Toys badge keyring with raised lettering and badge artwork, with a small pug-head charm on a steel split ring" />
           <div class="pr-body">

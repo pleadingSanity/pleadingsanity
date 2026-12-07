@@ -66,3 +66,31 @@ html[data-theme="light"] :is(h1,h2,h3,.gradient-text){text-shadow:none!important
 html[data-theme="light"] .social-main>p[style*="#a9bccf"]{color:#334155!important}
 html[data-theme="light"] .social-main>p[style*="#a9bccf"] a{color:#0369a1!important}
 html[data-theme="light"] a[href="shed-card-game.html"][style*="#fbbf24"]{color:#92400e!important}
+
+/* ===== Phone width fixes (New Bot, 7 Dec 2026) =====
+   1. [hidden] must always win inside the header. css/shard-copy.css gives every
+      button[type="button"] display:inline-flex at higher specificity than
+      ".ps-nav .ps-install[hidden]", so on the 27 pages that load it the hidden
+      "Install App" pill showed (125px) and pushed Sign in off a 360-390px screen. */
+.ps-nav [hidden],.ps-nav .ps-install[hidden]{display:none!important}
+/* 2. When the browser offers the install prompt the pill is visible. In the one-row phone header it
+      had no room (brand + theme + Crisis + Menu + Sign in already fill 360px), so Sign in was pushed
+      off-screen. Only in that state, let the row wrap and give the pill its own full-width line. */
+@media (max-width:960px),(hover:none) and (pointer:coarse){
+  .ps-nav .ps-nav-inner:has(.ps-install:not([hidden])){flex-wrap:wrap}
+  .ps-nav .ps-nav-inner:has(.ps-install:not([hidden])) .ps-brand{flex:0 1 auto}
+  .ps-nav .ps-install:not([hidden]){order:9;flex:1 1 100%;width:100%;justify-content:center}
+}
+/* 3. Injected Netlify badge/HUD (a late <iframe srcdoc> added by /.netlify/scripts/hud, fixed to the
+      bottom) must never sit over the phone dock. The dock goes above everything, and a Netlify frame
+      or badge link is lifted clear of it. Turn the badge off in Netlify (Site configuration, Build and
+      deploy, Post processing) for the real fix; this is the safety net. */
+.ps-dock{z-index:2147483647}
+@media (max-width:960px),(hover:none) and (pointer:coarse){
+  iframe[srcdoc*="netlify" i],iframe[src*="netlify" i]:not([src^="/"]),#netlify-badge,#netlify-hud,[class*="netlify-badge" i],a[href*="netlify.com" i][style*="fixed"]{bottom:calc(104px + env(safe-area-inset-bottom,0px))!important;z-index:1299!important}
+}
+/* 4. css/shard-copy.css also re-pads the header Light/Dark button (specificity 0,3,2 beats the compact
+      phone padding), so pages that load it ran 3-5px wider per button than the rest of the site.
+      Restore the header's own compact sizing with a selector that wins. */
+@media (max-width:440px){html body .ps-nav .ps-nav-inner button.ps-theme{padding:0 11px;font-size:0.86rem;border-radius:999px;gap:0}}
+@media (max-width:370px){html body .ps-nav .ps-nav-inner button.ps-theme{padding:0 9px;font-size:0.82rem}}

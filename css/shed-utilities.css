@@ -52,7 +52,7 @@
 .mt-3{margin-top:.75rem}
 .mt-5{margin-top:1.25rem}
 .mx-auto{margin-left:auto;margin-right:auto}
-.w-full{width:100%}
+.w-full{width:100%;box-sizing:border-box}
 .max-w-5xl{max-width:64rem}
 .max-w-md{max-width:28rem}
 .max-w-\[180px\]{max-width:180px}
