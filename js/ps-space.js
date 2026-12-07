@@ -16,21 +16,21 @@
 
   var THEMES = [
     { id: 'deep-space', name: 'Deep Space', s: ['#231A30', '#2F2440', '#E88FB8'] },
-    { id: 'chrome', name: 'Chrome', s: ['#0d1014', '#1a2029', '#e5e7eb'] },
-    { id: 'aurora', name: 'Aurora', s: ['#03140f', '#0a2e26', '#34d399'] },
-    { id: 'ember', name: 'Ember Gold', s: ['#140a04', '#2a1a0c', '#f59e0b'] },
-    { id: 'ice', name: 'Ice', s: ['#06121c', '#0e2438', '#7dd3fc'] },
-    { id: 'mono', name: 'Midnight Mono', s: ['#050607', '#17191d', '#e2e8f0'] },
-    { id: 'sunrise', name: 'Solar Sunrise', s: ['#170d05', '#33200f', '#fb923c'] },
-    { id: 'neon', name: 'Ocean Neon', s: ['#0b0f19', '#101a2e', '#38bdf8'] },
-    { id: 'sanctuary-rose', name: 'Sanctuary Rose', s: ['#160a12', '#2b1224', '#f472b6'] },
-    { id: 'midnight-plum', name: 'Midnight Plum', s: ['#0e0716', '#1e0f33', '#a78bfa'] },
-    { id: 'cosmic-lavender', name: 'Cosmic Lavender', s: ['#0d0a1a', '#1c1538', '#c4b5fd'] },
-    { id: 'ocean-calm', name: 'Ocean Calm', s: ['#04121a', '#0a2432', '#22d3ee'] },
-    { id: 'forest-calm', name: 'Forest Calm', s: ['#07130c', '#122b1c', '#4ade80'] },
-    { id: 'sunset-blush', name: 'Sunset Blush', s: ['#180a10', '#2e1420', '#fb7185'] },
-    { id: 'galaxy-ink', name: 'Galaxy Ink', s: ['#070510', '#150f2e', '#818cf8'] },
-    { id: 'velvet-night', name: 'Velvet Night', s: ['#0f0613', '#220d24', '#e879f9'] }
+    { id: 'sanctuary-rose', name: 'Sanctuary Rose', s: ['#2B1A28', '#3C2437', '#E88FB8'] },
+    { id: 'midnight-plum', name: 'Midnight Plum', s: ['#271A30', '#382644', '#B992D0'] },
+    { id: 'cosmic-lavender', name: 'Cosmic Lavender', s: ['#231A35', '#342848', '#BFA8E8'] },
+    { id: 'ocean-calm', name: 'Ocean Calm', s: ['#1A2630', '#243848', '#8FB8E8'] },
+    { id: 'forest-calm', name: 'Forest Calm', s: ['#1A2923', '#243C34', '#8FE8B8'] },
+    { id: 'sunset-blush', name: 'Sunset Blush', s: ['#2E1F28', '#402C38', '#E8B38F'] },
+    { id: 'galaxy-ink', name: 'Galaxy Ink', s: ['#1E1A28', '#2F2840', '#D0B8E8'] },
+    { id: 'velvet-night', name: 'Velvet Night', s: ['#241A28', '#36263C', '#E8A8C0'] },
+    { id: 'deep-lilac-dusk', name: 'Deep Lilac Dusk', s: ['#251B33', '#37294A', '#C9A8E8'] },
+    { id: 'mauve-shadow', name: 'Mauve Shadow', s: ['#2C1F38', '#3E2D50', '#D8B8E8'] },
+    { id: 'blossom-dusk', name: 'Blossom Dusk', s: ['#2E1C2E', '#402840', '#E8A8D0'] },
+    { id: 'grape-mist', name: 'Grape Mist', s: ['#281B35', '#3A294D', '#D4B8E8'] },
+    { id: 'orchid-silence', name: 'Orchid Silence', s: ['#2A1C32', '#3C2A48', '#E0B8E8'] },
+    { id: 'plum-veil', name: 'Plum Veil', s: ['#2B1C30', '#3D2A46', '#D8A8E8'] },
+    { id: 'pink-mist', name: 'Pink Mist', s: ['#2F1E35', '#412C4B', '#E8B8D8'] }
   ];
   var G = '/assets/images/optimized/generated/';
   var E = '/assets/images/editorial/';
