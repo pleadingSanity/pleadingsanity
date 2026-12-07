@@ -11,7 +11,7 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/css/support-strip.css">
 <link rel="stylesheet" href="/css/site.css">
-<style>body { margin: 0; background: #0a0614; color: #e8eef7; font: 16px/1.45 system-ui, sans-serif; } main { max-width: 40rem; margin: 0 auto; padding: 1rem; } a { color: #c084fc; } button, input[type="range"] { min-height: 48px; } button { border-radius: 12px; border: 1px solid rgba(255,93,162,.45); background: #160a24; color: #e8eef7; font: inherit; font-weight: 700; padding: .6rem .9rem; } #play { background: #ff5da2; color: #14060d; } .row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; } #playlist { list-style: none; padding: 0; } #playlist button { width: 100%; text-align: left; } .note { color: #cbd5e1; } button:focus-visible { outline: 3px solid #ff5da2; outline-offset: 2px; } .bar { position: sticky; bottom: 0; background: #0a0614; border-top: 1px solid rgba(192,132,252,.3); padding: .8rem 0 1rem; }html,body{overflow-x:hidden;max-width:100%} /* Empty playlist slots are setup hints, not visitor copy. */ #music-slots:not(:has(a,button)){display:none}</style><link rel="stylesheet" href="/css/ps-boost.css">
+<style>/* Dola lock: page #231A30, card #2F2440, headings #E8D4F2, body #F0E6F8, muted #C9B8E0, accent #E88FB8. */ body { margin: 0; background: #231A30; color: #F0E6F8; font: 16px/1.45 system-ui, sans-serif; } main { max-width: 40rem; margin: 0 auto; padding: 24px; } a { color: #E88FB8; } button, input[type="range"] { min-height: 48px; } button { border-radius: 12px; border: 1px solid rgba(232,143,184,.45); background: #2F2440; color: #F0E6F8; font: inherit; font-weight: 700; padding: .6rem .9rem; } #play { background: #E88FB8; color: #231A30; } .row { display: flex; flex-wrap: wrap; gap: .5rem; margin: .8rem 0; } #playlist { list-style: none; padding: 0; } #playlist button { width: 100%; text-align: left; } .note { color: #C9B8E0; } button:focus-visible { outline: 3px solid #E88FB8; outline-offset: 2px; } .bar { position: sticky; bottom: 0; background: #231A30; border-top: 1px solid rgba(192,132,252,.3); padding: .8rem 0 1rem; }html,body{overflow-x:hidden;max-width:100%} /* Empty playlist slots are not rendered; this keeps the section hidden if empty. */ #music-slots:not(:has(a,button)){display:none}</style><link rel="stylesheet" href="/css/ps-boost.css">
 <meta property="og:image" content="https://pleadingsanity.co.uk/images/heroes/music-hero.webp">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="576">
@@ -165,8 +165,14 @@
 <link rel="stylesheet" href="/css/ps-music-buff.css">
 <link rel="stylesheet" href="/css/ps-music-shelf.css">
 <link rel="stylesheet" href="/css/music-immersive.css">
+<link rel="stylesheet" href="/css/ps-buff.css">
+<link rel="stylesheet" href="/css/ps-space-journey.css">
 </head>
-<body class="music-room">
+<body class="music-room ps-journey">
+<!-- Space journey layers: real NASA photos, public domain. Static under prefers-reduced-motion / Calmer View. -->
+<div class="ps-journey-layer ps-journey-far" data-ps-speed="0.06" style="background-image:url('https://images-assets.nasa.gov/image/PIA14096/PIA14096~large.jpg')" aria-hidden="true"></div>
+<div class="ps-journey-layer ps-journey-mid" data-ps-speed="0.14" style="background-image:url('https://images-assets.nasa.gov/image/PIA25434/PIA25434~large.jpg')" aria-hidden="true"></div>
+<div class="ps-journey-layer ps-journey-near" data-ps-speed="0.24" style="background-image:url('https://images-assets.nasa.gov/image/PIA04921/PIA04921~large.jpg')" aria-hidden="true"></div>
 <a href="#main" class="skip-link">Skip to main content</a>
 
 
@@ -219,8 +225,8 @@
       </div>
     </div>
     <p id="ps-discover-status" class="ps-discover-status" role="status">Hand-picked from this library. Tempos are shown only when a BPM is written on the track.</p>
-    <div id="ps-listen-next" class="ps-listen-next" aria-live="polite"></div>
-    <div id="ps-shelves"></div>
+    <div id="ps-listen-next" class="ps-listen-next" aria-live="polite"><p class="note">Loading your next listen…</p></div>
+    <div id="ps-shelves"><p class="note">Loading the shelves…</p></div>
     <p class="note">Healing frequencies are not songs in this library. <a href="/frequencies.html">The six sanctuary tones</a> are 174, 285, 432, 528, 741 and 963 Hz.</p>
   </section>
   <div id="music-slots" class="ps-platform-shelf" aria-label="Shane's main YouTube playlist, Sonos and Amazon Music"></div>
@@ -267,12 +273,12 @@
       <h3 id="ps-your-recent-title">Your recently played</h3>
       <p class="note">Your last ten tracks, stored only on this device in your browser. Nothing is sent to us. No account needed.</p>
       <button type="button" class="ps-recent-clear" id="ps-recent-clear">Clear recently played</button>
-      <div id="ps-your-recent-list"></div>
+      <div id="ps-your-recent-list"><p class="note">Loading recently played…</p></div>
     </section>
     <section id="ps-creator-recent" aria-labelledby="ps-creator-recent-title">
       <h3 id="ps-creator-recent-title">Creator picks: recently played</h3>
       <p class="note">A hand-picked list of what the creator has been playing from this site. It is edited by hand, not a live feed, and it never offers someone else's songs to play here.</p>
-      <div id="ps-creator-recent-list"></div>
+      <div id="ps-creator-recent-list"><p class="note">Loading creator picks…</p></div>
     </section>
   </div>
   <a class="ps-space-cta" href="/my-space.html">
@@ -358,7 +364,7 @@
       <button type="submit">Create playlist</button>
     </form>
     <p id="ps-pl-sync-note" class="note" role="status"></p>
-    <div id="ps-pl-list" aria-live="polite"></div>
+    <div id="ps-pl-list" aria-live="polite"><p class="note">Loading your playlists…</p></div>
     <noscript><p class="note">Playlists need JavaScript. &ldquo;Best of Sanity&rsquo;s&rdquo; &mdash; all 8 P.S AI tracks &mdash; is listed above.</p></noscript>
   </section>
   <section id="liked-songs-section" class="ps-liked-section" aria-labelledby="liked-songs-title">
@@ -430,5 +436,7 @@
 <script defer src="/js/ps-boost.js"></script>
 <script src="/js/radio-share.js" defer></script>
 <script src="/js/ps-views.js" defer></script>
+<script src="/js/ps-scroll-polish.js" defer></script>
+<script src="/js/ps-parallax.js" defer></script>
 </body>
 </html>
