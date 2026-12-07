@@ -469,16 +469,40 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
 
 <script src="/js/ps-splash.js"></script>
 <a class="skip-link" href="#main-content">Skip to content</a>
+<style id="ps-hero-focus">
+/* Clearer first impression: who it is for + one primary action above the fold (additive, brand-locked). */
+body.ps-city-home .ps-city-copy .hero-for{max-width:34rem;margin:.2rem 0 1rem;color:#cbd5e1;font-size:clamp(1rem,2.2vw,1.12rem);line-height:1.55}
+body.ps-city-home .ps-city-copy .home-primary-actions{margin:.4rem 0 .9rem;gap:.7rem}
+body.ps-city-home .ps-city-copy .home-primary-actions a.hero-start{background:#00fff0;border-color:#00fff0;color:#0b0f19;font-weight:800;gap:.6rem;box-shadow:0 0 0 3px rgba(0,255,240,.18),0 8px 24px -8px rgba(0,255,240,.55)}
+body.ps-city-home .ps-city-copy .home-primary-actions a:not(.hero-start){background:transparent;color:#cbd5e1;border-color:#38bdf8}
+body.ps-city-home .ps-city-copy .home-primary-actions a:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+body.ps-city-home .ps-city-copy .atmosphere-control{margin:.2rem 0 1rem}
+@media(min-width:761px){
+  body.ps-city-home .ps-city-copy .logo{width:64px!important;height:64px!important;max-width:64px;margin:.5rem 0}
+  body.ps-city-home .ps-city-copy h1{font-size:clamp(3rem,5.2vw,4.8rem);margin:.2rem 0 .8rem}
+  body.ps-city-home .ps-city-copy .tagline{margin:.3rem 0 .6rem}
+}
+@media(max-width:760px){
+  body.ps-city-home .ps-city-copy .ps-city-kicker{margin-bottom:.4rem}
+  body.ps-city-home .ps-city-copy .logo{width:56px!important;height:56px!important;max-width:56px;margin:.4rem 0}
+  body.ps-city-home .ps-city-copy h1{font-size:clamp(2.4rem,12vw,3.4rem);margin:.2rem 0 .6rem}
+  body.ps-city-home .ps-city-copy .tagline{font-size:1.1rem;margin:.4rem 0}
+  body.ps-city-home .ps-city-copy .home-primary-actions a{min-height:48px;flex-basis:100%;justify-content:center}
+}
+html:root[data-theme="light"] body.ps-city-home .ps-city-copy .hero-for{color:#375b61}
+html:root[data-theme="light"] body.ps-city-home .ps-city-copy .home-primary-actions a:not(.hero-start){color:#1c5257;border-color:#0369a1}
+</style>
 <main id="main-content">
 <div class="hero">
 
 
 <section class="ps-city-intro" aria-labelledby="ps-city-title"><div class="ps-city-copy"><p class="ps-city-kicker">City Nights · Rise From Madness</p><div class="shard-hero-glow" aria-hidden="true"></div>
-<div class="atmosphere-control"><button id="atmosphereToggle" type="button" aria-pressed="false">Calmer view: Off</button><span class="atmosphere-hint">Reduce glow and movement on this page</span></div>
 <img class="logo" src="/assets/images/brand/crying-brain-logo-clear-256.webp" srcset="/assets/images/brand/crying-brain-logo-clear-256.webp 256w, /assets/images/brand/crying-brain-logo-clear-512.webp 512w" sizes="(max-width: 600px) 100px, 120px" alt="Pleading Sanity crying brain logo" width="120" height="120" loading="eager" fetchpriority="high" decoding="async">
 <h1 id="ps-city-title">Pleading Sanity</h1>
 
 <p class="tagline">A free place to talk, reflect, create and reconnect.</p>
+<p class="hero-for">For anyone who is struggling, or has been through it. Free forever, and you do not need an account to start.</p>
+<div class="home-primary-actions"><a class="hero-start" href="/arron.html">Start here: talk to Arron <span aria-hidden="true">→</span></a><a href="#ps-start-here">Find what helps</a></div>
 <p class="built">A mental health sanctuary built from lived experience by Shane Cooper, in the Midlands. Rise From Madness. Evolution, Not Erasure.</p>
 <p class="h-card ps-founder-card" style="color:#94a3b8;font-size:.92rem;margin:.5rem 0 1rem;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:center">
   <img loading="lazy" decoding="async" class="u-photo" src="/assets/logo.svg" alt="Pleading Sanity logo" width="28" height="28" style="vertical-align:middle">
@@ -486,12 +510,13 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
   <span class="p-org" style="color:#e2e8f0">Pleading Sanity</span>
   <span class="p-note" style="color:#64748b">Rise From Madness — One Source. One Family. Evolution, Not Erasure.</span>
 </p>
-<div class="home-primary-actions"><a href="/arron.html">Talk to Arron <span aria-hidden="true">→</span></a><a href="#ps-start-here">Find what helps</a></div>
 <ul class="hp-chip-row" aria-label="What to expect here">
   <li class="hp-chip">Free forever, no paywall</li>
   <li class="hp-chip">No account needed to explore</li>
   <li class="hp-chip">UK crisis routes one tap away</li>
-</ul><p class="home-companion-note">An AI companion, not a therapist. <a href="/about.html#support">Human support is here too.</a></p>
+</ul>
+<div class="atmosphere-control"><button id="atmosphereToggle" type="button" aria-pressed="false">Calmer view: Off</button><span class="atmosphere-hint">Reduce glow and movement on this page</span></div>
+<p class="home-companion-note">An AI companion, not a therapist. <a href="/about.html#support">Human support is here too.</a></p>
 
 
 </div><figure class="ps-city-art"><picture><source type="image/avif" srcset="/assets/images/optimized/generated/midland-night-800.avif 800w, /assets/images/optimized/generated/midland-night-1200.avif 1200w, /assets/images/optimized/generated/midland-night-1600.avif 1600w" sizes="(max-width: 960px) 82vw, 445px"><source type="image/webp" srcset="/assets/images/optimized/generated/midland-night-800.webp 800w, /assets/images/optimized/generated/midland-night-1200.webp 1200w, /assets/images/optimized/generated/midland-night-1600.webp 1600w" sizes="(max-width: 960px) 82vw, 445px"><img src="/assets/images/city-nights/midlands-after-dark.svg" width="1600" height="1200" loading="eager" fetchpriority="high" decoding="async" alt="Midlands canal city at night: teal rooftops, amber lit windows, a brick bridge and quiet water reflections."></picture><figcaption>Pleading Sanity / Midlands after dark / Original artwork</figcaption></figure></section>
@@ -797,6 +822,16 @@ Share this sanctuary
       </ul>
     </article>
   </div>
+</section>
+<section class="ps-join" aria-labelledby="ps-join-title">
+<p class="ps-join-kicker">Join us</p>
+<h2 id="ps-join-title">They Labeled It. We Lived It.</h2>
+<p class="ps-join-line">You do not need the right words to be here. Start wherever feels manageable. It is free, and it stays free.</p>
+<ul class="ps-join-grid">
+<li><a class="ps-join-btn" href="/tools.html"><strong>Use the tools</strong><span>Browse the free tools and features. No account needed to explore.</span></a></li>
+<li><a class="ps-join-btn" href="/community.html"><strong>Join the community</strong><span>See what people share. Posting may require sign-in.</span></a></li>
+<li><a class="ps-join-btn" href="/support-us.html"><strong>Share or support</strong><span>Tell someone about it, or help keep it free.</span></a></li>
+</ul>
 </section>
 </main>
 <footer>

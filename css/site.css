@@ -66,3 +66,22 @@ html[data-theme="light"] :is(h1,h2,h3,.gradient-text){text-shadow:none!important
 html[data-theme="light"] .social-main>p[style*="#a9bccf"]{color:#334155!important}
 html[data-theme="light"] .social-main>p[style*="#a9bccf"] a{color:#0369a1!important}
 html[data-theme="light"] a[href="shed-card-game.html"][style*="#fbbf24"]{color:#92400e!important}
+
+/* Join us: one reusable block (.ps-join) used on the homepage and key pages. Brand-locked, CSS only. */
+.ps-join{max-width:960px;margin:3rem auto 2rem;padding:1.6rem 1.25rem;border:1px solid rgba(0,255,240,.3);border-radius:16px;background:linear-gradient(160deg,rgba(11,15,25,.92),rgba(13,27,42,.92));color:#cbd5e1;text-align:center;box-sizing:border-box}
+.ps-join .ps-join-kicker{display:block;width:100%;max-width:none;text-align:center;margin:0 0 .35rem;color:#f59e0b;font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.ps-join h2.ps-join-title,.ps-join h2{margin:0 0 .5rem;padding:0;max-width:none;text-align:center;color:#eafffd!important;text-shadow:none;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.2}
+.ps-join-line{max-width:34rem;margin:0 auto 1.25rem;color:#cbd5e1;line-height:1.6}
+.ps-join-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
+.ps-join-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.25rem;min-height:48px;height:100%;box-sizing:border-box;padding:.9rem 1rem;border:1px solid #38bdf8;border-radius:12px;background:#0b0f19;color:#cbd5e1;text-decoration:none;text-align:center}
+.ps-join-btn strong{color:#00fff0;font-size:1.05rem}
+.ps-join-btn span{font-size:.88rem;line-height:1.4}
+.ps-join-btn:hover{border-color:#00fff0;background:#0d1b2a}
+.ps-join-btn:focus-visible{outline:3px solid #f59e0b;outline-offset:3px}
+@media(max-width:700px){.ps-join{margin:2rem .75rem 1.5rem;padding:1.3rem 1rem}.ps-join-grid{grid-template-columns:1fr}}
+html[data-theme="light"] .ps-join{background:#f4f8fb;border-color:#0369a1;color:#1e293b}
+html[data-theme="light"] .ps-join h2{color:#0f172a!important}
+html[data-theme="light"] .ps-join-line,html[data-theme="light"] .ps-join-btn{color:#1e293b}
+html[data-theme="light"] .ps-join-btn{background:#fff;border-color:#0369a1}
+html[data-theme="light"] .ps-join-btn strong{color:#0369a1}
+html[data-theme="light"] .ps-join-kicker{color:#92400e}
