@@ -4,8 +4,8 @@
 // Evolution Not Erasure • One Source • One Consciousness • One Family
 // ==============================================================
 
-const VERSION = '5.13.5'; // v5.13.5: stardust 30, one-suit spider, world scenes + game level paths rebased onto new main. v5.13.4: game level paths (/js/game-campaign.js) rebased onto new main. v5.13.3: rebase of the final consolidation onto new main — App Hub merged into app.html (get-the-app.html retired), Shed game page with vendored utilities, WebP radio covers, forbidden frequency precache entries removed (396/417/639/852). v5.13.2: final consolidation.
-const STATIC_CACHE = 'pleading-sanity-static-v122'; // v122: spider script + world scenes + game-campaign.js precache (rebased #438). v121: precache game-campaign.js (rebased #438). v120: rebase — Shed page + utilities precached, app.html precache (get-the-app.html removed), forbidden hz jpg precache dropped. v119: final consolidation.
+const VERSION = '5.13.6'; // v5.13.6: log fetch and cache failures and fall through to the network. v5.13.5: stardust 30, one-suit spider, world scenes + game level paths rebased onto new main.
+const STATIC_CACHE = 'pleading-sanity-static-v123'; // v123: error logging. v122: spider script + world scenes + game-campaign.js precache.
 
 const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
@@ -19,7 +19,9 @@ function putDynamic(request, response) {
     return caches.open(DYNAMIC_CACHE).then(cache => cache.put(request, response).then(() => cache.keys()).then(keys => {
         if (keys.length <= DYNAMIC_LIMIT) return;
         return Promise.all(keys.slice(0, keys.length - DYNAMIC_LIMIT).map(k => cache.delete(k)));
-    })).catch(() => {});
+    })).catch(err => {
+        console.error('SW: cache put failed', err);
+    });
 }
 const OFFLINE_URL = '/offline.html';
 
@@ -256,7 +258,7 @@ self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(STATIC_CACHE)
             .then(cache => Promise.all(
-                PRECACHE_URLS.map(url => cache.add(url).catch(() => console.warn('SW: skipped', url)))
+                PRECACHE_URLS.map(url => cache.add(url).catch(err => console.error('SW: precache skipped', url, err)))
             ))
             .then(() => self.skipWaiting())
     );
@@ -271,7 +273,7 @@ self.addEventListener('activate', event => {
             .then(names => Promise.all(
                 names.filter(n => n.startsWith('pleading-sanity-') && n !== STATIC_CACHE && n !== DYNAMIC_CACHE).map(n => caches.delete(n))
             ))
-            .then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable().catch(() => {}))
+            .then(() => self.registration.navigationPreload && self.registration.navigationPreload.enable().catch(err => console.error('SW: navigation preload failed', err)))
             .then(() => self.clients.claim())
     );
 });
@@ -299,7 +301,10 @@ self.addEventListener('fetch', event => {
     // Range requests (audio/video seeking) bypass the cache entirely: a
     // cached full 200 answered to a Range request breaks seeking.
     if (request.headers.get('range')) {
-        event.respondWith(fetch(request));
+        event.respondWith(fetch(request).catch(err => {
+            console.error('SW: range fetch failed', url.pathname, err);
+            throw err;
+        }));
         return;
     }
 
@@ -312,7 +317,10 @@ self.addEventListener('fetch', event => {
                 Promise.resolve(event.preloadResponse)
                     .then(preloaded => preloaded || fetch(request))
                     .then(async response => (hostDown(response) && (await caches.match(OFFLINE_URL))) || response)
-                    .catch(() => caches.match(OFFLINE_URL))
+                    .catch(err => {
+                        console.error('SW: private navigation failed', url.pathname, err);
+                        return caches.match(OFFLINE_URL);
+                    })
             );
         }
         return;
@@ -340,10 +348,12 @@ self.addEventListener('fetch', event => {
                         return clean;
                     });
                 })
-                .catch(async () =>
-                    (await caches.match(request, { ignoreSearch: true })) ||
-                    (await caches.match(OFFLINE_URL))
-                )
+                .catch(async err => {
+                    console.error('SW: navigation failed', url.pathname, err);
+                    return (await caches.match(request, { ignoreSearch: true })) ||
+                        (await caches.match(OFFLINE_URL)) ||
+                        fetch(request);
+                })
         );
         return;
     }
@@ -359,26 +369,43 @@ self.addEventListener('fetch', event => {
                     }
                     return (hostDown(response) && (await caches.match(request))) || response;
                 })
-                .catch(async () => (await caches.match(request)) || Response.error())
+                .catch(async err => {
+                    console.error('SW: asset fetch failed', url.pathname, err);
+                    const cached = await caches.match(request).catch(cacheErr => {
+                        console.error('SW: cache match failed', url.pathname, cacheErr);
+                        return undefined;
+                    });
+                    if (cached) return cached;
+                    return fetch(request);
+                })
         );
         return;
     }
 
-    // Images, icons, audio → cache first, refreshed in the background
-    event.respondWith(
-        caches.match(request).then(cached => {
-            const network = fetch(request)
-                .then(response => {
-                    if (response.ok) {
-                        const copy = response.clone();
-                        putDynamic(request, copy);
-                    }
-                    return response;
-                })
-                .catch(() => cached || Response.error());
-            return cached || network;
-        })
-    );
+    // Images, icons, audio → cache first, refreshed in the background.
+    // A cache miss or a cache error falls through to the network.
+    event.respondWith((async () => {
+        let cached = null;
+        try {
+            cached = await caches.match(request);
+        } catch (err) {
+            console.error('SW: cache match failed', url.pathname, err);
+        }
+        if (cached) {
+            event.waitUntil(fetch(request).then(response => {
+                if (response && response.ok && response.status !== 206) return putDynamic(request, response.clone());
+            }).catch(err => console.error('SW: background refresh failed', url.pathname, err)));
+            return cached;
+        }
+        try {
+            const response = await fetch(request);
+            if (response && response.ok && response.status !== 206) putDynamic(request, response.clone());
+            return response;
+        } catch (err) {
+            console.error('SW: media fetch failed', url.pathname, err);
+            return fetch(request);
+        }
+    })());
 });
 
 // ========================================
