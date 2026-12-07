@@ -9,7 +9,7 @@
 // Evolution, Not Erasure.
 // ==============================================================
 
-const VERSION = '3.12-crisis-phrases';
+const VERSION = '3.13-fetch-errors';
 const PREFIX = 'arron-';
 const CACHE = PREFIX + VERSION;
 const APP_URL = '/arron-app.html';
@@ -45,7 +45,7 @@ const PRECACHE_URLS = [
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE)
-            .then(cache => Promise.all(PRECACHE_URLS.map(url => cache.add(url).catch(() => {}))))
+            .then(cache => Promise.all(PRECACHE_URLS.map(url => cache.add(url).catch(err => console.error('SW-arron: precache skipped', url, err)))))
             .then(() => self.skipWaiting())
     );
 });
@@ -71,7 +71,10 @@ function networkFirst(request, fallback) {
             }
             return (response.status >= 500 && await saved()) || response;
         })
-        .catch(async () => (await saved()) || Response.error());
+        .catch(async err => {
+            console.error('SW-arron: network failed', request.url, err);
+            return (await saved()) || fetch(request);
+        });
 }
 
 function withoutHud(response) {
@@ -123,7 +126,11 @@ self.addEventListener('fetch', event => {
                     }
                     return response;
                 })
-                .catch(() => cached || Response.error());
+                .catch(err => {
+                    console.error('SW-arron: media fetch failed', request.url, err);
+                    if (cached) return cached;
+                    return fetch(request);
+                });
             return cached || network;
         })
     );

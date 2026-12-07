@@ -98,7 +98,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
 <p id="camStatus" class="mc-status" role="status">Your camera is off.</p>
 <label for="visualFile">Or choose a photo / video</label><input id="visualFile" type="file" accept="image/*,video/*">
 <label for="visualChoice">Use in video</label><select id="visualChoice"><option value="cosmic">Cosmic background only</option><option value="photo" disabled>Your portrait</option><option value="video" disabled>Your video clip</option></select>
-<img id="photoPreview" hidden alt="Your selected portrait" width="360" height="640">
+<img id="photoPreview" hidden alt="Your selected portrait" width="360" height="640" loading="lazy" decoding="async">
 <video id="videoPlayback" controls playsinline muted hidden aria-label="Your selected performance video"></video>
 <a id="visualDownload" class="mc-download" hidden>Download selected capture</a>
 </section>
