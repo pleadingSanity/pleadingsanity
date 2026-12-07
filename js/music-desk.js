@@ -6,7 +6,6 @@ import { EQ_BANDS, EQ_PRESETS, clampGain, presetGains } from "/js/music-catalog.
 
 const KEY = "ps-music-desk-v1";
 const root = document.getElementById("ps-music-desk");
-if (root) boot();
 
 function read() {
   try {
@@ -265,3 +264,5 @@ function boot() {
   armSleep();
   status("Equaliser off. P.S tracks play directly. YouTube embeds cannot be equalised from this page.");
 }
+
+if (root) boot();

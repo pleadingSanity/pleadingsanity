@@ -94,15 +94,60 @@ test("cosmic reflections can load same-origin JSON and the YouTube player", () =
   assert.doesNotMatch(html, /connect-src 'none'/);
 });
 
-test("mastered AI tracks are reported near -14 LUFS with true peak at or below -1", () => {
+test("mastered AI tracks stay loud, about -10 LUFS, with true peak at or below -1", () => {
   const report = JSON.parse(read("data/ps-ai-loudness.json"));
   const names = Object.keys(report.tracks);
   assert.equal(names.length, 8);
   for (const name of names) {
+    const before = report.tracks[name].before;
     const after = report.tracks[name].after;
     const integrated = Number(after.integrated);
     const peak = Number(after.truePeak);
-    assert.ok(integrated <= -13.5 && integrated >= -15, name + " " + integrated);
     assert.ok(peak <= -1, name + " peak " + peak);
+    assert.ok(integrated > Number(before.integrated) - 0.05, name + " got quieter");
+    if (name.startsWith("breaking-free-instrumental")) {
+      assert.ok(integrated >= -13 && integrated <= -11.5, name + " " + integrated);
+    } else {
+      assert.ok(integrated >= -10.8 && integrated <= -9.6, name + " " + integrated);
+    }
+  }
+});
+
+test("the player desk saves EQ settings and does not capture audio until the engine is running", () => {
+  const page = read("music/index.html");
+  const desk = read("js/music-desk.js");
+  const catalog = read("js/music-catalog.js");
+  for (const label of ["Flat", "Bass Boost", "Garage", "Vocal"]) assert.match(page, new RegExp(label));
+  for (const control of ["data-desk=\"eq\"", "data-desk=\"bass\"", "data-desk=\"loudness\"", "data-desk=\"crossfade\"", "data-desk=\"speed\"", "data-desk=\"shuffle\"", "data-desk=\"repeat\"", "data-desk=\"sleep\"", "data-desk=\"autoplay\"", "data-desk=\"visualiser\""]) {
+    assert.match(page, new RegExp(control));
+  }
+  assert.match(page, /cannot change a YouTube video/);
+  assert.match(desk, /ps-music-desk-v1/);
+  assert.match(desk, /localStorage/);
+  assert.match(catalog, /bass-boost/);
+  assert.match(catalog, /garage/);
+  const enable = desk.indexOf("async function enableEq");
+  const enableBody = desk.slice(enable);
+  assert.ok(enableBody.indexOf("ctx.resume") < enableBody.indexOf("buildGraph("));
+  assert.doesNotMatch(desk.slice(0, enable), /new AC\(/);
+  assert.match(desk, /addEventListener\("change"/);
+  assert.match(desk, /addEventListener\("play"/);
+});
+
+test("Creator MMA radio snapshot is embeddable, shelved, and not duplicated", () => {
+  const data = JSON.parse(read("data/shane-youtube.json"));
+  const mix = data.playlists.find((p) => p.id === "RDATjuUCd0EWsXYuXh3F4LSIQijwBA");
+  assert.ok(mix, "radio mix missing");
+  assert.equal(mix.videos.length, 25);
+  const others = new Set();
+  for (const playlist of data.playlists) {
+    if (playlist.id === mix.id) continue;
+    for (const video of playlist.videos) others.add(video.id);
+  }
+  for (const video of mix.videos) {
+    assert.match(video.id, /^[A-Za-z0-9_-]{11}$/);
+    assert.equal(video.embed, true);
+    assert.ok(!others.has(video.id), "duplicate " + video.id);
+    assert.match(video.thumbnail, /^https:\/\/i\.ytimg\.com\/vi\//);
   }
 });

@@ -129,6 +129,10 @@ export function classifyTrack(title, artist, playlistTitle) {
   if (/drum\s*&\s*bass|drum and bass|\bdnb\b/.test(text)) return { music: true, shelf: "drum-and-bass", genre: "drum-and-bass" };
   if (/90s|199[0-9]|old school|oldschool|boom bap/.test(text)) return { music: true, shelf: "90s-hip-hop", genre: "hip-hop" };
   if (/uk rap/.test(text) || UK_RAP.test(text)) return { music: true, shelf: "uk-rap", genre: "hip-hop" };
+  if (/\b(spice|busy signal|jah cure|shaggy|christopher martin|romain virgo|blaiz fayah|tribal kush|vybz kartel|popcaan)\b/.test(text)) return { music: true, shelf: "dancehall", genre: "dancehall" };
+  if (/\b(morrisson|aj tracey|silky)\b/.test(text)) return { music: true, shelf: "uk-rap", genre: "hip-hop" };
+  if (/\b(drake|50 cent|future|wiz khalifa|chris brown|kid ink|fetty wap|nicki minaj|lil durk)\b/.test(text)) return { music: true, shelf: "hip-hop", genre: "hip-hop" };
+  if (/like a prayer/.test(text)) return { music: true, shelf: "pop", genre: "pop" };
   if (/\brap\b|hip[\s-]?hop|\bdrill\b/.test(text)) return { music: true, shelf: "hip-hop", genre: "hip-hop" };
   if (/\brock\b/.test(text)) return { music: true, shelf: "rock", genre: "rock" };
   if (/\bpop\b/.test(text)) return { music: true, shelf: "pop", genre: "pop" };
