@@ -62,13 +62,19 @@ working); revisit consolidation into Netlify Database later.
 | `game_progress/{uid}/games/{gameId}` | owner only | owner only, `{state, updatedAt}` only |
 | `site_content/{id}` | public, `published` only | admin/server only |
 | `showcase/**` | public | admin/server only |
+| `users/{uid}/journals/{id}`, `users/{uid}/moods/{day}`, `users/{uid}/mood_logs/{day}` | owner only | owner only |
+| `feeds/{id}`, `podcasts/{id}` | public | admins (`roles_admin/{uid}`) only |
+| `products/{id}` | public | Console/server only |
+| `reports/{id}` | admins | any signed-in user, as `open`, in their own name |
+| `tasks/{id}` | admins | admins |
+| `roles_admin/{uid}` | that user (get only) | never from a client |
 | anything else | **denied** | **denied** |
 
 Rules: `firebase/firestore.rules`, `firebase/storage.rules`; indexes:
 `firebase/firestore.indexes.json`; config: `firebase.json`, `.firebaserc`.
 
-Tests: `firebase/tests/rules.test.mjs` — 7 suites, run against the local emulator only
-(demo project, no network, no cost):
+Tests: `firebase/tests/rules.test.mjs` — 10 suites, run against the local emulator only
+(demo project, no network, no cost). Journals/moods/feeds/podcasts/products/reports/tasks/roles_admin come from the Firebase Studio project's rules; nobody can self-approve (`isCreator`, `verified`, `isFoundingCreator`, report status, admin role):
 
 ```
 cd firebase/tests && npm install && npm test

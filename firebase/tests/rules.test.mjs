@@ -93,3 +93,41 @@ test("creator applications: create-only, nobody reads", async () => {
   await assertSucceeds(addDoc(collection(as(null), "creator_applications"), { name: "N", email: "n@example.com", about: "a", status: "pending" }));
   await assertFails(addDoc(collection(as(null), "creator_applications"), { name: "N", email: "n@example.com", about: "a", status: "approved" }));
 });
+
+test("studio additions: journals & moods owner-only", async () => {
+  await assertSucceeds(setDoc(doc(as("alice"), "users/alice/journals/j1"), { content: "today", createdAt: 1 }));
+  await assertFails(getDoc(doc(as("bob"), "users/alice/journals/j1")));
+  await assertFails(getDoc(doc(as(null), "users/alice/journals/j1")));
+  await assertFails(setDoc(doc(as("bob"), "users/alice/journals/j2"), { content: "x" }));
+  await assertSucceeds(setDoc(doc(as("alice"), "users/alice/moods/2026-12-07"), { score: 4 }));
+  await assertFails(getDoc(doc(as("bob"), "users/alice/moods/2026-12-07")));
+  await assertSucceeds(setDoc(doc(as("alice"), "users/alice/mood_logs/2026-12-07"), { score: 4 }));
+  await assertFails(getDoc(doc(as("bob"), "users/alice/mood_logs/2026-12-07")));
+});
+
+test("studio additions: feeds/podcasts/products public read, admin-only write", async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => {
+    const db = ctx.firestore();
+    await setDoc(doc(db, "roles_admin/boss"), { admin: true });
+    await setDoc(doc(db, "feeds/f1"), { title: "t" });
+    await setDoc(doc(db, "podcasts/p1"), { title: "t" });
+    await setDoc(doc(db, "products/x1"), { title: "t" });
+  });
+  for (const p of ["feeds/f1", "podcasts/p1", "products/x1"]) await assertSucceeds(getDoc(doc(as(null), p)));
+  await assertFails(setDoc(doc(as("alice"), "feeds/f2"), { title: "x" }));
+  await assertSucceeds(setDoc(doc(as("boss"), "feeds/f2"), { title: "x" }));
+  await assertSucceeds(setDoc(doc(as("boss"), "podcasts/p2"), { title: "x" }));
+  await assertFails(setDoc(doc(as("boss"), "products/x2"), { title: "x" }));
+});
+
+test("studio additions: reports, tasks, roles_admin locked down; no self-approval", async () => {
+  await env.withSecurityRulesDisabled(async (ctx) => { await setDoc(doc(ctx.firestore(), "roles_admin/boss"), { admin: true }); });
+  await assertSucceeds(addDoc(collection(as("alice"), "reports"), { reporterId: "alice", status: "open", reason: "spam" }));
+  await assertFails(addDoc(collection(as("alice"), "reports"), { reporterId: "alice", status: "resolved", reason: "spam" }));
+  await assertFails(addDoc(collection(as(null), "reports"), { reporterId: "x", status: "open", reason: "spam" }));
+  await assertFails(setDoc(doc(as("alice"), "roles_admin/alice"), { admin: true }));
+  await assertFails(getDoc(doc(as("alice"), "tasks/t1")));
+  await assertSucceeds(getDoc(doc(as("boss"), "tasks/t1")));
+  await assertFails(setDoc(doc(as("bob"), "profiles/bob"), { displayName: "B", isFoundingCreator: true }));
+  await assertFails(updateDoc(doc(as("alice"), "profiles/alice"), { displayName: "A", isFoundingCreator: true }));
+});

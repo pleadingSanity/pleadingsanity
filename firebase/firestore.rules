@@ -12,6 +12,11 @@ service cloud.firestore {
     function incoming() { return request.resource.data; }
     function shortText(v, max) { return v is string && v.size() <= max; }
     function unchanged(field) { return incoming().get(field, null) == resource.data.get(field, null); }
+    // Admins are listed in roles_admin/{uid}, written only from the Console/Admin SDK.
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/roles_admin/$(request.auth.uid));
+    }
     function isCreator() {
       return signedIn()
         && exists(/databases/$(database)/documents/profiles/$(request.auth.uid))
@@ -33,10 +38,12 @@ service cloud.firestore {
       allow create: if isMe(uid)
         && shortText(incoming().displayName, 60)
         && incoming().get('isCreator', false) == false
-        && incoming().get('verified', false) == false;
+        && incoming().get('verified', false) == false
+        && incoming().get('isFoundingCreator', false) == false;
       allow update: if isMe(uid)
         && shortText(incoming().displayName, 60)
-        && unchanged('isCreator') && unchanged('verified') && unchanged('createdAt');
+        && unchanged('isCreator') && unchanged('verified') && unchanged('createdAt')
+        && unchanged('isFoundingCreator');
       allow delete: if isMe(uid);
     }
 
@@ -138,6 +145,68 @@ service cloud.firestore {
         && gameId.size() <= 60
         && incoming().keys().hasOnly(['state', 'updatedAt'])
         && incoming().state is map;
+    }
+
+    // ── users/{uid}/journals/{entryId} — private journal. Owner only. ─
+    match /users/{uid}/journals/{entryId} {
+      allow read, delete: if isMe(uid);
+      allow create: if isMe(uid)
+        && shortText(incoming().get('title', ''), 200)
+        && shortText(incoming().content, 20000);
+      allow update: if isMe(uid) && unchanged('createdAt')
+        && shortText(incoming().get('title', ''), 200)
+        && shortText(incoming().content, 20000);
+    }
+
+    // ── users/{uid}/moods/{day} and mood_logs/{day} — private mood check-ins. ─
+    match /users/{uid}/moods/{day} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid) && day.size() <= 10
+        && incoming().get('score', 3) is number
+        && shortText(incoming().get('note', ''), 500);
+    }
+    match /users/{uid}/mood_logs/{day} {
+      allow read, delete: if isMe(uid);
+      allow create, update: if isMe(uid) && day.size() <= 10
+        && incoming().get('score', 3) is number
+        && shortText(incoming().get('note', ''), 500);
+    }
+
+    // ── feeds/{postId} and podcasts/{episodeId} — public, admin-written. ─
+    match /feeds/{postId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /podcasts/{episodeId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // ── products/{productId} — public catalogue, Console/server only. ─
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // ── reports/{reportId} — anyone signed in can report; admins review. ─
+    // Reporters can't set the outcome: status must start as 'open'.
+    match /reports/{reportId} {
+      allow create: if signedIn()
+        && incoming().reporterId == request.auth.uid
+        && incoming().status == 'open'
+        && shortText(incoming().reason, 1000);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // ── tasks/{taskId} — admin work log. ─
+    match /tasks/{taskId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ── roles_admin/{uid} — who is an admin. Never client-written. ─
+    match /roles_admin/{uid} {
+      allow get: if isMe(uid);
+      allow list, write: if false;
     }
 
     // ── everything else: closed. ────────────────────────────
