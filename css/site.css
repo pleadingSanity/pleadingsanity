@@ -54,3 +54,15 @@
   ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
+
+/* 7 Dec 2026 theme fix: the Light theme used to keep the dark space layers (body::before/after,
+   star canvas, streaks) under dark text, which made headings and intros unreadable. Light now
+   means a calm light page; the default (no choice, or Dark) keeps the live cosmic background. */
+html[data-theme="light"]{background:#f4f8fb}
+html[data-theme="light"] body::before,html[data-theme="light"] body::after,
+html[data-theme="light"] #ps-alive-stars,html[data-theme="light"] #ps-alive-warp,
+html[data-theme="light"] .ps-streaks{display:none!important}
+html[data-theme="light"] :is(h1,h2,h3,.gradient-text){text-shadow:none!important}
+html[data-theme="light"] .social-main>p[style*="#a9bccf"]{color:#334155!important}
+html[data-theme="light"] .social-main>p[style*="#a9bccf"] a{color:#0369a1!important}
+html[data-theme="light"] a[href="shed-card-game.html"][style*="#fbbf24"]{color:#92400e!important}
