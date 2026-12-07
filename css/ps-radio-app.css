@@ -110,14 +110,7 @@ body.ps-app-player-on #ps-music-widget{bottom:calc(var(--ps-app-bottom,0px) + va
 
 /* 7 Dec 2026: real cover art for every P.S AI track (existing brand-locked repo art, no text,
    no people). The gradient above stays as the fallback while the image loads. */
-.ps-art-01{background-image:linear-gradient(180deg,rgba(11,15,25,0) 55%,rgba(11,15,25,.45)),url("/images/radio/cover-uk-grime.webp");background-size:cover;background-position:center;background-repeat:no-repeat}
-.ps-art-02{background-image:linear-gradient(180deg,rgba(11,15,25,0) 55%,rgba(11,15,25,.45)),url("/assets/images/optimized/auto/assets__theme__hz__432-480.webp");background-size:cover;background-position:center;background-repeat:no-repeat}
-.ps-art-03{background-image:linear-gradient(180deg,rgba(11,15,25,0) 55%,rgba(11,15,25,.45)),url("/images/radio/cover-nowplaying.webp");background-size:cover;background-position:center;background-repeat:no-repeat}
-.ps-art-04{background-image:linear-gradient(180deg,rgba(11,15,25,0) 55%,rgba(11,15,25,.45)),url("/assets/images/optimized/auto/assets__theme__hz__963-480.webp");background-size:cover;background-position:center;background-repeat:no-repeat}
-.ps-art-05{background-image:linear-gradient(180deg,rgba(11,15,25,0) 55%,rgba(11,15,25,.45)),url("/assets/images/optimized/auto/assets__theme__hz__528-480.webp");background-size:cover;background-position:center;background-repeat:no-repeat}
-.ps-art-06{background-image:linear-gradient(180deg,rgba(11,15,25,0) 55%,rgba(11,15,25,.45)),url("/assets/images/optimized/auto/assets__images__space__aurora-streaks-480.webp");background-size:cover;background-position:center;background-repeat:no-repeat}
-.ps-art-07{background-image:linear-gradient(180deg,rgba(11,15,25,0) 55%,rgba(11,15,25,.45)),url("/images/radio/cover-eclectic.webp");background-size:cover;background-position:center;background-repeat:no-repeat}
-.ps-art-08{background-image:linear-gradient(180deg,rgba(11,15,25,0) 55%,rgba(11,15,25,.45)),url("/assets/images/optimized/auto/assets__images__space__aurora-planets-480.webp");background-size:cover;background-position:center;background-repeat:no-repeat}
+.ps-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ps-art[class*="ps-art-0"]::after{inset:43%;opacity:.85}
 .ps-pl-card{position:relative;overflow:hidden;isolation:isolate}
 .ps-pl-card::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.32;background-position:center;background-size:cover;background-repeat:no-repeat}

@@ -55,6 +55,7 @@
     var id = track && track.id;
     var n = el('div', 'ps-art ' + (radio() ? radio().artClass(id) : 'ps-art-01'));
     n.setAttribute('aria-hidden', 'true');
+    if (radio() && radio().paintCover) radio().paintCover(n, track, false);
     if (track) n.appendChild(originBadge(track));
     return n;
   }
@@ -374,6 +375,7 @@
     if (art) {
       art.className = 'ps-art ps-art-lg ' + (radio() ? radio().artClass(t && t.id) : 'ps-art-01');
       art.textContent = '';
+      if (radio() && radio().paintCover) radio().paintCover(art, t, true);
       if (t) art.appendChild(originBadge(t));
     }
     if (play) {

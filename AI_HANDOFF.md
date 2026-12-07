@@ -2103,3 +2103,7 @@ Requested decision: merge this draft or hold. No merge, force-push or `main` pus
 - Local `npm test`: 513 pass, 0 fail, including headless playback at 1280 and 360. GitHub Actions and Netlify previews were not treated as evidence (billing lock / Neon branch limit).
 - Not touched: login, signup, reset-password, payments, crisis.html, manifesto, netlify.toml, _redirects. Crisis numbers unchanged. No secrets in this entry.
 
+## 2026-12-07 — Grok: Shane's final P.S AI covers
+- Each approved track in `data/ps-playlists.json` now has a `cover` path under `/images/music/covers/`. Lists use the 480px file. The player and the lock-screen media session use the 1200px file. These replace the earlier gradient and radio-cover stand-ins for those eight tracks.
+- Mapped: breaking-free-ai-guide, breaking-free-instrumental, still-standing (ps-ai-03), yess-i-am-him (ps-ai-01), lights-go-down (ps-ai-02), feel-the-rush (ps-ai-05), keep-it-moving (ps-ai-04), nah-its-me (ps-ai-06).
+

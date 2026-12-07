@@ -44,6 +44,26 @@ test('AI tracks are approved, labelled, and the 320k masters stay under 7MB', ()
   }
   const breaking = approved.find((t) => t.id === 'breaking-free-ai-guide');
   assert.equal(breaking.title, 'Breaking Free (AI guide vocal demo)');
+  const covers = {
+    'breaking-free-ai-guide': '/images/music/covers/breaking-free-ai-guide.webp',
+    'breaking-free-instrumental': '/images/music/covers/breaking-free-instrumental.webp',
+    'ps-ai-03': '/images/music/covers/still-standing.webp',
+    'ps-ai-01': '/images/music/covers/yess-i-am-him.webp',
+    'ps-ai-02': '/images/music/covers/lights-go-down.webp',
+    'ps-ai-05': '/images/music/covers/feel-the-rush.webp',
+    'ps-ai-04': '/images/music/covers/keep-it-moving.webp',
+    'ps-ai-06': '/images/music/covers/nah-its-me.webp'
+  };
+  for (const t of approved) {
+    assert.equal(t.cover, covers[t.id], t.id);
+    assert.ok(existsSync(resolve(root, t.cover.slice(1))), t.cover);
+    const small = t.cover.replace(/\.webp$/, '-480.webp');
+    assert.ok(existsSync(resolve(root, small.slice(1))), small);
+    assert.match(page, new RegExp('src="' + small.replace(/\//g, '\\/') + '"'));
+  }
+  assert.match(persist, /track\.cover/);
+  assert.match(persist, /1200x1200/);
+  assert.match(ui, /paintCover/);
 });
 
 test('no autoplay, no tracking, private voice takes are not published', () => {
