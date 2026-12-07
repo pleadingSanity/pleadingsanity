@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0614">
-<title>Free Music &amp; Insane Radio | Pleading Sanity</title>
-<meta name="description" content="Free original music by Shane Cooper, Insane Radio and P.S AI tracks. Listen free, no account, no ads. Built from lived experience.">
+<title>Free Mental Health Music &amp; Playlists | Pleading Sanity</title>
+<meta name="description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 16 themes—free forever, zero ads.">
 <link rel="canonical" href="https://pleadingsanity.co.uk/music/index.html">
 <link rel="manifest" href="/music/manifest.json">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -17,12 +17,12 @@
 <meta property="og:image:height" content="576">
 <meta property="og:image:alt" content="Silver headphones on the night desk by a teal ring light">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Free Music &amp; Insane Radio | Pleading Sanity">
-<meta name="twitter:description" content="Free original music by Shane Cooper, Insane Radio and P.S AI tracks. Listen free, no account, no ads. Built from lived experience.">
+<meta name="twitter:title" content="Free Mental Health Music &amp; Playlists | Pleading Sanity">
+<meta name="twitter:description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 16 themes—free forever, zero ads.">
 <meta name="twitter:image" content="https://pleadingsanity.co.uk/images/heroes/music-hero.webp">
 
-<meta property="og:title" content="Free Music &amp; Insane Radio | Pleading Sanity">
-<meta property="og:description" content="Free original music by Shane Cooper, Insane Radio and P.S AI tracks. Listen free, no account, no ads. Built from lived experience.">
+<meta property="og:title" content="Free Mental Health Music &amp; Playlists | Pleading Sanity">
+<meta property="og:description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 16 themes—free forever, zero ads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pleadingsanity.co.uk/music/index.html">
 <meta property="og:site_name" content="Pleading Sanity">
@@ -65,7 +65,58 @@
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "CollectionPage",
+      "@id": "https://pleadingsanity.co.uk/music#webpage",
+      "url": "https://pleadingsanity.co.uk/music/",
+      "name": "Free Mental Health Music & Playlists | Pleading Sanity",
+      "description": "Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 16 themes—free forever, zero ads.",
+      "isPartOf": {
+        "@id": "https://pleadingsanity.co.uk/#website"
+      },
+      "mainEntity": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
+    },
+    {
+      "@type": "MusicPlaylist",
+      "@id": "https://pleadingsanity.co.uk/music#playlist",
+      "name": "Sanity's Songs — Official Sanctuary Tracklist",
+      "description": "Instrumentals and tracks made with AI tools for Pleading Sanity. Every track here is clearly labelled AI-generated and is never presented as Shane's voice.",
+      "byArtist": {
+        "@type": "MusicGroup",
+        "name": "Pleading Sanity"
+      },
+      "numTracks": 8,
+      "track": [
+        {
+          "@id": "https://pleadingsanity.co.uk/music#track-1"
+        },
+        {
+          "@id": "https://pleadingsanity.co.uk/music#track-2"
+        },
+        {
+          "@id": "https://pleadingsanity.co.uk/music#track-3"
+        },
+        {
+          "@id": "https://pleadingsanity.co.uk/music#track-4"
+        },
+        {
+          "@id": "https://pleadingsanity.co.uk/music#track-5"
+        },
+        {
+          "@id": "https://pleadingsanity.co.uk/music#track-6"
+        },
+        {
+          "@id": "https://pleadingsanity.co.uk/music#track-7"
+        },
+        {
+          "@id": "https://pleadingsanity.co.uk/music#track-8"
+        }
+      ]
+    },
+    {
       "@type": "MusicRecording",
+      "@id": "https://pleadingsanity.co.uk/music#track-1",
       "name": "Breaking Free (AI guide vocal demo)",
       "byArtist": {
         "@type": "MusicGroup",
@@ -73,10 +124,15 @@
       },
       "genre": "90s Clubland",
       "duration": "PT2M30S",
-      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/breaking-free-ai-guide-vocal-demo.mp3"
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/breaking-free-ai-guide-vocal-demo.mp3",
+      "description": "Breaking free ain't one big moment — it's every day you choose to keep going.",
+      "inPlaylist": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
     },
     {
       "@type": "MusicRecording",
+      "@id": "https://pleadingsanity.co.uk/music#track-2",
       "name": "Breaking Free (instrumental)",
       "byArtist": {
         "@type": "MusicGroup",
@@ -84,10 +140,15 @@
       },
       "genre": "90s Clubland",
       "duration": "PT2M30S",
-      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/breaking-free-instrumental.mp3"
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/breaking-free-instrumental.mp3",
+      "description": "No words needed sometimes — just a beat to breathe to and keep moving.",
+      "inPlaylist": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
     },
     {
       "@type": "MusicRecording",
+      "@id": "https://pleadingsanity.co.uk/music#track-3",
       "name": "Still Standing",
       "byArtist": {
         "@type": "MusicGroup",
@@ -95,10 +156,15 @@
       },
       "genre": "UK garage",
       "duration": "PT1M50S",
-      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-03-still-standing.mp3"
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-03-still-standing.mp3",
+      "description": "Still here. Still standing. That's the whole win on some days.",
+      "inPlaylist": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
     },
     {
       "@type": "MusicRecording",
+      "@id": "https://pleadingsanity.co.uk/music#track-4",
       "name": "Yess, I Am Him",
       "byArtist": {
         "@type": "MusicGroup",
@@ -106,10 +172,15 @@
       },
       "genre": "Grime",
       "duration": "PT2M00S",
-      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-01-yess-i-am-him.mp3"
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-01-yess-i-am-him.mp3",
+      "description": "Say it with your chest — you know who you are, even when the world forgets.",
+      "inPlaylist": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
     },
     {
       "@type": "MusicRecording",
+      "@id": "https://pleadingsanity.co.uk/music#track-5",
       "name": "Lights Go Down (Her Version)",
       "byArtist": {
         "@type": "MusicGroup",
@@ -117,10 +188,15 @@
       },
       "genre": "Deep house",
       "duration": "PT2M00S",
-      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-02-lights-go-down.mp3"
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-02-lights-go-down.mp3",
+      "description": "For the nights when it all goes quiet and you finally hear yourself again.",
+      "inPlaylist": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
     },
     {
       "@type": "MusicRecording",
+      "@id": "https://pleadingsanity.co.uk/music#track-6",
       "name": "Feel the Rush",
       "byArtist": {
         "@type": "MusicGroup",
@@ -128,10 +204,15 @@
       },
       "genre": "Hip-hop house",
       "duration": "PT1M50S",
-      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-05-feel-the-rush.mp3"
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-05-feel-the-rush.mp3",
+      "description": "That lift when the beat drops and you remember you're still alive in it.",
+      "inPlaylist": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
     },
     {
       "@type": "MusicRecording",
+      "@id": "https://pleadingsanity.co.uk/music#track-7",
       "name": "Keep It Moving",
       "byArtist": {
         "@type": "MusicGroup",
@@ -139,10 +220,15 @@
       },
       "genre": "Tech house",
       "duration": "PT1M50S",
-      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-04-keep-it-moving.mp3"
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-04-keep-it-moving.mp3",
+      "description": "One step, then another. You don't have to see the whole road.",
+      "inPlaylist": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
     },
     {
       "@type": "MusicRecording",
+      "@id": "https://pleadingsanity.co.uk/music#track-8",
       "name": "Nah, It's Me",
       "byArtist": {
         "@type": "MusicGroup",
@@ -150,7 +236,11 @@
       },
       "genre": "UK garage / grime",
       "duration": "PT1M45S",
-      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-06-nah-its-me.mp3"
+      "audio": "https://pleadingsanity.co.uk/assets/audio/ps-ai/ps-ai-06-nah-its-me.mp3",
+      "description": "No mask, no pretending — just me, as I am, and that's enough.",
+      "inPlaylist": {
+        "@id": "https://pleadingsanity.co.uk/music#playlist"
+      }
     }
   ]
 }
@@ -342,14 +432,14 @@
     <p class="note">Original AI-generated music from PLEADING SOCIALLY. Kept separate from Shane Cooper's own-voice recordings. Each track is labelled and plays only when you choose it.</p>
     <div id="ps-ai-playlists-list" class="ps-pl-grid" aria-live="polite"><!-- PRERENDER:ps-ai-playlists:BEGIN -->
 <article class="ps-pl-card ps-pl-ai" aria-labelledby="ps-pl-ps-ai"><span class="ps-pl-badge">AI-generated</span><h3 id="ps-pl-ps-ai">P.S AI Playlist</h3><p class="ps-pl-desc">Instrumentals and tracks made with AI tools for Pleading Sanity. Every track here is clearly labelled AI-generated and is never presented as Shane's voice.</p><ol class="ps-pl-tracks">
-<li class="ps-track-card"><div class="ps-art ps-art-07" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Breaking Free (AI guide vocal demo)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span><p class="ps-track-why">Breaking free ain't one big moment — it's every day you choose to keep going.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="breaking-free-ai-guide" aria-label="Play Breaking Free (AI guide vocal demo) (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Breaking Free (AI guide vocal demo) to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Breaking Free (AI guide vocal demo)">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="breaking-free-ai-guide" aria-label="Add Breaking Free (AI guide vocal demo) to one of your playlists">Add to playlist</button></div></li>
-<li class="ps-track-card"><div class="ps-art ps-art-08" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Breaking Free (instrumental)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span><p class="ps-track-why">No words needed sometimes — just a beat to breathe to and keep moving.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="breaking-free-instrumental" aria-label="Play Breaking Free (instrumental) (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Breaking Free (instrumental) to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Breaking Free (instrumental)">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="breaking-free-instrumental" aria-label="Add Breaking Free (instrumental) to one of your playlists">Add to playlist</button></div></li>
-<li class="ps-track-card"><div class="ps-art ps-art-03" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Still Standing</span><span class="ps-track-sub">Pleading Socially · UK garage · 1:50</span><p class="ps-track-why">Still here. Still standing. That's the whole win on some days.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-03" aria-label="Play Still Standing (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Still Standing to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Still Standing">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-03" aria-label="Add Still Standing to one of your playlists">Add to playlist</button></div></li>
-<li class="ps-track-card"><div class="ps-art ps-art-01" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Yess, I Am Him</span><span class="ps-track-sub">Pleading Socially · Grime · 2:00</span><p class="ps-track-why">Say it with your chest — you know who you are, even when the world forgets.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-01" aria-label="Play Yess, I Am Him (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Yess, I Am Him to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Yess, I Am Him">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-01" aria-label="Add Yess, I Am Him to one of your playlists">Add to playlist</button></div></li>
-<li class="ps-track-card"><div class="ps-art ps-art-02" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Lights Go Down (Her Version)</span><span class="ps-track-sub">Pleading Socially · Deep house · 2:00</span><p class="ps-track-why">For the nights when it all goes quiet and you finally hear yourself again.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-02" aria-label="Play Lights Go Down (Her Version) (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Lights Go Down (Her Version) to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Lights Go Down (Her Version)">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-02" aria-label="Add Lights Go Down (Her Version) to one of your playlists">Add to playlist</button></div></li>
-<li class="ps-track-card"><div class="ps-art ps-art-05" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Feel the Rush</span><span class="ps-track-sub">Pleading Socially · Hip-hop house · 1:50</span><p class="ps-track-why">That lift when the beat drops and you remember you're still alive in it.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-05" aria-label="Play Feel the Rush (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Feel the Rush to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Feel the Rush">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-05" aria-label="Add Feel the Rush to one of your playlists">Add to playlist</button></div></li>
-<li class="ps-track-card"><div class="ps-art ps-art-04" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Keep It Moving</span><span class="ps-track-sub">Pleading Socially · Tech house · 1:50</span><p class="ps-track-why">One step, then another. You don't have to see the whole road.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-04" aria-label="Play Keep It Moving (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Keep It Moving to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Keep It Moving">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-04" aria-label="Add Keep It Moving to one of your playlists">Add to playlist</button></div></li>
-<li class="ps-track-card"><div class="ps-art ps-art-06" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Nah, It's Me</span><span class="ps-track-sub">Pleading Socially · UK garage / grime · 1:45</span><p class="ps-track-why">No mask, no pretending — just me, as I am, and that's enough.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-06" aria-label="Play Nah, It's Me (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Nah, It's Me to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Nah, It's Me">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-06" aria-label="Add Nah, It's Me to one of your playlists">Add to playlist</button></div></li>
+<li class="ps-track-card" id="track-1"><div class="ps-art ps-art-07" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Breaking Free (AI guide vocal demo)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span><p class="ps-track-why">Breaking free ain't one big moment — it's every day you choose to keep going.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="breaking-free-ai-guide" aria-label="Play Breaking Free (AI guide vocal demo) (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Breaking Free (AI guide vocal demo) to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Breaking Free (AI guide vocal demo)">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="breaking-free-ai-guide" aria-label="Add Breaking Free (AI guide vocal demo) to one of your playlists">Add to playlist</button></div></li>
+<li class="ps-track-card" id="track-2"><div class="ps-art ps-art-08" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Breaking Free (instrumental)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span><p class="ps-track-why">No words needed sometimes — just a beat to breathe to and keep moving.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="breaking-free-instrumental" aria-label="Play Breaking Free (instrumental) (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Breaking Free (instrumental) to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Breaking Free (instrumental)">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="breaking-free-instrumental" aria-label="Add Breaking Free (instrumental) to one of your playlists">Add to playlist</button></div></li>
+<li class="ps-track-card" id="track-3"><div class="ps-art ps-art-03" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Still Standing</span><span class="ps-track-sub">Pleading Socially · UK garage · 1:50</span><p class="ps-track-why">Still here. Still standing. That's the whole win on some days.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-03" aria-label="Play Still Standing (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Still Standing to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Still Standing">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-03" aria-label="Add Still Standing to one of your playlists">Add to playlist</button></div></li>
+<li class="ps-track-card" id="track-4"><div class="ps-art ps-art-01" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Yess, I Am Him</span><span class="ps-track-sub">Pleading Socially · Grime · 2:00</span><p class="ps-track-why">Say it with your chest — you know who you are, even when the world forgets.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-01" aria-label="Play Yess, I Am Him (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Yess, I Am Him to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Yess, I Am Him">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-01" aria-label="Add Yess, I Am Him to one of your playlists">Add to playlist</button></div></li>
+<li class="ps-track-card" id="track-5"><div class="ps-art ps-art-02" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Lights Go Down (Her Version)</span><span class="ps-track-sub">Pleading Socially · Deep house · 2:00</span><p class="ps-track-why">For the nights when it all goes quiet and you finally hear yourself again.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-02" aria-label="Play Lights Go Down (Her Version) (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Lights Go Down (Her Version) to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Lights Go Down (Her Version)">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-02" aria-label="Add Lights Go Down (Her Version) to one of your playlists">Add to playlist</button></div></li>
+<li class="ps-track-card" id="track-6"><div class="ps-art ps-art-05" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Feel the Rush</span><span class="ps-track-sub">Pleading Socially · Hip-hop house · 1:50</span><p class="ps-track-why">That lift when the beat drops and you remember you're still alive in it.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-05" aria-label="Play Feel the Rush (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Feel the Rush to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Feel the Rush">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-05" aria-label="Add Feel the Rush to one of your playlists">Add to playlist</button></div></li>
+<li class="ps-track-card" id="track-7"><div class="ps-art ps-art-04" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Keep It Moving</span><span class="ps-track-sub">Pleading Socially · Tech house · 1:50</span><p class="ps-track-why">One step, then another. You don't have to see the whole road.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-04" aria-label="Play Keep It Moving (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Keep It Moving to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Keep It Moving">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-04" aria-label="Add Keep It Moving to one of your playlists">Add to playlist</button></div></li>
+<li class="ps-track-card" id="track-8"><div class="ps-art ps-art-06" aria-hidden="true"><span class="ps-origin-badge ps-badge-ai" aria-label="AI-generated">AI</span></div><div class="ps-track-body"><span class="ps-track-title">Nah, It's Me</span><span class="ps-track-sub">Pleading Socially · UK garage / grime · 1:45</span><p class="ps-track-why">No mask, no pretending — just me, as I am, and that's enough.</p></div><div class="ps-track-actions"><button type="button" class="ps-track-play" data-track-id="ps-ai-06" aria-label="Play Nah, It's Me (AI-generated), AI-generated">Play</button><button type="button" class="ps-queue-add" aria-label="Add Nah, It's Me to queue">Queue</button><button type="button" class="ps-track-share" aria-label="Share Nah, It's Me">Share</button><button type="button" class="ps-track-addpl" data-ps-add-playlist="ps-ai-06" aria-label="Add Nah, It's Me to one of your playlists">Add to playlist</button></div></li>
 </ol></article>
       <!-- PRERENDER:ps-ai-playlists:END --></div>
     <noscript><p class="note">The track list above is the full P.S AI Playlist. JavaScript is needed for playback — press play in the player above to listen on this site.</p></noscript>
