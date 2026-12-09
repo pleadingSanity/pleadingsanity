@@ -1,0 +1,110 @@
+{
+  "updated": "2026-12-07",
+  "target": "about -10 LUFS integrated, true peak at or below -1 dBTP, 320 kbps. Linear loudnorm plus a limiter. Breaking Free (instrumental) is already near its peak, so -1 dBTP holds it near -12.3 LUFS.",
+  "tracks": {
+    "breaking-free-ai-guide-vocal-demo.mp3": {
+      "before": {
+        "integrated": "-14.17",
+        "truePeak": "-1.96",
+        "lra": "8.10"
+      },
+      "after": {
+        "integrated": "-10.57",
+        "truePeak": "-1.06",
+        "lra": "3.80"
+      },
+      "bytes": 6002982
+    },
+    "breaking-free-instrumental.mp3": {
+      "before": {
+        "integrated": "-15.98",
+        "truePeak": "-1.47",
+        "lra": "2.50"
+      },
+      "after": {
+        "integrated": "-12.34",
+        "truePeak": "-2.01",
+        "lra": "2.30"
+      },
+      "bytes": 6002982
+    },
+    "ps-ai-01-yess-i-am-him.mp3": {
+      "before": {
+        "integrated": "-10.70",
+        "truePeak": "0.10",
+        "lra": "3.10"
+      },
+      "after": {
+        "integrated": "-9.97",
+        "truePeak": "-1.13",
+        "lra": "2.90"
+      },
+      "bytes": 4802395
+    },
+    "ps-ai-02-lights-go-down.mp3": {
+      "before": {
+        "integrated": "-10.66",
+        "truePeak": "-0.27",
+        "lra": "3.00"
+      },
+      "after": {
+        "integrated": "-9.90",
+        "truePeak": "-1.27",
+        "lra": "2.10"
+      },
+      "bytes": 4802395
+    },
+    "ps-ai-03-still-standing.mp3": {
+      "before": {
+        "integrated": "-10.50",
+        "truePeak": "-0.26",
+        "lra": "2.20"
+      },
+      "after": {
+        "integrated": "-9.95",
+        "truePeak": "-1.23",
+        "lra": "1.90"
+      },
+      "bytes": 4402199
+    },
+    "ps-ai-04-keep-it-moving.mp3": {
+      "before": {
+        "integrated": "-10.85",
+        "truePeak": "0.61",
+        "lra": "3.20"
+      },
+      "after": {
+        "integrated": "-10.30",
+        "truePeak": "-1.61",
+        "lra": "3.90"
+      },
+      "bytes": 4402199
+    },
+    "ps-ai-05-feel-the-rush.mp3": {
+      "before": {
+        "integrated": "-10.68",
+        "truePeak": "0.55",
+        "lra": "4.20"
+      },
+      "after": {
+        "integrated": "-9.91",
+        "truePeak": "-1.34",
+        "lra": "3.30"
+      },
+      "bytes": 4402199
+    },
+    "ps-ai-06-nah-its-me.mp3": {
+      "before": {
+        "integrated": "-10.74",
+        "truePeak": "0.30",
+        "lra": "5.10"
+      },
+      "after": {
+        "integrated": "-9.93",
+        "truePeak": "-1.14",
+        "lra": "4.60"
+      },
+      "bytes": 4202623
+    }
+  }
+}

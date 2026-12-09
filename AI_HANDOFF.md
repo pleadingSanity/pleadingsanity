@@ -2092,3 +2092,23 @@ Requested decision: merge this draft or hold. No merge, force-push or `main` pus
 ## 2026-12-07 — New Bot: merged origin/main (#457) into fix/phone-width-dec7
 - Merged `origin/main` `314019c` (#457 performance and audit fixes, report-only CSP, titles, images, service worker, plus #456 Join us / click pictures) into this branch with a normal merge. Conflicts were `css/site.css` (both the Join us styles and the phone-width fixes kept; Join us first, layout fixes last) and `AI_HANDOFF.md` (both entries kept). #457's perf, CSP and SW work is unchanged. No CSP, analytics tag, crisis number or core page was removed.
 
+## 2026-12-07 — Grok: music hit, public playlists, share, space backdrops
+- Source main at the start of this branch. Not merged. Shane reviews.
+- P.S AI files under `/assets/audio/ps-ai/` were loudness-normalised (gentle EQ, ffmpeg loudnorm two-pass, 320 kbps). Titles and AI-generated labels were not changed. Before/after integrated LUFS and true peak are in `data/ps-ai-loudness.json`. After: about -14 LUFS and true peak at or below -1.4 dBTP on all eight.
+- Public playlists from @shanecooper1872 (`UC3q3UpppLMXrq45czZT4_HQ`) and @thecreatormma5440 (`UCd0EWsXYuXh3F4LSIQijwBA`) are in `data/shane-youtube.json`. Included after a music filter and oEmbed: Music (80), music (50), hop to the hippy (92), my game music (15), wind and grinde (two short lists). Skipped: Photography, Meditation, Joe Rogan, Intelligence docs, mma me, E cig juice making, and the channel uploads (gameplay, food, training). YouTube Liked videos (LL) is private and was not invented. The public Favourites list was readable; music rows that allow embedding are in the mix. Other artists play only in the youtube-nocookie player.
+- My Liked Mix shuffles that embeddable set. Genre shelves use the v2 invented covers. Video cards use each video's own YouTube thumbnail.
+- Share: Web Share API, then copy plus WhatsApp, X and Facebook links. No third-party share script. Deep links `?track=`, `?playlist=`, `?shelf=`, `?mix=1`, `?station=` open the item ready and do not start sound.
+- Four licensed astronomy photos are section backdrops only (Pillars, Carina cliffs, Lagoon, Orion infrared), darkened toward `#0b0f19`. Credits sit on the music, radio and Sanity's Songs pages. The live sky in `css/cosmic-depth.css` is still the page default.
+- `cosmic-reflections.html` meta CSP now allows `connect-src 'self'` plus the analytics hosts that page already calls, and `frame-src` for youtube-nocookie. `netlify.toml` was not edited.
+- Local `npm test`: 513 pass, 0 fail, including headless playback at 1280 and 360. GitHub Actions and Netlify previews were not treated as evidence (billing lock / Neon branch limit).
+- Not touched: login, signup, reset-password, payments, crisis.html, manifesto, netlify.toml, _redirects. Crisis numbers unchanged. No secrets in this entry.
+
+## 2026-12-07 — Grok: Shane's final P.S AI covers
+- Each approved track in `data/ps-playlists.json` now has a `cover` path under `/images/music/covers/`. Lists use the 480px file. The player and the lock-screen media session use the 1200px file. These replace the earlier gradient and radio-cover stand-ins for those eight tracks.
+- Mapped: breaking-free-ai-guide, breaking-free-instrumental, still-standing (ps-ai-03), yess-i-am-him (ps-ai-01), lights-go-down (ps-ai-02), feel-the-rush (ps-ai-05), keep-it-moving (ps-ai-04), nah-its-me (ps-ai-06).
+
+## 2026-12-07 — Grok: louder masters, desk tests, Creator MMA radio snapshot
+- Remastered the eight AI files from the pre-PR originals (commit b51b272), not from the -14 LUFS files. Target about -10 LUFS, true peak at or below -1 dBTP, 320 kbps, linear loudnorm plus a limiter. Six tracks land between -9.90 and -10.30. Breaking Free (AI guide) is -10.57. Breaking Free (instrumental) was already near its peak at -15.98 LUFS / -1.47 dBTP, so the limiter can raise it only to -12.34 LUFS while keeping true peak at -2.01. Pushing it to -10 crosses -1 dBTP.
+- The Creator MMA radio mix `RDATjuUCd0EWsXYuXh3F4LSIQijwBA` was snapshotted from the public watch page on 7 Dec 2026 (the playlist page itself had no video list). 25 videos, all oEmbed-allowed, 0 duplicates of the existing playlists, added to the shelves and My Liked Mix. It is a fixed snapshot of a dynamic mix.
+- Player settings were already on the music page. A startup bug threw `Cannot access 'settings' before initialization` on /music/. Boot now runs after the saved settings exist. Headless Chrome at 360px: 0 page errors on /music/, /insane-radio.html and /cosmic-reflections.html. `scripts/audit-site.py` passes with node_modules out of the tree (96 HTML pages). `scripts/validate-build.cjs` exits 0. Sitemap: 77 URLs, 0 duplicates.
+
