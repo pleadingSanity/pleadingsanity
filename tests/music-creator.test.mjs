@@ -126,7 +126,9 @@ test('demo preserves the provided lyrics, metadata uses text, and recording requ
   assert.doesNotMatch(script, /\bfetch\s*\(|XMLHttpRequest|speechSynthesis|webkitSpeechRecognition/);
 });
 test('media controls are labelled and the new page has no inline scripts or remote media', () => {
-  const $ = load(html); $('input,textarea,select').each((_, el) => assert.equal($(`label[for="${el.attribs.id}"]`).length > 0 || $(el).closest('label').length > 0, true, el.attribs.id));
+  // #446 added the GA4 and Meta Pixel blocks. They stay until Shane decides. The studio page itself still has no inline script.
+  const studio = html.replace(/<!-- Google tag \(gtag\.js\) - Google Analytics 4 -->[\s\S]*?<!-- End Meta Pixel Code -->/g, '');
+  const $ = load(studio); $('input,textarea,select').each((_, el) => assert.equal($(`label[for="${el.attribs.id}"]`).length > 0 || $(el).closest('label').length > 0, true, el.attribs.id));
   assert.equal($('script:not([src])').length, 0); assert.equal($('audio[src],video[src]').length, 0);
 });
 

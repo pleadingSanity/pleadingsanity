@@ -20,6 +20,31 @@
 <script src="/js/music-creator-beats.js" defer></script>
 <script src="/js/music-creator.js" defer></script>
 <link rel="stylesheet" href="/css/legion-buff.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="music-creator">
 <a class="mc-skip" href="#main">Skip to creator</a>
@@ -73,7 +98,7 @@
 <p id="camStatus" class="mc-status" role="status">Your camera is off.</p>
 <label for="visualFile">Or choose a photo / video</label><input id="visualFile" type="file" accept="image/*,video/*">
 <label for="visualChoice">Use in video</label><select id="visualChoice"><option value="cosmic">Cosmic background only</option><option value="photo" disabled>Your portrait</option><option value="video" disabled>Your video clip</option></select>
-<img id="photoPreview" hidden alt="Your selected portrait" width="360" height="640">
+<img id="photoPreview" hidden alt="Your selected portrait" width="360" height="640" loading="lazy" decoding="async">
 <video id="videoPlayback" controls playsinline muted hidden aria-label="Your selected performance video"></video>
 <a id="visualDownload" class="mc-download" hidden>Download selected capture</a>
 </section>
@@ -153,5 +178,6 @@
 </details></section>
 <footer class="mc-footer"><p>PLEADING SANITY · Rise From Madness.</p><a href="/">Back to the sanctuary</a></footer>
 </main>
+<footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>try{if(localStorage.getItem("ps-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Theme gallery — Pleading Sanity</title>
@@ -9,14 +10,22 @@
 <meta property="og:description" content="Explore optional Pleading Sanity cosmic visual themes by Dola. Existing artwork and site designs remain unchanged.">
 <meta property="og:url" content="https://pleadingsanity.co.uk/themes.html">
 <link rel="canonical" href="https://pleadingsanity.co.uk/themes.html">
+<link rel="stylesheet" href="/css/site.css">
 <style>
 :root{color-scheme:dark;--bg:#0b0f19;--panel:#102334;--line:#345163;--text:#eef6ff;--muted:#c5d4df;--accent:#91edda;--gold:#ffce76}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#12313d,transparent 55%),var(--bg);color:var(--text);font-family:system-ui,sans-serif;line-height:1.6}a{color:var(--accent)}a:focus-visible{outline:3px solid var(--gold);outline-offset:5px}.skip-link{position:absolute;left:1rem;top:-5rem;z-index:10;padding:.75rem;background:var(--bg)}.skip-link:focus{top:1rem}header,main,footer{max-width:1280px;margin:auto;padding:1.5rem}header{padding-top:2rem}nav{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.5rem}nav a{display:inline-flex;align-items:center;min-height:48px;text-decoration:none;font-weight:650}.brand{gap:.7rem;color:var(--text)}.brand img{width:40px;height:40px;object-fit:contain}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.15;margin:2rem 0 1rem}header p{max-width:65ch;color:var(--muted)}.eyebrow{text-transform:uppercase;letter-spacing:.14em;color:var(--gold);font-size:.8rem;font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.25rem}.card{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}.card .artwork{display:flex;aspect-ratio:16/10;background:#071018;align-items:center;justify-content:center}.card img{width:100%;height:100%;object-fit:contain;display:block}.card .caption{padding:1rem}.card h2{margin:0 0 .75rem;font-size:1.05rem;line-height:1.4}.card .full-art{display:inline-flex;align-items:center;min-height:48px}.status{color:var(--muted)}footer{border-top:1px solid var(--line);margin-top:2rem;color:var(--muted)}footer a{display:inline-block;min-height:48px;padding:.6rem .25rem}noscript p{padding:1rem;border:1px solid var(--line);border-radius:12px}
+/* Light mode (phone QA, New Bot 7 Dec 2026): the page tokens above are dark-only, so links, captions and the hero were unreadable on a light background. */
+html[data-theme="light"]{color-scheme:light;--bg:#f4f8fb;--panel:#fff;--line:#b9c9d6;--text:#0b1b2b;--muted:#34495c;--accent:#00596b;--gold:#7a4a00}
+html[data-theme="light"] body{background:radial-gradient(ellipse at top,#dcecf3,transparent 55%),var(--bg)}
+html[data-theme="light"] body>header{background:rgba(255,255,255,.72)!important;border-bottom-color:var(--line)!important}
+html[data-theme="light"] body>header>nav{background:transparent!important;border-bottom:0!important}
+html[data-theme="light"] .card .artwork{background:#0b1b2b}
 </style>
 <link rel="webmention" href="https://webmention.io/pleadingsanity.co.uk/webmention">
 <link rel="pingback" href="https://webmention.io/pleadingsanity.co.uk/xmlrpc">
 
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Theme gallery — Pleading Sanity">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -50,26 +59,71 @@
   "inLanguage": "en-GB"
 }
 </script>
-<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png">
-<meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png">
+<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg">
+<meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg">
 <link rel="stylesheet" href="/css/city-night.css?v=20261113">
+<link rel="stylesheet" href="/css/alive-skin.css">
 <link rel="stylesheet" href="/css/legion-buff.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <a href="#grid" class="skip-link">Skip to main content</a>
 
 <header>
-<nav aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" width="40" height="40" alt="" decoding="async">Pleading Sanity</a><a href="/games.html">Games</a><a href="/sanctuary.html">Sanctuary</a><a href="/crisis.html">Crisis help</a></nav>
+<nav aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" width="40" height="40" alt="" decoding="async" loading="lazy">Pleading Sanity</a><a href="/games.html">Games</a><a href="/sanctuary.html">Sanctuary</a><a href="/crisis.html">Crisis help</a></nav>
 <p class="eyebrow">The artwork collection</p>
 <h1>Theme gallery</h1>
 <p>Explore the cosmic artwork behind Pleading Sanity. Open any piece to see the complete image. These are design concepts; browsing does not change your theme or replace existing site images.</p>
 </header>
 <main id="grid" tabindex="-1" aria-label="Artwork gallery">
-<p id="gallery-status" class="status" role="status">Loading the artwork collection…</p>
-<div class="grid" id="artwork-grid"></div>
-<noscript><p>Enable JavaScript to browse the collection, or <a href="/">return to the sanctuary</a>.</p></noscript>
+<p id="gallery-status" class="status" role="status">16 artworks · open a piece to see it in full.</p>
+<div class="grid" id="artwork-grid">
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/overview-full.png" aria-label="View full artwork: App Hub / full house overview"><img src="/images/themes/dola-2026/overview-full.webp" alt="App Hub / full house overview" loading="lazy" decoding="async" width="1600" height="900"></a><div class="caption"><h2>App Hub / full house overview</h2><a class="full-art" href="/images/themes/dola-2026/overview-full.png" aria-label="View full artwork: App Hub / full house overview">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/overview-core.png" aria-label="View full artwork: Homepage hero option"><img src="/images/themes/dola-2026/overview-core.webp" alt="Homepage hero option" loading="lazy" decoding="async" width="1600" height="900"></a><div class="caption"><h2>Homepage hero option</h2><a class="full-art" href="/images/themes/dola-2026/overview-core.png" aria-label="View full artwork: Homepage hero option">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/cosmic-chess.png" aria-label="View full artwork: Cosmic Chess"><img src="/images/themes/dola-2026/cosmic-chess.webp" alt="Cosmic Chess" loading="lazy" decoding="async" width="1500" height="1500"></a><div class="caption"><h2>Cosmic Chess</h2><a class="full-art" href="/images/themes/dola-2026/cosmic-chess.png" aria-label="View full artwork: Cosmic Chess">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/sanity-chess.png" aria-label="View full artwork: Sanity Chess"><img src="/images/themes/dola-2026/sanity-chess.webp" alt="Sanity Chess" loading="lazy" decoding="async" width="1500" height="1500"></a><div class="caption"><h2>Sanity Chess</h2><a class="full-art" href="/images/themes/dola-2026/sanity-chess.png" aria-label="View full artwork: Sanity Chess">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/kids-chess.png" aria-label="View full artwork: Kids / Ollie &amp; Friends"><img src="/images/themes/dola-2026/kids-chess.webp" alt="Kids / Ollie &amp; Friends" loading="lazy" decoding="async" width="1500" height="1500"></a><div class="caption"><h2>Kids / Ollie &amp; Friends</h2><a class="full-art" href="/images/themes/dola-2026/kids-chess.png" aria-label="View full artwork: Kids / Ollie &amp; Friends">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/brain-split.png" aria-label="View full artwork: Sanctuary / AI Family"><img src="/images/themes/dola-2026/brain-split.webp" alt="Sanctuary / AI Family" loading="lazy" decoding="async" width="1600" height="899"></a><div class="caption"><h2>Sanctuary / AI Family</h2><a class="full-art" href="/images/themes/dola-2026/brain-split.png" aria-label="View full artwork: Sanctuary / AI Family">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/brain-vertical.png" aria-label="View full artwork: About / soul mark"><img src="/images/themes/dola-2026/brain-vertical.webp" alt="About / soul mark" loading="lazy" decoding="async" width="1124" height="2001"></a><div class="caption"><h2>About / soul mark</h2><a class="full-art" href="/images/themes/dola-2026/brain-vertical.png" aria-label="View full artwork: About / soul mark">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/aurora-sky.png" aria-label="View full artwork: Hero background"><img src="/images/themes/dola-2026/aurora-sky.webp" alt="Hero background" loading="lazy" decoding="async" width="1342" height="1677"></a><div class="caption"><h2>Hero background</h2><a class="full-art" href="/images/themes/dola-2026/aurora-sky.png" aria-label="View full artwork: Hero background">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/wave-energy.png" aria-label="View full artwork: Frequencies / meditation"><img src="/images/themes/dola-2026/wave-energy.webp" alt="Frequencies / meditation" loading="lazy" decoding="async" width="1600" height="899"></a><div class="caption"><h2>Frequencies / meditation</h2><a class="full-art" href="/images/themes/dola-2026/wave-energy.png" aria-label="View full artwork: Frequencies / meditation">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/podium.png" aria-label="View full artwork: Shop or feature spotlight"><img src="/images/themes/dola-2026/podium.webp" alt="Shop or feature spotlight" loading="lazy" decoding="async" width="1500" height="1500"></a><div class="caption"><h2>Shop or feature spotlight</h2><a class="full-art" href="/images/themes/dola-2026/podium.png" aria-label="View full artwork: Shop or feature spotlight">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/hero-mountains.jpg" aria-label="View full artwork: Homepage hero — teal and amber aurora"><img src="/images/themes/dola-2026/hero-mountains.webp" alt="Homepage hero — teal and amber aurora" loading="lazy" decoding="async" width="1168" height="784"></a><div class="caption"><h2>Homepage hero — teal and amber aurora</h2><a class="full-art" href="/images/themes/dola-2026/hero-mountains.jpg" aria-label="View full artwork: Homepage hero — teal and amber aurora">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/brain-teal-amber.jpg" aria-label="View full artwork: Official mark — teal and amber crying brain"><img src="/images/themes/dola-2026/brain-teal-amber.webp" alt="Official mark — teal and amber crying brain" loading="lazy" decoding="async" width="784" height="1168"></a><div class="caption"><h2>Official mark — teal and amber crying brain</h2><a class="full-art" href="/images/themes/dola-2026/brain-teal-amber.jpg" aria-label="View full artwork: Official mark — teal and amber crying brain">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/cosmic-chess-teal.jpg" aria-label="View full artwork: Cosmic Chess — teal and amber pieces"><img src="/images/themes/dola-2026/cosmic-chess-teal.webp" alt="Cosmic Chess — teal and amber pieces" loading="lazy" decoding="async" width="1168" height="784"></a><div class="caption"><h2>Cosmic Chess — teal and amber pieces</h2><a class="full-art" href="/images/themes/dola-2026/cosmic-chess-teal.jpg" aria-label="View full artwork: Cosmic Chess — teal and amber pieces">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/kids-ollie-chess.jpg" aria-label="View full artwork: Kids chess — Ollie and friends"><img src="/images/themes/dola-2026/kids-ollie-chess.webp" alt="Kids chess — Ollie and friends" loading="lazy" decoding="async" width="1168" height="784"></a><div class="caption"><h2>Kids chess — Ollie and friends</h2><a class="full-art" href="/images/themes/dola-2026/kids-ollie-chess.jpg" aria-label="View full artwork: Kids chess — Ollie and friends">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/freq-orbs.jpg" aria-label="View full artwork: Frequencies — six soft orbs"><img src="/images/themes/dola-2026/freq-orbs.webp" alt="Frequencies — six soft orbs" loading="lazy" decoding="async" width="1168" height="784"></a><div class="caption"><h2>Frequencies — six soft orbs</h2><a class="full-art" href="/images/themes/dola-2026/freq-orbs.jpg" aria-label="View full artwork: Frequencies — six soft orbs">View full artwork</a></div></article>
+  <article class="card"><a class="artwork" href="/images/themes/dola-2026/hoodie-back.jpg" aria-label="View full artwork: Shop — hoodie back mark"><img src="/images/themes/dola-2026/hoodie-back.webp" alt="Shop — hoodie back mark" loading="lazy" decoding="async" width="784" height="1168"></a><div class="caption"><h2>Shop — hoodie back mark</h2><a class="full-art" href="/images/themes/dola-2026/hoodie-back.jpg" aria-label="View full artwork: Shop — hoodie back mark">View full artwork</a></div></article>
+</div>
+<noscript><p>The gallery is shown above. These are design concepts; browsing does not change your theme or replace existing site images. <a href="/">Return to the sanctuary</a>.</p></noscript>
 </main>
 <footer aria-label="Support"><p>Rise From Madness. Evolution, Not Erasure.</p><p>Need support? <a href="tel:999">999 · immediate danger</a> · <a href="tel:116123">Samaritans 116 123</a> · <a href="sms:85258">SHOUT 85258</a> · <a href="tel:111">NHS 111</a> · <a href="/crisis.html">All crisis support</a></p></footer>
 <script type="module" src="/js/theme-gallery.js"></script>
+<footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+<script src="/js/site.js" defer></script>
 </body>
 </html>

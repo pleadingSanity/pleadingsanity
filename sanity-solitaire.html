@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta property="og:title" content="Sanity Solitaire | Pleading Sanity" />
   <meta property="og:description" content="Three peaks. Clear them. A calm solitaire with combos, levels and a felt table." />
-  <meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png" />
+  <meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pleadingsanity.co.uk/sanity-solitaire.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -209,6 +209,10 @@ body.night,body.sea,body.rose,body.gold{background:#030a1c url('/assets/games/ps
 .row button, .row select { min-height:44px; padding:0 12px; border-radius:999px; border:1px solid rgba(0,255,240,.4); background:#0d1b2a; color:#eef6ff; font:inherit; }
 .row button { background:#00fff0; color:#0b0f19; font-weight:800; }
 .k-board button { min-width:52px; }
+#s-board{display:flex;gap:6px;overflow-x:auto;align-items:flex-start;padding-bottom:8px}
+#s-board .scol{display:flex;flex-direction:column;min-width:52px}
+#s-board .scol button{margin-top:-28px;min-height:48px}
+#s-board .scol button:first-child{margin-top:0}
 </style><style>
 .book { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:10px 0; }
 .book span { display:block; min-height:52px; padding:6px; border-radius:12px; background:#0d1b2a; border:1px solid rgba(0,255,240,.28); color:#eef6ff; text-align:center; font-size:.78rem; }
@@ -242,6 +246,10 @@ body.night,body.sea,body.rose,body.gold{background:#030a1c url('/assets/games/ps
 /* Asset Bible phase 1: accessible cozy-cosmic surfaces; preserve card engines. */
 .wrap>h1{text-wrap:balance;letter-spacing:.012em}
 .ps-worlds,.ps-companions{isolation:isolate}
+body[data-sol-world="woods"] #felt,body[data-sol-world="woods"] .k-board{box-shadow:inset 0 0 0 4px #f59e0b}
+body[data-sol-world="shores"] #felt,body[data-sol-world="shores"] .k-board{box-shadow:inset 0 0 0 4px #38bdf8}
+body[data-sol-world="starlight"] #felt,body[data-sol-world="starlight"] .k-board{box-shadow:inset 0 0 0 4px #e8eef7}
+body[data-sol-world="sanctuary"] #felt,body[data-sol-world="sanctuary"] .k-board{box-shadow:inset 0 0 0 4px #00fff0}
 .ps-world-card,.ps-companion{background-color:rgba(13,27,42,.94)}
 .wrap button,.wrap .btn{min-height:48px;touch-action:manipulation}
 .wrap button:focus-visible,.wrap a:focus-visible,.wrap select:focus-visible{outline:3px solid #00fff0;outline-offset:3px}
@@ -394,13 +402,38 @@ body[data-theme] button:focus-visible, body[data-theme] a:focus-visible, body[da
 <link rel="stylesheet" href="/css/shard-sanctuary.css">
 <link rel="stylesheet" href="/css/shard-copy.css">
 <link rel="stylesheet" href="/css/legion-buff.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="night ps-art ps-art-solitaire ps-game-page">
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <script>(function(){try{var t=localStorage.getItem("ps_theme_solitaire")||"cosmic";}catch(e){var t="cosmic";}document.body.setAttribute("data-theme",t);})();</script>
 <!-- PS games navigation: owner-editable label -->
-<header class="ps-header" aria-label="Site header" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#0b0f19;border-bottom:1px solid rgba(0,255,240,.3)"><a class="brand" href="/" aria-label="Pleading Sanity Home — Rise From Madness" style="display:inline-flex;align-items:center;gap:8px;color:#eef6ff;text-decoration:none;font-weight:800;min-height:48px;font-family:Georgia,serif;font-size:1.1rem"><img src="/assets/images/brand/crying-brain-logo-512.webp" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;object-fit:cover;background:radial-gradient(circle at 35% 30%,rgba(0,255,240,.45),#0b0f19 70%);box-shadow:0 0 0 1px rgba(0,255,240,.65)" decoding="async" />Pleading Sanity</a><span class="ps-genre-pill">Card</span><button type="button" id="ps-theme-btn" class="ps-theme-btn" aria-label="Change colour theme: cosmic, tap to cycle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a6 6 0 0 0 6-6c0-5.52-4.48-10-10-10zM6.5 11C5.67 11 5 10.33 5 9.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S18.67 8 19.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></button><a href="/games.html" aria-label="Back to Brain Games" style="display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border:1px solid #00fff0;border-radius:12px;color:#eef6ff;text-decoration:none;font:600 1rem system-ui,sans-serif">Brain Games</a></header>
+<header class="ps-header" aria-label="Site header" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#0b0f19;border-bottom:1px solid rgba(0,255,240,.3)"><a class="brand" href="/" aria-label="Pleading Sanity Home — Rise From Madness" style="display:inline-flex;align-items:center;gap:8px;color:#eef6ff;text-decoration:none;font-weight:800;min-height:48px;font-family:Georgia,serif;font-size:1.1rem"><img src="/assets/images/brand/crying-brain-logo-512.webp" alt="" width="36" height="36" style="width:36px;height:36px;border-radius:50%;object-fit:cover;background:radial-gradient(circle at 35% 30%,rgba(0,255,240,.45),#0b0f19 70%);box-shadow:0 0 0 1px rgba(0,255,240,.65)" decoding="async"  loading="lazy" />Pleading Sanity</a><span class="ps-genre-pill">Card</span><button type="button" id="ps-theme-btn" class="ps-theme-btn" aria-label="Change colour theme: cosmic, tap to cycle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0 0 20c.83 0 1.5-.67 1.5-1.5 0-.39-.15-.74-.39-1.01-.23-.26-.38-.61-.38-.99 0-.83.67-1.5 1.5-1.5H16a6 6 0 0 0 6-6c0-5.52-4.48-10-10-10zM6.5 11C5.67 11 5 10.33 5 9.5S5.67 8 6.5 8 8 8.67 8 9.5 7.33 11 6.5 11zm3-4C8.67 7 8 6.33 8 5.5S8.67 4 9.5 4s1.5.67 1.5 1.5S10.33 7 9.5 7zm5 0c-.83 0-1.5-.67-1.5-1.5S13.67 4 14.5 4s1.5.67 1.5 1.5S15.33 7 14.5 7zm3 4c-.83 0-1.5-.67-1.5-1.5S18.67 8 19.5 8s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg></button><a href="/games.html" aria-label="Back to Brain Games" style="display:inline-flex;align-items:center;min-height:48px;padding:8px 16px;border:1px solid #00fff0;border-radius:12px;color:#eef6ff;text-decoration:none;font:600 1rem system-ui,sans-serif">Brain Games</a></header>
 <script src="/js/ps-splash.js"></script>
   <div class="wrap" role="main" id="main-content">
     <p class="note">You are not a file. The house will sit with the story. This is a game, not therapy.</p>
@@ -414,13 +447,15 @@ body[data-theme] button:focus-visible, body[data-theme] a:focus-visible, body[da
     </div>
     <img width="256" height="256" class="ps-theme-pic ps-game-icon" src="/assets/theme/icons/sanity-solitaire.webp" alt="The starry brain for this game."  loading="lazy" decoding="async" />
     <h1 class="gradient-text">Sanity Solitaire</h1>
-<img class="ps-world-hero" src="/assets/games/worlds/aurora-lakes-v2.webp" width="1280" height="853" decoding="async" alt="Original moonlit mountain lake illustration for Sanity Solitaire" loading="eager" srcset="/assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-480.webp 480w, /assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-960.webp 960w, /assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-1280.webp 1280w" sizes="(max-width: 700px) 96vw, 960px"><details class="ps-worlds"><summary>Explore game modes, future worlds and extras</summary><h2>Your Journey Through Calm</h2><p>These five worlds are an art and progression plan, not 70 working levels. Existing gameplay stays available without unlocking.</p><div class="ps-world-grid"><div class="ps-world-card"><strong>Aurora Lakes</strong><p>Proposed levels 1–12 · Aurora skies, mountains and moonlit water</p><small>Current world artwork · no 12-level campaign engine</small></div><div class="ps-world-card"><strong>Whispering Woods</strong><p>Proposed levels 13–25 · Ancient trees and gentle mist</p><small>Coming soon — progression not implemented</small></div><div class="ps-world-card"><strong>Crystal Shores</strong><p>Proposed levels 26–40 · Gentle waves and glowing crystals</p><small>Coming soon — progression not implemented</small></div><div class="ps-world-card"><strong>Starlight Peaks</strong><p>Proposed levels 41–55 · Moonlight and quiet magic</p><small>Coming soon — progression not implemented</small></div><div class="ps-world-card"><strong>Eternal Sanctuary</strong><p>Proposed levels 56–70 · A peaceful celestial summit</p><small>Coming soon — progression not implemented</small></div></div><h2>Choose Your Space</h2><p>Use the existing Game selector to switch between the four working modes.</p><div class="ps-world-grid"><div class="ps-world-card"><strong>TriPeaks</strong><p>Three peaks</p></div><div class="ps-world-card"><strong>Klondike</strong><p>Classic solitaire</p></div><div class="ps-world-card"><strong>FreeCell</strong><p>Four free cells</p></div><div class="ps-world-card"><strong>Pyramid</strong><p>Pairs adding to thirteen</p></div><div class="ps-world-card"><strong>Spider</strong><p>Coming soon — no Spider engine</p></div></div><h2>More Ways to Grow</h2><div class="ps-world-grid"><div class="ps-world-card"><strong>Daily Challenge</strong><p>Existing Today button; verify its current behaviour in play.</p></div><div class="ps-world-card"><strong>Achievements</strong><p>Coming soon — no new achievement engine.</p></div><div class="ps-world-card"><strong>Skins</strong><p>Existing Table selector; no new unlockable skins.</p></div><div class="ps-world-card"><strong>Statistics</strong><p>Current level and calm score appear in the game HUD.</p></div><div class="ps-world-card"><strong>World Map</strong><p>Coming soon — concept worlds shown here.</p></div><div class="ps-world-card"><strong>How to Play</strong><p>Existing interactive How to Play guide.</p></div></div><p>No rush, no paid unlocks. Undo and hints follow the existing game rules.</p></details>
+    <div id="psBar" class="psg-bar-wrap"></div>
+    <div id="psCampaign"></div>
+<img class="ps-world-hero" src="/assets/games/worlds/aurora-lakes-v2.webp" width="1280" height="853" decoding="async" alt="Original moonlit mountain lake illustration for Sanity Solitaire" loading="eager" srcset="/assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-480.webp 480w, /assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-960.webp 960w, /assets/images/optimized/auto/assets__games__worlds__aurora-lakes-v2-1280.webp 1280w" sizes="(max-width: 700px) 96vw, 960px"><details class="ps-worlds"><summary>Explore game modes, future worlds and extras</summary><h2>Your Journey Through Calm</h2><p>Seventy levels are playable. Each one is a single winning deal in the mode named on the level picker. You can still deal any mode freely. Spider is one suit: build down, and a king-to-ace run leaves the table.</p><div class="ps-world-grid"><div class="ps-world-card"><strong>Aurora Lakes</strong><p>Proposed levels 1–12 · Aurora skies, mountains and moonlit water</p><small>Playable · levels 1–12 · Ollie · Aurora Lakes art</small></div><div class="ps-world-card"><strong>Whispering Woods</strong><p>Proposed levels 13–25 · Ancient trees and gentle mist</p><small>Playable · levels 13–25 · Zara · woodland tint</small></div><div class="ps-world-card"><strong>Crystal Shores</strong><p>Proposed levels 26–40 · Gentle waves and glowing crystals</p><small>Playable · levels 26–40 · Mia · shore tint</small></div><div class="ps-world-card"><strong>Starlight Peaks</strong><p>Proposed levels 41–55 · Moonlight and quiet magic</p><small>Playable · levels 41–55 · Bruno · moonlight tint</small></div><div class="ps-world-card"><strong>Eternal Sanctuary</strong><p>Proposed levels 56–70 · A peaceful celestial summit</p><small>Playable · levels 56–70 · Nova · summit tint</small></div></div><h2>Choose Your Space</h2><p>Use the existing Game selector to switch between the four working modes.</p><div class="ps-world-grid"><div class="ps-world-card"><strong>TriPeaks</strong><p>Three peaks</p></div><div class="ps-world-card"><strong>Klondike</strong><p>Classic solitaire</p></div><div class="ps-world-card"><strong>FreeCell</strong><p>Four free cells</p></div><div class="ps-world-card"><strong>Pyramid</strong><p>Pairs adding to thirteen</p></div><div class="ps-world-card"><strong>Spider</strong><p>Playable · one suit · ten columns · no timer</p></div></div><h2>More Ways to Grow</h2><div class="ps-world-grid"><div class="ps-world-card"><strong>Daily Challenge</strong><p>Existing Today button; verify its current behaviour in play.</p></div><div class="ps-world-card"><strong>Achievements</strong><p>Coming soon — no new achievement engine.</p></div><div class="ps-world-card"><strong>Skins</strong><p>Existing Table selector; no new unlockable skins.</p></div><div class="ps-world-card"><strong>Statistics</strong><p>Current level and calm score appear in the game HUD.</p></div><div class="ps-world-card"><strong>World Map</strong><p>The level picker is the map. Extra landscapes beyond Aurora Lakes and the tavern art are still coming soon.</p></div><div class="ps-world-card"><strong>How to Play</strong><p>Existing interactive How to Play guide.</p></div></div><p>No rush, no paid unlocks. Undo and hints follow the existing game rules.</p></details>
     <div class="ps-companions" aria-label="Your game companions"><div class="ps-companion"><img src="/assets/games/characters/ollie-v2.webp" alt="Ollie the Owl" width="72" height="80" loading="lazy" decoding="async"><span>Ollie says: one card at a time.</span></div><div class="ps-companion"><img src="/assets/games/characters/zara-v2.webp" alt="Zara the Squirrel" width="72" height="80" loading="lazy" decoding="async"><span>Zara says: keep your streak going!</span></div></div>
     <img class="suit-band" src="/assets/images/brand/suits-neon.jpg" alt="Neon spade, heart, diamond and club" width="800" height="180"  loading="lazy" decoding="async" />
     <p class="note">Clear the three peaks. A card plays if it is one rank above or below the open card. A combo keeps the light moving.</p>
     
     <button type="button" id="seat">Friend seat off</button><button type="button" id="sound">Sound off</button><button type="button" id="music">Music off</button><p id="flash" class="flash" role="status"></p><div class="book" id="book" aria-label="Your solitaire book"></div>
-<div class="row"><label>Game <select id="mode"><option value="peaks">Three peaks</option><option value="klondike">Klondike</option><option value="freecell">FreeCell</option><option value="pyramid">Pyramid</option></select></label><label>Table <select id="table"></select></label></div>
+<div class="row"><label>Game <select id="mode"><option value="peaks">Three peaks</option><option value="klondike">Klondike</option><option value="freecell">FreeCell</option><option value="pyramid">Pyramid</option><option value="spider">Spider</option></select></label><label>Table <select id="table"></select></label></div>
     
     <section id="freecell" hidden>
       <p class="note">All cards face up. Four free cells, one card each. Build down in alternating colours. Aces go home. An empty column takes any card. No timer.</p>
@@ -433,6 +468,12 @@ body[data-theme] button:focus-visible, body[data-theme] a:focus-visible, body[da
       <div class="row"><button type="button" id="p-deal">New deal</button><button type="button" id="p-undo">Undo</button><button type="button" id="p-draw">Draw</button></div>
       <div id="p-board" class="k-board"></div>
       <p id="p-status" role="status"></p>
+    </section>
+<section id="spider" hidden>
+      <p class="note">One suit. Build down. A face-up king-to-ace run leaves the table. Deal adds one card to every column when none are empty. No timer.</p>
+      <div class="row"><button type="button" id="s-deal">New deal</button><button type="button" id="s-undo">Undo</button><button type="button" id="s-stock">Deal row</button><span id="s-score">Runs 0 of 8</span></div>
+      <div id="s-board" class="k-board"></div>
+      <p id="s-status" role="status"></p>
     </section>
 <section id="klondike" hidden>
       <p class="note">Build down in alternating colours. Ace starts a foundation. Draw one or three. Undo, hint, and a soft win. No timer.</p>
@@ -530,6 +571,7 @@ window.PSTable = (function () {
   <script src="/js/guest-progress.js"></script>
 <script src="/js/offline-note.js" defer></script>
   <script src="/js/games.js"></script>
+  <script src="/js/game-campaign.js"></script>
   <script src="/js/game-brains.js"></script>
   <script>
     const ranks=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
@@ -540,6 +582,49 @@ window.PSTable = (function () {
     const suitArt={"\u2665":"/assets/theme/suits/heart.jpg","\u2660":"/assets/theme/suits/spade.jpg","\u2663":"/assets/theme/suits/club.jpg","\u2666":"/assets/theme/suits/diamond.jpg"};
     const val=(r)=>ranks.indexOf(r);
     const $=(id)=>document.getElementById(id);
+    // Shared progression: start the session on first play, not on page
+    // load, so opening the page does not count as a played day. The
+    // other three modes call this from their deal() (auto-deal on mode
+    // select, and their Deal buttons). startSession() itself is
+    // idempotent per day (js/games.js), so repeated calls are safe.
+    window.PSSolSession = function(){ if(window.PSGames) PSGames.startSession('solitaire'); };
+    window.PSSolCampaign = window.PSCampaign ? PSCampaign.open('solitaire') : null;
+    if (PSSolCampaign) {
+      var solHost = document.getElementById('psCampaign');
+      if (solHost) PSSolCampaign.mount(solHost);
+      document.body.setAttribute('data-sol-world', PSSolCampaign.spec().world.id);
+      var felt0 = document.getElementById('felt');
+      if (felt0 && PSSolCampaign.spec().world.art) {
+        felt0.style.backgroundImage = "linear-gradient(180deg,rgba(11,15,25,.45),rgba(11,15,25,.72)),url('" + PSSolCampaign.spec().world.art + "')";
+        felt0.style.backgroundSize = 'cover';
+        felt0.style.backgroundPosition = 'center';
+      }
+      PSSolCampaign.onChange(function (spec) {
+        document.body.setAttribute('data-sol-world', spec.world.id);
+        var modeEl = document.getElementById('mode');
+        if (modeEl && spec.mode && modeEl.value !== spec.mode) {
+          modeEl.value = spec.mode;
+          modeEl.dispatchEvent(new Event('change'));
+        }
+        var note = document.getElementById('status');
+        if (note) note.textContent = 'Level ' + spec.n + ' of 70. Win one ' + spec.modeName + ' deal. ' + spec.world.guideName + ' is with you.';
+      });
+    }
+    function psSolNote(mode) {
+      if (!window.PSSolCampaign) return;
+      var step = PSSolCampaign.noteWin(mode);
+      var note = document.getElementById('status');
+      if (!note || !step) return;
+      if (!step.matched) { note.textContent = 'That deal stands. Level ' + step.spec.n + ' still needs one ' + step.spec.modeName + ' win.'; return; }
+      var spec = PSSolCampaign.spec();
+      var modeEl = document.getElementById('mode');
+      if (modeEl && spec.mode && modeEl.value !== spec.mode) {
+        modeEl.value = spec.mode;
+        modeEl.dispatchEvent(new Event('change'));
+      }
+      document.body.setAttribute('data-sol-world', spec.world.id);
+      note.textContent = step.done && !step.advanced ? 'All 70 deals are clear. Replay any world.' : 'Level ' + step.level + ' is clear. Next is ' + spec.modeName + ' in ' + spec.world.name + '.';
+    }
     let deck,board,waste,calm,combo,wins,look,cleared,history,seatOn=false,seat=0,loseShown=false;
     function snap(){history.push(JSON.stringify({deck,board,waste,calm,combo,cleared})); if(history.length>40) history.shift();}
     function load(){wins=Math.max(Number(localStorage.getItem("ps-sol-wins")||0), (window.PSGames ? PSGames.stats("solitaire").bestLevel || 1 : 1) - 1);look=localStorage.getItem("ps-sol-look")||"night";}
@@ -603,10 +688,10 @@ window.PSTable = (function () {
       if (!cleared && board.every((c) => c.gone)) { cleared = true; win(); }
       else if (!cleared && !deck.length && !board.some(canPlay)) { $("status").textContent = "No plays and no draws left. Undo, or New peaks when you are ready."; if(!loseShown){ loseShown=true; if(window.PSShowResult) PSShowResult("peaks", calm, false); } }
     }
-    function play(card){ if(!canPlay(card)) return; snap(); card.gone=true; waste=card; combo+=1; calm+=10*combo; if (window.PSBook) PSBook.card("peaks"); board.forEach((c)=>{ if(!c.gone&&!covered(c.i)) c.up=true; }); const note=combo>1?combo+" in a row.":""; $("status").textContent = window.PSFriend ? PSFriend.pass(note) : note; if (window.PSTable) PSTable.play(); paint(); keepFocus(); if(window.PSGames){ PSGames.sfx("good", combo); PSGames.pulse($("waste"), "good"); } }
+    function play(card){ if(!canPlay(card)) return; if(window.PSSolSession) PSSolSession(); snap(); card.gone=true; waste=card; combo+=1; calm+=10*combo; if (window.PSBook) PSBook.card("peaks"); board.forEach((c)=>{ if(!c.gone&&!covered(c.i)) c.up=true; }); const note=combo>1?combo+" in a row.":""; $("status").textContent = window.PSFriend ? PSFriend.pass(note) : note; if (window.PSTable) PSTable.play(); paint(); keepFocus(); if(window.PSGames){ PSGames.sfx("good", combo); PSGames.pulse($("waste"), "good"); } }
     function keepFocus(){ const next = $("peaks").querySelector(".playable") || $("draw"); if (next && document.activeElement === document.body) next.focus({ preventScroll: true }); }
-    function draw(){ if(!deck.length){ $("status").textContent="No more draws. New peaks when you are ready."; return; } snap(); waste=deck.pop(); combo=0; if (window.PSTable) PSTable.draw(); paint(); if (window.PSFriend) $("status").textContent = PSFriend.pass("Drew."); }
-    function win(){ wins+=1; localStorage.setItem("ps-sol-wins",String(wins)); if (window.PSGuest) PSGuest.record("solitaire", level()); if (window.PSBook) PSBook.win("peaks", calm); const flash=$("flash"); if(flash){ flash.textContent="Peaks clear. You rose."; flash.className="flash show"; } if (window.PSTable) PSTable.win(); $("status").textContent="You rose. Peaks clear. Level "+level()+". Another deal is waiting."; if(window.PSGames){ PSGames.record("solitaire",{score:calm,level:level(),maxCombo:combo}); PSGames.markWeekly("solitaire"); if(PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); } if(window.PSVoice) PSVoice.speak("You rose. Another deal is waiting."); if(window.PSShowResult) PSShowResult("peaks", calm, true); paintMeta(); }
+    function draw(){ if(!deck.length){ $("status").textContent="No more draws. New peaks when you are ready."; return; } if(window.PSSolSession) PSSolSession(); snap(); waste=deck.pop(); combo=0; if (window.PSTable) PSTable.draw(); paint(); if (window.PSFriend) $("status").textContent = PSFriend.pass("Drew."); }
+    function win(){ wins+=1; localStorage.setItem("ps-sol-wins",String(wins)); if (window.PSGuest) PSGuest.record("solitaire", level()); if (window.PSBook) PSBook.win("peaks", calm); const flash=$("flash"); if(flash){ flash.textContent="Peaks clear. You rose."; flash.className="flash show"; } if (window.PSTable) PSTable.win(); $("status").textContent="You rose. Peaks clear. Level "+level()+". Another deal is waiting."; if(window.PSGames){ PSGames.record("solitaire",{score:calm,level:level(),maxCombo:combo}); PSGames.markWeekly("solitaire"); if(PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); } if(window.PSVoice) PSVoice.speak("You rose. Another deal is waiting."); if(window.PSShowResult) PSShowResult("peaks", calm, true); psSolNote("peaks"); paintMeta(); }
     let deferred; window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferred=e; });
     $("newdeal").onclick=()=>fresh();
     $("seat").onclick=()=>{ seatOn=!seatOn; seat=0; $("seat").textContent = seatOn ? "Friend seat on" : "Friend seat off"; $("seat").classList.toggle("seat-on", seatOn); $("status").textContent = seatOn ? "Pass the phone. Your go, then your friend." : "Solo table."; };
@@ -616,8 +701,9 @@ window.PSTable = (function () {
       if (flash) { flash.textContent = "Cleared. You rose."; flash.className = "flash show"; }
       if (window.PSTable) PSTable.win();
       if (window.PSVoice) PSVoice.speak("You rose.");
-      if (window.PSGames) { PSGames.record("solitaire", { score: score || 1, level: 1, maxCombo: 1 }); if (PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); }
+      if (window.PSGames) { PSGames.record("solitaire", { score: score || 1, level: 1, maxCombo: 1 }); PSGames.markWeekly("solitaire"); if (PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); }
       if (window.PSShowResult) PSShowResult(mode, score || 0, true);
+      psSolNote(mode);
     }; // Daily challenge glow: local only, no leaderboard. Glows until today's deal is opened.
     const dayKey=()=>{ const d=new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
     try { if (localStorage.getItem("ps-sol-daily-seen")!==dayKey()) $("today").classList.add("daily-new"); } catch(e) {}
@@ -633,6 +719,8 @@ window.PSTable = (function () {
       wins = Math.max(wins, (PSGames.stats('solitaire').bestLevel || 1) - 1);
       localStorage.setItem('ps-sol-wins', String(wins)); paintMeta();
     });
+    // Shared profile bar (same mount as the other wired games, e.g. cosmic-focus.html:494)
+    if (window.PSGames) PSGames.mountBar(document.getElementById('psBar'), 'solitaire');
     load(); fresh(); requestAnimationFrame(fit);
   </script>
 
@@ -658,6 +746,7 @@ window.PSTable = (function () {
   function snap() { hist.push(JSON.stringify({ stock, waste, found, tab, score })); if (hist.length > 40) hist.shift(); }
   let kwon = false;
   function deal() {
+    if (window.PSSolSession) PSSolSession();
     if (window.PSBook) PSBook.start("klondike"); kwon = false;
     const d = deck();
     tab = [[],[],[],[],[],[],[]];
@@ -758,7 +847,7 @@ window.PSTable = (function () {
   const label = (x) => ranks[x.r] + x.s;
   const mode = document.getElementById("mode");
   const peaks = document.querySelector(".stage");
-  const panels = { klondike: document.getElementById("klondike"), freecell: document.getElementById("freecell"), pyramid: document.getElementById("pyramid") };
+  const panels = { klondike: document.getElementById("klondike"), freecell: document.getElementById("freecell"), pyramid: document.getElementById("pyramid"), spider: document.getElementById("spider") };
   function show() {
     const v = mode.value;
     Object.entries(panels).forEach(([k, el]) => { if (el) el.hidden = k !== v; });
@@ -772,6 +861,7 @@ window.PSTable = (function () {
   const fboard = document.getElementById("f-board"), fstatus = document.getElementById("f-status"), fscore = document.getElementById("f-score");
   let fwon = false;
   function fdeal() {
+    if (window.PSSolSession) PSSolSession();
     if (window.PSBook) PSBook.start("freecell"); fwon = false;
     const d = deck(); cols = [[], [], [], [], [], [], [], []];
     d.forEach((c, i) => cols[i % 8].push(c));
@@ -821,6 +911,7 @@ window.PSTable = (function () {
   const pboard = document.getElementById("p-board"), pstatus = document.getElementById("p-status");
   let pwon = false;
   function pdeal() {
+    if (window.PSSolSession) PSSolSession();
     if (window.PSBook) PSBook.start("pyramid"); pwon = false;
     const d = deck(); prow = []; let n = 0;
     for (let r = 0; r < 7; r++) { const row = []; for (let c = 0; c <= r; c++) row.push(d[n++]); prow.push(row); }
@@ -869,7 +960,7 @@ window.PSTable = (function () {
   document.getElementById("p-deal").onclick = pdeal;
   document.getElementById("p-draw").onclick = () => { picked = null; psnap(); if (!pstock.length) { pstock = pwaste.reverse(); pwaste = []; } const c = pstock.pop(); if (c) pwaste.push(c); ppaint("Drew."); };
   document.getElementById("p-undo").onclick = () => { const s = phist.pop(); if (!s) return; const o = JSON.parse(s); prow = o.prow; pstock = o.pstock; pwaste = o.pwaste; picked = null; ppaint("Undone."); };
-  mode.addEventListener("change", () => { if (mode.value === "freecell" && !cols.length) fdeal(); if (mode.value === "pyramid" && !prow.length) pdeal(); });
+  mode.addEventListener("change", () => { if (mode.value === "freecell" && !cols.length) fdeal(); if (mode.value === "pyramid" && !prow.length) pdeal(); if (mode.value === "spider" && window.PSSpider && !PSSpider.dealt()) PSSpider.deal(); });
   show();
 })();
 </script>
@@ -920,6 +1011,7 @@ window.PSTable = (function () {
     </div>
   </div>
 </div>
+<script src="/js/spider-solitaire.js"></script>
 <script>
 // Deal-in stagger helper for k-modes (transform + opacity only)
 window._psDealAnimate = function(container){
@@ -940,13 +1032,13 @@ window._psDealAnimate = function(container){
   var again = overlay.querySelector("#ps-result-again");
   var closeBtn = overlay.querySelector("#ps-result-close");
   var prevFocus = null;
-  var modeNames = { peaks:"TriPeaks", klondike:"Klondike", freecell:"FreeCell", pyramid:"Pyramid" };
+  var modeNames = { peaks:"TriPeaks", klondike:"Klondike", freecell:"FreeCell", pyramid:"Pyramid", spider:"Spider" };
   function bestFor(mode){ try{ var b=JSON.parse(localStorage.getItem("ps-sol-book")||"{}"); return ((b[mode]||{}).best)||0; }catch(e){ return 0; } }
   function close(){ overlay.hidden = true; document.body.style.removeProperty("overflow"); if(prevFocus){ try{ prevFocus.focus(); }catch(e){} } }
   again.addEventListener("click", function(){
     close();
     var mode = (document.getElementById("mode")||{}).value || "peaks";
-    var id = mode==="peaks" ? "newdeal" : (mode==="klondike"?"k-deal":mode==="freecell"?"f-deal":"p-deal");
+    var id = mode==="peaks" ? "newdeal" : (mode==="klondike"?"k-deal":mode==="freecell"?"f-deal":mode==="spider"?"s-deal":"p-deal");
     var btn = document.getElementById(id);
     if(btn) btn.click();
   });

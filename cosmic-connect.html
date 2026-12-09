@@ -28,10 +28,10 @@ Evolution, Not Erasure. One Source. One Family.
 <meta property="og:site_name" content="Pleading Sanity" />
 <meta property="og:title" content="Cosmic Connect — Gentle Memory & Constellations — Pleading Sanity" />
 <meta property="og:description" content="Cosmic Connect: a gentle memory-matching puzzle and a constellation-drawing game with hopeful messages. No timer, no leaderboard — just a calm moment." />
-<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png" />
+<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg" />
 <meta property="og:url" content="https://pleadingsanity.co.uk/cosmic-connect.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png" />
+<meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg" />
 <link rel="stylesheet" href="/css/site.css" />
 <link rel="stylesheet" href="/css/games-sky.css" />
 <link rel="stylesheet" href="/css/social.css" />
@@ -137,6 +137,31 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 }
 </script>
 <link rel="stylesheet" href="/css/legion-buff.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="ps-page ps-game-page" style="overflow-x:hidden">
 
@@ -153,7 +178,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 
 <nav class="ps-nav" aria-label="Main navigation">
 <div class="ps-nav-inner">
-<a href="/" class="ps-brand"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="" width="36" height="36" decoding="async" /><span>Pleading Sanity</span></a>
+<a href="/" class="ps-brand"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="" width="36" height="36" decoding="async"  loading="lazy" /><span>Pleading Sanity</span></a>
 <div class="ps-links">
 <a href="/" class="ps-home">Home</a>
 <div class="ps-group" data-group="heal">
@@ -233,6 +258,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 <h1 class="gradient-text">Cosmic Connect</h1>
 <p>Find matching pairs among the stars, or join the dots of a constellation. No clock, no rush — take it at your own pace.</p>
 </header>
+<div id="psBar" class="psg-bar-wrap"></div>
 <p class="sg-private">Your progress is private.<span data-sg-guest><a href="/login.html?next=/cosmic-connect.html">Sign in</a> and it follows you to any device.</span><span data-sg-member hidden>You're signed in, so it follows you to any device.</span></p>
 
 <div class="tabs" role="group" aria-label="Choose a mode">
@@ -260,11 +286,12 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 </section>
 
 <section class="panel sg-mode" data-panel="stars" aria-labelledby="cc-stars-h" hidden>
+<div id="psCampaign"></div>
 <h2 id="cc-stars-h">Constellations</h2>
-<p class="muted">Tap the stars in order, starting at 1. The next star glows pink. When the shape is complete, a message appears.</p>
+<p class="muted">Twelve shapes, one after another. Tap the stars in order, starting at 1. The next star glows amber. Nova keeps watch. No timer.</p>
 <div class="picker cc-picker" id="cc-const-pick" role="group" aria-label="Choose a constellation"></div>
-<svg class="cc-sky" id="cc-sky" viewBox="0 0 400 300" role="group" aria-labelledby="cc-sky-title">
-<title id="cc-sky-title">Night sky</title>
+<svg class="cc-sky" id="cc-sky" viewBox="0 0 400 300" role="img" aria-labelledby="cc-sky-title">
+<desc id="cc-sky-title">Night sky</desc>
 </svg>
 <p class="cc-reveal" id="cc-reveal" aria-live="polite"></p>
 <div class="btn-row" style="justify-content:center">
@@ -318,6 +345,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 </footer>
 <script src="/js/house-voice.js"></script>
 <script src="/js/games.js"></script>
+<script src="/js/game-campaign.js"></script>
 <script src="/js/site.js" defer></script>
 <script type="module" src="/js/auth.js"></script>
 <script type="module" src="/js/cosmic-connect.js"></script>
@@ -365,7 +393,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
       var cf=localStorage.getItem('cosmicFocus');
       if(cf){var d=JSON.parse(cf);if(d&&d.lvl)parts.push('Best level '+d.lvl);}
       var sd=localStorage.getItem('ps-progress-stardust-campaign');
-      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/12');}
+      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/30');}
       return parts.length?parts.join(' · '):'';
     }catch(e){return '';}
   }

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Calm ocean under a teal sky">
+<rect width="640" height="360" fill="#0b0f19"/>
+<circle cx="520" cy="78" r="36" fill="#e8eef7"/>
+<path d="M0 210 C80 180 140 240 220 210 C300 180 360 240 440 210 C520 180 580 230 640 200 L640 360 L0 360 Z" fill="#071820"/>
+<path d="M0 250 C90 220 160 280 250 246 C340 214 420 280 520 246 C580 226 620 250 640 240 L640 360 L0 360 Z" fill="#0e3a44"/>
+<path d="M0 290 C100 270 180 310 280 286 C380 262 460 314 560 286 C600 274 624 286 640 280 L640 360 L0 360 Z" fill="#38bdf8" opacity=".35"/>
+</svg>

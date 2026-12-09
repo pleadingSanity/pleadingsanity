@@ -9,7 +9,7 @@ BASE = (sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:4173').rstrip('/
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 locs = re.findall(r'<loc>([^<]+)</loc>', open(os.path.join(ROOT, 'sitemap.xml')).read())
 paths = sorted({re.sub(r'^https?://[^/]+', '', u) or '/' for u in locs})
-WIDTHS = [360, 390, 768]
+WIDTHS = [int(x) for x in os.environ.get('LAYOUT_WIDTHS', '360,390,768').split(',') if x.strip()]  # e.g. LAYOUT_WIDTHS=360,390
 # Third-party / offline-environment noise that is not a site bug.
 IGNORE = re.compile(r'(googletagmanager|google-analytics|youtube|tiktok|instagram|firebase|gstatic|identity|\.netlify/|net::ERR_|Failed to load resource|favicon)', re.I)
 fails = []
@@ -28,7 +28,8 @@ with sync_playwright() as p:
                 # scrollWidth can be clipped by overflow-x:clip, so also check whether the page can actually pan sideways
                 pg.evaluate('window.scrollTo(9999, 0)'); sx = pg.evaluate('window.scrollX')
                 if w <= 420:
-                    hh = pg.evaluate("(() => { const n = document.querySelector('.ps-nav .ps-nav-inner'); return n ? n.getBoundingClientRect().height : 0 })()")
+                    # The install pill (when the browser offers it) legitimately sits on its own second line, so measure the other items only.
+                    hh = pg.evaluate("(() => { const n = document.querySelector('.ps-nav .ps-nav-inner'); if (!n) return 0; const top = n.getBoundingClientRect().top; let b = 0; for (const c of n.children) { if (c.matches('.ps-install') || getComputedStyle(c).display === 'none') continue; b = Math.max(b, c.getBoundingClientRect().bottom) } return b ? b - top + 6 : n.getBoundingClientRect().height })()")
                     if hh > 72: errs.append(f'header wraps: .ps-nav-inner {hh:.0f}px tall (one row is <= 72px)')
                 if sw > w + 1 or sx > 0: errs.append(f'overflow: scrollWidth {sw} scrollX {sx} > {w}')
             except Exception as e:

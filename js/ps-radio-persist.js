@@ -25,6 +25,13 @@
   var audio = null;
   var root = null;
   var chip = null;
+  var queue = [];
+  var queueOpen = false;
+  var queuePanel = null;
+  var queueList = null;
+  var repeatOne = false;
+  var notice = '';
+  var failStreak = 0;
 
   function quietPath(p) {
     p = String(p || '');
@@ -96,6 +103,8 @@
       duration: audio && isFinite(audio.duration) ? audio.duration : 0,
       volume: audio ? audio.volume : 0.85,
       radio: radioMode,
+      repeatOne: repeatOne,
+      notice: notice,
       recent: getRecent()
     };
     document.dispatchEvent(new CustomEvent('ps-radio', { detail: detail }));
@@ -127,7 +136,10 @@
         id: t.id,
         title: t.title,
         artist: t.artist || 'Pleading Socially',
-        label: t.label || 'AI-generated',
+        label: t.label || (t.kind === 'human' ? "Shane's own voice" : 'AI-generated'),
+        genre: t.genre || '',
+        kind: t.kind || '',
+        bpm: typeof t.bpm === 'number' ? t.bpm : null,
         src: t.src,
         at: raw[i].at || 0
       });
@@ -148,14 +160,28 @@
     emit();
   }
 
+  // 7 Dec 2026: per-track cover for the lock screen / car display (same art as the tiles).
+  var COVERS = {
+    'ps-ai-01': '/images/radio/cover-uk-grime.webp',
+    'ps-ai-02': '/assets/images/optimized/auto/assets__theme__hz__432-480.webp',
+    'ps-ai-03': '/images/radio/cover-nowplaying.webp',
+    'ps-ai-04': '/assets/images/optimized/auto/assets__theme__hz__963-480.webp',
+    'ps-ai-05': '/assets/images/optimized/auto/assets__theme__hz__528-480.webp',
+    'ps-ai-06': '/assets/images/optimized/auto/assets__images__space__aurora-streaks-480.webp',
+    'breaking-free-ai-guide': '/images/radio/cover-eclectic.webp',
+    'breaking-free-instrumental': '/assets/images/optimized/auto/assets__images__space__aurora-planets-480.webp'
+  };
+  function coverFor(id) { return COVERS[id] || '/images/heroes/music-hero.webp'; }
+
   function setMediaSession(track, playing) {
     if (!('mediaSession' in navigator) || !track) return;
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: track.title + (track.label ? ' (' + track.label + ')' : ''),
         artist: track.artist || 'Pleading Socially',
-        album: 'P.S AI Playlist',
+        album: track.kind === 'human' ? "Pleading Socially - Shane's Voice" : 'P.S AI Playlist',
         artwork: [
+          { src: coverFor(track.id), sizes: '480x480', type: 'image/webp' },
           { src: '/images/heroes/music-hero.webp', sizes: '1024x576', type: 'image/webp' },
           { src: '/assets/favicon.svg', sizes: '512x512', type: 'image/svg+xml' }
         ]
@@ -178,6 +204,14 @@
         }
       });
       navigator.mediaSession.setActionHandler('stop', function () { stop(); });
+      navigator.mediaSession.setActionHandler('seekbackward', function (d) {
+        var off = d && typeof d.seekOffset === 'number' ? d.seekOffset : 10;
+        seek((audio ? audio.currentTime : 0) - off);
+      });
+      navigator.mediaSession.setActionHandler('seekforward', function (d) {
+        var off = d && typeof d.seekOffset === 'number' ? d.seekOffset : 10;
+        seek((audio ? audio.currentTime : 0) + off);
+      });
     } catch (e) {}
   }
 
@@ -200,9 +234,14 @@
 
   function play(id, opts) {
     opts = opts || {};
+    if (!opts.keepNotice) notice = '';
     if (id) {
       var i = findIndex(id);
-      if (i < 0) return;
+      if (i < 0) {
+        notice = 'That track is not in the library yet.';
+        emit();
+        return;
+      }
       index = i;
     }
     var t = current();
@@ -211,13 +250,23 @@
       else return;
     }
     loadSrc(t, opts.time);
+    if (audio) audio.preload = 'auto';
     remember(t);
     hidden = false;
     writeStore(K_HIDDEN, '0');
     document.dispatchEvent(new CustomEvent('ps-audio-focus', { detail: { source: 'ps-radio' } }));
     var req = audio.play();
     if (req && typeof req.catch === 'function') {
-      req.catch(function () { emit(); });
+      req.catch(function (err) {
+        var name = err && err.name;
+        if (name === 'AbortError') return;
+        if (name === 'NotAllowedError') {
+          notice = 'Press Play to start. This browser blocked automatic playback.';
+        } else {
+          notice = "Couldn't play this track — check your connection and try again.";
+        }
+        emit();
+      });
     }
     showBar();
     emit();
@@ -255,15 +304,22 @@
   }
 
   function next() {
+    if (!radioMode && queue.length) {
+      var queued = queue.shift();
+      if (findTrack(queued)) {
+        play(queued, { keepNotice: true });
+        return;
+      }
+    }
     if (!catalog.length) return;
     if (radioMode) {
       if (!shuffleBag.length) refillBag(current() && current().id);
       var id = shuffleBag.shift();
-      play(id);
+      play(id, { keepNotice: true });
       return;
     }
-    if (index < 0) { play(catalog[0].id); return; }
-    play(catalog[(index + 1) % catalog.length].id);
+    if (index < 0) { play(catalog[0].id, { keepNotice: true }); return; }
+    play(catalog[(index + 1) % catalog.length].id, { keepNotice: true });
   }
 
   function prev() {
@@ -287,6 +343,11 @@
     emit();
   }
 
+  function setRepeatOne(on) {
+    repeatOne = !!on;
+    emit();
+  }
+
   function setVolume(v) {
     v = Math.max(0, Math.min(1, Number(v)));
     if (audio) audio.volume = v;
@@ -295,8 +356,45 @@
 
   function seek(t) {
     if (!audio || !isFinite(t)) return;
-    try { audio.currentTime = Math.max(0, t); } catch (e) {}
+    var max = isFinite(audio.duration) ? audio.duration : t;
+    try { audio.currentTime = Math.max(0, Math.min(max, t)); } catch (e) {}
     emit();
+  }
+
+  function enqueue(id) {
+    var t = findTrack(id);
+    if (!playable(t)) return;
+    if (queue.indexOf(t.id) !== -1) return;
+    queue.push(t.id);
+    emit();
+  }
+
+  function removeFromQueue(id) {
+    queue = queue.filter(function (item) { return item !== id; });
+    emit();
+  }
+
+  function clearQueue() {
+    queue = [];
+    emit();
+  }
+
+  function queueTracks() {
+    var out = [];
+    for (var i = 0; i < queue.length; i++) {
+      var t = findTrack(queue[i]);
+      if (t) out.push(t);
+    }
+    return out;
+  }
+
+  function originOf(track) {
+    if (window.PSDiscover && window.PSDiscover.badge) return window.PSDiscover.badge(track);
+    var ai = !!(track && (track.kind === 'ai' || /ai-generated/i.test(track.label || '')));
+    if (track && track.kind === 'human') ai = false;
+    return ai
+      ? { text: 'AI', cls: 'ps-origin-badge ps-badge-ai ps-mini-badge', name: 'AI-generated' }
+      : { text: 'Human', cls: 'ps-origin-badge ps-badge-human ps-mini-badge', name: "Shane's voice" };
   }
 
   function svg(path) {
@@ -403,6 +501,19 @@
       ? ((t.artist || 'Pleading Socially') + ' · ' + (t.label || 'AI-generated'))
       : 'Press play when you are ready';
     if (art) art.className = 'ps-art ' + artClass(t && t.id);
+    var miniBadge = root.querySelector('.ps-mini-badge');
+    if (miniBadge) {
+      if (t) {
+        var origin = originOf(t);
+        miniBadge.className = origin.cls + ' ps-mini-badge';
+        miniBadge.textContent = origin.text;
+        miniBadge.setAttribute('aria-label', origin.name);
+        miniBadge.hidden = false;
+      } else {
+        miniBadge.hidden = true;
+        miniBadge.textContent = '';
+      }
+    }
     if (playBtn) {
       playBtn.innerHTML = detail.playing ? svg(ICO_PAUSE) : svg(ICO_PLAY);
       playBtn.setAttribute('aria-label', detail.playing ? 'Pause' : 'Play');
@@ -417,15 +528,83 @@
       root.setAttribute('aria-label', t ? ('Now playing: ' + t.title) : 'P.S Radio player');
     }
     setMediaSession(t, detail.playing);
+    paintQueue();
     showBar();
+  }
+
+  function paintQueue() {
+    if (!queuePanel || !queueList) return;
+    queuePanel.hidden = !queueOpen;
+    var qbtn = root && root.querySelector('.ps-mini-queue-btn');
+    if (qbtn) {
+      qbtn.setAttribute('aria-pressed', queueOpen ? 'true' : 'false');
+      qbtn.setAttribute('aria-label', queueOpen ? 'Hide queue' : 'Show queue');
+    }
+    var sig = queue.join(',');
+    if (queueList.getAttribute('data-sig') === sig) return;
+    queueList.setAttribute('data-sig', sig);
+    queueList.textContent = '';
+    if (!queue.length) {
+      queueList.appendChild(el('li', 'ps-mini-queue-empty', 'The queue is empty.'));
+      return;
+    }
+    queue.forEach(function (id) {
+      var track = findTrack(id);
+      if (!track) return;
+      var li = el('li', 'ps-mini-queue-item');
+      var origin = originOf(track);
+      li.appendChild(el('span', origin.cls, origin.text));
+      li.appendChild(el('span', 'ps-mini-queue-title', track.title));
+      var rm = document.createElement('button');
+      rm.type = 'button';
+      rm.textContent = 'Remove';
+      rm.setAttribute('aria-label', 'Remove ' + track.title + ' from queue');
+      rm.addEventListener('click', function () { removeFromQueue(id); });
+      li.appendChild(rm);
+      queueList.appendChild(li);
+    });
+  }
+
+  function bindKeys() {
+    document.addEventListener('keydown', function (ev) {
+      if (!ev || ev.defaultPrevented || ev.metaKey || ev.ctrlKey || ev.altKey) return;
+      var t = ev.target;
+      var tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (t && t.isContentEditable)) return;
+      var inside = !!(t && t.closest && (t.closest('#ps-app-player') || t.closest('#ps-app-transport') || t.closest('#ps-app')));
+      var music = !!document.getElementById('ps-app');
+      var bodyKey = music && (t === document.body || t === document.documentElement);
+      if (ev.key === ' ' || ev.key === 'Spacebar') {
+        if (tag === 'button' || tag === 'a' || tag === 'summary') return;
+        if (!inside && !bodyKey) return;
+        ev.preventDefault();
+        toggle();
+        return;
+      }
+      if (!inside && !bodyKey) return;
+      if (ev.key === 'ArrowRight' || ev.key === 'ArrowLeft') {
+        if (!inside) return;
+        ev.preventDefault();
+        seek((audio ? audio.currentTime : 0) + (ev.key === 'ArrowRight' ? 5 : -5));
+        return;
+      }
+      if (ev.key === 'n' || ev.key === 'N') { ev.preventDefault(); next(); }
+      else if (ev.key === 'p' || ev.key === 'P') { ev.preventDefault(); prev(); }
+      else if (ev.key === 'q' || ev.key === 'Q') {
+        ev.preventDefault();
+        queueOpen = !queueOpen;
+        paintQueue();
+      }
+    });
   }
 
   function buildMini() {
     if (root) return;
     audio = document.createElement('audio');
     audio.id = 'ps-app-audio';
-    audio.preload = 'none';
+    audio.preload = 'metadata';
     audio.setAttribute('playsinline', '');
+    audio.setAttribute('webkit-playsinline', '');
     audio.setAttribute('controlslist', 'nodownload');
 
     root = el('div', '');
@@ -438,8 +617,11 @@
     art.setAttribute('aria-hidden', 'true');
     var meta = el('div', 'ps-mini-meta');
     var title = el('div', 'ps-mini-title', 'P.S Radio');
+    var miniBadge = el('span', 'ps-origin-badge ps-mini-badge');
+    miniBadge.hidden = true;
     var sub = el('div', 'ps-mini-sub', 'Press play when you are ready');
     meta.appendChild(title);
+    meta.appendChild(miniBadge);
     meta.appendChild(sub);
 
     var controls = el('div', 'ps-mini-controls');
@@ -455,6 +637,18 @@
     controls.appendChild(btn('', 'Previous track', ICO_PREV, function () { prev(); }));
     controls.appendChild(btn('ps-mini-play', 'Play', ICO_PLAY, function () { toggle(); }));
     controls.appendChild(btn('', 'Next track', ICO_NEXT, function () { next(); }));
+    var queueBtn = document.createElement('button');
+    queueBtn.type = 'button';
+    queueBtn.className = 'ps-mini-queue-btn';
+    queueBtn.textContent = 'Queue';
+    queueBtn.setAttribute('aria-label', 'Show queue');
+    queueBtn.setAttribute('aria-pressed', 'false');
+    queueBtn.setAttribute('aria-controls', 'ps-mini-queue');
+    queueBtn.addEventListener('click', function () {
+      queueOpen = !queueOpen;
+      paintQueue();
+    });
+    controls.appendChild(queueBtn);
 
     var seekWrap = el('div', 'ps-mini-seek');
     var seekInput = document.createElement('input');
@@ -497,8 +691,15 @@
     bar.appendChild(volWrap);
     bar.appendChild(open);
     bar.appendChild(hide);
+    queuePanel = el('div', 'ps-mini-queue');
+    queuePanel.id = 'ps-mini-queue';
+    queuePanel.hidden = true;
+    queuePanel.appendChild(el('p', 'ps-mini-queue-note', 'Queue for this tab only. Adding a track does not start playback.'));
+    queueList = el('ol', 'ps-mini-queue-list');
+    queuePanel.appendChild(queueList);
     root.appendChild(audio);
     root.appendChild(bar);
+    root.appendChild(queuePanel);
 
     chip = document.createElement('button');
     chip.type = 'button';
@@ -519,7 +720,31 @@
       if (seekLock) return;
       emit();
     });
-    audio.addEventListener('ended', function () { next(); });
+    audio.addEventListener('playing', function () {
+      failStreak = 0;
+    });
+    audio.addEventListener('error', function () {
+      var t = current();
+      var title = t && t.title ? t.title : 'This track';
+      notice = title + ' did not load. Skipping to the next track.';
+      failStreak += 1;
+      if (!catalog.length || failStreak > catalog.length) {
+        notice = 'No track in this playlist could play right now.';
+        emit();
+        return;
+      }
+      emit();
+      next();
+    });
+    audio.addEventListener('ended', function () {
+      if (repeatOne) {
+        try { audio.currentTime = 0; } catch (e) {}
+        var req = audio.play();
+        if (req && typeof req.catch === 'function') req.catch(function () { emit(); });
+        return;
+      }
+      next();
+    });
     audio.addEventListener('volumechange', function () { saveState(); });
     audio.addEventListener('loadedmetadata', emit);
 
@@ -532,6 +757,7 @@
     window.addEventListener('beforeunload', saveState);
     window.addEventListener('resize', layoutStack);
     bindMediaSession();
+    bindKeys();
   }
 
   function restore() {
@@ -679,11 +905,17 @@
     setVolume: setVolume,
     setRadio: setRadio,
     isRadio: function () { return radioMode; },
+    setRepeatOne: setRepeatOne,
+    isRepeatOne: function () { return repeatOne; },
     current: current,
     catalog: function () { return catalog.slice(); },
     playlists: function () { return playlists; },
     getRecent: getRecent,
     clearRecent: clearRecent,
+    enqueue: enqueue,
+    removeFromQueue: removeFromQueue,
+    clearQueue: clearQueue,
+    queue: queueTracks,
     artClass: artClass,
     playable: playable,
     formatTime: formatTime,

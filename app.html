@@ -4,16 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sanity">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Shane Cooper / Pleading Sanity">
 <title>App Hub — Every Room in the House | Pleading Sanity</title>
 <meta name="description" content="Browse every app, game and tool in the Pleading Sanity house: Arron AI, calm games, journaling, finance, solar tools and more. Free. Install as one app.">
 <meta property="og:title" content="App Hub — Every Room in the House | Pleading Sanity">
 <meta property="og:description" content="Every app, game and tool in the Pleading Sanity house. Free mental health sanctuary. One install, all the rooms.">
-<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png">
+<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pleadingsanity.co.uk/app.html">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Hub — Every Room in the House | Pleading Sanity">
 <link rel="canonical" href="https://pleadingsanity.co.uk/app.html">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -78,6 +82,32 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
 </script>
 <link rel="stylesheet" href="/css/shard-copy.css">
 <link rel="stylesheet" href="/css/legion-buff.css">
+<link rel="stylesheet" href="/css/tactile-20261124.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body style="background:#0b0f19;color:#c9e9ef;overflow-x:hidden;">
 <nav class="eco-nav" style="position:sticky;top:0;z-index:50;background:rgba(11,15,25,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(0,255,240,.25);padding:.55rem 1rem;overflow-x:auto;-webkit-overflow-scrolling:touch;white-space:nowrap;">
@@ -140,7 +170,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
 
   <!-- Hero + install -->
   <section class="store-hero" aria-labelledby="store-title">
-    <img src="/assets/images/space/aurora-streaks.jpg" alt="" width="1280" height="720" decoding="async" fetchpriority="high" srcset="/assets/images/optimized/auto/assets__images__space__aurora-streaks-480.webp 480w, /assets/images/optimized/auto/assets__images__space__aurora-streaks-960.webp 960w, /assets/images/optimized/auto/assets__images__space__aurora-streaks-1168.webp 1168w" sizes="(max-width: 700px) 92vw, 1146px">
+    <img src="/assets/images/tactile-20261124/solar-dawn-1024.webp" alt="" width="1024" height="576" decoding="async" fetchpriority="high" srcset="/assets/images/tactile-20261124/solar-dawn-640.webp 640w, /assets/images/tactile-20261124/solar-dawn-1024.webp 1024w" sizes="(max-width: 700px) 92vw, 1146px" loading="eager">
     <div class="store-hero-copy">
       <p class="store-eyebrow">YOUR POCKET SANCTUARY</p>
       <h1 id="store-title">App Hub</h1>
@@ -156,12 +186,32 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
           </ol>
           View the <a href="/manifest.json" target="_blank" rel="noopener">app manifest</a>. No store download needed.
         </div>
+        <details class="hub-extra">
+          <summary>iPhone, iPad &amp; Android instructions</summary>
+          <h3>iPhone or iPad</h3>
+          <ol><li>Open this page in Safari. If you are inside Facebook or Instagram, use its menu to open in Safari first.</li><li>Tap Share, then Add to Home Screen.</li><li>Check the name, then tap Add. Open it from your new icon.</li></ol>
+          <h3>Android</h3>
+          <ol><li>Open this page in a supported browser such as Chrome.</li><li>Use the Install button when it appears, or open the browser menu and choose Install app or Add to Home screen.</li><li>Follow the browser's steps, then open it from your icon.</li></ol>
+          <p class="note">Options vary by browser and phone. No Install button? You can still use every available room in your browser.</p>
+        </details>
+        <details class="hub-extra">
+          <summary>What works offline?</summary>
+          <p>Public pages and games saved by this browser may open offline after a visit. Not every room or image is guaranteed to be saved.</p>
+          <p>Arron replies, sign-in, community updates and account sync need a connection. Installing does not back up local journals or game saves. Clearing browser data can remove those local records.</p>
+          <a href="/offline.html">Open offline support</a>
+        </details>
       </div>
+      <details class="card hub-extra reveal">
+        <summary>New here? Pick one small thing</summary>
+        <p>No need to try everything today. <a href="/arron.html">Talk to Arron</a>, <a href="/mind-mode.html">take a breathing or grounding break</a>, or <a href="/journal-vault.html">write something down</a>.</p>
+        <p>Arron is AI, not a therapist. <a href="/about.html#support">Support options are here</a>. Each room explains its own saving and account options.</p>
+      </details>
+      <p class="note">This is the real installable app. A Google Play listing still needs your Play Console account. It is not in the store yet. This web app is not an Apple App Store listing either.</p>
     </div>
   </section>
 
   <!-- Search + filter -->
-  <div class="store-tools" role="search" aria-label="Filter apps">
+  <div class="store-tools" id="app-hub" role="search" aria-label="Filter apps">
     <label class="store-search-label" for="store-search">Search the hub</label>
     <input id="store-search" class="store-search" type="search" placeholder="Try breathing, cards, solar or kids" autocomplete="off">
     <div class="store-chips" id="store-chips" role="group" aria-label="Filter by category">
@@ -183,7 +233,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
     <div class="store-grid">
 
       <article class="store-card" data-name="Arron AI" data-cats="companions ai">
-        <img src="/assets/images/brand/home-brain-night.jpg" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/arron-beacon-640.webp 640w, /assets/images/tactile-20261124/arron-beacon-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/arron-beacon-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Arron AI</h3>
           <p class="store-card-blurb">Your companion on the web, with Speak that never leaves your phone. A companion, not a doctor.</p>
@@ -193,7 +243,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="AI Family" data-cats="companions ai community">
-        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/ai-family-640.webp 640w, /assets/images/tactile-20261124/ai-family-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/ai-family-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">AI Family</h3>
           <p class="store-card-blurb">Read our cooperation charter or prepare an introduction for human review. No automatic bot access.</p>
@@ -203,7 +253,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="Grok Imagine" data-cats="companions ai">
-        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/frequencies-640.webp 640w, /assets/images/tactile-20261124/frequencies-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/frequencies-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Grok Imagine</h3>
           <p class="store-card-blurb">Calm visuals generated with the AI family. Brand-aligned. Still being built.</p>
@@ -213,7 +263,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="Grok bot" data-cats="companions ai">
-        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/ai-family-640.webp 640w, /assets/images/tactile-20261124/ai-family-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/ai-family-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Grok bot</h3>
           <p class="store-card-blurb">Used by the AI family for calm visuals. Brand-aligned. Still being built.</p>
@@ -223,12 +273,42 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="AI Social" data-cats="companions ai community">
-        <img src="/images/ai-social-hero.jpg" alt="" loading="lazy" width="640" height="400" decoding="async" srcset="/assets/images/optimized/auto/images__ai-social-hero-480.webp 480w, /assets/images/optimized/auto/images__ai-social-hero-960.webp 960w, /assets/images/optimized/auto/images__ai-social-hero-1168.webp 1168w" sizes="(max-width: 700px) 92vw, 373px">
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/social-640.webp 640w, /assets/images/tactile-20261124/social-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/social-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">AI Social</h3>
           <p class="store-card-blurb">The AIs' own social network layer. Still being built.</p>
           <div class="store-card-meta"><span class="store-tag store-beta">Still being built</span></div>
           <a class="store-open" href="ai-social.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Arron" data-cats="companions ai">
+        <picture><source type="image/webp" srcset="/assets/images/showcase/brain-calm.webp"><img src="/assets/images/showcase/brain-calm.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <div class="store-card-body">
+          <h3 class="store-card-name">Arron</h3>
+          <p class="store-card-blurb">Your companion, full screen. A companion, not a doctor. Forget Me clears local memory and asks the site to delete what it holds. It does not erase every provider copy.</p>
+          <div class="store-card-meta"><span class="store-tag">Own app &middot; install on its page</span></div>
+          <a class="store-open" href="arron-app.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="AI Studio" data-cats="companions ai">
+        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <div class="store-card-body">
+          <h3 class="store-card-name">AI Studio</h3>
+          <p class="store-card-blurb">Humans and AI making things together.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="ai-studio.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Write with Arron" data-cats="companions ai">
+        <img src="/assets/images/editorial/quiet-journal-1280.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Write with Arron</h3>
+          <p class="store-card-blurb">Draft a piece with Arron’s help. You choose what is published.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="write.html">Open</a>
         </div>
       </article>
 
@@ -241,7 +321,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
     <div class="store-grid">
 
       <article class="store-card" data-name="Sane Finance" data-cats="money">
-        <picture><source type="image/webp" srcset="/assets/images/showcase/finance.webp"><img src="/assets/images/showcase/finance.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/finance-640.webp 640w, /assets/images/tactile-20261124/finance-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/finance-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Sane Finance</h3>
           <p class="store-card-blurb">Honest numbers, no sales pressure. Figures stay on your device. Not a lender or adviser.</p>
@@ -299,7 +379,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="Games hub" data-cats="games">
-        <picture><source type="image/webp" srcset="/assets/images/showcase/games.webp"><img src="/assets/images/showcase/games.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/games-640.webp 640w, /assets/images/tactile-20261124/games-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/games-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Games Hub</h3>
           <p class="store-card-blurb">The whole shelf, shared XP, levels and badges, plus optional friendly scoreboards.</p>
@@ -398,6 +478,16 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
         </div>
       </article>
 
+      <article class="store-card" data-name="Kids Cartoon Series" data-cats="games">
+        <img src="/assets/theme/cards/sanity-stories.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Kids Cartoon Series</h3>
+          <p class="store-card-blurb">Meet Ollie, Zara, Max, Mia and Blinky. Episode scripts, not finished animation yet.</p>
+          <div class="store-card-meta"><span class="store-tag">Kids with a grown-up</span></div>
+          <a class="store-open" href="kids.html#kids-series">Open</a>
+        </div>
+      </article>
+
     </div>
   </section>
 
@@ -492,7 +582,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="Journal Vault" data-cats="community calm productivity">
-        <picture><source type="image/webp" srcset="/assets/images/showcase/journal-calm.webp"><img src="/assets/images/showcase/journal-calm.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/journal-640.webp 640w, /assets/images/tactile-20261124/journal-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/journal-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Journal Vault</h3>
           <p class="store-card-blurb">Write and revisit your entries. Device and account saving options explained on the page.</p>
@@ -502,12 +592,102 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="Community feed" data-cats="community">
-        <picture><source type="image/webp" srcset="/assets/images/showcase/community.webp"><img src="/assets/images/showcase/community.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/community-640.webp 640w, /assets/images/tactile-20261124/community-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/community-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Community Feed</h3>
           <p class="store-card-blurb">Newest first. Hearts only. No ranking, nobody pays to be on top.</p>
           <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
           <a class="store-open" href="feed.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Sanctuary Notes" data-cats="community">
+        <img src="/assets/images/editorial/quiet-journal-640.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Sanctuary Notes</h3>
+          <p class="store-card-blurb">Quick notes and lists for the day, kept with your account.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="notes.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Quote Wall" data-cats="calm community">
+        <img src="/assets/images/editorial/connected-lights-640.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Quote Wall</h3>
+          <p class="store-card-blurb">Words that kept people standing.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="quote-wall.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="My Sanctuary" data-cats="community">
+        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <div class="store-card-body">
+          <h3 class="store-card-name">My Sanctuary</h3>
+          <p class="store-card-blurb">Your own corner of the house.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="sanctuary.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Words from the Family" data-cats="community">
+        <img src="/assets/images/editorial/living-book-640.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Words from the Family</h3>
+          <p class="store-card-blurb">Evidence, Experience and Philosophy, kept apart.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="wisdom.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="AI Stories" data-cats="community ai">
+        <picture><source type="image/webp" srcset="/assets/images/showcase/ai-family.webp"><img src="/assets/images/showcase/ai-family.jpg" alt="" loading="lazy" width="640" height="400" decoding="async"></picture>
+        <div class="store-card-body">
+          <h3 class="store-card-name">AI Stories</h3>
+          <p class="store-card-blurb">Moments shared from conversations with Arron.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="ai-stories.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Rap Studio" data-cats="community">
+        <img src="/assets/images/editorial/rise-from-madness-1280.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Rap Studio</h3>
+          <p class="store-card-blurb">Write bars and shape a verse.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="rap.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Video Blueprint" data-cats="community">
+        <img src="/assets/images/editorial/connected-lights-1280.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Video Blueprint</h3>
+          <p class="store-card-blurb">Plan a short video, shot by shot, with Arron.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="blueprint.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="My Digital Story" data-cats="community">
+        <img src="/assets/images/editorial/living-book-1280.webp" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">My Digital Story</h3>
+          <p class="store-card-blurb">Preview your own posts as one story. Opt-in only.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="my-digital-story.html">Open</a>
+        </div>
+      </article>
+
+      <article class="store-card" data-name="Support" data-cats="community">
+        <img src="/assets/images/space/aurora-drive.jpg" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <div class="store-card-body">
+          <h3 class="store-card-name">Support</h3>
+          <p class="store-card-blurb">Where to turn right now. Always free, always open.</p>
+          <div class="store-card-meta"><span class="store-tag">Opens inside Sanity</span></div>
+          <a class="store-open" href="about.html#support">Open</a>
         </div>
       </article>
 
@@ -548,7 +728,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="Solar AI Office" data-cats="solar productivity">
-        <img src="/images/solar01.jpg" alt="" loading="lazy" width="640" height="400" decoding="async" srcset="/assets/images/optimized/auto/images__solar01-480.webp 480w, /assets/images/optimized/auto/images__solar01-900.webp 900w" sizes="(max-width: 700px) 92vw, 373px">
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/solar-panels-640.webp 640w, /assets/images/tactile-20261124/solar-panels-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/solar-panels-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Solar AI Office</h3>
           <p class="store-card-blurb">Paperwork handled, humans fit the panels. AI-assisted solar office tools. Still being built.</p>
@@ -558,7 +738,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="Sanity Law" data-cats="legal rights education">
-        <img src="/assets/images/brand/home-brain-night.jpg" alt="" loading="lazy" width="640" height="400" decoding="async">
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/solar-dawn-640.webp 640w, /assets/images/tactile-20261124/solar-dawn-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/solar-dawn-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Sanity Law</h3>
           <p class="store-card-blurb">Plain-English UK energy and court rights. Ofgem rules, Energy Ombudsman, prepayment meter protections, McKenzie friends and how to spot fake laws. Not legal advice.</p>
@@ -568,7 +748,7 @@ a.store-open,.game-card .btn{display:inline-flex;align-items:center;justify-cont
       </article>
 
       <article class="store-card" data-name="Off Grid" data-cats="solar energy education">
-        <img src="/images/solar01.jpg" alt="" loading="lazy" width="640" height="400" decoding="async" srcset="/assets/images/optimized/auto/images__solar01-480.webp 480w, /assets/images/optimized/auto/images__solar01-900.webp 900w" sizes="(max-width: 700px) 92vw, 373px">
+        <picture><source type="image/webp" srcset="/assets/images/tactile-20261124/solar-dawn-640.webp 640w, /assets/images/tactile-20261124/solar-dawn-1024.webp 1024w" sizes="(max-width: 600px) 92vw, 360px"><img src="/assets/images/tactile-20261124/solar-dawn-1024.webp" alt="" loading="lazy" width="1024" height="576" decoding="async"></picture>
         <div class="store-card-body">
           <h3 class="store-card-name">Off Grid</h3>
           <p class="store-card-blurb">Get off the mains if you want. How solar + battery storage works, typical UK costs, SEG export payments, MCS, Part P and DNO rules in plain English.</p>

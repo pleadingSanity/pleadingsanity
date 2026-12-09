@@ -1,0 +1,443 @@
+/* Pleading Sanity — alive skin, 28 Nov 2026.
+   Site-wide alive feel: glass cards, vinyl-disc player, waveform bars,
+   greeting headers. Colours restored to the house brand on 6 Dec 2026:
+   #0b0f19, teal #00fff0, sky #38bdf8, amber #f59e0b, silver.
+   Loaded via js/site.js injection alongside css/alive-20261123.css, so it
+   reaches every page site.js runs on. Scoped to body.ps-alive, same as the
+   existing alive layer. Never animates crisis numbers or banners. Full
+   prefers-reduced-motion kill-switch and body.ps-calm opt-out, same as
+   alive-20261123.css. Free forever; no paywall, no prices added by this skin. */
+
+:root {
+  --ps-skin-bg: #0b0f19;
+  --ps-skin-panel: #0d1b2a;
+  --ps-skin-teal: #00fff0;
+  --ps-skin-sky: #38bdf8;
+  --ps-skin-amber: #f59e0b;
+  --ps-skin-gold: #fbbf24;
+  --ps-skin-amber-deep: #d97706;
+  --ps-skin-cyan: #22d3ee;
+  --ps-skin-sky-bright: #38bdf8;
+  --ps-skin-aurora-teal: #00fff0;
+  --ps-skin-aurora-amber: #f59e0b;
+  --ps-skin-aurora-sky: #38bdf8;
+  --ps-skin-text: #ffffff;
+  --ps-skin-muted: #a1a1aa;
+  --ps-skin-faint: #71717a;
+  --ps-skin-card: rgba(255, 255, 255, 0.06);
+  --ps-skin-card-border: rgba(255, 255, 255, 0.08);
+  --ps-skin-grad: linear-gradient(135deg, #00fff0 0%, #38bdf8 52%, #f59e0b 100%);
+  --ps-skin-grad-soft: linear-gradient(135deg, rgba(0, 255, 240, 0.55) 0%, rgba(56, 189, 248, 0.45) 52%, rgba(245, 158, 11, 0.55) 100%);
+}
+
+/* Aurora wash behind everything — teal, sky and amber, blurred, low opacity.
+   Fixed, pointer-transparent, sits behind page content (body is isolated). */
+body.ps-alive::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 45% at 15% 0%, rgba(0, 255, 240, 0.28) 0%, rgba(0, 255, 240, 0) 70%),
+    radial-gradient(55% 40% at 85% 10%, rgba(245, 158, 11, 0.22) 0%, rgba(245, 158, 11, 0) 70%),
+    radial-gradient(70% 55% at 50% 110%, rgba(56, 189, 248, 0.20) 0%, rgba(56, 189, 248, 0) 70%);
+  animation: ps-skin-aurora 24s ease-in-out infinite alternate;
+}
+@keyframes ps-skin-aurora {
+  from { opacity: 0.75; transform: translateY(0); }
+  to { opacity: 1; transform: translateY(-12px); }
+}
+
+/* Headings pick up the teal to amber gradient; body copy stays readable. */
+body.ps-alive h1 .ps-skin-grad-text,
+body.ps-alive .ps-skin-grad-text {
+  background: var(--ps-skin-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+body.ps-alive h1 {
+  text-shadow: 0 0 18px rgba(56, 189, 248, 0.35), 0 0 42px rgba(245, 158, 11, 0.12);
+}
+
+/* Greeting header — "Good morning / afternoon / evening", app-style. */
+.ps-greet {
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  line-height: 1.15;
+}
+.ps-greet .ps-greet-sub {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ps-skin-muted);
+  letter-spacing: 0.02em;
+}
+
+/* Cards everywhere: glass, 20px radius, soft border; lift + gradient edge on hover. */
+body.ps-alive .ps-card,
+body.ps-alive .card,
+body.ps-alive .ps-skin-card {
+  background: var(--ps-skin-card);
+  border: 1px solid var(--ps-skin-card-border);
+  border-radius: 20px;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+body.ps-alive .ps-card:hover,
+body.ps-alive .card:hover,
+body.ps-alive .ps-skin-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(56, 189, 248, 0.25), 0 0 24px rgba(56, 189, 248, 0.18);
+}
+
+/* Buttons: primary becomes the teal to amber gradient pill with glow. */
+body.ps-alive .ps-btn-primary,
+body.ps-alive .ps-btn.ps-btn-primary,
+body.ps-alive .ps-skin-btn-primary {
+  background: var(--ps-skin-grad);
+  border: 1px solid transparent;
+  color: #fff;
+  border-radius: 999px;
+  box-shadow: 0 6px 24px rgba(245, 158, 11, 0.35), 0 0 18px rgba(0, 255, 240, 0.25);
+}
+body.ps-alive .ps-btn-primary:hover,
+body.ps-alive .ps-btn.ps-btn-primary:hover {
+  box-shadow: 0 8px 30px rgba(245, 158, 11, 0.5), 0 0 26px rgba(0, 255, 240, 0.4);
+}
+
+/* Shared nav: gradient hairline under the bar, teal and amber glow. */
+body.ps-alive .ps-nav {
+  border-bottom: 1px solid transparent;
+  border-image: linear-gradient(90deg, rgba(0, 255, 240, 0.65), rgba(245, 158, 11, 0.65), rgba(34, 211, 238, 0.4)) 1;
+}
+body.ps-alive .ps-nav .ps-brand {
+  color: var(--ps-skin-gold);
+  text-shadow: 0 0 14px rgba(255, 46, 147, 0.5);
+}
+body.ps-alive .ps-nav .ps-links a:hover,
+body.ps-alive .ps-nav .ps-links a:focus-visible {
+  color: var(--ps-skin-gold);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+/* Phone dock: glass pill, amber active state. Bottom clearance stays as
+   site.js sets it (padding-bottom 104px) — this skin only recolours. */
+body.ps-alive .ps-dock {
+  background: rgba(13, 27, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.5), 0 0 22px rgba(0, 255, 240, 0.22);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+body.ps-alive .ps-dock a[aria-current="page"],
+body.ps-alive .ps-dock a.ps-dock-active {
+  color: var(--ps-skin-gold);
+}
+body.ps-alive .ps-dock .ps-dock-ico {
+  filter: drop-shadow(0 0 4px rgba(255, 46, 147, 0.55));
+}
+
+/* Track rows — the music-app list shape, usable anywhere a song list renders:
+   small thumb left, title + artist, duration right, heart to like. */
+.ps-track-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: var(--ps-skin-card);
+  border: 1px solid var(--ps-skin-card-border);
+}
+.ps-track-row:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+}
+.ps-track-row-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+.ps-track-thumb {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 12px;
+  object-fit: cover;
+  background: var(--ps-skin-grad);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+}
+.ps-track-meta { min-width: 0; flex: 1; }
+.ps-track-title {
+  display: block;
+  color: var(--ps-skin-text);
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps-track-artist {
+  display: block;
+  color: var(--ps-skin-muted);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ps-track-duration { color: var(--ps-skin-faint); font-size: 0.85rem; flex: none; }
+.ps-track-heart {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: none;
+  color: var(--ps-skin-muted);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ps-track-heart[aria-pressed="true"] { color: var(--ps-skin-gold); }
+.ps-track-heart[aria-pressed="true"] svg path { fill: currentColor; }
+.ps-track-tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #fff;
+  background: var(--ps-skin-grad);
+  vertical-align: middle;
+}
+
+/* Mini-player — pinned bottom pill, disc thumb + play/pause, matches the
+   music page player. Sits above the dock clearance. */
+.ps-mini-player {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  background: rgba(13, 27, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(56, 189, 248, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+.ps-mini-player .ps-mini-disc {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--ps-skin-grad);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+}
+.ps-mini-player .ps-mini-disc.is-playing { animation: ps-skin-spin 6s linear infinite; }
+@keyframes ps-skin-spin { to { transform: rotate(360deg); } }
+.ps-mini-player .ps-mini-meta { min-width: 0; flex: 1; }
+.ps-mini-player .ps-mini-play {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--ps-skin-grad);
+  color: #fff;
+  font-size: 1.1rem;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.45);
+}
+
+/* Waveform seek bar — bars of different heights, amber on dark. */
+.ps-waveform {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  height: 32px;
+}
+.ps-waveform i {
+  flex: 1;
+  min-width: 2px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.ps-waveform i.is-played { background: var(--ps-skin-gold); }
+
+/* Horizontal card rail — swipe sideways, app-style. */
+.ps-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 6px;
+  -webkit-overflow-scrolling: touch;
+}
+.ps-rail > * { scroll-snap-align: start; flex: none; }
+
+/* Live dot — sky spark for the live markers. */
+.ps-live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ps-skin-sky-bright);
+  box-shadow: 0 0 10px var(--ps-skin-sky-bright);
+}
+
+/* Guards — same as alive-20261123.css. Crisis is never animated, never
+   recoloured by this skin. Calm mode and reduced motion switch it all off. */
+body.ps-alive .ps-crisis-footer,
+body.ps-alive .ps-crisis-banner,
+body.ps-alive [data-crisis],
+body.ps-alive .crisis-numbers,
+body.ps-alive .ps-crisis-footer *,
+body.ps-alive .ps-crisis-banner * {
+  animation: none !important;
+}
+body.ps-calm::before,
+body.ps-calm .ps-mini-player,
+body.ps-calm .ps-waveform {
+  animation: none !important;
+}
+body.ps-calm::before { opacity: 0.35; }
+@media (prefers-reduced-motion: reduce) {
+  body.ps-alive::before,
+  body.ps-alive .ps-mini-player .ps-mini-disc.is-playing,
+  body.ps-alive .ps-card,
+  body.ps-alive .card,
+  body.ps-alive .ps-skin-card {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---- Browse by genre + search (28 Nov 2026) ---- */
+.ps-genre-browse { margin: 2rem 0; }
+.ps-music-search-label {
+  display: block;
+  font-weight: 700;
+  margin: 1rem 0 0.4rem;
+}
+.ps-music-search {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 48px;
+  padding: 0.7rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ps-skin-text);
+  font: inherit;
+}
+.ps-music-search::placeholder { color: var(--ps-skin-faint); }
+.ps-music-search:focus-visible {
+  outline: 3px solid var(--ps-skin-gold);
+  outline-offset: 2px;
+  border-color: var(--ps-skin-gold);
+}
+.ps-genre-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 1rem 0;
+}
+.ps-genre-chip {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ps-skin-text);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.ps-genre-chip:hover { border-color: rgba(245, 158, 11, 0.5); }
+.ps-genre-chip.is-active,
+.ps-genre-chip[aria-pressed="true"] {
+  background: var(--ps-skin-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.4);
+}
+.ps-genre-chip:focus-visible {
+  outline: 3px solid var(--ps-skin-gold);
+  outline-offset: 2px;
+}
+.ps-genre-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 1rem 0;
+}
+.ps-genre-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 84px;
+  padding: 1rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--ps-skin-card);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--genre-colour, #00fff0) 45%, transparent), rgba(13, 27, 42, 0.9) 70%),
+    var(--ps-skin-card);
+  color: var(--ps-skin-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-genre-card:hover { border-color: var(--genre-colour, #f59e0b); }
+.ps-genre-card:focus-visible {
+  outline: 3px solid var(--ps-skin-gold);
+  outline-offset: 2px;
+}
+.ps-genre-card-name { font-weight: 800; font-size: 1.05rem; }
+.ps-genre-card-count { color: var(--ps-skin-muted); font-size: 0.85rem; }
+.ps-genre-group { margin: 1.5rem 0; }
+.ps-liked-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ps-genre-group-title {
+  font-size: 1.05rem;
+  margin: 0 0 0.4rem;
+}
+.ps-track-search-note {
+  display: block;
+  color: var(--ps-skin-faint);
+  font-size: 0.78rem;
+}
+.ps-genre-card .ps-genre-card-count { display: block; }
+
+/* ---- Working mini-player (ps-radio-persist .ps-mini) in the alive skin ----
+   The docked mini-player already works (play/pause, seek, volume); this
+   only dresses it in the teal and amber skin so it matches the music page. */
+body.ps-alive .ps-mini {
+  background: rgba(13, 27, 42, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(56, 189, 248, 0.25);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+body.ps-alive .ps-mini .ps-mini-play {
+  background: var(--ps-skin-grad);
+  color: #fff;
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.45);
+}

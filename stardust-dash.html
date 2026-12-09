@@ -23,7 +23,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://pleadingsanity.co.uk/stardust-dash.html" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png" />
+<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg" />
 <style>
  :root{
  --cyan:#00fff0;--cyan-deep:#00c8c0;--cyan-glow:rgba(0,255,240,.5);
@@ -320,6 +320,31 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 }
 </script>
 <link rel="stylesheet" href="/css/legion-buff.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="ps-game-page" style="overflow-x:hidden">
 <a href="#main" class="skip-link">Skip to game</a><div class="ps-app-header" role="banner">
@@ -335,7 +360,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 
 <nav class="ps-nav" aria-label="Main navigation">
 <div class="ps-nav-inner">
-<a href="/" class="ps-brand"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="" width="36" height="36" decoding="async" /><span>Pleading Sanity</span></a>
+<a href="/" class="ps-brand"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="" width="36" height="36" decoding="async"  loading="lazy" /><span>Pleading Sanity</span></a>
 <div class="ps-links">
 <a href="/" class="ps-home">Home</a>
 <div class="ps-group" data-group="heal">
@@ -420,10 +445,11 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 <div class="game-card">
 <div id="psBar" class="psg-bar-wrap"></div>
 <label>Choose a level<select id="dash-level" aria-label="Stardust Dash level"></select></label>
+<img src="/assets/games/characters/nova-128.webp" alt="Nova the Space Cat, your pilot" width="64" height="64" decoding="async" style="width:64px;height:64px;border-radius:12px;border:1px solid #00fff0;object-fit:cover" loading="lazy">
 <p id="dash-target" role="status">Level 1 · 0 / 8 stars</p>
 <div class="stats">
 <div class="stat"><div class="stat-label">Score</div><div class="stat-val" id="score">0</div></div>
-<div class="stat"><div class="stat-label">Lives</div><div class="stat-val level" id="lives" aria-label="3 lives">♥♥♥</div></div>
+<div class="stat"><div class="stat-label">Lives</div><div class="stat-val level" id="lives" aria-label="3 lives">3</div></div>
 <div class="stat"><div class="stat-label">Combo</div><div class="stat-val streak" id="combo">×1</div></div>
 </div>
 
@@ -492,7 +518,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
 <script type="module" src="/js/auth.js"></script>
 <script type="module" src="/js/progress.js"></script>
 <footer class="ps-crisis-footer" role="contentinfo">
-  <p><strong>If you're in crisis:</strong> Call Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <strong>SHOUT to 85258</strong> &middot; Emergency <a href="tel:999">999</a> &middot; NHS <a href="tel:111">111</a> &middot; <a href="/crisis.html">More help</a></p>
+  <p><strong>If you're in crisis:</strong> Call Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; Emergency <a href="tel:999">999</a> &middot; NHS <a href="tel:111">111</a> &middot; <a href="/crisis.html">More help</a></p>
 </footer><div class="ps-result-modal" id="psResultModal" role="dialog" aria-modal="true" aria-labelledby="psModalTitle" hidden>
   <div class="ps-modal-card" role="document">
     <h2 id="psModalTitle">Result</h2>
@@ -535,7 +561,7 @@ body[data-theme="mono"]{--ps-bg:#111418;--ps-accent:#e2e8f0;--ps-secondary:#94a3
       var cf=localStorage.getItem('cosmicFocus');
       if(cf){var d=JSON.parse(cf);if(d&&d.lvl)parts.push('Best level '+d.lvl);}
       var sd=localStorage.getItem('ps-progress-stardust-campaign');
-      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/12');}
+      if(sd){var c=JSON.parse(sd);if(c&&typeof c.completed==='number')parts.push('Stardust cleared '+c.completed+'/30');}
       return parts.length?parts.join(' · '):'';
     }catch(e){return '';}
   }

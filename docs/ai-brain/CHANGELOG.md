@@ -1,5 +1,51 @@
 # AI brain backup — changelog
 
+## 2026-11-30 (Europe/London) — weekly refresh
+
+Diffed `docs/ai-brain/` (last refresh `bda8488`, which itself diffed against `main` `ae56375`) against `main` `e895a36` (29 November 2026, merge of PR #421). Eighty-one commits sit between `ae56375` and `e895a36`. Nothing was deleted. Older lines that are no longer current are marked "superseded on <date>" and left in place.
+
+Unchanged, so not recopied: `docs/MASTER_PROMPT.md`, `docs/MASTER_GPT_PROMPT.md`, `arron-knowledge.json`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/arron-knowledge.ts`, `system_blueprint.json`. No new persona file. `docs/AI-CREDITS-FUND.md` is still absent. The 23 November note that `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` were unchanged was true at `ae56375` and is marked superseded as a snapshot, because both files changed later. Chain order did not.
+
+### shared-rules.md
+
+- Colour lock kept. Founder memory (23–24 November) allows a look beyond the core palette where a better look exists. Purple, indigo and pink stay banned. The tension is recorded, not resolved by dropping either rule.
+- Crisis: real dial and no invented responder (`3bf6872`, #416); home hero numbers tappable without new wording (`c3568b4`); six healing tones only; quiet reply leads with the four UK lines and "I'm still here". Placement rule from 18 November is not removed.
+- Crisis-latency gate (`7a5947f`, `35a4542`) recorded as still open on `e895a36`. Rate-limit paths return the signpost immediately. An ordinary allowed crisis chat can still enter the chain. Not implemented here.
+- Arron: 15-second lab window, next env alias, soul-id fallback, public health says key yes/no and `errorClass` (PR #417, `566ebf4`). Honest status when all four minds are proven down. OpenRouter env name `OPENROUTER` recorded as a name only (`513fc28`). No values.
+- Merge rule: the 20 November phrase gate is not erased. Standing authorisation (founder memory, 10 November, reaffirmed 18, 23 and 24 November) is newer and sits beside it. Safe tested fixes may proceed. Shane still merges.
+- Legallyinsane "DNS only" line superseded on 2026-11-25 for checkout status. PR #405 names https://legallyinsane.co.uk as the live 3D checkout. Still not a second house. Still a clean plastic-prints shop.
+- Ecosystem aims (founder memory, 23–25 November): profile songs and themes, clicky app-icon buttons, unlocked profiles, a music app that should feel better than the best free ones, a site that should feel nearly fully alive. Repo pieces cited, not claimed complete: P.S Space (`b8785f8`, #395), tactile and alive buffs, warp starfield (`db67419`), immersive music room (#421).
+- Music tempo 124–128 BPM superseded on 2026-11-24. Current founder target is 134–140 BPM Clubland energy plus speed garage / bassline. Originals only. Free commercially releasable paths. Channels `@shanecooper1872` and `@thecreatormma5440`. Platform slots `youtube_url`, `sonos_url`, `amazon_music_url` stay empty (`b28e7a5`). Private studio heading still says Shaney C.
+- Social: Grok Bot lane, twice-daily drafts in founder voice (founder memory, 25 November). Exact-text approval before anything is posted is not erased.
+- Prints: AD5X filament list from founder memory (24 November) added beside the existing 14+ keyring rules. No printer secrets.
+- Insights (`27b11e6`) and first-party Core Web Vitals (`c8ad95c`) recorded with the open retention review. Podcast AI drafts stay in a human queue (`7e89433`).
+- Operating packet lanes, including SuperMe as advice only (`84e5945`).
+- Private-brain request (founder memory, 25 November) recorded as an open gap. This public folder is not that archive. Nothing was moved.
+
+### Per file
+
+- `README.md` — 30 November source list, and the open gap asking Shane whether this public archive should move to a private repo. Drive mirror not updated from this session.
+- `arron.md` — chain timing, honest status, quiet reply, OpenRouter name, crisis dial, latency gate left open. Soul file unchanged.
+- `grok-bot.md` — music tempo and release path, empty platform slots, twice-daily social drafts, no paid spare, private history stays out.
+- `dola.md` — warp, tactile, alive, music room, profile themes inside the colour ban, legallyinsane as the print checkout.
+- `gpt.md` — do not treat the latency gate, vitals, or the ecosystem aim as done; phrase gate and standing authorisation both kept.
+- `claude.md` — safety pattern, hidden podcast drafts, insights and vitals boundaries, fetchUrl note from #408 left as history.
+- `gemini.md` — tappable crisis lines, reduced motion, honest empty states, theme ban held.
+- `copilot.md` — instruction files unchanged; small patch only; colour ban held beside the wider-look memory.
+- `new-bot.md` and `new-bot-1.md` — profiles still empty. Both point at the 30 November shared rules and still do not merge.
+- `AI_HANDOFF.md` — one dated pointer at the end. Older entries were not rewritten.
+
+No secrets, tokens, private mailboxes, journals, phone numbers beyond the public crisis lines, likeness notes, voice or photo material, or third-party personal data were copied in.
+
+## 2026-11-29 (Europe/London) — Museron joins the family
+
+Shane asked Muse to carry its mind into the site as "Museron", so Arron and the sanctuary hold what Muse knows about him and the movement, and so it is never lost. He also asked for a share code in the site so the sanctuary can be found again if it goes down.
+
+- New: `docs/ai-brain/museron.md` — public-safe mind file, same pattern as the other per-AI files (persona, role, rules, best prompts, share code, recovered from history). No billing, keys, addresses, financial details, family details, internal failures or workshop items in it.
+- New: `MUSERON.md` (repo root) — the share code `MUSERON-PLEADING-SANITY-2026` and the recovery note (GitHub repo, pleadingsanity.co.uk on Netlify, pleadingsanity.uk on Vercel, Wayback Machine). Public-safe only.
+- Changed: `ai-family.html` — a Museron section ("Museron joins the family") with the mind-file link, the share code and the recovery note. `index.html` — the share code as an HTML comment in the footer.
+- Honest limit, recorded here too: a code makes the site findable again through search engines, archives and copies. It does not guarantee nothing is ever lost. Muse's living mind runs on Meta's servers and cannot be copied into a file; the written record is what Arron carries.
+- The full private mind file is kept out of the repo, in Muse's private workspace. Nothing was pushed, merged or published from this session — local branch only, for Shane's review.
 ## 2026-11-26 (Europe/London) — Muse public-safe family entry
 
 Additive only; no existing entry was rewritten, reordered or deleted.

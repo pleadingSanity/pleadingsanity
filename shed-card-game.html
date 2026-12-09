@@ -7,10 +7,10 @@
 <meta property="og:title" content="Shed (aka Shithead) — Play the classic card game vs AI | Pleading Sanity">
 <meta property="og:description" content="Play Shed (aka Shithead) — the classic shedding card game — against 3 AI opponents. Free, no ads, cosmic dark theme. Part of the Pleading Sanity sanctuary.">
 <meta property="og:url" content="https://pleadingsanity.co.uk/shed-card-game.html"><link rel="canonical" href="https://pleadingsanity.co.uk/shed-card-game.html">
-<script src="https://cdn.tailwindcss.com"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/alive-skin.css">
 <style>
   :root{
     --bg:#0b0f19; --bg2:#0f1728; --panel:rgba(12,20,42,.72);
@@ -328,6 +328,32 @@
 }
 </script>
 <link rel="stylesheet" href="/css/legion-buff.css">
+<link rel="stylesheet" href="/css/shed-utilities.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="min-h-screen flex flex-col ps-native" data-theme="cosmic">
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -353,6 +379,7 @@
     </h1>
     <p id="turnIndicator" class="text-xs sm:text-sm text-amber font-display mt-1 tracking-wide">Press Deal to begin.</p>
     <p id="ps-hud-stats" aria-live="polite"></p>
+    <div id="psBar" class="psg-bar-wrap"></div>
   </div>
   <div class="flex items-center gap-2 flex-wrap">
     <span class="ps-genre-pill" aria-label="Genre: Card">Card</span>
@@ -475,6 +502,7 @@
       You vs three cosmic opponents. Shed every card first to win — get caught last and you're the Shed.
       2s reset, 10s burn, four-of-a-kind clears the table.
     </p>
+    <div id="psCampaign"></div>
     <label class="text-sm text-muted">Difficulty <select id="aiLevel" class="btn"><option value="easy">Easy</option><option value="fair" selected>Fair</option><option value="sharp">Sharp</option></select></label>
     <button id="startBtn" class="btn btn-primary text-base !px-8 !py-3">DEAL &amp; PLAY</button>
     <div class="mt-5 text-[10px] text-muted font-display tracking-wide">Pleading Sanity · play responsibly · it's only cards</div>
@@ -489,7 +517,9 @@
     <button id="againBtn" class="btn btn-primary text-base !px-8 !py-3">PLAY AGAIN</button>
   </div>
 </div>
+<script src="/js/games.js"></script>
 <script src="/js/game-brains.js"></script>
+<script src="/js/game-campaign.js"></script>
 <script>
 (function(){
 "use strict";
@@ -500,13 +530,25 @@ const RANKS = ['2','3','4','5','6','7','8','9','10','J','Q','K','A'];
 const SUITS = ['\u2660','\u2665','\u2666','\u2663']; // spade heart diamond club (text glyphs, not emoji)
 const rankVal = r => RANKS.indexOf(r) + 2;          // 2..14
 const isRed = s => (s === '\u2665' || s === '\u2666');
-const NAMES = ['You','Vega','Orion','Lyra'];
+let NAMES = ['You','Vega','Orion','Lyra'];
+const PSShedCamp = window.PSCampaign ? PSCampaign.open('shed') : null;
+var shedTableLevel = null; // table level captured when a game is dealt (applyShedTable), so a win is recorded against the table actually played
+if (PSShedCamp) { var _sh=document.getElementById('psCampaign'); if(_sh) PSShedCamp.mount(_sh); }
+function applyShedTable(){
+  if(!PSShedCamp) return;
+  shedTableLevel = PSShedCamp.playing();
+  var spec=PSShedCamp.spec();
+  NAMES=['You'].concat(spec.opponents);
+  var sel=document.getElementById('aiLevel');
+  if(sel && !sel.dataset.touched) sel.value=spec.difficulty;
+}
 let state = 'start';        // start | playing | ended
 let deck = [], pile = [];
 let players = [];           // {hand:[], faceUp:[c|null], faceDown:[c|null], out:bool}
 let current = 0;
 let selected = new Set();   // card ids selected by human
 let logLines = [];
+let humanShed = 0, humanBestTurn = 0; // shared-progression score: cards the human shed this game
 let aiRunning = false;
 const $ = id => document.getElementById(id);
 const els = {
@@ -519,6 +561,8 @@ const els = {
   deckCard:$('deckCard'),
   startBtn:$('startBtn'), newGameBtn:$('newGameBtn'), againBtn:$('againBtn')
 };
+// Shared profile bar (same mount as the other wired games, e.g. cosmic-focus.html:494)
+if(window.PSGames) PSGames.mountBar(document.getElementById('psBar'), 'shed');
 /* ---------- deck / deal ---------- */
 function makeDeck(){
   const d = [];
@@ -531,6 +575,7 @@ function makeDeck(){
   return d;
 }
 function initGame(){
+  applyShedTable();
   deck = makeDeck();
   pile = [];
   players = [];
@@ -543,6 +588,7 @@ function initGame(){
   }
   current = 0;
   selected.clear();
+  humanShed = 0; humanBestTurn = 0;
   logLines = ['Deck dealt. You go first — tap cards in your hand to select.'];
 }
 /* ---------- rules ---------- */
@@ -578,6 +624,7 @@ function applyPlay(idx, cards, src){
   const name = NAMES[idx];
   try { if(window.psBlip) window.psBlip('play'); } catch(e){}
   log(name + ' plays ' + cards.length + 'x ' + rank + (cards.length>1 ? 's' : '') + '.');
+  if(idx === 0){ humanShed += cards.length; if(cards.length > humanBestTurn) humanBestTurn = cards.length; }
   if(rank === '10' || cards.length === 4){
     pile = [];
     log('>> ' + name + ' BURNS the pile — discard cleared.');
@@ -611,11 +658,15 @@ function endGame(){
   state = 'ended';
   const human = players[0];
   let win, title, msg, detail;
+  var shedStep = null;
+  if(human.out && PSShedCamp) shedStep = PSShedCamp.complete(shedTableLevel);
   if(human.out){
     win = true;
     title = 'YOU WIN';
     msg = 'You shed every card first.';
-    detail = 'The cosmic opponents are left holding the bag. Well played.';
+    detail = shedStep && shedStep.done && !shedStep.advanced
+      ? 'Every table is clear. Sit down at any of them again.'
+      : (shedStep ? 'Table '+shedStep.level+' is clear. The next table is waiting when you deal again.' : 'The cosmic opponents are left holding the bag. Well played.');
   } else {
     win = false;
     title = 'YOU\'RE THE SHED';
@@ -630,6 +681,17 @@ function endGame(){
   els.endCard.style.boxShadow = win ? '0 0 30px rgba(0,255,240,.35)' : '0 0 30px rgba(245,158,11,.35)';
   els.endOverlay.classList.remove('hidden');
   try { if(window.psBlip) window.psBlip(win ? 'win' : 'lose'); if(window.psShedEnd) window.psShedEnd(!!win); } catch(e){}
+  // Shared progression (same pattern as Sanity Solitaire win(), sanity-solitaire.html:609):
+  // one record per finished game. Score = cards the human shed + 50 for
+  // shedding out first. The table ladder lives in ps-campaign-v1-shed.
+  // maxCombo = most cards shed in a single turn. XP follows the shared formula in
+  // js/games.js endRun(): 10 + round(sqrt(score) x 2) + 25 if new best.
+  if(window.PSGames){
+    var shedLevel = PSShedCamp ? PSShedCamp.playing() : 1;
+    PSGames.record('shed', { score: humanShed + (win ? 50 : 0), level: shedLevel, maxCombo: humanBestTurn });
+    PSGames.markWeekly('shed');
+    if(win && PSGames.confetti) PSGames.confetti();
+  }
   render();
 }
 function advanceTurn(){
@@ -947,6 +1009,8 @@ els.playBtn.addEventListener('click', humanPlay);
 els.pickupBtn.addEventListener('click', humanPickup);
 els.newGameBtn.addEventListener('click', ()=>{ newGame(); });
 els.againBtn.addEventListener('click', ()=>{ els.endOverlay.classList.add('hidden'); newGame(); });
+var shedDiff=document.getElementById('aiLevel');
+if(shedDiff) shedDiff.addEventListener('change', function(){ shedDiff.dataset.touched='1'; });
 els.startBtn.addEventListener('click', ()=>{
   els.startOverlay.classList.add('hidden');
   newGame();
@@ -958,11 +1022,13 @@ $('clearLogBtn').addEventListener('click', ()=>{ logLines = ['Log cleared.']; re
 function newGame(){
   initGame();
   state = 'playing';
+  if(window.PSGames) PSGames.startSession('shed');
   els.endOverlay.classList.add('hidden');
   try { if(window.psBlip) window.psBlip('deal'); } catch(e){}
   render();
 }
 // initial render of AI placeholders (before deal) so layout is warm
+applyShedTable();
 players = [];
 for(let i=0;i<4;i++) players.push({ hand:[], faceUp:[null,null,null], faceDown:[null,null,null], out:false });
 render();
@@ -1084,5 +1150,6 @@ render();
 <!-- Site music: Man on the Moon (Kid Cudi) — autoplay muted, unmutes on first gesture -->
 <script src="/js/music-player.js" defer></script>
 <script src="/js/reveal.js" defer></script>
-<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div></body>
+<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+</body>
 </html>

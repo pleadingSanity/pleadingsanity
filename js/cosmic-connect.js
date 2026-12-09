@@ -10,11 +10,21 @@ import { loadMe } from '/js/auth.js';
 const GAME = 'cosmic-connect';
 const DEFAULTS = { completed: { 6: 0, 8: 0, 12: 0 }, history: [], found: [], drawn: 0, size: 6 };
 
+// Shared progression: start the session on first play, not on page load,
+// so opening the page does not count as a played day (same pattern as
+// Cosmic Focus beginRun(), cosmic-focus.html:495).
+let sessionStarted = false;
+function startOnce() {
+  if (sessionStarted || !window.PSGames) return;
+  sessionStarted = true;
+  PSGames.startSession(GAME);
+}
+
 const SYMBOLS = [
- ['', 'crescent moon'], ['', 'star'], ['', 'ringed planet'], ['', 'comet'],
- ['', 'Milky Way'], ['', 'shooting star'], ['', 'Earth'], ['', 'blossom'],
- ['', 'butterfly'], ['', 'dove'], ['♥', 'blue heart'], ['', 'wave'],
- ['', 'sun'], ['', 'rainbow'], ['', 'sunflower'],
+ ['Moon', 'crescent moon'], ['Star', 'star'], ['Ring', 'ringed planet'], ['Comet', 'comet'],
+ ['Cloud', 'Milky Way'], ['Arc', 'shooting star'], ['Earth', 'Earth'], ['Bloom', 'blossom'],
+ ['Wing', 'butterfly'], ['Dove', 'dove'], ['Heart', 'heart'], ['Wave', 'wave'],
+ ['Sun', 'sun'], ['Bow', 'rainbow'], ['Seed', 'sunflower'],
 ];
 
 const MATCH_WORDS = [
@@ -53,6 +63,16 @@ const CONSTELLATIONS = [
  { id: 'compass', name: 'The Compass', pts: [[200, 40], [200, 150], [200, 260], [90, 150], [310, 150]],
  links: [[0, 1], [1, 2], [1, 3], [1, 4]],
  msg: 'You don\'t need the whole map. Just the next direction.' },
+ { id: 'anchor', name: 'The Anchor', pts: [[200, 40], [200, 180], [120, 250], [280, 250]],
+ links: [[0, 1], [1, 2], [1, 3]],
+ msg: 'You can stay steady without going under.' },
+ { id: 'window', name: 'The Window', pts: [[120, 70], [280, 70], [280, 210], [120, 210]], close: true,
+ msg: 'There is a view, even on a quiet night.' },
+ { id: 'path', name: 'The Path', pts: [[40, 250], [110, 190], [180, 210], [250, 140], [340, 90]],
+ msg: 'The path only has to be the next step.' },
+ { id: 'cup', name: 'The Cup', pts: [[130, 80], [150, 200], [250, 200], [270, 80], [200, 40]],
+ links: [[0, 1], [1, 2], [2, 3], [0, 4], [3, 4]],
+ msg: 'Leave a little room. Something kind can still be poured in.' },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -141,6 +161,7 @@ function turnBack() {
 function flip(i) {
  const c = deck[i];
  if (!c || c.matched || c.up) return;
+ startOnce();
  if (up.length === 2) turnBack(); // a third tap simply moves things along
  c.up = true;
  up.push(i);
@@ -216,13 +237,40 @@ const pick = $('cc-const-pick');
 let cIndex = 0;
 let lit = 0;
 
+function prefixCount() {
+ let n = 0;
+ for (const c of CONSTELLATIONS) {
+ if (!state.found.includes(c.id)) break;
+ n += 1;
+ }
+ return n;
+}
+function canPlay(i) {
+ if (state.found.includes(CONSTELLATIONS[i].id)) return true;
+ return i === prefixCount();
+}
 function renderPicker() {
- pick.innerHTML = CONSTELLATIONS.map((c, i) =>
- `<button type="button" class="chip" data-const="${i}" aria-pressed="${i === cIndex}" data-found="${state.found.includes(c.id)}">${c.name}${state.found.includes(c.id) ? '<span class="sr-only">, found</span>' : ''}</button>`).join('');
+ pick.innerHTML = '';
+ CONSTELLATIONS.forEach((c, i) => {
+ const open = canPlay(i);
+ const b = document.createElement('button');
+ b.type = 'button';
+ b.className = 'chip';
+ b.dataset.const = String(i);
+ b.setAttribute('aria-pressed', String(i === cIndex));
+ b.disabled = !open;
+ const found = state.found.includes(c.id);
+ b.textContent = c.name + (found ? ' (found)' : open ? '' : ' (locked)');
+ pick.appendChild(b);
+ });
 }
 pick.addEventListener('click', (e) => {
  const b = e.target.closest('[data-const]');
- if (b) { cIndex = Number(b.dataset.const); drawSky(); renderPicker(); }
+ if (!b || b.disabled) return;
+ const i = Number(b.dataset.const);
+ if (!canPlay(i)) return;
+ if (window.PSConnectCamp) PSConnectCamp.select(i + 1);
+ else { cIndex = i; drawSky(); renderPicker(); }
 });
 
 function linksFor(c) {
@@ -283,9 +331,11 @@ function paintStars() {
 
 function tapStar(i) {
  const c = CONSTELLATIONS[cIndex];
+ if (!canPlay(cIndex)) return;
  if (lit >= c.pts.length || i < lit) return;
+ startOnce();
  if (i !== lit) {
- reveal.textContent = `That's star ${i + 1}. Look for star ${lit + 1} — it's glowing pink.`;
+ reveal.textContent = `That's star ${i + 1}. Look for star ${lit + 1} — it's glowing amber.`;
  return;
  }
  lit += 1;
@@ -300,8 +350,10 @@ function tapStar(i) {
  state.drawn = (state.drawn || 0) + 1;
  if (!state.found.includes(c.id)) state.found.push(c.id);
  save();
+ if (window.PSConnectCamp) PSConnectCamp.syncFromPrefix(prefixCount());
  if (window.PSGames) {
- PSGames.record('cosmic-connect', { score: 40, level: 1, maxCombo: 1 });
+ PSGames.record('cosmic-connect', { score: 40, level: cIndex + 1, maxCombo: 1 });
+ PSGames.markWeekly('cosmic-connect'); // a finished constellation counts for the weekly challenge, as a Memory finish does
  PSGames.confetti();
  PSGames.sfx('good', 1);
  PSGames.pulse(sky, 'good');
@@ -320,9 +372,14 @@ sky.addEventListener('keydown', (e) => {
 });
 $('cc-const-again').addEventListener('click', drawSky);
 $('cc-const-next').addEventListener('click', () => {
- cIndex = (cIndex + 1) % CONSTELLATIONS.length;
- renderPicker();
- drawSky();
+ for (let step = 1; step <= CONSTELLATIONS.length; step += 1) {
+ const i = (cIndex + step) % CONSTELLATIONS.length;
+ if (!canPlay(i)) continue;
+ if (window.PSConnectCamp) PSConnectCamp.select(i + 1);
+ else { cIndex = i; renderPicker(); drawSky(); }
+ return;
+ }
+ reveal.textContent = 'Finish this shape first. The next one stays locked until you do.';
 });
 
 // ─── STATS ───
@@ -350,7 +407,23 @@ onProgressSync((games) => {
  renderPicker();
 });
 
+if (window.PSCampaign) {
+ window.PSConnectCamp = PSCampaign.open('cosmic-connect');
+ const host = document.getElementById('psCampaign');
+ if (host) PSConnectCamp.mount(host);
+ PSConnectCamp.onChange((spec) => {
+ cIndex = Math.max(0, Math.min(CONSTELLATIONS.length - 1, spec.n - 1));
+ drawSky();
+ renderPicker();
+ });
+ PSConnectCamp.syncFromPrefix(prefixCount());
+ const at = prefixCount() >= CONSTELLATIONS.length ? CONSTELLATIONS.length : prefixCount() + 1;
+ PSConnectCamp.select(at);
+}
 renderStats();
 renderPicker();
 newPuzzle();
 drawSky();
+
+// Shared profile bar (same mount as the other wired games, e.g. cosmic-focus.html:494)
+if (window.PSGames) PSGames.mountBar(document.getElementById('psBar'), GAME);
