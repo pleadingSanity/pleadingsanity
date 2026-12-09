@@ -38,6 +38,20 @@ window.onYouTubeIframeAPIReady = function () {
       modestbranding: 1
     },
     events: {
+      onReady() {
+        const selected = new URLSearchParams(location.search).get("track");
+        const known = tracks.some((track) => track.id === selected);
+        if (known && player && player.cueVideoById) {
+          player.cueVideoById(selected);
+          const status = document.getElementById("song-status");
+          if (status) status.textContent = "Ready — press play. A shared link does not start the sound.";
+          const button = document.querySelector('[data-song="' + selected + '"]');
+          if (button) {
+            button.setAttribute("aria-current", "true");
+            button.scrollIntoView({ block: "nearest" });
+          }
+        }
+      },
       onStateChange(event) {
         const status = document.getElementById("song-status");
         if (!status) return;
@@ -100,6 +114,10 @@ function boot(data) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "On YouTube";
+    btn.setAttribute("data-ps-share", "song");
+    btn.setAttribute("data-ps-title", track.title);
+    btn.setAttribute("data-ps-artist", track.artist);
+    btn.setAttribute("data-ps-url", "https://pleadingsanity.co.uk/sanity-songs.html?track=" + encodeURIComponent(track.id));
     wrap.append(btn, link);
     list.appendChild(wrap);
   });
