@@ -6,3 +6,4 @@ html,body{overflow-x:hidden;max-width:100%}
 .crisis-strip .crisis-nums a{color:#f59e0b;font-weight:700}
 .ps-crisis-footer p{margin:0}
 body > div:not([class]):not([id]){text-align:center;font-size:.75rem;color:#475569;padding:8px}
+.ps-pixel-img{display:none}

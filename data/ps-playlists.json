@@ -29,6 +29,7 @@
           "genre": "90s Clubland",
           "durationSeconds": 150,
           "src": "/assets/audio/ps-ai/breaking-free-ai-guide-vocal-demo.mp3",
+          "cover": "/images/music/covers/breaking-free-ai-guide.webp",
           "approved": true,
           "label": "AI-generated"
         },
@@ -39,6 +40,7 @@
           "genre": "90s Clubland",
           "durationSeconds": 150,
           "src": "/assets/audio/ps-ai/breaking-free-instrumental.mp3",
+          "cover": "/images/music/covers/breaking-free-instrumental.webp",
           "approved": true,
           "label": "AI-generated"
         },
@@ -49,6 +51,7 @@
           "genre": "UK garage",
           "durationSeconds": 110,
           "src": "/assets/audio/ps-ai/ps-ai-03-still-standing.mp3",
+          "cover": "/images/music/covers/still-standing.webp",
           "approved": true,
           "label": "AI-generated"
         },
@@ -59,6 +62,7 @@
           "genre": "Grime",
           "durationSeconds": 120,
           "src": "/assets/audio/ps-ai/ps-ai-01-yess-i-am-him.mp3",
+          "cover": "/images/music/covers/yess-i-am-him.webp",
           "approved": true,
           "label": "AI-generated"
         },
@@ -69,6 +73,7 @@
           "genre": "Deep house",
           "durationSeconds": 120,
           "src": "/assets/audio/ps-ai/ps-ai-02-lights-go-down.mp3",
+          "cover": "/images/music/covers/lights-go-down.webp",
           "approved": true,
           "label": "AI-generated"
         },
@@ -79,6 +84,7 @@
           "genre": "Hip-hop house",
           "durationSeconds": 110,
           "src": "/assets/audio/ps-ai/ps-ai-05-feel-the-rush.mp3",
+          "cover": "/images/music/covers/feel-the-rush.webp",
           "approved": true,
           "label": "AI-generated"
         },
@@ -89,6 +95,7 @@
           "genre": "Tech house",
           "durationSeconds": 110,
           "src": "/assets/audio/ps-ai/ps-ai-04-keep-it-moving.mp3",
+          "cover": "/images/music/covers/keep-it-moving.webp",
           "approved": true,
           "label": "AI-generated"
         },
@@ -99,6 +106,7 @@
           "genre": "UK garage / grime",
           "durationSeconds": 105,
           "src": "/assets/audio/ps-ai/ps-ai-06-nah-its-me.mp3",
+          "cover": "/images/music/covers/nah-its-me.webp",
           "approved": true,
           "label": "AI-generated"
         }

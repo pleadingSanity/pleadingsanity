@@ -165,31 +165,7 @@
 <link rel="stylesheet" href="/css/ps-music-buff.css">
 <link rel="stylesheet" href="/css/ps-music-shelf.css">
 <link rel="stylesheet" href="/css/music-immersive.css">
-<!-- Google tag (gtag.js) - Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-N4FRVXT79X');
-</script>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4637420449912335');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/css/music-shelves.css">
 </head>
 <body class="music-room">
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -253,6 +229,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
   <span class="radio-kicker">PLEADING SOCIALLY</span>
   <h2 id="ps-app-title">Listen like a music app</h2>
   <p class="note">Two collections, kept separate. Shane's own voice is never mixed with AI-made music. Every track wears a Human or AI badge. The P.S AI Playlist sits at the bottom of this page. Playback is free, with no autoplay — press play when you are ready. The player can keep going while you browse the sanctuary.</p>
+  <p class="ps-space-credit">Backdrop: Pillars of Creation. Credit: NASA, ESA/Hubble and the Hubble Heritage Team. <a href="https://esahubble.org/images/heic1501a/">ESA/Hubble</a>, CC BY 4.0. The live sky behind the page stays the default.</p>
   <div class="ps-app-transport ps-now-hero" id="ps-app-transport" role="region" aria-label="P.S music controls, now playing">
     <span class="ps-now-kicker"><svg class="ps-eq" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="10" width="3" height="10" rx="1"/><rect x="8.5" y="5" width="3" height="15" rx="1"/><rect x="14" y="8" width="3" height="12" rx="1"/><rect x="19.5" y="12" width="3" height="8" rx="1"/></svg> Now playing</span>
     <div class="ps-app-now">
@@ -360,17 +337,53 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
     <p class="note">Original AI-generated music from PLEADING SOCIALLY. Kept separate from Shane Cooper's own-voice recordings. Each track is labelled and plays only when you choose it.</p>
     <div id="ps-ai-playlists-list" class="ps-pl-grid" aria-live="polite"><!-- PRERENDER:ps-ai-playlists:BEGIN -->
 <article class="ps-pl-card ps-pl-ai" aria-labelledby="ps-pl-ps-ai"><span class="ps-pl-badge">AI-generated</span><h3 id="ps-pl-ps-ai">P.S AI Playlist</h3><p class="ps-pl-desc">Instrumentals and tracks made with AI tools for Pleading Sanity. Every track here is clearly labelled AI-generated and is never presented as Shane's voice.</p><ol class="ps-pl-tracks">
-<li><button type="button" class="ps-track-btn" data-track-id="breaking-free-ai-guide" aria-label="Play Breaking Free (AI guide vocal demo) (AI-generated)"><div class="ps-art ps-art-07" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Breaking Free (AI guide vocal demo) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span></span></button></li>
-<li><button type="button" class="ps-track-btn" data-track-id="breaking-free-instrumental" aria-label="Play Breaking Free (instrumental) (AI-generated)"><div class="ps-art ps-art-08" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Breaking Free (instrumental) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span></span></button></li>
-<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-03" aria-label="Play Still Standing (AI-generated)"><div class="ps-art ps-art-03" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Still Standing (AI-generated)</span><span class="ps-track-sub">Pleading Socially · UK garage · 1:50</span></span></button></li>
-<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-01" aria-label="Play Yess, I Am Him (AI-generated)"><div class="ps-art ps-art-01" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Yess, I Am Him (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Grime · 2:00</span></span></button></li>
-<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-02" aria-label="Play Lights Go Down (Her Version) (AI-generated)"><div class="ps-art ps-art-02" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Lights Go Down (Her Version) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Deep house · 2:00</span></span></button></li>
-<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-05" aria-label="Play Feel the Rush (AI-generated)"><div class="ps-art ps-art-05" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Feel the Rush (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Hip-hop house · 1:50</span></span></button></li>
-<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-04" aria-label="Play Keep It Moving (AI-generated)"><div class="ps-art ps-art-04" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Keep It Moving (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Tech house · 1:50</span></span></button></li>
-<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-06" aria-label="Play Nah, It's Me (AI-generated)"><div class="ps-art ps-art-06" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">Nah, It's Me (AI-generated)</span><span class="ps-track-sub">Pleading Socially · UK garage / grime · 1:45</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="breaking-free-ai-guide" aria-label="Play Breaking Free (AI guide vocal demo) (AI-generated)"><div class="ps-art ps-art-07" aria-hidden="true"><img src="/images/music/covers/breaking-free-ai-guide-480.webp" srcset="/images/music/covers/breaking-free-ai-guide-480.webp 480w, /images/music/covers/breaking-free-ai-guide.webp 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async"></div><span class="ps-track-meta"><span class="ps-track-title">Breaking Free (AI guide vocal demo) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="breaking-free-instrumental" aria-label="Play Breaking Free (instrumental) (AI-generated)"><div class="ps-art ps-art-08" aria-hidden="true"><img src="/images/music/covers/breaking-free-instrumental-480.webp" srcset="/images/music/covers/breaking-free-instrumental-480.webp 480w, /images/music/covers/breaking-free-instrumental.webp 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async"></div><span class="ps-track-meta"><span class="ps-track-title">Breaking Free (instrumental) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · 90s Clubland · 2:30</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-03" aria-label="Play Still Standing (AI-generated)"><div class="ps-art ps-art-03" aria-hidden="true"><img src="/images/music/covers/still-standing-480.webp" srcset="/images/music/covers/still-standing-480.webp 480w, /images/music/covers/still-standing.webp 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async"></div><span class="ps-track-meta"><span class="ps-track-title">Still Standing (AI-generated)</span><span class="ps-track-sub">Pleading Socially · UK garage · 1:50</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-01" aria-label="Play Yess, I Am Him (AI-generated)"><div class="ps-art ps-art-01" aria-hidden="true"><img src="/images/music/covers/yess-i-am-him-480.webp" srcset="/images/music/covers/yess-i-am-him-480.webp 480w, /images/music/covers/yess-i-am-him.webp 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async"></div><span class="ps-track-meta"><span class="ps-track-title">Yess, I Am Him (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Grime · 2:00</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-02" aria-label="Play Lights Go Down (Her Version) (AI-generated)"><div class="ps-art ps-art-02" aria-hidden="true"><img src="/images/music/covers/lights-go-down-480.webp" srcset="/images/music/covers/lights-go-down-480.webp 480w, /images/music/covers/lights-go-down.webp 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async"></div><span class="ps-track-meta"><span class="ps-track-title">Lights Go Down (Her Version) (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Deep house · 2:00</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-05" aria-label="Play Feel the Rush (AI-generated)"><div class="ps-art ps-art-05" aria-hidden="true"><img src="/images/music/covers/feel-the-rush-480.webp" srcset="/images/music/covers/feel-the-rush-480.webp 480w, /images/music/covers/feel-the-rush.webp 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async"></div><span class="ps-track-meta"><span class="ps-track-title">Feel the Rush (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Hip-hop house · 1:50</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-04" aria-label="Play Keep It Moving (AI-generated)"><div class="ps-art ps-art-04" aria-hidden="true"><img src="/images/music/covers/keep-it-moving-480.webp" srcset="/images/music/covers/keep-it-moving-480.webp 480w, /images/music/covers/keep-it-moving.webp 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async"></div><span class="ps-track-meta"><span class="ps-track-title">Keep It Moving (AI-generated)</span><span class="ps-track-sub">Pleading Socially · Tech house · 1:50</span></span></button></li>
+<li><button type="button" class="ps-track-btn" data-track-id="ps-ai-06" aria-label="Play Nah, It's Me (AI-generated)"><div class="ps-art ps-art-06" aria-hidden="true"><img src="/images/music/covers/nah-its-me-480.webp" srcset="/images/music/covers/nah-its-me-480.webp 480w, /images/music/covers/nah-its-me.webp 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async"></div><span class="ps-track-meta"><span class="ps-track-title">Nah, It's Me (AI-generated)</span><span class="ps-track-sub">Pleading Socially · UK garage / grime · 1:45</span></span></button></li>
 </ol></article>
       <!-- PRERENDER:ps-ai-playlists:END --></div>
     <noscript><p class="note">The track list above is the full P.S AI Playlist. JavaScript is needed for playback — press play in the player above to listen on this site.</p></noscript>
+  </section>
+  <section id="ps-channel-music" class="ps-shelves" aria-labelledby="ps-channel-title">
+    <span class="radio-kicker">SHANE'S CHANNELS</span>
+    <h2 id="ps-channel-title">Playlists, genres and My Liked Mix</h2>
+    <p class="ps-space-credit">Backdrop: the Lagoon Nebula. Credit: NASA, ESA, STScI. <a href="https://esahubble.org/images/heic1808a/">ESA/Hubble</a>, CC BY 4.0.</p>
+    <div id="ps-yt-shelves"></div>
+  </section>
+  <section id="ps-music-desk" class="ps-desk" aria-labelledby="ps-desk-title">
+    <img class="ps-desk-art" src="/images/music/genres/my-liked-mix.webp" alt="Crowd hands reaching toward a glowing cosmic heart formed from a teal audio waveform, with an amber core against a star field." width="800" height="800" loading="lazy" decoding="async" data-art-slot="desk-cover">
+    <h2 id="ps-desk-title">Player settings</h2>
+    <p class="note">These settings are saved on this device only. The equaliser, bass, loudness and visualiser can change P.S audio files. They cannot change a YouTube video, because that player is on YouTube's site. Nothing starts until you press play.</p>
+    <div class="ps-desk-grid">
+      <label>Equaliser for P.S audio <input data-desk="eq" type="checkbox"> <span class="note">Off leaves the sound on the normal player.</span></label>
+      <label>Preset <select data-desk="preset"><option value="flat">Flat</option><option value="bass-boost">Bass Boost</option><option value="garage">Garage</option><option value="vocal">Vocal</option></select></label>
+      <label>Bass <input data-desk="bass" type="range" min="-12" max="12" value="0" aria-valuemin="-12" aria-valuemax="12"></label>
+      <label>Loudness <input data-desk="loudness" type="checkbox"> <span class="note">A gentle compressor on P.S files only.</span></label>
+      <label>Crossfade seconds <input data-desk="crossfade" type="range" min="0" max="12" value="0"></label>
+      <label>Speed <input data-desk="speed" type="range" min="0.5" max="1.5" step="0.05" value="1"></label>
+      <label>Shuffle My Liked Mix <input data-desk="shuffle" type="checkbox" checked></label>
+      <label>Repeat <select data-desk="repeat"><option value="off">Off</option><option value="all">All</option><option value="one">One</option></select></label>
+      <label>Sleep timer <select data-desk="sleep"><option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label>
+      <label>Autoplay next <input data-desk="autoplay" type="checkbox" checked></label>
+      <label>Visualiser <input data-desk="visualiser" type="checkbox"> <span class="note">Frequency bars need the equaliser. Otherwise this is only a playing light. Reduced motion keeps it still.</span></label>
+      <label>Theme <select data-desk="theme"><option value="teal">Teal</option><option value="amber">Amber</option></select></label>
+    </div>
+    <div class="ps-desk-bands" aria-label="Equaliser bands">
+      <label>60 <input data-band="0" type="range" min="-12" max="12" value="0" aria-label="60 hertz"></label>
+      <label>150 <input data-band="1" type="range" min="-12" max="12" value="0" aria-label="150 hertz"></label>
+      <label>400 <input data-band="2" type="range" min="-12" max="12" value="0" aria-label="400 hertz"></label>
+      <label>1k <input data-band="3" type="range" min="-12" max="12" value="0" aria-label="1000 hertz"></label>
+      <label>2.5k <input data-band="4" type="range" min="-12" max="12" value="0" aria-label="2500 hertz"></label>
+      <label>6k <input data-band="5" type="range" min="-12" max="12" value="0" aria-label="6000 hertz"></label>
+      <label>12k <input data-band="6" type="range" min="-12" max="12" value="0" aria-label="12000 hertz"></label>
+    </div>
+    <div id="ps-desk-viz" class="ps-viz" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p id="ps-desk-status" class="ps-desk-status" role="status"></p>
   </section>
   <section id="liked-songs-section" class="ps-liked-section" aria-labelledby="liked-songs-title">
     <span class="radio-kicker">SHANE'S LIKED SONGS</span>
@@ -436,6 +449,8 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
 <script src="/js/music-genres.js" defer></script>
 <script src="/js/liked-songs.js" defer></script>
 <script src="/js/music-search.js" defer></script>
+<script type="module" src="/js/yt-shelves.js"></script>
+<script type="module" src="/js/music-desk.js"></script>
 <script src="/js/site.js" defer></script>
 <script defer src="/js/ps-boost.js"></script>
 <script src="/js/radio-share.js" defer></script>

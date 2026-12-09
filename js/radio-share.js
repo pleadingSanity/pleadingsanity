@@ -86,12 +86,49 @@
       copyFallback(data, done);
     }
   }
+  function shareLinks(data) {
+    var text = encodeURIComponent((data.text || '') + ' ' + (data.url || ''));
+    var url = encodeURIComponent(data.url || '');
+    return [
+      { name: 'WhatsApp', href: 'https://wa.me/?text=' + text },
+      { name: 'X', href: 'https://twitter.com/intent/tweet?text=' + text },
+      { name: 'Facebook', href: 'https://www.facebook.com/sharer/sharer.php?u=' + url }
+    ];
+  }
+  function showShareSheet(data) {
+    var old = document.getElementById && document.getElementById('ps-share-sheet');
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+    var sheet = document.createElement('div');
+    sheet.id = 'ps-share-sheet';
+    sheet.className = 'ps-share-sheet';
+    sheet.setAttribute('role', 'dialog');
+    sheet.setAttribute('aria-label', 'Share this link');
+    var title = document.createElement('p');
+    title.textContent = 'Link copied. Share it:';
+    sheet.appendChild(title);
+    shareLinks(data).forEach(function (item) {
+      var a = document.createElement('a');
+      a.href = item.href;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = item.name;
+      sheet.appendChild(a);
+    });
+    var close = document.createElement('button');
+    close.type = 'button';
+    close.textContent = 'Close';
+    close.addEventListener('click', function () {
+      if (sheet.parentNode) sheet.parentNode.removeChild(sheet);
+    });
+    sheet.appendChild(close);
+    (document.body || document.documentElement).appendChild(sheet);
+  }
   function copyFallback(data, done) {
     var payload = data.text + '\n' + data.url;
-    var ok = false;
+    try { showShareSheet(data); } catch (e) { /* clipboard still runs */ }
     if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
       try {
-        navigator.clipboard.writeText(payload).then(function () { ok = true; toast('Link copied to clipboard — paste anywhere.'); done('clipboard'); })
+        navigator.clipboard.writeText(payload).then(function () { toast('Link copied to clipboard — paste anywhere.'); done('clipboard'); })
           .catch(function () { legacyCopy(payload, done); });
         return;
       } catch (e) { /* fall through */ }
@@ -185,12 +222,38 @@
     sb.classList.add('ps-share-on-card');
     actions.appendChild(sb);
   }
+  function augmentStation(card) {
+    if (!card || card.classList.contains(MARK)) return;
+    var play = card.querySelector('.station-play');
+    var name = (play && play.getAttribute('data-name')) || 'Station';
+    card.classList.add(MARK);
+    var url = 'https://pleadingsanity.co.uk/insane-radio.html?station=' + encodeURIComponent(name);
+    var sb = makeShareButton({ kind: 'playlist', title: name, label: 'Share station', url: url });
+    card.appendChild(sb);
+  }
+  function cueStation() {
+    var name = '';
+    try { name = new URLSearchParams(location.search).get('station') || ''; } catch (e) { name = ''; }
+    if (!name) return;
+    var cards = document.querySelectorAll('.station-card');
+    for (var i = 0; i < cards.length; i++) {
+      var play = cards[i].querySelector('.station-play');
+      if (play && play.getAttribute('data-name') === name) {
+        play.scrollIntoView({ block: 'center' });
+        var note = document.getElementById('station-count');
+        if (note) note.textContent = name + ' is ready. Press the station to start sound.';
+        return;
+      }
+    }
+  }
   function scan() {
     try {
       var els = document.querySelectorAll('[data-ps-share]:not(.' + MARK + ')');
       for (var i = 0; i < els.length; i++) augmentElement(els[i]);
       var cards = document.querySelectorAll('.shane-playlist-card:not(.' + MARK + '), .playlist-item:not(.' + MARK + ')');
       for (var j = 0; j < cards.length; j++) augmentPlaylistCard(cards[j]);
+      var stations = document.querySelectorAll('.station-card:not(.' + MARK + ')');
+      for (var s = 0; s < stations.length; s++) augmentStation(stations[s]);
     } catch (e) {}
   }
   function startObserver() {
@@ -202,6 +265,7 @@
   }
   function boot() {
     scan();
+    cueStation();
     startObserver();
     // periodic catch-up for late-rendered lists
     setTimeout(scan, 1200);
@@ -221,6 +285,7 @@
     makeShareButton: makeShareButton,
     toast: toast,
     buildShareData: buildShareData,
+    shareLinks: shareLinks,
     RADIO_PAGE: RADIO_PAGE,
     SITE: SITE
   };

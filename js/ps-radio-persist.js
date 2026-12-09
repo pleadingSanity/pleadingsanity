@@ -31,6 +31,26 @@
   var queueList = null;
   var repeatOne = false;
   var notice = '';
+  var userVol = 0.85;
+  var buddy = null;
+  var DESK_KEY = 'ps-music-desk-v1';
+
+  function desk() {
+    try {
+      var value = JSON.parse(localStorage.getItem(DESK_KEY) || '{}');
+      return value && typeof value === 'object' ? value : {};
+    } catch (e) { return {}; }
+  }
+  function deskSpeed() {
+    var speed = Number(desk().speed);
+    if (!isFinite(speed)) return 1;
+    return Math.max(0.5, Math.min(1.5, speed));
+  }
+  function deskFade() {
+    var fade = Number(desk().crossfade);
+    if (!isFinite(fade) || fade <= 0) return 0;
+    return Math.min(12, fade);
+  }
   var failStreak = 0;
 
   function quietPath(p) {
@@ -101,7 +121,7 @@
       playing: !!(audio && !audio.paused && !audio.ended),
       time: audio ? audio.currentTime || 0 : 0,
       duration: audio && isFinite(audio.duration) ? audio.duration : 0,
-      volume: audio ? audio.volume : 0.85,
+      volume: userVol,
       radio: radioMode,
       repeatOne: repeatOne,
       notice: notice,
@@ -117,7 +137,7 @@
     writeJson(K_STATE, {
       id: t ? t.id : '',
       time: audio ? Math.floor((audio.currentTime || 0) * 10) / 10 : 0,
-      volume: audio ? audio.volume : 0.85,
+      volume: userVol,
       radio: radioMode
     });
   }
@@ -160,31 +180,57 @@
     emit();
   }
 
-  // 7 Dec 2026: per-track cover for the lock screen / car display (same art as the tiles).
-  var COVERS = {
-    'ps-ai-01': '/images/radio/cover-uk-grime.webp',
-    'ps-ai-02': '/assets/images/optimized/auto/assets__theme__hz__432-480.webp',
-    'ps-ai-03': '/images/radio/cover-nowplaying.webp',
-    'ps-ai-04': '/assets/images/optimized/auto/assets__theme__hz__963-480.webp',
-    'ps-ai-05': '/assets/images/optimized/auto/assets__theme__hz__528-480.webp',
-    'ps-ai-06': '/assets/images/optimized/auto/assets__images__space__aurora-streaks-480.webp',
-    'breaking-free-ai-guide': '/images/radio/cover-eclectic.webp',
-    'breaking-free-instrumental': '/assets/images/optimized/auto/assets__images__space__aurora-planets-480.webp'
-  };
-  function coverFor(id) { return COVERS[id] || '/images/heroes/music-hero.webp'; }
+  function coverPaths(track) {
+    var full = track && typeof track.cover === 'string' ? track.cover : '';
+    if (full.indexOf('/images/music/covers/') !== 0 || !/\.webp$/.test(full)) return null;
+    return { full: full, small: full.replace(/\.webp$/, '-480.webp') };
+  }
+  function absoluteUrl(path) {
+    try { return new URL(path, location.href).href; } catch (e) { return path; }
+  }
+  function coverImage(track, large) {
+    var paths = coverPaths(track);
+    if (!paths) return null;
+    var img = document.createElement('img');
+    img.alt = '';
+    img.width = large ? 1200 : 480;
+    img.height = img.width;
+    img.decoding = 'async';
+    img.src = large ? paths.full : paths.small;
+    img.srcset = paths.small + ' 480w, ' + paths.full + ' 1200w';
+    img.sizes = large ? '200px' : '48px';
+    if (!large) img.loading = 'lazy';
+    return img;
+  }
+  function paintCover(el, track, large) {
+    if (!el) return;
+    var paths = coverPaths(track);
+    var want = paths ? (large ? paths.full : paths.small) : '';
+    var old = typeof el.querySelector === 'function' ? el.querySelector('img') : null;
+    if (!want) { if (old && old.remove) old.remove(); return; }
+    if (old && old.getAttribute && old.getAttribute('src') === want) return;
+    if (old && old.remove) old.remove();
+    var img = coverImage(track, large);
+    if (!img) return;
+    if (typeof el.insertBefore === 'function' && el.firstChild) el.insertBefore(img, el.firstChild);
+    else if (typeof el.appendChild === 'function') el.appendChild(img);
+  }
 
   function setMediaSession(track, playing) {
     if (!('mediaSession' in navigator) || !track) return;
     try {
+      var paths = coverPaths(track);
+      var artwork = paths
+        ? [
+          { src: absoluteUrl(paths.small), sizes: '480x480', type: 'image/webp' },
+          { src: absoluteUrl(paths.full), sizes: '1200x1200', type: 'image/webp' }
+        ]
+        : [{ src: absoluteUrl('/images/heroes/music-hero.webp'), sizes: '1024x576', type: 'image/webp' }];
       navigator.mediaSession.metadata = new MediaMetadata({
         title: track.title + (track.label ? ' (' + track.label + ')' : ''),
         artist: track.artist || 'Pleading Socially',
         album: track.kind === 'human' ? "Pleading Socially - Shane's Voice" : 'P.S AI Playlist',
-        artwork: [
-          { src: coverFor(track.id), sizes: '480x480', type: 'image/webp' },
-          { src: '/images/heroes/music-hero.webp', sizes: '1024x576', type: 'image/webp' },
-          { src: '/assets/favicon.svg', sizes: '512x512', type: 'image/svg+xml' }
-        ]
+        artwork: artwork
       });
       navigator.mediaSession.playbackState = playing ? 'playing' : 'paused';
     } catch (e) {}
@@ -250,7 +296,11 @@
       else return;
     }
     loadSrc(t, opts.time);
-    if (audio) audio.preload = 'auto';
+    if (audio) {
+      audio.preload = 'auto';
+      try { audio.playbackRate = deskSpeed(); } catch (e) {}
+      if (!buddy) audio.volume = userVol;
+    }
     remember(t);
     hidden = false;
     writeStore(K_HIDDEN, '0');
@@ -348,9 +398,21 @@
     emit();
   }
 
+  function peekNextId() {
+    if (!catalog.length) return '';
+    if (radioMode) {
+      if (!shuffleBag.length) return catalog[(index + 1) % catalog.length].id;
+      return shuffleBag[0];
+    }
+    if (index < 0) return catalog[0].id;
+    return catalog[(index + 1) % catalog.length].id;
+  }
+
   function setVolume(v) {
     v = Math.max(0, Math.min(1, Number(v)));
-    if (audio) audio.volume = v;
+    if (!isFinite(v)) v = 0.85;
+    userVol = v;
+    if (audio && !buddy) audio.volume = v;
     emit();
   }
 
@@ -500,7 +562,10 @@
     if (sub) sub.textContent = t
       ? ((t.artist || 'Pleading Socially') + ' · ' + (t.label || 'AI-generated'))
       : 'Press play when you are ready';
-    if (art) art.className = 'ps-art ' + artClass(t && t.id);
+    if (art) {
+      art.className = 'ps-art ' + artClass(t && t.id);
+      paintCover(art, t, false);
+    }
     var miniBadge = root.querySelector('.ps-mini-badge');
     if (miniBadge) {
       if (t) {
@@ -718,6 +783,28 @@
     audio.addEventListener('pause', emit);
     audio.addEventListener('timeupdate', function () {
       if (seekLock) return;
+      var fade = deskFade();
+      if (fade && audio && isFinite(audio.duration) && !repeatOne && desk().autoplayNext !== false) {
+        var left = audio.duration - audio.currentTime;
+        if (!buddy && left < fade && left > 0.2) {
+          var nextId = peekNextId();
+          var upcoming = findTrack(nextId);
+          if (upcoming && upcoming.id !== (current() && current().id)) {
+            buddy = new Audio();
+            buddy.preload = 'auto';
+            buddy.src = upcoming.src;
+            buddy.volume = 0;
+            buddy._id = upcoming.id;
+            var started = buddy.play();
+            if (started && typeof started.catch === 'function') started.catch(function () { buddy = null; });
+          }
+        }
+        if (buddy) {
+          var progress = 1 - Math.max(0, Math.min(1, left / fade));
+          audio.volume = userVol * (1 - progress);
+          buddy.volume = userVol * progress;
+        }
+      }
       emit();
     });
     audio.addEventListener('playing', function () {
@@ -743,11 +830,28 @@
         if (req && typeof req.catch === 'function') req.catch(function () { emit(); });
         return;
       }
+      if (buddy && buddy._id) {
+        var handoff = buddy._id;
+        var at = buddy.currentTime || 0;
+        try { buddy.pause(); } catch (e) {}
+        buddy = null;
+        audio.volume = userVol;
+        play(handoff, { time: at, keepNotice: true });
+        return;
+      }
+      if (desk().autoplayNext === false) {
+        notice = 'Autoplay next is off.';
+        emit();
+        return;
+      }
       next();
     });
     audio.addEventListener('volumechange', function () { saveState(); });
     audio.addEventListener('loadedmetadata', emit);
 
+    document.addEventListener('ps-music-desk', function () {
+      if (audio) { try { audio.playbackRate = deskSpeed(); } catch (e) {} }
+    });
     document.addEventListener('ps-audio-stop', function () { pause(); });
     document.addEventListener('ps-audio-focus', function (e) {
       if (!e || !e.detail || e.detail.source === 'ps-radio') return;
@@ -762,8 +866,8 @@
 
   function restore() {
     var state = readJson(K_STATE, null);
-    if (audio && state && typeof state.volume === 'number') audio.volume = state.volume;
-    else if (audio) audio.volume = 0.85;
+    if (state && typeof state.volume === 'number') userVol = state.volume;
+    if (audio) audio.volume = userVol;
     if (state && state.radio) radioMode = true;
     if (state && state.id && findTrack(state.id)) {
       index = findIndex(state.id);
@@ -917,6 +1021,8 @@
     clearQueue: clearQueue,
     queue: queueTracks,
     artClass: artClass,
+    coverImage: coverImage,
+    paintCover: paintCover,
     playable: playable,
     formatTime: formatTime,
     ready: function () { return ready; },
@@ -941,6 +1047,14 @@
     });
     buildMini();
     restore();
+    var deepTrack = '';
+    try { deepTrack = new URLSearchParams(location.search).get('track') || ''; } catch (e) { deepTrack = ''; }
+    if (deepTrack && findTrack(deepTrack)) {
+      index = findIndex(deepTrack);
+      loadSrc(current(), 0);
+      notice = 'Ready — press play. A shared link never starts the sound.';
+      showBar();
+    }
     bindPjax();
     ready = true;
     document.dispatchEvent(new CustomEvent('ps-radio-ready'));
