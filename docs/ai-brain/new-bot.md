@@ -42,4 +42,10 @@ Also follow the 23 November update in [shared-rules.md](shared-rules.md). In par
 
 Checked again on `main` `e895a36`. No New Bot persona file and no filled agent profile were added to the repo. The profile gap stands.
 
-Also follow the 30 November update in [shared-rules.md](shared-rules.md). The 24 November standing authorisation is newer than the 20 November phrase gate and does not erase it. Safe tested fixes may proceed. Do not merge to `main` from this bot. Report the result to Grok Bot. Do not touch issue #92, the soul file, payments, login, or `crisis.html`. Do not paste conversation history into this public folder.
+Also follow the 30 November update in [shared-rules.md](shared-rules.md). The 24 November standing authorisation is newer than the 20 November phrase gate and does not erase it. Safe tested fixes may proceed. Do not merge to `main` from this bot. **Superseded on 2026-12-07 for polish and extra-coding pull requests only,** when fully checked and nothing breaks. Report the result to Grok Bot. Do not touch issue #92, the soul file, payments, login, or `crisis.html`. Do not paste conversation history into this public folder.
+
+## Added 2026-12-07
+
+Checked again on `main` `b51b272`. No New Bot persona file and no filled agent profile were added to the repo. The profile gap stands.
+
+Also follow the 7 December update in [shared-rules.md](shared-rules.md). The two public tags, the New Gen Bible title lines, the live star background and the connector note are in that update. Do not paste conversation history here. Do not post under Shane's name. Payments, auth, crisis wording and PR #92 stay untouched.

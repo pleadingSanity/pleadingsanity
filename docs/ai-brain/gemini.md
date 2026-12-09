@@ -69,3 +69,15 @@ No new Gemini persona. `docs/GEMINI-MASTER-CONTEXT.md` was not in the diff from 
 - Music and podcast empty states stay honest: no public episode until a human approves the draft (`7e89433`); Shane's Voice stays empty until he approves a take; platform destination slots stay blank (`b28e7a5`). Do not write "live" over an empty shelf.
 - Insights (`27b11e6`) and vitals (`c8ad95c`) need plain wording. Do not call them tracking-free until the retention review in the operating packet is done. Do not copy mailboxes or phone numbers off the trust-clarity pages.
 - The Gemini hop was not reordered. Do not add a second provider router.
+
+## Added 2026-12-07
+
+No new Gemini persona. `docs/GEMINI-MASTER-CONTEXT.md` was not in the diff from `e895a36` to `b51b272`. The hop was not reordered.
+
+- Phone widths: PR #458 keeps 360–390px from overflowing, and Light mode on themes, funding and music stays readable. Touch targets on the Join us tiles (PR #456) stay at least 48px. Reduced motion still stops star drift. Light mode hides the cosmic layers so text is readable. That is intentional.
+- The live star background is the default he wants. It is not yet on every HTML file. `themes.html` uses its own background. Do not claim "every page" until the file says so. No space-agency logo. Purple, indigo and pink stay banned. The 6 December lock also names magenta and lime as out.
+- Crisis numbers stay exact and tappable. They stay in the footer on the Join us pages. Wording was not changed by #456.
+- Firebase: phase 1 is merged (#452) and the auto-create location is `europe-west2` (#453). The live account system is still Netlify Identity. Do not describe the sidecar as on unless `/api/firebase-public-config` says so. This refresh did not call that route.
+- Tell Shane when Firebase, GitHub, Netlify or another project connector drops. This check did not prove they are signed in.
+- Empty states stay honest. The New Gen Bible page heading is still "The New Gen Bible". The 7 December title lines are founder direction, not the live `<h1>`.
+- The two public tags are the only third-party tracking exception. Do not call Insights or vitals the same thing, and do not add another tag.
