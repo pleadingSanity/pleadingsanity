@@ -1,3 +1,34 @@
+# Current AI Family Handoff — 2026-12-09 (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting.
+
+**Canonical house:** `pleadingSanity/pleadingsanity`, branch `main`. Production: Netlify project `pleadingsanity` → https://pleadingsanity.co.uk, deploy `6b18b2f4e8a9e550f37c1994` ready at commit `c52f919` (published 2026-12-09 01:47 UTC). Any AI reading this later: re-fetch main and the live deploy before acting; this file is a map, not a live feed.
+
+**Database branch limit — founder action required (2026-12-09, latest):** after the plugin fix, the deploy now reaches the "Netlify Database setup" step and fails there: `createSiteDatabaseBranch` returns 403 "branch limit reached: this project has the maximum number of active database branches. Delete unused branches to create new ones." The step is legitimate — `@netlify/database` is a runtime dependency (`db/index.ts` imports `getDatabase`) and must stay in package.json. This environment's token is denied on the database endpoints (401 on list/delete), and `updatePlugin`-style API fixes do not exist for branches, so **only Shane can clear the limit**: Netlify app → project `pleadingsanity` → Database → delete stale/unused branches (old `agent-*` and closed-PR preview branches; never `production`). This failure is a capacity limit, not a code error — the master PR's changes passed plugin loading and config validation. Re-run the deploy after the branches are cleared.
+
+**Build-blocking plugin fixed (2026-12-09, later in session):** `netlify-plugin-fetch-feeds` had been installed at site level (Netlify app) with no `dataDir`/`feeds` inputs, which fails every build at plugin-load. Those inputs cannot be set through the API (`updatePlugin` only accepts `pinned_version`), so the fix is a `[[plugins]]` block in `netlify.toml` declaring the same package with `dataDir = "_data"` and `feeds = []`: @netlify/config deep-merges config-file plugins over UI-installed ones by package name, so the resolved config now carries valid inputs and the plugin is an inert no-op (the site consumes no feed data). Verified via `netlify-config` that the merged resolved config resolves the inputs. If the plugin is ever removed from the Netlify app, remove the netlify.toml block too. Other plugins installed the same day (`netlify-plugin-debug-cache`, `netlify-plugin-html-validate`, `netlify-plugin-image-optim`, `netlify-plugin-hugo-cache-resources`, `netlify-plugin-pagewatch`, `@vgs/netlify-plugin-vgs`) were not touched; if another one fails a build the same way, prefer disabling it for this static site over working around it.
+
+**Master PR (this entry):** one consolidated PR landed the following, all tested:
+1. **Privacy restored (P0).** Google Analytics 4 (G-N4FRVXT79X) + Meta Pixel (4637420449912335) had been injected into 90 HTML pages, breaking the privacy-first, no-tracking rule and the `tests/privacy-contract.test.js` spirit. All 90 blocks removed; `grep` for `googletagmanager`/`connect.facebook.net` in shipped HTML, js/ and netlify/ now returns nothing. **No AI may re-add third-party trackers.** The site has only first-party `js/web-vitals.js` → `/api/vitals` (no cookies, no IDs) — review it before claiming "zero telemetry".
+2. **CI audit fixed.** `.github/workflows/continuous-quality-audit.yml` now runs `node scripts/materialize-binary-assets.cjs` before `audit-site.py`, matching PR #466's intent.
+3. **Missing images materialised.** 40 images that existed only as base64 text under `binary-src/` were written to `assets/images/buff-20261128/`, `assets/images/clicks/`, `assets/images/tactile-20261124/` and committed, fixing real 404s on pages that reference them.
+Tests run locally: `audit-site.py` (clean on real pages), `tests/privacy-contract.test.js` 5/5, `tests/test-arron-offline-boundary.test.js`, `scripts/test-journal-vault.mjs`, `scripts/test-markup-safety.mjs`, `scripts/test-site-navigation.mjs`, `scripts/test-pwa-install.mjs` (11/11), `scripts/validate-arron-knowledge.mjs` (valid). Browser/mobile/reduced-motion flows were NOT exercised (no browser tooling this session) — say so if you claim visual verification.
+
+**Open PRs as of 2026-12-09 02:04 UTC (re-fetch before acting):**
+- #465 (draft, privacy GA/Pixel removal) and #466 (draft, CI materialize step): both superseded by the master PR above. Once it merges, close them with a one-line note pointing here.
+- #462 dependabot `@anthropic-ai/sdk` 1.8.0→1.17.0 and #463 dependabot `terser` 5.51.3→5.51.4: both `mergeable_state: blocked` by branch protection. Low-risk bumps; release notes check out (terser is a source-map removal; the SDK adds retry/connection fixes). Owner review + green CI → merge. #462 touches the Claude hop of the Arron chain — after merge, check `/api/arron/health` `chain.providers`.
+- Per the anti-duplication rule: do not open new PRs duplicating this work.
+
+**What every AI should do next (order matters):**
+1. Read `docs/MASTER_PROMPT.md`, `AGENTS.md`, the newest section of this file, and `system_blueprint.json` before touching anything.
+2. Verify the live site against the deployed SHA: homepage, Arron chat + `/api/arron/health`, crisis links (999, Samaritans 116 123, SHOUT 85258, NHS 111 option 2), journal, feed, games, PWA install/offline. Report deploy ID and SHA, not vibes.
+3. After any merge touching Arron providers, run the crisis-path checks from the release gates below (refusal vs transport error must stay distinguished; crisis signposting must never depend on provider latency).
+4. Keep changes small, additive and reversible; record evidence here; never claim an integration, contact or test you did not actually run.
+
+**Standing facts that never change:** chain order GPT → Claude → Gemini → Grok → local fallback; sanctuary core free forever; no tracking; no secrets in commits; Arron is a companion, not a therapist; #92's protections stand; merges to production need owner (Shane) review.
+
+---
+
 # Current AI Family Handoff — 2026-11-24 22:25 UTC
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting.

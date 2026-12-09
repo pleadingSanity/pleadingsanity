@@ -408,3 +408,14 @@
     Cache-Control = "no-store, private"
     Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=()"
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+
+# Site-level plugin installs (UI origin) resolve with empty inputs; declaring
+# them here with the required inputs merges over the UI entry and stops the
+# plugin from failing every build at plugin-load. The site consumes no feed
+# data, so feeds is intentionally empty (plugin is an inert no-op).
+# If the plugin is removed from the Netlify app later, remove this block too.
+[[plugins]]
+  package = "netlify-plugin-fetch-feeds"
+  [plugins.inputs]
+    dataDir = "_data"
+    feeds = []
