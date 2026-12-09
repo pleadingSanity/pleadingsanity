@@ -7,7 +7,9 @@
 <title>Sanity's Songs - picks from Shane's playlists | Pleading Sanity</title>
 <meta name="description" content="Other artists' music videos from Shane Cooper's public YouTube playlists, played in the YouTube player. Nothing is downloaded.">
 <meta property="og:title" content="Sanity&#x27;s Songs - picks from Shane&#x27;s playlists | Pleading Sanity">
-<meta property="og:description" content="Other artists">
+<meta property="og:description" content="Other artists' songs from Shane Cooper's public playlists, in the official YouTube player. Free, no ads, and nothing starts until you press play.">
+<meta name="twitter:title" content="Sanity's Songs | Pleading Sanity">
+<meta name="twitter:description" content="Other artists' songs from Shane Cooper's public playlists, in the official YouTube player. Free, no ads, and nothing starts until you press play.">
 <meta property="og:url" content="https://pleadingsanity.co.uk/sanity-songs.html">
 <link rel="canonical" href="https://pleadingsanity.co.uk/sanity-songs.html">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -34,6 +36,7 @@
   @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
 </style>
 <link rel="stylesheet" href="/css/site.css"><link rel="stylesheet" href="/css/ps-boost.css">
+<link rel="stylesheet" href="/css/music-shelves.css">
 <meta property="og:image" content="https://pleadingsanity.co.uk/images/heroes/sanity-songs-hero.webp">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="576">
@@ -78,31 +81,6 @@
 }
 </script>
 <link rel="stylesheet" href="/css/legion-buff.css">
-<!-- Google tag (gtag.js) - Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-N4FRVXT79X');
-</script>
-<!-- Meta Pixel Code -->
-<script>
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '4637420449912335');
-fbq('track', 'PageView');
-</script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to main content</a>
@@ -116,6 +94,7 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
   <p class="note">These are other artists' music videos from Shane's public playlists on @shanecooper1872. They play in the YouTube player on this page, with a link back to YouTube. Nothing is downloaded or copied. The player stays on screen. It will not keep playing on a locked phone, in another app, or in a car. Audio Shane actually owns is separate, on <a href="/music/index.html">Pleading Sanity Music</a>.</p>
 </header>
 <section class="player ps-reveal" aria-label="YouTube player">
+  <p class="ps-space-credit">Player backdrop: the Orion Nebula in infrared. Credit: ESA/NASA/JPL-Caltech. <a href="https://images.nasa.gov/details/PIA25434">NASA</a>, public domain.</p>
   <div id="yt-slot"></div>
   <p id="song-status" role="status">Press play when you are ready.</p>
   <div class="row">
@@ -124,8 +103,14 @@ src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
   </div>
   <div id="song-list" aria-label="Songs"></div>
 </section>
+<section id="ps-channel-music" class="ps-shelves" aria-labelledby="ps-channel-title">
+  <h2 id="ps-channel-title">Every public music playlist</h2>
+  <div id="ps-yt-shelves"></div>
+</section>
 <iframe id="house" title="Pleading Sanity" src="/"></iframe>
 <script src="/js/sanity-songs.js"></script>
+<script src="/js/radio-share.js" defer></script>
+<script type="module" src="/js/yt-shelves.js"></script>
 <script src="/js/site.js" defer></script>
 <script defer src="/js/ps-boost.js"></script>
 <div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
