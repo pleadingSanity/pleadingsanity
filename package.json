@@ -14,7 +14,7 @@
     "audit:site": "node scripts/audit-ecosystem.mjs --strict"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.8.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@google/genai": "^3.7.0",
     "@libsql/client": "^0.15.15",
     "@netlify/blobs": "^11.1.7",
