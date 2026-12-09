@@ -9,7 +9,7 @@ Owner: Shane Cooper, Leicester, Europe/London. Founder of Pleading Sanity. One h
 These are the standing Guardian rules. Smallest safe fixes only.
 
 - **Evolution Not Erasure.** Fix and improve what works. Do not delete working features just to simplify. Prefer small, complete, tested changes. If in doubt, leave it and ask.
-- **Colours:** deep space `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`. Silver is allowed. Also used in existing theme work: `#0d1b2a` (deep), `#eef6ff` (silver/light text). **No purple, no pink (`#ff4d8d`), no indigo.** Also banned: `#000103`, coral, magenta, violet, decorative emoji. SVG icons only. Official mark: the Crying Brain logo only. Do not invent a logo story.
+- **Colours:** deep space `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`. Silver is allowed. Also used in existing theme work: `#0d1b2a` (deep), `#eef6ff` (silver/light text). **No purple, no pink (`#ff4d8d`), no indigo.** Also banned: `#000103`, coral, magenta, violet, decorative emoji. SVG icons only. Official mark: the Crying Brain logo only. Do not invent a logo story. **Not superseded.** Founder memory on 23–24 November 2026 allows a look beyond this core set where a better look exists. The ban on purple, indigo and pink stays. The tension is recorded in the 30 November 2026 update.
 - **Crisis numbers** (Samaritans 116 123, Shout / SHOUT 85258, NHS 111, 999) go clearly on Arron, Safety and crisis pages. Safety currently redirects to `/crisis.html`. Do not remove existing working safety access elsewhere solely to reduce repetition. Childline 0800 1111 and the National Domestic Abuse Helpline 0808 2000 247 are also used in Arron's safety text where already shown. **Superseded on 2026-11-18 for placement only** (founder memory, recorded 2026-11-23): the same numbers may sit lower on the page, including a sticky footer or the bottom of the screen, and may be less dominant. They stay exact and tappable and are never removed. Safety stays locked, with the crisis redirect first. Do not touch the soul file or issue #92.
 - **Free forever. No tracking. No secrets in code.** No sale of member data. No ads in the sanctuary.
 - **Do not touch PR #92.** It is closed; the branch is gone. Leave it.
@@ -141,11 +141,11 @@ Half of the 10% platform cut on print sales goes to AI credits. Keep a ledger, m
 
 ### How work merges (founder memory 20 November 2026, confirmed in repo docs)
 
-Site and asset work goes to **Dola as a draft pull request only**. No merge to `main` without Shane's exact approval phrase. The same phrase gate is written in `docs/MASTER-UPGRADE-BLUEPRINT.md` (20 November), `docs/PHASE1A-ORBITAL-NOTES.md` and `docs/SEO-LAUNCH-CHECKLIST-20261121.md`. Coordinate through GitHub issue **#232** and `AI_HANDOFF.md`. This refresh itself is a draft pull request and must not be merged from here.
+Site and asset work goes to **Dola as a draft pull request only**. No merge to `main` without Shane's exact approval phrase. The same phrase gate is written in `docs/MASTER-UPGRADE-BLUEPRINT.md` (20 November), `docs/PHASE1A-ORBITAL-NOTES.md` and `docs/SEO-LAUNCH-CHECKLIST-20261121.md`. Coordinate through GitHub issue **#232** and `AI_HANDOFF.md`. This refresh itself is a draft pull request and must not be merged from here. **Not erased.** A newer founder-memory standing authorisation (10 November, reaffirmed 18, 23 and 24 November 2026) sits beside this phrase gate. The 24 November reaffirmation is the newer of the two. See the 30 November 2026 update. Do not delete either rule.
 
 ### One house, restated where the archive was thinner
 
-Stay on the existing Netlify house (`pleadingsanity` at https://pleadingsanity.co.uk). No Shopify migration for the site. No extra Netlify site, Vercel project, or grok.me site. `docs/LEGALLYINSANE-SCAFFOLD-SPEC.md` and `docs/LEGALLYINSANE-BRINGUP-20261120.md` (`d6e8ac5`, `488ce7a`) describe a parked `legallyinsane.co.uk` lab: on 20 November, DNS only, no TLS, no host project, no repository. That spec is not permission to open a second house. If Shane later approves the lab in that chat, its own rules say: separate env vars, no shared PayPal, identity or mailing list, and a visible note that experiments are not therapy. Until then, do not create it.
+Stay on the existing Netlify house (`pleadingsanity` at https://pleadingsanity.co.uk). No Shopify migration for the site. No extra Netlify site, Vercel project, or grok.me site. `docs/LEGALLYINSANE-SCAFFOLD-SPEC.md` and `docs/LEGALLYINSANE-BRINGUP-20261120.md` (`d6e8ac5`, `488ce7a`) describe a parked `legallyinsane.co.uk` lab: on 20 November, DNS only, no TLS, no host project, no repository. That spec is not permission to open a second house. If Shane later approves the lab in that chat, its own rules say: separate env vars, no shared PayPal, identity or mailing list, and a visible note that experiments are not therapy. Until then, do not create it. **Superseded on 2026-11-25 for checkout status only:** the trust-clarity pack (`b416020`, merged in `2eb18dd`, PR #405) states on the public studio and shop pages that the live 3D checkout is https://legallyinsane.co.uk. It is still not a second Pleading Sanity house. It stays a clean plastic-prints shop. See the 30 November 2026 update.
 
 `docs/REPO-BRANCH-SWEEP-20261120.md` keeps this repo as the active production house. Archived repositories stay archived. Do not delete a repository from this archive's authority.
 
@@ -164,9 +164,9 @@ Keep the brands separate.
 
 ### Music — Pleading Socially (founder memory; repo still says Shaney C)
 
-From 16 November 2026 the artist name is **Pleading Socially**. That name replaces Shaney C. Style target from 18 November: Josh Fawaz-like 90s Clubland deep-house / UK garage, 124–128 BPM, piano stabs, anthemic hooks. Broadened on 19 November to UK grime, deep house, tech house, dance, and hip-hop bounce. Originals only. No uncleared covers or remixes. Shane's own voice takes are cleaned and tuned. Tools stay free and commercially releasable: local RVC / Applio, and the RouteNote free plan. Two playlists: "Pleading Socially – Shane's Voice" and "P.S AI Playlist". First track in progress: "Breaking Free" at 126 BPM. Approved originals still publish to The Creator MMA YouTube with proper tags and the platform's required disclosure.
+From 16 November 2026 the artist name is **Pleading Socially**. That name replaces Shaney C. Style target from 18 November: Josh Fawaz-like 90s Clubland deep-house / UK garage, 124–128 BPM, piano stabs, anthemic hooks. **Superseded on 2026-11-24 for tempo:** the current founder target is 134–140 BPM. Broadened on 19 November to UK grime, deep house, tech house, dance, and hip-hop bounce. That genre list stays as history beside the 24 November tempo. Originals only. No uncleared covers or remixes. Shane's own voice takes are cleaned and tuned. Tools stay free and commercially releasable: local RVC / Applio, and the RouteNote free plan. Two playlists: "Pleading Socially – Shane's Voice" and "P.S AI Playlist". First track in progress: "Breaking Free" at 126 BPM. Approved originals still publish to The Creator MMA YouTube with proper tags and the platform's required disclosure.
 
-As of `ae56375` the live studio still says Shaney C (`creator-studio-music.html`, `music/shaney-c/`, `netlify/lib/creator-studio-seeds.js`). This archive records the founder rename. It does not rename the studio. Do not delete the Shaney C drafts.
+As of `ae56375` the live studio still says Shaney C (`creator-studio-music.html`, `music/shaney-c/`, `netlify/lib/creator-studio-seeds.js`). This archive records the founder rename. It does not rename the studio. Do not delete the Shaney C drafts. **Still true on `e895a36`:** `creator-studio-music.html` still titles the private studio "Shaney C". The public listener (`js/ps-playlists.js`, `data/ps-playlists.json`, `data/creator-recent.json`) says Pleading Socially. Do not rename the studio from this archive.
 
 ### P.S Studio prints (repo)
 
@@ -185,3 +185,91 @@ Never commit the printer LAN address, serial, LAN check code, or hotspot passwor
 - `docs/MASTER-UPGRADE-BLUEPRINT.md` is a paste-ready coding prompt (20 November). Durable rules inside it: never delete a working route, page, function or asset (mark legacy or archive instead); feature branch and pull request; no merge without Shane's explicit phrase; secret scan before commit; crisis links stay `tel:999`, `tel:116123`, `sms:85258?body=SHOUT`, `tel:111`; commercial order data stays separate from sanctuary records; no paid model call without approval; Arron remains a companion, not a therapist; the chain fails closed and never prints a key or a raw provider error; no cloned voice without written consent. The full prompt stays in that file. Do not treat its later phases as built. Phase 1A only is in the tree (`30687da`, `docs/PHASE1A-ORBITAL-NOTES.md`): additive orbital section on the home page, crisis still one tap from the sun card, Calmer View in `localStorage.ps-calm`, motion off when reduced motion is requested.
 - SEO (`6f34ce5`, `bd4913d`): rank the brand name with honest pages. No spam automation. No paywall on help. Noindex and private routes stay out of the sitemap. FAQ structured data only where the page already has real questions. Owner dashboard steps stay in those docs. Do not copy phone numbers or mailbox addresses from them into this archive.
 - Orbital and home work did not remove crisis access. Two music pages were noted in the 20 November audit as missing the literal `999` string in markup (`creator-studio-music.html`, `music-creator.html`). That is an observed gap, not a licence to delete crisis UI elsewhere.
+
+## Updates recorded 2026-11-30 (Europe/London)
+
+Weekly refresh against `main` `e895a36` (29 November 2026, merge of PR #421). The 15 and 23 November text above is kept. "Repo" means a file on that commit. "Founder memory" means Shane's shared memory supplied for this refresh on 30 November 2026, not a new code change. This folder is public. Conversation history, likeness notes, voice or photo material, journals, and key values stay out.
+
+Checked and unchanged since `ae56375`, so not recopied: `docs/MASTER_PROMPT.md`, `docs/MASTER_GPT_PROMPT.md`, `arron-knowledge.json`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/arron-knowledge.ts`, `system_blueprint.json`. No new persona file. `docs/AI-CREDITS-FUND.md` is still absent. The 23 November "unchanged" note for `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` was true at `ae56375`. **Superseded on 2026-11-30 as a snapshot:** both files changed after that commit. Chain order did not.
+
+New living docs a restore should open as well:
+
+- `docs/AI-FAMILY-OPERATING-PACKET-2026-11-24.md` (`84e5945`, crisis-latency line `7a5947f`). Audited SHA inside it is `c8ad95c`, which is older than `e895a36`. Re-fetch main before acting on its open-PR list.
+- `docs/IMAGERY-AUDIT-2026-11-23.md` and `docs/TACTILE-STAR-BUFF-2026-11-24.md`.
+
+`AI_HANDOFF.md` gained a 24 November family header (`3ac6a00`, clarified `35a4542`) and later entries through the immersive music room. Newest explicit statement wins on conflict. Do not rewrite older headers, including the morning 15 November "99p not built" line.
+
+### How work is allowed (founder memory; newer than the 20 November phrase gate)
+
+Standing authorisation, 10 November 2026, reaffirmed 18, 23 and 24 November: the AI team may make safe, tested improvements to the Pleading Sanity site and to the legallyinsane.co.uk Plastic Co Orp shop without waiting for a fresh yes each time. Nothing working may break. Legallyinsane stays a clean plastic-prints shop. Fix real problems rather than write plans. Report the tests, the commit, the pull request and the production status.
+
+The 20 November phrase gate stays in the section above and in the repo docs. It is not deleted. The 24 November reaffirmation is the newer founder-memory instruction. Read them together: safe tested fixes may proceed; a merge to `main` still waits for Shane unless he has given the exact phrase for that change. This weekly refresh is a pull request and is not merged from here. Owner-authorised bypasses already on `main` (recorded in `AI_HANDOFF.md` for 28 November) are history of those merges. They are not a new general bypass.
+
+### One house, legallyinsane status
+
+Pleading Sanity stays the Netlify house at https://pleadingsanity.co.uk. No Shopify migration. No extra Netlify, Vercel or grok.me site. **Superseded on 2026-11-25 for the "DNS only" line only:** PR #405 (`b416020`) tells visitors that the live 3D checkout is https://legallyinsane.co.uk, and that other shop links are catalogue, social or custom-order routes until a checkout exists on this house. Separate env, no shared PayPal, identity or mailing list with the sanctuary. Experiments there are not therapy. Do not turn it into a second sanctuary.
+
+### Ecosystem feel (founder memory, 23–25 November 2026)
+
+Pleading Sanity is a new-generation AI-and-human space in the spirit of a profile network: profile songs, themes a member can change, rich profile settings, and image-led music, cards and buttons. Clicky app-icon buttons. Profile pages fully unlocked. The whole site should feel like a nearly full, live, living ecosystem. The music app should feel better than the best free music apps. These are founder aims. Do not claim every aim is finished.
+
+Repo that matches part of this aim, without claiming the aim is done:
+
+- P.S Space saves to the account and shows on `/@username` (`b8785f8`, PR #395). A space has a theme, cover, song, top eight and links (`netlify/functions/profile-space.mts`). Theme ids in code: deep-space, chrome, aurora, ember, ice, mono, sunrise, neon. `css/ps-space.css` still says no purple, pink or indigo. The "neon" theme is teal and silver on `#0b0f19`.
+- Tactile star buff (`4cbc6ed`, PR #397; notes in `docs/TACTILE-STAR-BUFF-2026-11-24.md`): image-led cards, dock SVG icons, press and focus, shooting-star streaks and a soft solar glow. Reduced motion and Calmer view turn the motion off. Crisis links are not animated.
+- Alive buff, 28 November (`6fd5087`, `4cdb585`, PR #418): tactile ripple and press, reading progress, lazy-image fade-in, branded focus rings.
+- Warp starfield and solar glow (`db67419`, `docs/IMAGERY-AUDIT-2026-11-23.md`): canvas stars drift toward the viewer; self-hosted Orbitron and Exo 2 (SIL OFL, no font CDN); solar-corona pulse. `prefers-reduced-motion` and Calmer view keep a static star background. Crisis numbers get no animation, transform, filter or text-shadow. No third-party space-programme names, logos or marks in the art.
+
+### Colour tension (founder memory beside the brand lock)
+
+Founder memory, 23–24 November 2026: going beyond the core colours is allowed where a better look exists. The brand-lock files, this folder's colour bullet, the imagery audit and `css/ps-space.css` still ban purple, indigo and pink, including casts in new photographs. The official Crying Brain mark keeps its own magenta and violet tears and is never redrawn (`docs/IMAGERY-AUDIT-2026-11-23.md`). Hold both. A "better look" is not permission to introduce purple, indigo or pink. `#000103` stays banned. Derivatives still go under optimized or dated asset folders. Do not overwrite source art. No text, faces, watermark or trademarked element in a generated hero. A paid image call still needs Shane's yes in that chat.
+
+NASA-like or spaceflight streaming stars, glowing text and solar glow are founder memory from 23 November and are partly on the site via the warp and tactile commits above. Respect reduced motion. Do not paste a space-agency logo onto the house.
+
+### Crisis and tones (repo)
+
+- `3bf6872` (PR #416): full UK crisis numbers, a real dial, no invented responder, allowed hertz only. `js/crisis-response-system.js` dials Samaritans with `tel:116123` and sends peer-support and safety-plan actions to `/crisis.html` instead of inventing a responder. Healing tones stay 174, 285, 432, 528, 741 and 963 Hz (`js/cosmic-audio-system.js`). PR #409 (`6b1def1`) corrected "ten tones" wording to six and changed the quiet line from "I'm not going anywhere" to "I'm still here".
+- `c3568b4` (PR #419): home hero crisis numbers are tappable. Wording was not changed.
+- Trust-clarity pack PR #405 (`b416020`): additive status notes, noscript fallbacks, and crisis footers on pages that needed them. The shop £99 line is a refundable reservation deposit, not a final product price and not a promised delivery date. Support-us says formal audited accounts are not published yet, so do not invent balances. Do not copy mailbox addresses out of those pages into this folder. The sanctuary stays free and independent of the EnergyWin referral page.
+- Crisis-latency release gate (`7a5947f`, `35a4542`, operating packet): an ordinary allowed crisis chat can still enter the model chain before the fixed signpost. On `e895a36`, `netlify/functions/arron.mts` returns the signpost immediately on the rate-limit branches only. Measure time-to-human-help separately from full reply time. A deterministic reply before any provider call needs human-reviewed wording and regression tests. This docs refresh does not implement it. Do not store real crisis text in tests or logs.
+- Quiet and crash replies lead with Samaritans 116 123, text SHOUT to 85258, NHS 111 option 2, and 999 (`566ebf4` / PR #417, `netlify/lib/ai-chain.ts` `ALL_QUIET_REPLY`). Arron stays a companion, not a doctor or therapist.
+
+### Arron chain (repo; order unchanged)
+
+Order stays GPT → Claude → Gemini → Grok → local fallback, then optional OpenRouter spares behind the existing privacy and spend gates. Do not reorder. Do not enable a paid spare without Shane's yes.
+
+- `513fc28`: the OpenRouter name list also accepts the env name `OPENROUTER`, after `ARRON_OPENROUTER_KEY` and `OPENROUTER_API_KEY` (`netlify/lib/provider-config.js`). Record the name only. Never print a value.
+- PR #417 (`9281a7b` / handoff `566ebf4`): each lab gets 15 seconds, not 4.5. A rejected or unpaid key tries the next env name for that lab, then the next lab. A missing model tries the soul id, then `grok-4.3` or `gemini-3.5-flash-lite`. `/api/arron/health` may say whether a key is present (yes or no) and an `errorClass` of `auth`, `quota`, `model` or `network`. No values. Soul ids named in the 28 November handoff, checked against the labs' pages that day: `gpt-5.6-sol`, `claude-sonnet-5-5`, `gemini-3.8-flash`, `grok-4.7`. Grok's URL in that note is `https://api.x.ai/v1/chat/completions`. Restore ids from the live chain if they drift. A live model reply is not proven until one funded key is set and the site is redeployed. The handoff's account facts (quota, credit, invalid key) are status, not permission to print secrets.
+- Honest status (`566ebf4`): `js/arron-companion.js` says "Arron's minds are down right now — he'll still listen, and crisis help is below" only when the public health route proves all four minds failed within the last 10 minutes. The default with no such proof is "Say hello — Arron's here to listen." Do not promise "Ready" when the minds are proven down. Owner and member status lines stay ahead of that default.
+
+### Music and creator (founder memory 24–25 November, plus repo)
+
+Artist name remains Pleading Socially. Tempo target from 24 November founder memory: Josh Fawaz-like 90s Clubland energy plus speed garage / bassline at 134–140 BPM. That supersedes the 18 November 124–128 BPM line for tempo. The 19 November genre list stays as history. Originals only. No uncleared covers or remixes. Own voice notes where a take exists and Shane has approved it. AI vocals are fine for the P.S AI Playlist. Prefer free paths whose output can be released commercially: local RVC / Applio, and the RouteNote free plan. Do not use a service whose output cannot be released commercially. Write the track for Shane's approval, then publish to The Creator MMA YouTube with proper tags and the platform's required disclosure.
+
+Public channels named in founder memory: Shane Cooper (`@shanecooper1872`) and The Creator MMA (`@thecreatormma5440`). From 25 November, push approved creator content toward top reach. That is a distribution aim, not a claim of rank.
+
+On the site (`3a19a0a`, `b8d222f`, `b28e7a5`, immersive room `e895a36` / PR #421): P.S Radio is a music app with a persistent mini-player and a recently played shelf. The AI playlist shelf stays at the bottom of the music page. Human and AI badges stay honest. Shane's Voice stays empty until he approves takes. Do not invent tracks, tempos, play counts or a recommendation feed. In `data/music-playlists.json` the platform slots `youtube_url`, `sonos_url` and `amazon_music_url` are empty pending owner links (`b28e7a5`). Do not invent those links. Named public playlists that already have URLs stay.
+
+From 25 November, Grok Bot's lane includes X and other social drafts twice a day, in founder voice (Creator Mode). The older rule still stands: nothing is posted or sent under Shane's name without his approval of the exact text. Drafts are not posts.
+
+### P.S Podcast and profiles (repo)
+
+- P.S Podcast (`7e89433`, PR #394): AI drafts go to a human review queue. `netlify/lib/studio.ts` inserts a podcast row with `hidden: true`. Nothing from that queue is public until a person approves it. The public empty state says so.
+- Profiles: see P.S Space above. Do not put private profile content, journals or member data into this folder.
+
+### Prints (founder memory 24 November, beside the existing AD5X rules)
+
+Kit: FLASHFORGE AD5X. Filament on hand: PLA+ black, Rapid PLA white, silk rainbow, and blue glow-in-the-dark. First products stay the £2 Halloween, snowman and original-hero keyrings, sold as decorative items for ages 14 and over. They are not toys. No trademarked characters. The compliance rules already in this file still apply. Never commit the printer LAN address, serial, check code or hotspot password.
+
+### Privacy-first counts (repo)
+
+- Sanity Insights (`27b11e6`, PR #402): a page-view counter. Stored counts are totals, per page and per day, plus a salted hash of a daily visitor token. Not stored: IP address, user agent, referrer, name, email or cookie. The client token is a random id in localStorage. The server keeps a SHA-256 salted hash, rotated daily and trimmed after 42 days (`netlify/lib/views.js`). Do not widen it into tracking.
+- First-party Core Web Vitals (`c8ad95c`, mobile follow-up `bf869a7` / PR #404): `js/web-vitals.js` posts LCP, INP, CLS and the path to `/api/vitals`. No cookie, user id or third party in that client script. The 24 November operating packet says storage, retention, access and the wording still need a review against the no-tracking promise. Until that review is recorded, do not describe the site as having zero telemetry.
+
+### AI family packet (repo)
+
+`docs/AI-FAMILY-OPERATING-PACKET-2026-11-24.md` names lanes: Shane approves; GPT audits; Claude reviews and tests; Gemini covers mobile, access and tone; Grok drafts assets, content and SEO and does not deploy; Dola prepares design and deploys only after approval; Copilot makes small isolated edits; SuperMe is independent advice, not repo evidence and not write authority. Do not claim another AI was contacted because this packet exists. Synthetic tests keep a test id, code SHA, knowledge blob SHA, provider hop, error class, expected route, observed route and pass or fail. They do not keep real messages, journals, crisis disclosures or member ids. Secrets stay in server-side env. The soul prompt is extractable, so it holds no secrets and no other person's data. Failover covers transport, timeout and quota. A safety refusal is not a reason to try the next lab. No one spends money, alters production, deletes data, changes DNS or expands permissions without the owner.
+
+### Private brain (founder memory 25 November; open gap)
+
+Shane wants a private persistent archive of every AI's best prompts, rules, personas and conversations, including history, that only he and his AIs can open. That archive is not this folder and must not be created inside this public repository. `AI_HANDOFF.md` should point AIs at that private brain once he names where it lives. Until then, this public folder holds only non-private rules and prompts. See [README.md](README.md). This refresh does not move any file.

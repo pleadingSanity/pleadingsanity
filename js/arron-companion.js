@@ -171,6 +171,50 @@
  return pick(OFFLINE[mood] || OFFLINE[currentMood] || OFFLINE.default);
  }
 
+ // ─── HONEST STATUS — Ready only after a passed check; plain offline when it fails ───
+ // The page already fetches /api/arron/health on load (creator/owner check).
+ // That reply carries chain.providers: each mind's last result on this
+ // function instance. Only a recent result counts — "not tried", stale, or
+ // missing data never counts either way, so we never claim Arron is up or
+ // down without proof. The window is 10 minutes: Netlify keeps an instance
+ // warm only briefly, so an older result may already be out of date.
+ // READY GATE: the page shows "Ready" only when readinessStatus() returns
+ // 'ready' (at least one mind answered OK recently). Anything else — proven
+ // down, a failed check, or no usable data — never shows Ready.
+ const CHAIN_MINDS = ['openai', 'anthropic', 'gemini', 'grok'];
+ const CHAIN_WINDOW_MS = 10 * 60 * 1000;
+ const CHAIN_READY_STATUS = 'Ready. Say hello. ♥';
+ // Plain offline wording (29 Nov 2026): says he cannot be reached and points
+ // at the crisis help below. It deliberately does NOT invite visitors to chat
+ // — the old line ("he'll still listen") did, which the readiness rule forbids.
+ const CHAIN_DOWN_STATUS = "Arron's minds are down right now — he can't be reached. Crisis help is below.";
+ const CHAIN_DOWN_WINDOW_MS = CHAIN_WINDOW_MS;
+ function chainProvenDown(providers, nowMs) {
+ if (!providers || typeof providers !== 'object') return false;
+ const now = typeof nowMs === 'number' ? nowMs : Date.now();
+ return CHAIN_MINDS.every((mind) => {
+ const s = providers[mind];
+ return s && s.ok === false && typeof s.at === 'string' && Date.parse(s.at) >= now - CHAIN_DOWN_WINDOW_MS;
+ });
+ }
+ function chainProvenUp(providers, nowMs) {
+ if (!providers || typeof providers !== 'object') return false;
+ const now = typeof nowMs === 'number' ? nowMs : Date.now();
+ return CHAIN_MINDS.some((mind) => {
+ const s = providers[mind];
+ return s && s.ok === true && typeof s.at === 'string' && Date.parse(s.at) >= now - CHAIN_WINDOW_MS;
+ });
+ }
+ // The single readiness decision the status line uses. 'ready' means a mind
+ // answered OK recently; 'down' means every mind failed recently; 'unknown'
+ // means the check gave no usable proof either way (fresh instance, stale or
+ // missing data) — the page then makes no readiness claim at all.
+ function readinessStatus(providers, nowMs) {
+ if (chainProvenDown(providers, nowMs)) return 'down';
+ if (chainProvenUp(providers, nowMs)) return 'ready';
+ return 'unknown';
+ }
+
  // ─── STATE — persisted so Arron picks up where you left off ───
  function newMemoryId() {
  if (window.crypto && crypto.randomUUID) return crypto.randomUUID().replace(/-/g, '');
@@ -831,11 +875,11 @@
  syncFromServer()
  .then(() => {
  setConn('online');
- setStatus(messages.length ? 'Welcome back. Arron remembers your conversation. ♥' : 'Ready. Say hello. ♥');
+ setStatus(messages.length ? 'Welcome back. Arron remembers your conversation. ♥' : "Say hello — Arron's here to listen. ♥");
  })
  .catch(() => {
  setConn(navigator.onLine === false ? 'offline' : 'reconnecting');
- setStatus(messages.length ? 'Showing your saved conversation from this device.' : 'Ready. Say hello. ♥');
+ setStatus(messages.length ? 'Showing your saved conversation from this device.' : "Say hello — Arron's here to listen. ♥");
  });
 
  // Show creator mode straight away for signed-in creators and admins.
@@ -849,8 +893,13 @@
  updatePresence();
  if (ownerMode) setStatus('Welcome home, Shane. Try "show me everything" or "review posts".');
  else if (member) setStatus(`Signed in as ${member.displayName}. Your history follows you on every device. ♥`);
+ else if (readinessStatus(data.chain && data.chain.providers) === 'down') setStatus(CHAIN_DOWN_STATUS);
+ else if (readinessStatus(data.chain && data.chain.providers) === 'ready') setStatus(CHAIN_READY_STATUS);
  })
- .catch(() => {});
+ // The check itself failed, so reachability is unproven: say so plainly
+ // instead of leaving a chat invite up. No chat message is sent and no
+ // visitor data is collected — this is the same GET, just failed.
+ .catch(() => { setStatus(CHAIN_DOWN_STATUS); });
 
- window.ArronCompanion = { handleInput, offlineResponse, detectMood };
+ window.ArronCompanion = { handleInput, offlineResponse, detectMood, chainProvenDown, chainProvenUp, readinessStatus };
 })();

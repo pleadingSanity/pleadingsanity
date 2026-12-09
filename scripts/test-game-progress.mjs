@@ -122,18 +122,18 @@ function dashFixture(saved = storage()) {
     resize(); hud();`), ctx);
   return { state: ctx.window.test, get, awards, saved };
 }
-test('all twelve Stardust levels complete, award once per clear, unlock, reload and replay', () => {
+test('all thirty Stardust levels complete, award once per clear, unlock, reload and replay', () => {
   const dash = dashFixture();
-  for (let level = 1; level <= 12; level++) {
+  for (let level = 1; level <= 30; level++) {
     dash.get('dash-level').value = String(level); dash.state.start();
     for (let star = 0; star < 6 + level * 2; star++) dash.state.catchStar();
     assert.equal(dash.state.running, false);
     assert.equal(dash.state.campaign.completed, level);
     assert.equal(dash.awards.length, level);
   }
-  assert.equal(dash.get('dash-level').children.length, 12);
+  assert.equal(dash.get('dash-level').children.length, 30);
   const restored = dashFixture(dash.saved);
-  assert.equal(restored.state.campaign.completed, 12);
+  assert.equal(restored.state.campaign.completed, 30);
   restored.get('dash-level').value = '3'; restored.state.start(); restored.state.setPause(true);
   assert.equal(restored.state.paused, true); restored.state.setPause(false); assert.equal(restored.state.paused, false);
 });

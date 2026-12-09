@@ -30,7 +30,7 @@ test('two separate playlists: Shane\'s Voice and the P.S AI Playlist', () => {
   assert.match(page, /Coming soon|ps-playlists-list/);
 });
 
-test('AI tracks are approved, labelled, and the audio files exist under 4MB', () => {
+test('AI tracks are approved, labelled, and the 320k masters stay under 7MB', () => {
   assert.ok(approved.length >= 8, 'expected the six AI demos plus both Breaking Free takes');
   const ids = approved.map((t) => t.id);
   assert.ok(ids.includes('ps-ai-01') && ids.includes('breaking-free-ai-guide') && ids.includes('breaking-free-instrumental'));
@@ -40,10 +40,30 @@ test('AI tracks are approved, labelled, and the audio files exist under 4MB', ()
     const rel = t.src.slice(1);
     assert.ok(existsSync(resolve(root, rel)), rel);
     const bytes = statSync(resolve(root, rel)).size;
-    assert.ok(bytes < 4 * 1024 * 1024, rel + ' is ' + bytes);
+    assert.ok(bytes < 7 * 1024 * 1024, rel + ' is ' + bytes);
   }
   const breaking = approved.find((t) => t.id === 'breaking-free-ai-guide');
   assert.equal(breaking.title, 'Breaking Free (AI guide vocal demo)');
+  const covers = {
+    'breaking-free-ai-guide': '/images/music/covers/breaking-free-ai-guide.webp',
+    'breaking-free-instrumental': '/images/music/covers/breaking-free-instrumental.webp',
+    'ps-ai-03': '/images/music/covers/still-standing.webp',
+    'ps-ai-01': '/images/music/covers/yess-i-am-him.webp',
+    'ps-ai-02': '/images/music/covers/lights-go-down.webp',
+    'ps-ai-05': '/images/music/covers/feel-the-rush.webp',
+    'ps-ai-04': '/images/music/covers/keep-it-moving.webp',
+    'ps-ai-06': '/images/music/covers/nah-its-me.webp'
+  };
+  for (const t of approved) {
+    assert.equal(t.cover, covers[t.id], t.id);
+    assert.ok(existsSync(resolve(root, t.cover.slice(1))), t.cover);
+    const small = t.cover.replace(/\.webp$/, '-480.webp');
+    assert.ok(existsSync(resolve(root, small.slice(1))), small);
+    assert.match(page, new RegExp('src="' + small.replace(/\//g, '\\/') + '"'));
+  }
+  assert.match(persist, /track\.cover/);
+  assert.match(persist, /1200x1200/);
+  assert.match(ui, /paintCover/);
 });
 
 test('no autoplay, no tracking, private voice takes are not published', () => {
@@ -104,7 +124,7 @@ test('music page keeps crisis numbers exact and tappable, and one H1', () => {
   assert.match(page, /href="tel:111"/);
   assert.match(page, /href="tel:999"/);
   assert.equal((page.match(/<h1\b/gi) || []).length, 1);
-  assert.match(page, /<title>Pleading Sanity Music<\/title>/);
+  assert.match(page, /<title>Free Music &amp; Insane Radio \| Pleading Sanity<\/title>/);
   assert.match(page, /<meta name="description"/);
 });
 

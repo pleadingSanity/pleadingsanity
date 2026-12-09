@@ -123,3 +123,10 @@ showcase-meta.json
 
 # Local Claude Code include file (contains only "@AGENTS.md"); per-machine, not part of the site
 CLAUDE.local.md
+
+# Firebase local emulator / rules tests
+firebase/tests/node_modules
+firestore-debug.log
+firebase-debug.log
+ui-debug.log
+.firebase/

@@ -54,3 +54,15 @@ No new GPT persona. The accuracy lane picks up these checks:
 - From 20 November, a merge to `main` needs Shane's exact approval phrase (`docs/MASTER-UPGRADE-BLUEPRINT.md`). Site and asset drafts are Dola's. GPT plans and checks evidence; GPT does not merge past that phrase.
 - `docs/LEGALLYINSANE-SCAFFOLD-SPEC.md` is not a live site. The SEO docs (`6f34ce5`, `bd4913d`) require honest status language and forbid paywalling help. Do not copy owner phone numbers or mailboxes out of those checklists.
 - Commercial order data stays separate from sanctuary records (blueprint ethics). Do not invent reviews, print weights, or a finished AD5X job from a slicer screenshot (`docs/AD5X-PRINT-CHECKLIST-20261121.md`).
+
+## Added 2026-11-30
+
+No new GPT persona. Accuracy checks from `e895a36`:
+
+- `docs/AI-FAMILY-OPERATING-PACKET-2026-11-24.md` (`84e5945`) is a coordination packet, not proof that Grok, Dola or SuperMe were in the room. Its audited SHA is `c8ad95c`. Re-fetch main. SuperMe advice is not a finding until the code agrees.
+- The crisis-latency gate (`7a5947f`) is still open on `e895a36`: rate-limit paths return the signpost immediately; an ordinary allowed crisis chat can still enter the chain. Do not call that fixed. Do not store real crisis text in a test.
+- Honest Arron status (`566ebf4`) and the 15-second lab window (PR #417) are in the code. A live model reply is not proven. Health may report key presence and `errorClass` only. The OpenRouter alias is the env name `OPENROUTER` (`513fc28`). Never print a value.
+- First-party vitals (`c8ad95c`) and Sanity Insights (`27b11e6`) are not "zero telemetry" until retention and wording are reviewed. Insights must not grow into identity tracking.
+- The 20 November "DNS only" line for legallyinsane is **superseded on 2026-11-25 for checkout status** by PR #405, which names https://legallyinsane.co.uk as the live 3D checkout. It is still not a second house. The AI credits fund is still not a file and still not live accounting.
+- The 24 November standing authorisation is newer than the 20 November phrase gate. Keep both. GPT still does not merge past Shane's phrase.
+- Do not describe the music room, the warp stars or the profile themes as finished "99%" ecosystem. Those words are founder aims (25 November). Empty shelves and empty platform slots stay honest.

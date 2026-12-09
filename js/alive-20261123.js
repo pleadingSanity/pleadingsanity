@@ -1,4 +1,5 @@
-/* Pleading Sanity — new-gen alive motion, 23 Nov 2026. No libraries. */
+/* Pleading Sanity — new-gen alive motion, 23 Nov 2026. No libraries.
+   6 Dec 2026: warp palette is teal, silver and amber only. */
 (function () {
   "use strict";
   var path = (location.pathname || "").replace(/\/+$/, "") || "/";
@@ -18,6 +19,14 @@
     l.rel = "stylesheet";
     l.href = "/css/alive-20261123.css";
     document.head.appendChild(l);
+  }
+  /* Alive skin (28 Nov 2026): same injection path, so pages that load this
+     file directly also get the teal and amber aurora skin. */
+  if (!document.querySelector('link[href="/css/alive-skin.css"]')) {
+    var l2 = document.createElement("link");
+    l2.rel = "stylesheet";
+    l2.href = "/css/alive-skin.css";
+    document.head.appendChild(l2);
   }
   [["orbitron-latin-700","Orbitron"],["exo2-latin-600","Exo 2"]].forEach(function (p) {
     var href = "/assets/fonts/" + p[0] + ".woff2";
@@ -55,14 +64,15 @@
       var mobile = (Math.min(screen.width, screen.height) < 760) || /Mobi|Android/i.test(navigator.userAgent || "");
       var n = mobile ? 64 : 120;
       var gap = 1000 / (mobile ? 30 : 45);
-      var cols = ["rgba(0,255,240,", "rgba(236,242,247,", "rgba(192,200,210,", "rgba(245,158,11,"];
+      var cols = ["rgba(0,255,240,", "rgba(236,242,247,", "rgba(192,200,210,", "rgba(245,158,11,", "rgba(56,189,248,", "rgba(203,213,225,"];
       var S = [];
       function birth(s, fresh) {
         s.x = Math.random() * 2 - 1;
         s.y = Math.random() * 2 - 1;
         s.z = fresh ? Math.random() * 0.85 + 0.12 : 1;
         s.p = s.z;
-        s.c = Math.random() < 0.07 ? 3 : Math.random() < 0.45 ? 0 : Math.random() < 0.72 ? 1 : 2;
+        var r = Math.random();
+        s.c = r < 0.35 ? 0 : r < 0.50 ? 1 : r < 0.62 ? 2 : r < 0.70 ? 3 : r < 0.85 ? 4 : 5;
       }
       for (var i = 0; i < n; i++) { var s = {}; birth(s, 1); S.push(s); }
       var w = 0, h = 0, cx = 0, cy = 0, last = 0, hid = false, raf = 0;

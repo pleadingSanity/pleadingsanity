@@ -28,11 +28,23 @@
     .fu-crisis{border:1px solid rgba(245,158,11,.55);border-radius:14px;background:rgba(245,158,11,.07);padding:14px 18px;margin:0 0 1.5rem}
     .fu-crisis strong{color:#f59e0b}
     .fu-crisis a{color:#fde68a;font-weight:700;margin-right:14px;white-space:nowrap}
+    .fu-crisis a{display:inline-block;color:#fde68a;font-weight:700;margin:0 14px 4px 0;white-space:nowrap}
     .fu-box{background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:16px 20px;margin:1.25rem 0}
     .fu-warn{background:rgba(245,158,11,.07);border:1px solid rgba(245,158,11,.4);border-radius:16px;padding:16px 20px;margin:1.25rem 0}
     .fu-fill{color:#f59e0b;font-weight:800}
     .fu-small{color:#8aa4af;font-size:.9rem}
     .fu-wrap a{color:#38bdf8}
+    /* Light mode (phone QA, New Bot 7 Dec 2026): the page colours above are dark-only, so Light mode showed pale text on a pale page. */
+    html[data-theme="light"] .fu-wrap{color:#1d2f3d}
+    html[data-theme="light"] .fu-wrap p,html[data-theme="light"] .fu-wrap li{color:#1d2f3d}
+    html[data-theme="light"] .fu-wrap h1,html[data-theme="light"] .fu-wrap h2,html[data-theme="light"] .fu-wrap strong[style]{color:#0b1b2b!important}
+    html[data-theme="light"] .fu-wrap h1 span{color:#00596b!important}
+    html[data-theme="light"] .fu-wrap h3{color:#00596b}
+    html[data-theme="light"] .fu-wrap a{color:#00596b}
+    html[data-theme="light"] .fu-crisis strong,html[data-theme="light"] .fu-crisis a,html[data-theme="light"] .fu-fill{color:#7a4a00!important}
+    html[data-theme="light"] .fu-box{background:rgba(0,95,115,.07);border-color:rgba(0,95,115,.4)}
+    html[data-theme="light"] .fu-warn,html[data-theme="light"] .fu-crisis{background:rgba(245,158,11,.12);border-color:rgba(122,74,0,.5)}
+    html[data-theme="light"] .fu-wrap .fu-small{color:#4b6270}
   </style>
 </head>
 <body style="background:#0b0f19">
@@ -86,6 +98,7 @@
   <p class="fu-small">This page explains the plan and does not accept investments. The sanctuary offers no shares or financial return. If you are in crisis, <a href="/crisis.html">urgent help is here</a>: call 999 in immediate danger, Samaritans 116 123 (24/7), text SHOUT to 85258, or NHS 111.</p>
 
   <footer style="margin-top:3rem;border-top:1px solid rgba(192,200,208,.18);padding-top:1rem">
+  <footer class="ps-crisis-footer" style="margin-top:3rem;border-top:1px solid rgba(192,200,208,.18);padding-top:1rem">
     <p class="fu-small">Need support now? Pleading Sanity is free. If someone is in immediate danger, call 999.</p>
     <p><a href="tel:999">Emergency 999</a> · <a href="tel:116123">Samaritans 116 123</a> · <a href="sms:85258">Text SHOUT to 85258</a> · <a href="tel:111">NHS 111</a> · <a href="/crisis.html">Crisis help</a></p>
     <p class="fu-small">© <span class="ps-year">2026</span> Pleading Sanity · Rise From Madness · Evolution, Not Erasure</p>

@@ -74,7 +74,7 @@ Draft PR #139 holds the privacy regression tests. Review it. Do not replace the 
 
 Refreshed 2026-11-10 from the real root `*.html` files on `main` (84 pages). Check the repo before trusting this list.
 
-Home and wayfinding: `index.html` `tools.html` `get-the-app.html` `app.html` `onboarding.html` `platform.html` `sanityhub.html` `offline.html` `404.html`
+Home and wayfinding: `index.html` `tools.html` `app.html` `onboarding.html` `platform.html` `sanityhub.html` `offline.html` `404.html`
 
 Arron and the family: `arron.html` `arron-app.html` `ai-family.html` `ai-ecosystem.html` `ai-studio.html` `ai-stories.html` `ai-social.html`
 
@@ -96,7 +96,7 @@ Retired pages, now 301s in `_redirects` (do not recreate them): `support.html` a
 
 `docs/deployment-status.html` is a document, not a public root page.
 
-App Hub is `get-the-app.html`. It is this house's shelf. It is not Google Play and not the Apple App Store.
+App Hub is `app.html`. It is this house's shelf. It is not Google Play and not the Apple App Store.
 
 ## The whole house — functions that exist
 
@@ -190,6 +190,10 @@ RISE FROM MADNESS. EVOLUTION, NOT ERASURE. ONE SOURCE. ONE FAMILY.
 Founder reaffirmed **Evolution, Not Erasure**: preserve his original voice, the privacy page, all core pages, GitHub main integrity, existing PWA/offline state, audio timers, game XP/streaks and Arron's knowledge. Audit the actual repository and active PRs before modifying anything. Prefer small complete, tested changes over wholesale rewrites; stop on unresolved risk. Never touch PR #92.
 
 **Visual lock:** deep space `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`; no new purple/pink/indigo styling or decorative emoji; use SVG icons. Preserve the official Crying Brain artwork.
+
+## 2026-11-28 — Founder alive-skin direction (Shane Cooper)
+
+Shane directed the whole site to feel alive like the dark purple/pink music-app designs he shared (28 Nov 2026, 22:25): near-black background, purple gradient `#7B2FF7 → #B537F2 → #E935C1`, hot pink `#FF2E93`, cyan sparks, glass cards, vinyl-disc player, waveform bars, greeting headers. That note is history. **On 6 Dec 2026 Shane restored the brand lock:** `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`, silver. No purple, pink, indigo, magenta or lime. The alive skin stays (glass, motion, reduced-motion and calm guards). Its colours follow the lock again. What does not change: the crying-brain logo, free forever, crisis help always visible and never animated, no invented traction. Implemented as `css/alive-skin.css` (injected via `js/site.js`, direct links on pages without it) and `data/liked-songs.json` for Shane's liked songs on the music page.
 
 **Safety and privacy:** keep free, tracker-free sanctuary support; show Samaritans 116 123, Shout 85258, NHS 111 and 999 prominently on Arron, Safety and crisis-relevant journeys, with appropriate emergency access offline. Do not remove existing working safety access elsewhere solely to reduce repetition. Arron remains a companion, not a clinician. Do not claim audio frequencies are medical treatments.
 

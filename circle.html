@@ -12,7 +12,7 @@
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
   <meta property="og:title" content="Circle | Pleading Sanity" />
   <meta property="og:description" content="A quiet check-in. Possy lifts a post. Neggy is private care, never a public pile-on." />
-  <meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png" />
+  <meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pleadingsanity.co.uk/circle.html" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -20,6 +20,7 @@
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="/css/styles.css" />
+<link rel="stylesheet" href="/css/alive-skin.css">
   <link rel="stylesheet" href="/css/animations.css" />
   <link rel="stylesheet" href="/css/accessibility.css" />
   <link rel="stylesheet" href="/css/mobile-responsive.css" />
@@ -64,6 +65,31 @@
 </script>
 <link rel="stylesheet" href="/css/city-night.css?v=20261113">
 <link rel="stylesheet" href="/css/legion-buff.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -73,7 +99,7 @@
   <div class="wrap" role="main" id="main-content">
     <p class="note">Arron is a companion, not a therapist. The house sits with the story.</p>
     <div class="top">
-      <a href="/"><img width="512" height="512" class="mark" src="/assets/images/brand/crying-brain-logo-512.webp" alt="Crying brain" decoding="async" /></a>
+      <a href="/"><img width="512" height="512" class="mark" src="/assets/images/brand/crying-brain-logo-512.webp" alt="Crying brain" decoding="async"  loading="lazy" /></a>
       <a class="btn" href="/feed.html">Feed</a>
     </div>
     <h1 class="gradient-text">Circle</h1>
@@ -96,5 +122,6 @@
 <!-- Site music: Man on the Moon (Kid Cudi) — autoplay muted, unmutes on first gesture -->
 <script src="/js/music-player.js" defer></script>
 <script src="/js/reveal.js" defer></script>
-<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div></body>
+<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+</body>
 </html>

@@ -149,9 +149,34 @@
   "inLanguage": "en-GB"
 }
 </script>
-<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png">
-<meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png">
+<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg">
+<meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.jpg">
 <link rel="stylesheet" href="/css/legion-buff.css">
+<!-- Google tag (gtag.js) - Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-N4FRVXT79X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-N4FRVXT79X');
+</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '4637420449912335');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=4637420449912335&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
 </head>
 <body data-theme="cosmic" class="ps-app">
   <a href="#main" class="skip-link">Skip to game</a>
@@ -172,6 +197,7 @@
     <div id="fitWrap">
       <div class="game-card">
         <div id="psBar" class="psg-bar-wrap"></div>
+        <div id="psCampaign"></div>
         <div class="stats">
           <div class="stat"><div class="stat-label">Level</div><div class="stat-val level" id="lvl">1</div></div>
           <div class="stat"><div class="stat-label">Harmony</div><div class="stat-val harmony" id="harmony">0%</div></div>
@@ -216,6 +242,7 @@
     </div>
   </div>
   <script src="/js/games.js"></script>
+  <script src="/js/game-campaign.js"></script>
   <script>
     var GID='rhythm-resonance', BEST_KEY='ps_rhythm-resonance-best', THEME_KEY='ps_theme_'+GID;
     var THEMES=['cosmic','amber','deepspace','mono'];
@@ -267,12 +294,14 @@
     function beginRun(){if(!run.on){run={score:0,max:0,on:true};PS.startSession(GID);}}
     function scorePop(el,gain,mult,combo){PS.pop('+'+gain+(mult>1?' \u00d7'+mult:''),el,mult>1?'combo':'');PS.burst(el,{count:mult>1?28:14});PS.sfx('good',combo);}
     let level=1, correct=0, streak=0, bestScore=0, isPlaying=false, isShowing=false, canInput=false;
-    let sequence=[], playerInput=[], audioCtx=null;
+    let sequence=[], playerInput=[], audioCtx=null, rhythmGap=500;
+    var PSRhythmCamp = window.PSCampaign ? PSCampaign.open('rhythm-resonance') : null;
+    if (PSRhythmCamp) { var _rh=document.getElementById('psCampaign'); if(_rh) PSRhythmCamp.mount(_rh); PSRhythmCamp.onChange(function(){ if(!isPlaying){ level=PSRhythmCamp.playing(); updateUI(); } }); }
     const padKeys=['A','B','C','D','E','F','G','H'];
     const padFreqs=[261.63,293.66,329.63,349.23,392.00,440.00,493.88,523.25];
-    function loadSave(){const s=localStorage.getItem('rhythmResonance');if(s){try{const d=JSON.parse(s);level=Number(d.lvl)||1;streak=Number(d.streak)||0;}catch(e){}}bestScore=Number(localStorage.getItem(BEST_KEY))||0;updateUI();}
-    function save(){localStorage.setItem('rhythmResonance',JSON.stringify({lvl:level,streak,ts:Date.now()}));if(run.score>bestScore){bestScore=run.score;localStorage.setItem(BEST_KEY,String(bestScore));}}
-    function updateUI(){lvl.textContent=level;harmony.textContent=Math.round((correct/(level*3))*100||0)+'%';$streak.textContent=streak;document.getElementById('best').textContent=bestScore;var pct=Math.min(100,(correct/(level*3))*100||0);progress.style.width=pct+'%';var pb=document.querySelector('.progress-bar');if(pb)pb.setAttribute('aria-valuenow',Math.round(pct));}
+    function loadSave(){const s=localStorage.getItem('rhythmResonance');if(s){try{const d=JSON.parse(s);streak=Number(d.streak)||0;}catch(e){}}level=PSRhythmCamp?PSRhythmCamp.playing():1;bestScore=Number(localStorage.getItem(BEST_KEY))||0;updateUI();}
+    function save(){var prev=1;try{prev=Number(JSON.parse(localStorage.getItem('rhythmResonance')||'{}').lvl)||1;}catch(e){}localStorage.setItem('rhythmResonance',JSON.stringify({lvl:Math.max(level,prev),streak,ts:Date.now()}));if(run.score>bestScore){bestScore=run.score;localStorage.setItem(BEST_KEY,String(bestScore));}}
+    function updateUI(){lvl.textContent=level;harmony.textContent=(PSRhythmCamp?PSRhythmCamp.state().cleared.length:correct)+'/'+(PSRhythmCamp?PSRhythmCamp.total():'');$streak.textContent=streak;document.getElementById('best').textContent=bestScore;var pct=PSRhythmCamp?(PSRhythmCamp.state().cleared.length/PSRhythmCamp.total())*100:Math.min(100,(correct/(level*3))*100||0);progress.style.width=pct+'%';var pb=document.querySelector('.progress-bar');if(pb)pb.setAttribute('aria-valuenow',Math.round(pct));}
     function setStatus(msg,cls=''){$st.className='status '+cls;$st.textContent=msg;}
     function initAudio(){if(!audioCtx){try{audioCtx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){audioCtx=null;}}}
     function playTone(idx,dur=300){
@@ -288,12 +317,13 @@
         osc.start(audioCtx.currentTime);osc.stop(audioCtx.currentTime+dur/1000);
       }catch(e){}
     }
-    function genSequence(){const len=2+Math.floor(level*0.8);return Array.from({length:len},()=>Math.floor(Math.random()*padKeys.length));}
-    function renderPads(){padsArea.innerHTML=padKeys.map((k,i)=>`<button type="button" class="pad" data-i="${i}" aria-label="Note ${k}" disabled>${k}</button>`).join('');setTimeout(fitBoard,30);}
+    function rhythmSpec(){return PSRhythmCamp?PSRhythmCamp.spec():{len:3,pads:4,gap:600};}
+    function genSequence(){var spec=rhythmSpec();rhythmGap=spec.gap||500;var pads=spec.pads||4;return Array.from({length:spec.len},()=>Math.floor(Math.random()*pads));}
+    function renderPads(){var pads=(rhythmSpec().pads)||8;padsArea.innerHTML=padKeys.slice(0,pads).map((k,i)=>`<button type="button" class="pad" data-i="${i}" aria-label="Note ${k}" disabled>${k}</button>`).join('');setTimeout(fitBoard,30);}
     async function showSequence(){
       isShowing=true;canInput=false;seqDisplay.innerHTML='';sequence=genSequence();playerInput=[];
       for(let i=0;i<sequence.length;i++){
-        await visSleep(500);
+        await visSleep(rhythmGap);
         setStatus('Listen '+(i+1)+'/'+sequence.length+'…','listening');
         const idx=sequence[i];
         seqDisplay.innerHTML+=`<div class="note-dot playing">${padKeys[idx]}</div>`;
@@ -310,6 +340,7 @@
     }
     function checkInput(idx){
       if(!canInput||isShowing)return;
+      if(idx>=(rhythmSpec().pads||8))return;
       playerInput.push(idx);
       playTone(idx,200);if(PS.buzz)PS.buzz(15);
       const pad=padsArea.querySelector(`[data-i="${idx}"]`);
@@ -333,17 +364,17 @@
         correct++;streak++;run.max=Math.max(run.max,streak);
         {const mult=PS.multiplier(streak),gain=Math.round(sequence.length*10*mult);run.score+=gain;scorePop(pad,gain,mult,streak);PS.sfx('good',streak);PS.record(GID,{score:gain,level,maxCombo:streak});}
         setStatus('Perfect resonance! Streak: '+streak+'.','success');
-        if(correct>=level*3){
-          level++;correct=0;PS.confetti();
-          if(run.score>bestScore){bestScore=run.score;localStorage.setItem(BEST_KEY,String(bestScore));}
-          setStatus('LEAP '+level+'! Your vibration is pure frequency.','levelup');
-          showModal('Resonance level '+level,'Your vibration is pure frequency.','Streak: '+streak+' · Best score: '+bestScore);
-          if(window.PSVoice)PSVoice.speak('That pattern held.');
-        }
+        var step=PSRhythmCamp?PSRhythmCamp.complete(level):{level:level,advanced:true,done:false};
+        if(PSRhythmCamp) level=PSRhythmCamp.playing(); else level+=1;
+        correct=0;PS.confetti();
+        if(run.score>bestScore){bestScore=run.score;localStorage.setItem(BEST_KEY,String(bestScore));}
+        var line=step.done&&!step.advanced?'All 30 rhythms are clear. Replay any level.':'Level '+step.level+' is clear. Next is '+level+'.';
+        setStatus(line,'levelup');
+        showModal(step.done&&!step.advanced?'Worlds clear':'Level clear',line,'Streak: '+streak+' · Best score: '+bestScore);
+        if(window.PSVoice)PSVoice.speak('That pattern held.');
         save();updateUI();
-        canInput=false;
+        canInput=false;isPlaying=false;startBtn.disabled=false;startBtn.textContent='Next level';
         padsArea.querySelectorAll('.pad').forEach(p=>p.disabled=true);
-        setTimeout(()=>{seqDisplay.innerHTML='';showSequence();},2000);
       }
     }
     function startGame(){
@@ -362,5 +393,6 @@
 <!-- Site music: Man on the Moon (Kid Cudi) — autoplay muted, unmutes on first gesture -->
 <script src="/js/music-player.js" defer></script>
 <script src="/js/reveal.js" defer></script>
-<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div></body>
+<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+</body>
 </html>

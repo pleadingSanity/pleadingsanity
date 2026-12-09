@@ -43,6 +43,7 @@
  <meta name="twitter:card" content="summary_large_image" />
  <meta name="twitter:title" content="Free Private Journal Vault | Pleading Sanity">
  <meta name="twitter:description" content="Write in Pleading Sanity’s free private Journal Vault. Save, search and export thoughts on your device, with gentle prompts and control over your entries.">
+ <meta name="twitter:image" content="https://pleadingsanity.co.uk/images/og/og-journal.webp" />
 
  <!-- ==========================================
  JOURNAL VAULT — COSMIC MASTER BUILD v2.1
@@ -465,7 +466,7 @@
 
 <nav class="ps-nav" aria-label="Main navigation">
  <div class="ps-nav-inner">
- <a href="/" class="ps-brand"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="" width="36" height="36" decoding="async" /><span>Pleading Sanity</span></a>
+ <a href="/" class="ps-brand"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="" width="36" height="36" decoding="async"  loading="lazy" /><span>Pleading Sanity</span></a>
  <div class="ps-links">
  <a href="/" class="ps-home">Home</a>
  <div class="ps-group has-current" data-group="heal">
@@ -559,7 +560,7 @@
  <img width="256" height="256" class="ps-theme-pic ps-game-icon" src="/assets/theme/icons/sanity-stories.webp" alt="Journal"  loading="lazy" decoding="async" />
  <h1 class="gradient-text">Journal Vault</h1>
  <p class="purpose" style="color:#00fff0;font-weight:600;margin:0.3rem 0 0.5rem;">Private words. Yours alone.</p>
- <p class="muted" style="font-size:0.9rem;margin:0.25rem 0 1rem">Need someone to listen? <a href="tel:116123">Samaritans 116 123</a> · Text <a href="sms:85258">SHOUT 85258</a> · <a href="/about.html#support">More support</a>. Your writing stays on this device unless you choose to share it.</p>
+ <p class="muted" style="font-size:0.9rem;margin:0.25rem 0 1rem">Need someone to listen? Emergency <a href="tel:999">999</a> · Samaritans <a href="tel:116123">116 123</a> · Text <a href="sms:85258?body=SHOUT">SHOUT to 85258</a> · NHS <a href="tel:111">111</a> · <a href="/crisis.html">More help</a>. Your writing stays on this device unless you choose to share it.</p>
  <p class="tagline">One line is enough. It stays on this phone.</p>
  </header>
  <figure class="ps-editorial-art ps-editorial-art-compact">
@@ -918,7 +919,6 @@
  win.document.write(`
  <html>
  <head>
- <title>Journal Vault — Pleading Sanity</title>
  <style>
  body{font-family:system-ui,Arial,sans-serif;max-width:700px;margin:0 auto;padding:30px;background:#030b18;color:#fff;line-height:1.7;}
  h1{color:#00fff0;border-bottom:1px solid rgba(0,255,240,0.3);padding-bottom:15px;}
@@ -929,7 +929,7 @@
  <link rel="stylesheet" href="/css/legion-buff.css">
 </head>
  <body>
- <h1> Journal Vault — Pleading Sanity</h1>
+ <h2> Journal Vault — Pleading Sanity</h2>
 <p class="ps-context-intro" style="max-width:52rem;margin:1rem auto 1.6rem;padding:0 1rem;color:#d4e7ed;line-height:1.7">Some thoughts are easier to write than say aloud. This is a place to put them into words at your own pace. Check the privacy and storage information before saving anything sensitive; your choices about sharing matter.</p>
  <p style="text-align:center;color:#888;">Exported: ${new Date().toLocaleString('en-GB')}</p>
  `);
@@ -950,6 +950,7 @@
  </p>
  <div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div></body></html>
  `);
+ win.document.title = 'Journal Vault — Pleading Sanity';
  win.document.close();
  win.focus();
  setTimeout(() => win.print(), 500);
