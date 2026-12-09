@@ -1,24 +1,112 @@
 {
-  "version": "8",
+  "type": "base",
+  "version": "10",
   "dialect": "postgres",
   "id": "a5a2f9b4-dc6a-404c-abb2-16c212796a4b",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "arron_memories"
+      ],
+      "writes": [
+        "s|tbl|public.arron_memories",
+        "n|tbl|public.arron_memories",
+        "e|tbl|public.arron_memories",
+        "n|rel|public.arron_memories",
+        "n|type|public.arron_memories",
+        "n|rel|public.arron_memories_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "arron_messages"
+      ],
+      "writes": [
+        "s|tbl|public.arron_messages",
+        "n|tbl|public.arron_messages",
+        "e|tbl|public.arron_messages",
+        "n|rel|public.arron_messages",
+        "n|type|public.arron_messages",
+        "n|rel|public.arron_messages_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "arron_messages",
+        "arron_messages_memory_idx"
+      ],
+      "writes": [
+        "s|idx|public.arron_messages_memory_idx",
+        "n|idx|public.arron_messages_memory_idx",
+        "e|idx|public.arron_messages_memory_idx",
+        "n|rel|public.arron_messages_memory_idx"
+      ],
+      "reads": [
+        "n|tbl|public.arron_messages",
+        "n|sch|public",
+        "n|col|public.arron_messages.memory_id",
+        "n|col|public.arron_messages.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "arron_messages"
+      ],
+      "writes": [
+        "s|fk|public.arron_messages.arron_messages_memory_id_arron_memories_id_fkey",
+        "n|fk|public.arron_messages.arron_messages_memory_id_arron_memories_id_fkey",
+        "e|fk|public.arron_messages.arron_messages_memory_id_arron_memories_id_fkey",
+        "n|con|public.arron_messages.arron_messages_memory_id_arron_memories_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.arron_messages",
+        "n|sch|public",
+        "n|tbl|public.arron_memories",
+        "n|sch|public",
+        "n|col|public.arron_messages.memory_id",
+        "n|col|public.arron_memories.id",
+        "e|uniqueness|public.arron_memories.id"
+      ]
+    }
+  ],
   "ddl": [
     {
-      "isRlsEnabled": false,
+      "schema": "public",
       "name": "arron_memories",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
       "isRlsEnabled": false,
-      "name": "arron_messages",
-      "entityType": "tables",
-      "schema": "public"
+      "entityType": "tables"
     },
     {
+      "schema": "public",
+      "name": "arron_messages",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "table": "arron_memories",
+      "name": "id",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -26,12 +114,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_memories"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "arron_memories",
+      "name": "story",
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -39,25 +127,12 @@
       "default": "''",
       "generated": null,
       "identity": null,
-      "name": "story",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_memories"
+      "entityType": "columns"
     },
     {
-      "type": "timestamp",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
+      "schema": "public",
+      "table": "arron_memories",
       "name": "created_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_memories"
-    },
-    {
       "type": "timestamp",
       "typeSchema": null,
       "notNull": true,
@@ -65,12 +140,25 @@
       "default": "now()",
       "generated": null,
       "identity": null,
-      "name": "updated_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_memories"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "arron_memories",
+      "name": "updated_at",
+      "type": "timestamp",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "arron_messages",
+      "name": "id",
       "type": "serial",
       "typeSchema": null,
       "notNull": true,
@@ -78,25 +166,12 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_messages"
+      "entityType": "columns"
     },
     {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
+      "schema": "public",
+      "table": "arron_messages",
       "name": "memory_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_messages"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -104,12 +179,12 @@
       "default": null,
       "generated": null,
       "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "arron_messages",
       "name": "role",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_messages"
-    },
-    {
       "type": "text",
       "typeSchema": null,
       "notNull": true,
@@ -117,12 +192,25 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "content",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_messages"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "arron_messages",
+      "name": "content",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "arron_messages",
+      "name": "created_at",
       "type": "timestamp",
       "typeSchema": null,
       "notNull": true,
@@ -130,12 +218,12 @@
       "default": "now()",
       "generated": null,
       "identity": null,
-      "name": "created_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "arron_messages"
+      "entityType": "columns"
     },
     {
+      "schema": "public",
+      "table": "arron_messages",
+      "name": "arron_messages_memory_idx",
       "nameExplicit": true,
       "columns": [
         {
@@ -157,13 +245,12 @@
       "where": null,
       "with": "",
       "method": "btree",
-      "concurrently": false,
-      "name": "arron_messages_memory_idx",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "arron_messages"
+      "entityType": "indexes"
     },
     {
+      "schema": "public",
+      "table": "arron_messages",
+      "name": "arron_messages_memory_id_arron_memories_id_fkey",
       "nameExplicit": false,
       "columns": [
         "memory_id"
@@ -175,31 +262,27 @@
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
-      "name": "arron_messages_memory_id_arron_memories_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "arron_messages"
+      "entityType": "fks"
     },
     {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "arron_memories_pkey",
       "schema": "public",
       "table": "arron_memories",
-      "entityType": "pks"
-    },
-    {
+      "name": "arron_memories_pkey",
       "columns": [
         "id"
       ],
       "nameExplicit": false,
-      "name": "arron_messages_pkey",
+      "entityType": "pks"
+    },
+    {
       "schema": "public",
       "table": "arron_messages",
+      "name": "arron_messages_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
       "entityType": "pks"
     }
-  ],
-  "renames": []
+  ]
 }
