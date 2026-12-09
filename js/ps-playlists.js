@@ -55,6 +55,7 @@
     var id = track && track.id;
     var n = el('div', 'ps-art ' + (radio() ? radio().artClass(id) : 'ps-art-01'));
     n.setAttribute('aria-hidden', 'true');
+    if (radio() && radio().paintCover) radio().paintCover(n, track, false);
     if (track) n.appendChild(originBadge(track));
     return n;
   }
@@ -82,6 +83,10 @@
     btn.type = 'button';
     btn.className = 'ps-track-btn';
     btn.setAttribute('data-track-id', track.id);
+    btn.setAttribute('data-ps-share', 'song');
+    btn.setAttribute('data-ps-title', track.title || '');
+    btn.setAttribute('data-ps-artist', track.artist || 'Pleading Socially');
+    btn.setAttribute('data-ps-url', 'https://pleadingsanity.co.uk/music/index.html?track=' + encodeURIComponent(track.id));
     var label = track.title + (track.label ? ' (' + track.label + ')' : '');
     if (extraLabel) label += ' — ' + extraLabel;
     var origin = badgeInfo(track);
@@ -370,6 +375,7 @@
     if (art) {
       art.className = 'ps-art ps-art-lg ' + (radio() ? radio().artClass(t && t.id) : 'ps-art-01');
       art.textContent = '';
+      if (radio() && radio().paintCover) radio().paintCover(art, t, true);
       if (t) art.appendChild(originBadge(t));
     }
     if (play) {

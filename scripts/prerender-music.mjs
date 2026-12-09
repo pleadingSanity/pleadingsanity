@@ -48,7 +48,11 @@ const ART = {
 function trackButton(t) {
   const label = `${t.title}${t.label ? ` (${t.label})` : ''}`;
   const sub = `${t.artist || 'Pleading Socially'}${t.genre ? ` · ${t.genre}` : ''}${t.durationSeconds ? ` · ${fmt(t.durationSeconds)}` : ''}`;
-  return `<li><button type="button" class="ps-track-btn" data-track-id="${esc(t.id)}" aria-label="Play ${esc(label)}"><div class="ps-art ${ART[t.id] || 'ps-art-01'}" aria-hidden="true"></div><span class="ps-track-meta"><span class="ps-track-title">${esc(label)}</span><span class="ps-track-sub">${esc(sub)}</span></span></button></li>`;
+  const small = typeof t.cover === 'string' ? t.cover.replace(/\.webp$/, '-480.webp') : '';
+  const art = small
+    ? `<img src="${esc(small)}" srcset="${esc(small)} 480w, ${esc(t.cover)} 1200w" sizes="48px" width="480" height="480" alt="" loading="lazy" decoding="async">`
+    : '';
+  return `<li><button type="button" class="ps-track-btn" data-track-id="${esc(t.id)}" aria-label="Play ${esc(label)}"><div class="ps-art ${ART[t.id] || 'ps-art-01'}" aria-hidden="true">${art}</div><span class="ps-track-meta"><span class="ps-track-title">${esc(label)}</span><span class="ps-track-sub">${esc(sub)}</span></span></button></li>`;
 }
 function playlistCard(list) {
   const badge = list.kind === 'ai' ? 'AI-generated' : (list.label || "Shane's own voice");

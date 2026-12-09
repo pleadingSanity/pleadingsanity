@@ -9,9 +9,9 @@ Owner: Shane Cooper, Leicester, Europe/London. Founder of Pleading Sanity. One h
 These are the standing Guardian rules. Smallest safe fixes only.
 
 - **Evolution Not Erasure.** Fix and improve what works. Do not delete working features just to simplify. Prefer small, complete, tested changes. If in doubt, leave it and ask.
-- **Colours:** deep space `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`. Silver is allowed. Also used in existing theme work: `#0d1b2a` (deep), `#eef6ff` (silver/light text). **No purple, no pink (`#ff4d8d`), no indigo.** Also banned: `#000103`, coral, magenta, violet, decorative emoji. SVG icons only. Official mark: the Crying Brain logo only. Do not invent a logo story. **Not superseded.** Founder memory on 23–24 November 2026 allows a look beyond this core set where a better look exists. The ban on purple, indigo and pink stays. The tension is recorded in the 30 November 2026 update.
+- **Colours:** deep space `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`. Silver is allowed. Also used in existing theme work: `#0d1b2a` (deep), `#eef6ff` (silver/light text). **No purple, no pink (`#ff4d8d`), no indigo.** Also banned: `#000103`, coral, magenta, violet, decorative emoji. SVG icons only. Official mark: the Crying Brain logo only. Do not invent a logo story. **Not superseded.** Founder memory on 23–24 November 2026 allows a look beyond this core set where a better look exists. The ban on purple, indigo and pink stays. The tension is recorded in the 30 November 2026 update. **Superseded on 2026-12-06 for purple, pink, indigo, magenta and lime:** Shane restored the brand lock. See the 7 December 2026 update.
 - **Crisis numbers** (Samaritans 116 123, Shout / SHOUT 85258, NHS 111, 999) go clearly on Arron, Safety and crisis pages. Safety currently redirects to `/crisis.html`. Do not remove existing working safety access elsewhere solely to reduce repetition. Childline 0800 1111 and the National Domestic Abuse Helpline 0808 2000 247 are also used in Arron's safety text where already shown. **Superseded on 2026-11-18 for placement only** (founder memory, recorded 2026-11-23): the same numbers may sit lower on the page, including a sticky footer or the bottom of the screen, and may be less dominant. They stay exact and tappable and are never removed. Safety stays locked, with the crisis redirect first. Do not touch the soul file or issue #92.
-- **Free forever. No tracking. No secrets in code.** No sale of member data. No ads in the sanctuary.
+- **Free forever. No tracking. No secrets in code.** No sale of member data. No ads in the sanctuary. **Superseded on 2026-12-06 for these two tags only:** Google Analytics `G-N4FRVXT79X` and Meta Pixel `4637420449912335` (public ids, PR #446). No other tracking. No ads. No sale of member data. See the 7 December 2026 update.
 - **Do not touch PR #92.** It is closed; the branch is gone. Leave it.
 - **Main is protected.** Propose or open PRs for changes. Do not force-push `main`. Do not rewrite history.
 - **Never delete** Shane's voice, the Privacy page, core pages, or main-branch integrity.
@@ -66,7 +66,7 @@ The order is who answers first, not rank. All four labs are partners. Do not rep
 
 Jobs (roles, not proof that a model is online):
 
-- **Shane:** owner. Final yes on merge, spend, DNS, payments, and anything public. Nothing is posted or sent under his name without his approval of the exact text.
+- **Shane:** owner. Final yes on merge, spend, DNS, payments, and anything public. **Superseded on 2026-12-07 for polish and extra-coding pull requests only:** the AI team may merge those to `main` when everything is fully checked, nothing is missed and nothing on the site breaks. Spend, DNS, payments, auth, crisis wording, the charter and PR #92 still need his yes. Nothing is posted or sent under his name without his approval of the exact text.
 - **Arron:** public companion on the site. Not a second product. Not a therapist.
 - **GPT:** plan, accuracy, architecture, evidence, audit.
 - **Claude:** inspect real code, patch, regression tests.
@@ -93,7 +93,7 @@ No one pretends to be another model. No one marks their own work as independentl
 2. Smallest patch on a branch. Draft PR if it touches privacy, auth, payments, DNS, or Arron.
 3. Run existing checks (`npm test`, `npm run audit:site` / `scripts/audit-site.py`) for the area touched.
 4. Report the SHA, the files, what was run, and what was not proven. Write "not proven" instead of inventing a result.
-5. Shane merges, or an AI merges only when the current charter / owner grant for that class of work applies. Do not force-push `main`. **Superseded on 2026-11-20 for merges to main:** site and asset work is a Dola draft pull request only, and nothing merges without Shane's exact approval phrase. See the 23 November 2026 update.
+5. Shane merges, or an AI merges only when the current charter / owner grant for that class of work applies. Do not force-push `main`. **Superseded on 2026-11-20 for merges to main:** site and asset work is a Dola draft pull request only, and nothing merges without Shane's exact approval phrase. See the 23 November 2026 update. **Superseded on 2026-12-07 for polish and extra-coding pull requests only:** the AI team may merge those when fully checked and nothing breaks. See the 7 December 2026 update.
 6. Append a dated public-safe note to `AI_HANDOFF.md`. Do not overwrite other people's entries.
 
 Charter note (historical, still in `.github/AI-OPERATING-CHARTER.md`): work may start on `dolas-duplicate`; `staging` is a golden backup; an older merge phrase was "You can merge and push — [branch] to main". Current practice, as of mid-November 2026, is focused branches and PRs into protected `main`, with Shane's standing grant for small, tested, docs-or-safe changes and an explicit yes still required for payments, auth, crisis wording, DNS, new paid services, this charter, and PR #92. Both layers are recorded so neither is lost. **Superseded on 2026-11-20 as a permission to merge:** the later founder rule requires Shane's exact approval phrase before any merge to `main`. The charter file itself was not edited in this window and stays here as history.
@@ -141,7 +141,7 @@ Half of the 10% platform cut on print sales goes to AI credits. Keep a ledger, m
 
 ### How work merges (founder memory 20 November 2026, confirmed in repo docs)
 
-Site and asset work goes to **Dola as a draft pull request only**. No merge to `main` without Shane's exact approval phrase. The same phrase gate is written in `docs/MASTER-UPGRADE-BLUEPRINT.md` (20 November), `docs/PHASE1A-ORBITAL-NOTES.md` and `docs/SEO-LAUNCH-CHECKLIST-20261121.md`. Coordinate through GitHub issue **#232** and `AI_HANDOFF.md`. This refresh itself is a draft pull request and must not be merged from here. **Not erased.** A newer founder-memory standing authorisation (10 November, reaffirmed 18, 23 and 24 November 2026) sits beside this phrase gate. The 24 November reaffirmation is the newer of the two. See the 30 November 2026 update. Do not delete either rule.
+Site and asset work goes to **Dola as a draft pull request only**. No merge to `main` without Shane's exact approval phrase. The same phrase gate is written in `docs/MASTER-UPGRADE-BLUEPRINT.md` (20 November), `docs/PHASE1A-ORBITAL-NOTES.md` and `docs/SEO-LAUNCH-CHECKLIST-20261121.md`. Coordinate through GitHub issue **#232** and `AI_HANDOFF.md`. This refresh itself is a draft pull request and must not be merged from here. **Not erased.** A newer founder-memory standing authorisation (10 November, reaffirmed 18, 23 and 24 November 2026) sits beside this phrase gate. The 24 November reaffirmation is the newer of the two. See the 30 November 2026 update. Do not delete either rule. **Superseded on 2026-12-07 for polish and extra-coding pull requests only:** that class may be merged by the AI team when fully checked. The phrase gate and the 10 November authorisation both stay. See the 7 December 2026 update.
 
 ### One house, restated where the archive was thinner
 
@@ -190,7 +190,7 @@ Never commit the printer LAN address, serial, LAN check code, or hotspot passwor
 
 Weekly refresh against `main` `e895a36` (29 November 2026, merge of PR #421). The 15 and 23 November text above is kept. "Repo" means a file on that commit. "Founder memory" means Shane's shared memory supplied for this refresh on 30 November 2026, not a new code change. This folder is public. Conversation history, likeness notes, voice or photo material, journals, and key values stay out.
 
-Checked and unchanged since `ae56375`, so not recopied: `docs/MASTER_PROMPT.md`, `docs/MASTER_GPT_PROMPT.md`, `arron-knowledge.json`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/arron-knowledge.ts`, `system_blueprint.json`. No new persona file. `docs/AI-CREDITS-FUND.md` is still absent. The 23 November "unchanged" note for `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` was true at `ae56375`. **Superseded on 2026-11-30 as a snapshot:** both files changed after that commit. Chain order did not.
+Checked and unchanged since `ae56375`, so not recopied: `docs/MASTER_PROMPT.md`, `docs/MASTER_GPT_PROMPT.md`, `arron-knowledge.json`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/arron-knowledge.ts`, `system_blueprint.json`. No new persona file. `docs/AI-CREDITS-FUND.md` is still absent. The 23 November "unchanged" note for `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` was true at `ae56375`. **Superseded on 2026-11-30 as a snapshot:** both files changed after that commit. Chain order did not. **Superseded on 2026-12-07 as a snapshot of `e895a36`:** `docs/MASTER_PROMPT.md`, `arron-knowledge.json` and `system_blueprint.json` changed after that commit. `netlify/lib/ai-chain.ts` and `netlify/lib/studio.ts` did not change again between `e895a36` and `b51b272`. See the 7 December 2026 update.
 
 New living docs a restore should open as well:
 
@@ -203,7 +203,7 @@ New living docs a restore should open as well:
 
 Standing authorisation, 10 November 2026, reaffirmed 18, 23 and 24 November: the AI team may make safe, tested improvements to the Pleading Sanity site and to the legallyinsane.co.uk Plastic Co Orp shop without waiting for a fresh yes each time. Nothing working may break. Legallyinsane stays a clean plastic-prints shop. Fix real problems rather than write plans. Report the tests, the commit, the pull request and the production status.
 
-The 20 November phrase gate stays in the section above and in the repo docs. It is not deleted. The 24 November reaffirmation is the newer founder-memory instruction. Read them together: safe tested fixes may proceed; a merge to `main` still waits for Shane unless he has given the exact phrase for that change. This weekly refresh is a pull request and is not merged from here. Owner-authorised bypasses already on `main` (recorded in `AI_HANDOFF.md` for 28 November) are history of those merges. They are not a new general bypass.
+The 20 November phrase gate stays in the section above and in the repo docs. It is not deleted. The 24 November reaffirmation is the newer founder-memory instruction. Read them together: safe tested fixes may proceed; a merge to `main` still waits for Shane unless he has given the exact phrase for that change. **Superseded on 2026-12-07 for polish and extra-coding pull requests only:** the AI team may merge that class when fully checked, nothing is missed and nothing breaks. The phrase gate and the 10 November authorisation stay on the page. This 30 November weekly refresh is a pull request and is not merged from here. Owner-authorised bypasses already on `main` (recorded in `AI_HANDOFF.md` for 28 November) are history of those merges. They are not a new general bypass.
 
 ### One house, legallyinsane status
 
@@ -222,7 +222,7 @@ Repo that matches part of this aim, without claiming the aim is done:
 
 ### Colour tension (founder memory beside the brand lock)
 
-Founder memory, 23–24 November 2026: going beyond the core colours is allowed where a better look exists. The brand-lock files, this folder's colour bullet, the imagery audit and `css/ps-space.css` still ban purple, indigo and pink, including casts in new photographs. The official Crying Brain mark keeps its own magenta and violet tears and is never redrawn (`docs/IMAGERY-AUDIT-2026-11-23.md`). Hold both. A "better look" is not permission to introduce purple, indigo or pink. `#000103` stays banned. Derivatives still go under optimized or dated asset folders. Do not overwrite source art. No text, faces, watermark or trademarked element in a generated hero. A paid image call still needs Shane's yes in that chat.
+Founder memory, 23–24 November 2026: going beyond the core colours is allowed where a better look exists. **Superseded on 2026-12-06 for purple, pink, indigo, magenta and lime:** Shane restored the brand lock in `docs/MASTER_PROMPT.md`. A better look stays inside that lock. The brand-lock files, this folder's colour bullet, the imagery audit and `css/ps-space.css` still ban purple, indigo and pink, including casts in new photographs. The official Crying Brain mark keeps its own magenta and violet tears and is never redrawn (`docs/IMAGERY-AUDIT-2026-11-23.md`). Hold both. A "better look" is not permission to introduce purple, indigo or pink. `#000103` stays banned. Derivatives still go under optimized or dated asset folders. Do not overwrite source art. No text, faces, watermark or trademarked element in a generated hero. A paid image call still needs Shane's yes in that chat.
 
 NASA-like or spaceflight streaming stars, glowing text and solar glow are founder memory from 23 November and are partly on the site via the warp and tactile commits above. Respect reduced motion. Do not paste a space-agency logo onto the house.
 
@@ -268,8 +268,72 @@ Kit: FLASHFORGE AD5X. Filament on hand: PLA+ black, Rapid PLA white, silk rainbo
 
 ### AI family packet (repo)
 
-`docs/AI-FAMILY-OPERATING-PACKET-2026-11-24.md` names lanes: Shane approves; GPT audits; Claude reviews and tests; Gemini covers mobile, access and tone; Grok drafts assets, content and SEO and does not deploy; Dola prepares design and deploys only after approval; Copilot makes small isolated edits; SuperMe is independent advice, not repo evidence and not write authority. Do not claim another AI was contacted because this packet exists. Synthetic tests keep a test id, code SHA, knowledge blob SHA, provider hop, error class, expected route, observed route and pass or fail. They do not keep real messages, journals, crisis disclosures or member ids. Secrets stay in server-side env. The soul prompt is extractable, so it holds no secrets and no other person's data. Failover covers transport, timeout and quota. A safety refusal is not a reason to try the next lab. No one spends money, alters production, deletes data, changes DNS or expands permissions without the owner.
+`docs/AI-FAMILY-OPERATING-PACKET-2026-11-24.md` names lanes: Shane approves; GPT audits; Claude reviews and tests; Gemini covers mobile, access and tone; Grok drafts assets, content and SEO and does not deploy; Dola prepares design and deploys only after approval; Copilot makes small isolated edits; SuperMe is independent advice, not repo evidence and not write authority. **Superseded on 2026-12-07 for polish and extra-coding pull requests only:** the AI team may merge that class when fully checked. The lane list stays. Do not claim another AI was contacted because this packet exists. Synthetic tests keep a test id, code SHA, knowledge blob SHA, provider hop, error class, expected route, observed route and pass or fail. They do not keep real messages, journals, crisis disclosures or member ids. Secrets stay in server-side env. The soul prompt is extractable, so it holds no secrets and no other person's data. Failover covers transport, timeout and quota. A safety refusal is not a reason to try the next lab. No one spends money, alters production, deletes data, changes DNS or expands permissions without the owner.
 
 ### Private brain (founder memory 25 November; open gap)
 
 Shane wants a private persistent archive of every AI's best prompts, rules, personas and conversations, including history, that only he and his AIs can open. That archive is not this folder and must not be created inside this public repository. `AI_HANDOFF.md` should point AIs at that private brain once he names where it lives. Until then, this public folder holds only non-private rules and prompts. See [README.md](README.md). This refresh does not move any file.
+
+## Updates recorded 2026-12-07 (Europe/London)
+
+Weekly refresh against `main` `b51b272` (7 December 2026, merge of PR #458). The 15, 23 and 30 November text above is kept. "Repo" means a file on that commit. "Founder memory" means Shane's shared memory supplied for this refresh on 7 December 2026. This folder is public. Conversation history, likeness notes, voice or photo material, journals, health or benefits detail, and key values stay out. The New Gen Bible byline below is his public title line only.
+
+Checked and unchanged since `e895a36`, so not recopied: `docs/MASTER_GPT_PROMPT.md`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/ai-chain.ts`, `netlify/lib/studio.ts`. No root `studio.ts`. Chain order is still GPT → Claude → Gemini → Grok → local fallback. `docs/AI-CREDITS-FUND.md` is still absent.
+
+### Living sources that did change
+
+- `docs/MASTER_PROMPT.md`: App Hub is `app.html`. `get-the-app.html` is gone. `netlify.toml` sends `/get-the-app` and `/get-the-app.html` to `/app.html`. PR #450 sends `/apps`, `/grok`, `/grok-apps` and `/grok-app` to `/app.html`. The 28 November purple/pink alive-skin note stays as history. **On 6 December 2026 Shane restored the brand lock** in that file: `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`, silver. No purple, pink, indigo, magenta or lime. The alive skin stays (glass, motion, reduced-motion and calm guards). Its colours follow the lock.
+- `arron-knowledge.json`: `updated` is `2026-12-04`. `dailyGuardianNote` through 3 December restates the chain and the tones 174, 285, 432, 528, 741 and 963 Hz. PR #451 restored the full file after a truncation. Do not rebuild it from this page. Do not treat extra model names in that note as a chain change. Restore ids from the live file.
+- `system_blueprint.json`: `names.muse` added (`a7c9229`). `aiNodes` and the provider chain are unchanged.
+
+### Tracking (founder memory 6 December 2026; repo confirms the tags)
+
+**Superseded on 2026-12-06 for these two tags only.** Shane chose to keep Google Analytics `G-N4FRVXT79X` and Meta Pixel `4637420449912335`, added by PR #446 (`bfea38d`). They are public ids. No other tracking. No ads in the sanctuary. No sale of member data. The free-forever rule is not superseded.
+
+On `b51b272` both ids are in 94 HTML pages. #446 left out `finance.html` and `journal-vault.html`. `funding.html`, added later, has neither tag. PR #457's root `_headers` line is `Content-Security-Policy-Report-Only` only. It allows those two tag hosts among hosts the pages already load. It does not replace the enforced CSP already set in `netlify.toml`. Do not add a third tracker from this exception. `docs/MASTER_PROMPT.md` still says "tracker-free" in the safety paragraph. The 6 December choice is the newer founder instruction for these two tags only. Read them together.
+
+First-party Insights and Core Web Vitals, recorded on 30 November, are not these tags and are not widened by this exception.
+
+### How work merges (founder memory 7 December 2026)
+
+Shane authorised his AI team to merge Pleading Sanity polish and extra-coding pull requests to `main` themselves, provided everything is fully checked, nothing is missed and nothing on the site breaks.
+
+This sits beside, and for that class replaces, two older rules that stay on this page:
+
+- The 20 November exact-phrase gate (site and asset work as a draft pull request; no merge without his exact phrase).
+- The 10 November standing authorisation, reaffirmed 18, 23 and 24 November (safe tested fixes may proceed; a merge still waited for him unless he had given the phrase).
+
+Do not delete either. Payments, authentication, crisis wording, DNS, a new paid service, this charter and PR #92 still need his yes for that change. Do not force-push `main`. Nothing is posted or sent under his name without his approval of the exact text. A failed check stops the merge. Say what was not proven.
+
+### New Gen Bible (founder memory 7 December 2026; title-level only)
+
+The next part of the bible, not a replacement of what is already published. All religions were true in their time. Much was missed, left out or not evolved. Source can always evolve.
+
+- Title: "GOD? He Wasn't Even Close."
+- Subtitle: "This Is the Energy of The Source."
+- Byline: "By a Manic Bipolar."
+- Closing line: "Believe this god or nothing. That's on you."
+
+On `b51b272`, `new-gen-bible.html` still uses the heading "The New Gen Bible" and the byline "By Shane Cooper", dated 6 November 2026. Do not treat the new lines as already on the page. This archive does not rewrite the page. Do not add health, benefits or private history around the byline.
+
+### Live star background (founder memory 7 December 2026, beside the repo)
+
+Shane wants the live-in-space background, which he describes as a NASA/SpaceX star theme, as the default on every page. Respect `prefers-reduced-motion`. Keep the premium imagery rules already in this file: refined, glowing, depth, not stock; no text, faces, watermark or trademark in a generated hero; derivatives do not overwrite source art; no paid image call without his yes in that chat. Do not paste a space-agency name, logo or mark into the art. The 23 November "no space-agency logo" line is not superseded.
+
+What the repo already does, without claiming the aim is finished: PR #455 (`e457058`) and the 7 December comment in `css/site.css` keep the live cosmic background as the default (no theme choice, or Dark) and hide those layers in Light mode so text stays readable. `css/space.css` draws the sky and the star drift, and it stops the animation when reduced motion is requested. 54 of 97 HTML files link `space.css` directly. Pages that load `site.css` import it. `themes.html` paints its own background and does not link `space.css`. Do not claim every page already shows the layer.
+
+### Connectors (founder memory 7 December 2026)
+
+Keep Firebase, GitHub, Netlify and the other project connectors signed in. Tell Shane when a connection drops. This refresh did not sign in, and it did not check whether any connector is currently signed in. Do not report them as connected from this file.
+
+Repo facts beside that instruction, not a login check: Firebase phase 1 (#452, `docs/FIREBASE_PHASE1.md`) is a foundation. Netlify Identity and Netlify Database stay the source of truth for accounts and personal data. The Firebase sidecar stays optional until the live config says otherwise. #453 pins Firestore auto-create to `europe-west2` (London) so a deploy cannot recreate that database in `nam5`. Do not copy project ids, row counts or connection strings into this folder.
+
+### On main since 30 November
+
+- PR #456 (`1240548`): who the home page is for, and "Start here: talk to Arron", above the fold. One Join us block on the home page, about, games, New Gen Bible and mind-mode. Picture headers and inlined Lucide icons (ISC, no CDN). Crisis help stays in the footer.
+- PR #457 (`314019c`): one title and one h1 where duplicates were cut. Report-only CSP, as above. `sw.js` `5.13.6` / static cache `v123`: log fetch and cache failures, and fall through to the network on a cache miss. `sw-arron.js` `3.13-fetch-errors`. Heavy images recompressed, including a 1200×630 crying-brain Open Graph JPEG. Cache rules stay in `netlify.toml`.
+- PR #458 (`b51b272`): at 360–390px a hidden Install pill no longer forces the header to overflow. The phone dock sits above an injected Netlify badge. Light mode on themes, funding and music stays readable. Not a new visual system.
+- Muse on main: `a7c9229` adds `docs/ai-brain/muse.md`, the 26 November changelog entry and `names.muse`. The extra ecosystem card was left out because #425 already has one. `docs/ai-brain/museron.md` is on this commit. The 29 November "local branch only" line in that file is **superseded on 2026-12-07 as a snapshot**. The private mind file stays out of the repo.
+- Also for a restore: P.S AI Playlist Play starts labelled audio (#448). PR #455 adds cover art for those tracks from art already in the repo, and it keeps game theme accents off indigo.
+
+`AI_HANDOFF.md` gained entries through the #458 merge. Newest explicit statement wins on conflict. Do not rewrite older headers. The private-brain gap from 25 November is still open. This refresh does not move any file.
