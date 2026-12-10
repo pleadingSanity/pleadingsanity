@@ -264,6 +264,18 @@
   <div id="ps-playlists-list" class="ps-pl-grid" aria-live="polite"><!-- PRERENDER:ps-playlists:BEGIN -->
 <article class="ps-pl-card ps-pl-human" aria-labelledby="ps-pl-shanes-voice"><span class="ps-pl-badge">Shane's own voice</span><h3 id="ps-pl-shanes-voice">Pleading Socially - Shane's Voice</h3><p class="ps-pl-desc">Original tracks with Shane Cooper's own vocals. Written and voiced by Shane.</p><p class="ps-pl-soon">Coming soon. Nothing is published here until Shane approves it.</p><p class="ps-pl-studio-label">In the studio</p><ul class="ps-pl-studio"><li>Rose Up Out the Madness</li><li>Lights Go Down</li><li>Keep It Moving</li><li>Feel the Rush</li><li>Breaking Free</li></ul></article>
       <!-- PRERENDER:ps-playlists:END --></div>
+  <section id="ps-my-playlists" class="ps-my-playlists" aria-labelledby="ps-my-playlists-title">
+    <span class="radio-kicker">YOUR PLAYLISTS</span>
+    <h2 id="ps-my-playlists-title">My Playlists</h2>
+    <p class="note">Make your own mixes from this library. &ldquo;Best of Sanity&rsquo;s&rdquo; is ready and waiting with all 8 P.S AI tracks. Add any track to any playlist, reorder them, play a whole playlist in order or shuffled. Saved on this device; sign in and your profile playlist shows on your profile too.</p>
+    <form id="ps-pl-create-form" class="ps-pl-create-form">
+      <input id="ps-pl-new-name" type="text" maxlength="60" placeholder="Name your playlist&hellip;" autocomplete="off" aria-label="New playlist name">
+      <button type="submit">Create playlist</button>
+    </form>
+    <p id="ps-pl-sync-note" class="note" role="status"></p>
+    <div id="ps-pl-list" aria-live="polite"><p class="note">Loading your playlists&hellip;</p></div>
+    <noscript><p class="note">Playlists need JavaScript. &ldquo;Best of Sanity&rsquo;s&rdquo; &mdash; all 8 P.S AI tracks &mdash; is listed above.</p></noscript>
+  </section>
   <div id="ps-recent-shelves" class="ps-recent-shelves">
     <section id="ps-your-recent" aria-labelledby="ps-your-recent-title">
       <h3 id="ps-your-recent-title">Your recently played</h3>
@@ -446,6 +458,7 @@
 <script src="/js/ps-radio-persist.js" defer data-ps-radio-persist></script>
 <script src="/js/music-discover.js" defer></script>
 <script src="/js/ps-playlists.js" defer></script>
+<script src="/js/ps-user-playlists.js" defer></script>
 <script src="/js/music-genres.js" defer></script>
 <script src="/js/liked-songs.js" defer></script>
 <script src="/js/music-search.js" defer></script>

@@ -11,14 +11,22 @@
   var KEY = 'ps-space-v1';
 
   var THEMES = [
-    { id: 'deep-space', name: 'Deep Space', s: ['#0b0f19', '#00fff0', '#f59e0b'] },
-    { id: 'chrome', name: 'Chrome', s: ['#0d1014', '#e5e7eb', '#38bdf8'] },
-    { id: 'aurora', name: 'Aurora', s: ['#03140f', '#34d399', '#00fff0'] },
-    { id: 'ember', name: 'Ember Gold', s: ['#140a04', '#f59e0b', '#f97316'] },
-    { id: 'ice', name: 'Ice', s: ['#06121c', '#bae6fd', '#38bdf8'] },
-    { id: 'mono', name: 'Midnight Mono', s: ['#050607', '#f8fafc', '#94a3b8'] },
-    { id: 'sunrise', name: 'Solar Sunrise', s: ['#170d05', '#fb923c', '#fde047'] },
-    { id: 'neon', name: 'Ocean Neon', s: ['#0b0f19', '#38bdf8', '#00fff0'] }
+    { id: 'deep-space', name: 'Deep Space', s: ['#231A30', '#2F2440', '#E88FB8'] },
+    { id: 'sanctuary-rose', name: 'Sanctuary Rose', s: ['#2B1A28', '#3C2437', '#E88FB8'] },
+    { id: 'midnight-plum', name: 'Midnight Plum', s: ['#271A30', '#382644', '#B992D0'] },
+    { id: 'cosmic-lavender', name: 'Cosmic Lavender', s: ['#231A35', '#342848', '#BFA8E8'] },
+    { id: 'ocean-calm', name: 'Ocean Calm', s: ['#1A2630', '#243848', '#8FB8E8'] },
+    { id: 'forest-calm', name: 'Forest Calm', s: ['#1A2923', '#243C34', '#8FE8B8'] },
+    { id: 'sunset-blush', name: 'Sunset Blush', s: ['#2E1F28', '#402C38', '#E8B38F'] },
+    { id: 'galaxy-ink', name: 'Galaxy Ink', s: ['#1E1A28', '#2F2840', '#D0B8E8'] },
+    { id: 'velvet-night', name: 'Velvet Night', s: ['#241A28', '#36263C', '#E8A8C0'] },
+    { id: 'deep-lilac-dusk', name: 'Deep Lilac Dusk', s: ['#251B33', '#37294A', '#C9A8E8'] },
+    { id: 'mauve-shadow', name: 'Mauve Shadow', s: ['#2C1F38', '#3E2D50', '#D8B8E8'] },
+    { id: 'blossom-dusk', name: 'Blossom Dusk', s: ['#2E1C2E', '#402840', '#E8A8D0'] },
+    { id: 'grape-mist', name: 'Grape Mist', s: ['#281B35', '#3A294D', '#D4B8E8'] },
+    { id: 'orchid-silence', name: 'Orchid Silence', s: ['#2A1C32', '#3C2A48', '#E0B8E8'] },
+    { id: 'plum-veil', name: 'Plum Veil', s: ['#2B1C30', '#3D2A46', '#D8A8E8'] },
+    { id: 'pink-mist', name: 'Pink Mist', s: ['#2F1E35', '#412C4B', '#E8B8D8'] }
   ];
   var G = '/assets/images/optimized/generated/';
   var E = '/assets/images/editorial/';

@@ -1,0 +1,189 @@
+/* ============================================================
+   PLEADING SANITY — PROFILE THEMES (ps-themes.css)
+   Shane's direction: DARK, near-black, purple-and-pink, alive.
+   The warm off-white / dusty-teal / amber palette is NOT used here.
+
+   DOLA THREE-LAYER LOCK (Dec 2026): each theme changes ONLY three
+   variables — --ps-bg, --ps-surface, --ps-accent. Text colours are
+   the SAME three values on every theme (body #F0E6F8, heading
+   #E8D4F2, muted #C9B8E0) and every pair clears WCAG 2.1 AA 4.5:1.
+   Values are Dola's 16-theme table (7 Dec 2026), recomputation
+   verified: headings 8.54:1-12.27:1, body 9.81:1-14.09:1, muted
+   6.45:1 worst case, accents as link text min 5.29:1
+   (midnight-plum on its card) - all above the 4.5:1 floor.
+   Picker shows three-colour swatches (js/ps-space.js) =
+   [page, card, accent] per theme.
+
+   Applied with [data-ps-theme="..."] on <html>. The value comes from
+   the member's P.S Space (GET /api/me/space or
+   GET /api/profiles/:username/space), with a localStorage fallback
+   (ps-space-local-v1, legacy ps-space-v1) so a theme still shows
+   signed-out or when the API is down. See js/ps-space.js.
+
+   --ps-* vars theme the whole page. --sp-* rules theme the
+   P.S Space card for the 15 Dola themes below (deep-space, the
+   default, uses the .ps-space defaults in css/ps-space.css).
+   The retired chrome/aurora/ember/ice/mono/sunrise/neon --sp-*
+   rules still in css/ps-space.css are orphaned and inert.
+   Nothing here touches crisis help, and no tracking is added.
+   ============================================================ */
+
+/* Default = deep-space, so a page without a theme still looks right. */
+:root,
+html[data-ps-theme="deep-space"] {
+  /* DOLA LOCK (Dec 2026): text colours are FIXED across all 16 themes.
+     Body #F0E6F8, headings #E8D4F2, muted #C9B8E0 — every pair clears
+     WCAG 2.1 AA 4.5:1 on every theme's page + card backgrounds
+     (worst case: body on forest-calm card 9.81:1; accent as text min 5.29:1). */
+  --ps-bg: #231A30;
+  --ps-surface: #2F2440;
+  --ps-text: #F0E6F8;
+  --ps-muted: #C9B8E0;
+  --ps-heading: #E8D4F2;
+  --ps-accent: #E88FB8;
+  --ps-accent2: #F472B6;
+  --ps-border: rgba(192, 132, 252, 0.35);
+}
+
+/* --- Dola themes: the 8 named themes, values exactly as delivered --- */
+
+html[data-ps-theme="sanctuary-rose"] {
+  --ps-bg: #2B1A28;
+  --ps-surface: #3C2437;
+  --ps-accent: #E88FB8;
+}
+
+html[data-ps-theme="midnight-plum"] {
+  --ps-bg: #271A30;
+  --ps-surface: #382644;
+  --ps-accent: #B992D0;
+}
+
+html[data-ps-theme="cosmic-lavender"] {
+  --ps-bg: #231A35;
+  --ps-surface: #342848;
+  --ps-accent: #BFA8E8;
+}
+
+html[data-ps-theme="ocean-calm"] {
+  --ps-bg: #1A2630;
+  --ps-surface: #243848;
+  --ps-accent: #8FB8E8;
+}
+
+html[data-ps-theme="forest-calm"] {
+  --ps-bg: #1A2923;
+  --ps-surface: #243C34;
+  --ps-accent: #8FE8B8;
+}
+
+html[data-ps-theme="sunset-blush"] {
+  --ps-bg: #2E1F28;
+  --ps-surface: #402C38;
+  --ps-accent: #E8B38F;
+}
+
+html[data-ps-theme="galaxy-ink"] {
+  --ps-bg: #1E1A28;
+  --ps-surface: #2F2840;
+  --ps-accent: #D0B8E8;
+}
+
+html[data-ps-theme="velvet-night"] {
+  --ps-bg: #241A28;
+  --ps-surface: #36263C;
+  --ps-accent: #E8A8C0;
+}
+
+/* --- Dola themes: 7 more, adopted under Dola's names ---
+   The 8th additional theme, amethyst-hush, maps onto deep-space
+   by closest colour family; deep-space keeps its Dola lock
+   (#231A30/#2F2440/#E88FB8) instead, so it is not listed again. */
+
+html[data-ps-theme="deep-lilac-dusk"] {
+  --ps-bg: #251B33;
+  --ps-surface: #37294A;
+  --ps-accent: #C9A8E8;
+}
+
+html[data-ps-theme="mauve-shadow"] {
+  --ps-bg: #2C1F38;
+  --ps-surface: #3E2D50;
+  --ps-accent: #D8B8E8;
+}
+
+html[data-ps-theme="blossom-dusk"] {
+  --ps-bg: #2E1C2E;
+  --ps-surface: #402840;
+  --ps-accent: #E8A8D0;
+}
+
+html[data-ps-theme="grape-mist"] {
+  --ps-bg: #281B35;
+  --ps-surface: #3A294D;
+  --ps-accent: #D4B8E8;
+}
+
+html[data-ps-theme="orchid-silence"] {
+  --ps-bg: #2A1C32;
+  --ps-surface: #3C2A48;
+  --ps-accent: #E0B8E8;
+}
+
+html[data-ps-theme="plum-veil"] {
+  --ps-bg: #2B1C30;
+  --ps-surface: #3D2A46;
+  --ps-accent: #D8A8E8;
+}
+
+html[data-ps-theme="pink-mist"] {
+  --ps-bg: #2F1E35;
+  --ps-surface: #412C4B;
+  --ps-accent: #E8B8D8;
+}
+
+/* --- Apply the theme to the page itself --- */
+html[data-ps-theme] body {
+  background: var(--ps-bg);
+  color: var(--ps-text);
+}
+
+html[data-ps-theme] a {
+  color: var(--ps-accent);
+}
+
+/* --- P.S Space card colours for the 15 Dola themes ---
+   (deep-space uses the .ps-space defaults in css/ps-space.css.
+   --sp-b is a pink/purple companion, --sp-c a light tint of the
+   accent; only --sp-bg/--sp-panel/--sp-a/--sp-glow track Dola.) */
+.ps-space[data-theme="sanctuary-rose"] { --sp-bg: #2B1A28; --sp-panel: rgba(60, 36, 55, 0.78); --sp-a: #E88FB8; --sp-b: #c084fc; --sp-c: #f9a8d4; --sp-glow: rgba(232, 143, 184, 0.4); }
+.ps-space[data-theme="midnight-plum"] { --sp-bg: #271A30; --sp-panel: rgba(56, 38, 68, 0.78); --sp-a: #B992D0; --sp-b: #f472b6; --sp-c: #ddd6fe; --sp-glow: rgba(185, 146, 208, 0.4); }
+.ps-space[data-theme="cosmic-lavender"] { --sp-bg: #231A35; --sp-panel: rgba(52, 40, 72, 0.78); --sp-a: #BFA8E8; --sp-b: #f9a8d4; --sp-c: #e9e4ff; --sp-glow: rgba(191, 168, 232, 0.4); }
+.ps-space[data-theme="ocean-calm"] { --sp-bg: #1A2630; --sp-panel: rgba(36, 56, 72, 0.78); --sp-a: #8FB8E8; --sp-b: #f472b6; --sp-c: #a5f3fc; --sp-glow: rgba(143, 184, 232, 0.35); }
+.ps-space[data-theme="forest-calm"] { --sp-bg: #1A2923; --sp-panel: rgba(36, 60, 52, 0.78); --sp-a: #8FE8B8; --sp-b: #f9a8d4; --sp-c: #bbf7d0; --sp-glow: rgba(143, 232, 184, 0.35); }
+.ps-space[data-theme="sunset-blush"] { --sp-bg: #2E1F28; --sp-panel: rgba(64, 44, 56, 0.78); --sp-a: #E8B38F; --sp-b: #c084fc; --sp-c: #fecdd3; --sp-glow: rgba(232, 179, 143, 0.4); }
+.ps-space[data-theme="galaxy-ink"] { --sp-bg: #1E1A28; --sp-panel: rgba(47, 40, 64, 0.78); --sp-a: #D0B8E8; --sp-b: #e879f9; --sp-c: #c7d2fe; --sp-glow: rgba(208, 184, 232, 0.4); }
+.ps-space[data-theme="velvet-night"] { --sp-bg: #241A28; --sp-panel: rgba(54, 38, 60, 0.78); --sp-a: #E8A8C0; --sp-b: #a78bfa; --sp-c: #f5d0fe; --sp-glow: rgba(232, 168, 192, 0.4); }
+.ps-space[data-theme="deep-lilac-dusk"] { --sp-bg: #251B33; --sp-panel: rgba(55, 41, 74, 0.78); --sp-a: #C9A8E8; --sp-b: #f472b6; --sp-c: #E9DCF6; --sp-glow: rgba(201, 168, 232, 0.4); }
+.ps-space[data-theme="mauve-shadow"] { --sp-bg: #2C1F38; --sp-panel: rgba(62, 45, 80, 0.78); --sp-a: #D8B8E8; --sp-b: #f472b6; --sp-c: #EFE3F6; --sp-glow: rgba(216, 184, 232, 0.4); }
+.ps-space[data-theme="blossom-dusk"] { --sp-bg: #2E1C2E; --sp-panel: rgba(64, 40, 64, 0.78); --sp-a: #E8A8D0; --sp-b: #c084fc; --sp-c: #F6DCEC; --sp-glow: rgba(232, 168, 208, 0.4); }
+.ps-space[data-theme="grape-mist"] { --sp-bg: #281B35; --sp-panel: rgba(58, 41, 77, 0.78); --sp-a: #D4B8E8; --sp-b: #f472b6; --sp-c: #EEE3F6; --sp-glow: rgba(212, 184, 232, 0.4); }
+.ps-space[data-theme="orchid-silence"] { --sp-bg: #2A1C32; --sp-panel: rgba(60, 42, 72, 0.78); --sp-a: #E0B8E8; --sp-b: #c084fc; --sp-c: #F3E3F6; --sp-glow: rgba(224, 184, 232, 0.4); }
+.ps-space[data-theme="plum-veil"] { --sp-bg: #2B1C30; --sp-panel: rgba(61, 42, 70, 0.78); --sp-a: #D8A8E8; --sp-b: #f472b6; --sp-c: #EFDCF6; --sp-glow: rgba(216, 168, 232, 0.4); }
+.ps-space[data-theme="pink-mist"] { --sp-bg: #2F1E35; --sp-panel: rgba(65, 44, 75, 0.78); --sp-a: #E8B8D8; --sp-b: #c084fc; --sp-c: #F6E3EF; --sp-glow: rgba(232, 184, 216, 0.4); }
+
+/* --- Theme picker swatches (my-space.html / profile.html editor) --- */
+.ps-theme-swatch {
+  display: inline-block;
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--ps-border, rgba(255, 255, 255, 0.2));
+}
+
+/* --- DOLA LOCK: headings take the fixed heading colour on every theme --- */
+html[data-ps-theme] h1,
+html[data-ps-theme] h2,
+html[data-ps-theme] h3 {
+  color: var(--ps-heading);
+}
