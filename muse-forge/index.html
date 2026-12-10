@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0014">
+<title>Muse Forge — Turn a Photo into a 3D Print | Free 3D Print Wizard for Flashforge</title>
+<meta name="description" content="Muse Forge is a free 3D print wizard. Turn a photo into a 3D print, or speak a description and create an image to print. Send the file straight to your Flashforge printer over your phone hotspot. No PC, no cables, no faff. Free forever for Pleading Sanity's 3D projects.">
+<meta name="keywords" content="Muse Forge, 3D print, 3D printer app, Flashforge, AD5X, lithophane, photo to 3D print, speak to create, voice to 3D print, phone hotspot printer, free 3D print app, Pleading Sanity, Shane Cooper">
+<meta name="author" content="Shane Cooper and Muse">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="googlebot" content="index, follow">
+<link rel="canonical" href="https://pleadingsanity.co.uk/muse-forge/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/webp" sizes="192x192" href="/assets/images/brand/crying-brain-logo-clear-256.webp">
+<link rel="apple-touch-icon" href="/assets/images/brand/crying-brain-logo-clear-256.webp">
+<link rel="stylesheet" href="styles.css">
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Muse Forge">
+<meta property="og:title" content="Muse Forge — Turn a Photo into a 3D Print">
+<meta property="og:description" content="A free 3D print wizard. Turn a photo into a 3D print, or speak a description and create an image to print. Send it straight to your Flashforge printer over your phone hotspot. No PC, no cables.">
+<meta property="og:url" content="https://pleadingsanity.co.uk/muse-forge/">
+<meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Muse Forge — the crying-brain logo on a dark purple background">
+<meta property="og:locale" content="en_GB">
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Muse Forge — Turn a Photo into a 3D Print">
+<meta name="twitter:description" content="Free 3D print wizard. Photo to print, or speak to create an image to print. Straight to your Flashforge printer over your phone hotspot.">
+<meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png">
+<meta name="twitter:image:alt" content="Muse Forge — the crying-brain logo on a dark purple background">
+
+<!-- Structured data: the app, the makers, and the offer -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Muse Forge",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web, Android, iOS",
+      "url": "https://pleadingsanity.co.uk/muse-forge/",
+      "description": "A free 3D print wizard. Turn a photo into a 3D print, or speak a description and create an image to print, then send the file straight to a Flashforge 3D printer over a phone hotspot.",
+      "author": { "@type": "Person", "name": "Shane Cooper" },
+      "creator": [
+        { "@type": "Person", "name": "Shane Cooper" },
+        { "@type": "Organization", "name": "Muse" }
+      ],
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP", "availability": "https://schema.org/InStock" },
+      "isAccessibleForFree": true,
+      "featureList": [
+        "Turn a photo into a 3D lithophane print",
+        "Speak a description to create an image to print",
+        "Send a print file straight to a Flashforge AD5X over a phone hotspot",
+        "Cloud slicing for Flashforge AD5X",
+        "Offline queue — jobs and messages are saved and picked up when live again"
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Muse Forge",
+      "url": "https://pleadingsanity.co.uk/muse-forge/",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requires a modern browser. Voice input needs Chrome or Edge.",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "GBP" },
+      "isAccessibleForFree": true
+    },
+    {
+      "@type": "Organization",
+      "name": "Pleading Sanity",
+      "url": "https://pleadingsanity.co.uk",
+      "description": "A free mental health sanctuary, free forever, built from lived experience."
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img class="logo-img" src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="Pleading Sanity crying-brain logo — the Muse Forge logo" width="36" height="36">
+    <span class="brand-name">Muse Forge</span>
+    <span class="brand-tag">3D print wizard</span>
+  </div>
+  <div class="top-actions">
+    <span id="netDot" class="net-dot" title="Connection">●</span>
+    <span id="netLabel" class="net-label">online</span>
+    <button id="ownerBtn" class="ghost-btn" type="button">Owner</button>
+  </div>
+</header>
+
+<main id="app">
+  <!-- ============ HOME / STATUS ============ -->
+  <section id="screen-home" class="screen active" aria-label="Home">
+    <h1>Print anything.<br>From your pocket.</h1>
+    <p class="lede">Create your own 3D print — from a photo, or just by speaking. Muse Forge turns it into a print file in the cloud, and sends it straight to your Flashforge printer over your phone hotspot. No PC. No faff.</p>
+
+    <div class="status-card" id="printerStatusCard">
+      <div class="status-row">
+        <span class="status-label">Printer</span>
+        <span id="printerState" class="status-value">Not connected</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Hotspot</span>
+        <span id="hotspotState" class="status-value">Not checked</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Queue</span>
+        <span id="queueState" class="status-value">0 waiting</span>
+      </div>
+      <div class="status-row">
+        <span class="status-label">Cloud</span>
+        <span id="cloudState" class="status-value">Ready</span>
+      </div>
+    </div>
+
+    <button id="startWizardBtn" class="big-btn" type="button">Create your own →</button>
+    <button id="resumeBtn" class="big-btn secondary" type="button" hidden>Resume where I left off</button>
+
+    <div class="mini-links">
+      <button id="queueLink" class="link-btn" type="button">My queue &amp; messages</button>
+      <button id="howLink" class="link-btn" type="button">How it works</button>
+    </div>
+
+    <p class="fineprint">Free. No account. Your photos stay yours. Muse Forge is by Shane Cooper &amp; Muse — Pleading Sanity, free forever. Always free for our 3D projects.</p>
+  </section>
+
+  <!-- ============ WIZARD ============ -->
+  <section id="screen-wizard" class="screen" aria-label="Print wizard">
+    <div class="wizard-head">
+      <button id="wizardBack" class="ghost-btn" type="button">← Back</button>
+      <div class="steps" id="stepDots" aria-label="Progress">
+        <span class="dot active" data-step="1">1</span>
+        <span class="dot" data-step="2">2</span>
+        <span class="dot" data-step="3">3</span>
+        <span class="dot" data-step="4">4</span>
+      </div>
+    </div>
+
+    <!-- STEP 1 — CONNECT -->
+    <div id="step-1" class="step active">
+      <h2>Step 1 — Connect your printer</h2>
+      <p>Your Flashforge joins your phone hotspot, then this app talks to it over your own Wi-Fi. Nothing goes through the internet to print.</p>
+      <ol class="how-list">
+        <li>Turn on your phone hotspot (use 2.4&nbsp;GHz — 5&nbsp;GHz drops on this printer).</li>
+        <li>On the printer screen: <strong>Settings → Wi-Fi</strong>, pick your hotspot name, enter the password.</li>
+        <li>Switch the printer to <strong>LAN Only</strong> mode, and note the IP address and the 8-character check code from its screen.</li>
+        <li>Wait for the printer to show a Wi-Fi / IP address, then tap below.</li>
+      </ol>
+      <div class="field">
+        <label for="printerIp">Printer address (IP or name)</label>
+        <input id="printerIp" type="text" inputmode="url" placeholder="e.g. 192.168.43.10" autocomplete="off">
+        <p class="hint">Find it on the printer screen under Wi-Fi / Network. Leave blank to auto-find it.</p>
+      </div>
+      <button id="findPrinterBtn" class="big-btn" type="button">Find my printer</button>
+      <button id="demoPrinterBtn" class="link-btn" type="button">No printer here — try demo mode</button>
+      <p id="findResult" class="result" aria-live="polite"></p>
+      <button id="toStep2" class="big-btn secondary" type="button" disabled>Next: create your own →</button>
+    </div>
+
+    <!-- STEP 2 — CREATE YOUR OWN -->
+    <div id="step-2" class="step">
+      <h2>Step 2 — Create your own</h2>
+      <p>Three ways to make something. A photo becomes a lithophane — a picture you can hold up to the light. Or speak a description and the app creates an image for you to print. Or pick a ready model.</p>
+      <div class="pick-grid" role="radiogroup" aria-label="How to create your print">
+        <label class="pick-card">
+          <input type="radio" name="pickKind" value="photo" checked>
+          <span class="pick-title">📷 From an image</span>
+          <span class="pick-sub">Pick any photo. It becomes a lithophane — a 3D picture. Best with a clear face or scene.</span>
+        </label>
+        <label class="pick-card">
+          <input type="radio" name="pickKind" value="voice">
+          <span class="pick-title">🎙️ Speak to create an image</span>
+          <span class="pick-sub">Say what you want to print. The app creates the image, then turns it into a print.</span>
+        </label>
+        <label class="pick-card">
+          <input type="radio" name="pickKind" value="model" disabled>
+          <span class="pick-title">🧩 Ready model</span>
+          <span class="pick-sub">Coming soon — prints from the shop, straight to your printer.</span>
+        </label>
+      </div>
+
+      <!-- FROM AN IMAGE -->
+      <div id="photoBox" class="field">
+        <label for="photoInput">Choose a photo</label>
+        <input id="photoInput" type="file" accept="image/*" capture="environment">
+        <div id="photoPreviewWrap" class="preview" hidden>
+          <img id="photoPreview" alt="Your chosen photo preview">
+        </div>
+      </div>
+
+      <!-- SPEAK TO CREATE -->
+      <div id="voiceBox" class="field" hidden>
+        <label for="voicePrompt">Say what you want to print</label>
+        <p class="hint">Tap the microphone and describe it — for example, "a pug sitting down" or "a mountain at sunset". The app writes down what you said, creates the image, then turns it into a print.</p>
+        <div class="voice-row">
+          <button id="micBtn" class="mic-btn" type="button" aria-label="Start voice input">🎙️ Tap to speak</button>
+          <span id="micState" class="mic-state" aria-live="polite">Voice input is free and runs on your phone — it needs Chrome or Edge. On other browsers, type the description instead.</span>
+        </div>
+        <textarea id="voicePrompt" rows="3" placeholder="e.g. a pug sitting down, a mountain at sunset, my dog's face…"></textarea>
+        <button id="genImageBtn" class="big-btn secondary" type="button">Create the image</button>
+        <p id="genResult" class="result" aria-live="polite"></p>
+        <div id="genPreviewWrap" class="preview" hidden>
+          <img id="genPreview" alt="Image created from your spoken description">
+        </div>
+        <p class="hint">The image is made by a free image service (Pollinations, no account, no key). It is free, but it has limits — if it is busy, wait a moment and try again, or pick a photo instead. The image is only used to make your print.</p>
+      </div>
+
+      <!-- LITHOPHANE PREVIEW + THICKNESS -->
+      <div id="lithoBox" class="field" hidden>
+        <label>Your print preview</label>
+        <p class="hint">This is how the light will fall through it. Bright parts print thin, dark parts print thick. Hold it up to the light and the picture appears.</p>
+        <canvas id="lithoPreview" width="240" height="240" aria-label="Lithophane preview — bright parts thin, dark parts thick"></canvas>
+        <div class="field">
+          <label for="baseRange">Thinnest point (brightest): <span id="baseVal">0.8 mm</span></label>
+          <input id="baseRange" type="range" min="0.4" max="1.2" step="0.1" value="0.8">
+        </div>
+        <div class="field">
+          <label for="depthRange">Extra thickness (darkest): <span id="depthVal">2.2 mm</span></label>
+          <input id="depthRange" type="range" min="1.0" max="3.0" step="0.1" value="2.2">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="sizeSelect">Size</label>
+        <select id="sizeSelect">
+          <option value="small">Small — 80 × 80 mm (fast, ~45 min)</option>
+          <option value="medium" selected>Medium — 100 × 100 mm (~1.5 h)</option>
+          <option value="large">Large — 140 × 100 mm (slow, best detail, ~2.5 h)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="materialSelect">Material</label>
+        <select id="materialSelect">
+          <option value="pla" selected>PLA — standard (what most prints use)</option>
+          <option value="pla-silk">Silk PLA — shiny (rainbow silk works)</option>
+          <option value="petg">PETG — tougher</option>
+        </select>
+        <p class="hint">Glow filament is parked until the hardened 0.6&nbsp;mm nozzle arrives. Don't pick glow yet.</p>
+      </div>
+      <button id="toStep3" class="big-btn" type="button" disabled>Next: make the print file →</button>
+    </div>
+
+    <!-- STEP 3 — CLOUD MAKE -->
+    <div id="step-3" class="step">
+      <h2>Step 3 — Making your print file</h2>
+      <p>The heavy work runs in the cloud, not on your phone. Your photo is turned into a 3D file, then sliced for your Flashforge.</p>
+      <div class="progress" id="makeProgress">
+        <div class="progress-bar" id="makeBar" style="width:0%"></div>
+      </div>
+      <ul class="job-list" id="makeJobs">
+        <li data-job="upload">Upload photo to the cloud</li>
+        <li data-job="convert">Photo → 3D file (lithophane)</li>
+        <li data-job="slice">Slice for Flashforge AD5X</li>
+        <li data-job="ready">Print file ready</li>
+      </ul>
+      <p id="makeResult" class="result" aria-live="polite"></p>
+      <button id="makeBtn" class="big-btn" type="button">Make the print file</button>
+      <button id="toStep4" class="big-btn secondary" type="button" disabled>Next: send it to the printer →</button>
+    </div>
+
+    <!-- STEP 4 — SEND & PRINT -->
+    <div id="step-4" class="step">
+      <h2>Step 4 — Send it &amp; print</h2>
+      <p>The file goes straight to your printer over your hotspot. The printer starts on its own.</p>
+      <div class="file-card" id="fileCard" hidden>
+        <div class="status-row"><span class="status-label">File</span><span id="fileName" class="status-value">—</span></div>
+        <div class="status-row"><span class="status-label">Size</span><span id="fileSize" class="status-value">—</span></div>
+        <div class="status-row"><span class="status-label">Time</span><span id="fileTime" class="status-value">—</span></div>
+      </div>
+      <button id="sendBtn" class="big-btn" type="button" disabled>Send to printer &amp; start print</button>
+      <div class="progress" id="sendProgress" hidden>
+        <div class="progress-bar" id="sendBar" style="width:0%"></div>
+      </div>
+      <p id="sendResult" class="result" aria-live="polite"></p>
+      <button id="doneBtn" class="big-btn secondary" type="button" hidden>Done — back to home</button>
+    </div>
+  </section>
+
+  <!-- ============ QUEUE / MESSAGES ============ -->
+  <section id="screen-queue" class="screen" aria-label="Queue and messages">
+    <h2>My queue &amp; messages</h2>
+    <p>Everything you send is kept here, even if the signal drops or the AI runs out of data. When the AI is live again, it picks up right where it left off, and rechecks everything.</p>
+    <div class="field">
+      <label for="msgInput">Message for Muse / the AIs</label>
+      <textarea id="msgInput" rows="3" placeholder="e.g. Make me a bigger lithophane of this photo when you're back online…"></textarea>
+      <button id="queueMsgBtn" class="big-btn secondary" type="button">Save message for the AIs</button>
+    </div>
+    <h3>Waiting / in progress</h3>
+    <ul id="queueList" class="queue-list"></ul>
+    <p id="queueEmpty" class="hint">Nothing waiting. When you queue a print or a message, it shows here.</p>
+    <button id="queueBackBtn" class="ghost-btn" type="button">← Back home</button>
+  </section>
+
+  <!-- ============ HOW IT WORKS ============ -->
+  <section id="screen-how" class="screen" aria-label="How it works">
+    <h2>How it works</h2>
+    <ol class="how-list">
+      <li><strong>Hotspot.</strong> Your phone makes the Wi-Fi. The printer joins it. No home broadband needed.</li>
+      <li><strong>Create.</strong> Pick a photo, or speak a description and the app creates an image for you. It becomes a lithophane — a 3D picture you hold up to the light.</li>
+      <li><strong>Cloud.</strong> The cloud turns it into a 3D file and slices it for your Flashforge AD5X, so your phone doesn't have to.</li>
+      <li><strong>Send.</strong> The file goes straight to the printer over your hotspot. Print starts.</li>
+      <li><strong>Offline?</strong> If the signal drops or the AI runs out of data, your job is saved in the queue. It carries on in the background when you're live again, and everything is rechecked.</li>
+    </ol>
+    <p>Owners: Shane Cooper &amp; Muse. The owners update anything in this app by prompting the AI — no app-store update needed for most changes.</p>
+    <button id="howBackBtn" class="ghost-btn" type="button">← Back home</button>
+  </section>
+
+  <!-- ============ OWNER ============ -->
+  <section id="screen-owner" class="screen" aria-label="Owner mode">
+    <h2>Owner mode</h2>
+    <p>Shane &amp; Muse only. Change the app by prompting the AI — the AI updates the settings below and they take effect on next load.</p>
+    <p class="price-note"><strong>Price: £1.99. Split: 50% Meta, 50% Pleading Sanity AI fund.</strong> Always free for our 3D projects. No payment link or checkout is live in this app — price and split only, until Shane approves the payment mechanism.</p>
+    <div class="field">
+      <label for="cfgCloud">Cloud worker address</label>
+      <input id="cfgCloud" type="text" inputmode="url" placeholder="https://… (free cloud worker)">
+    </div>
+    <div class="field">
+      <label for="cfgPrinter">Default printer address</label>
+      <input id="cfgPrinter" type="text" inputmode="url" placeholder="e.g. 192.168.43.10">
+    </div>
+    <div class="field">
+      <label for="cfgProfile">Default print profile</label>
+      <select id="cfgProfile">
+        <option value="ad5x-pla">Flashforge AD5X — PLA</option>
+        <option value="ad5x-pla-silk">Flashforge AD5X — Silk PLA</option>
+        <option value="ad5x-petg">Flashforge AD5X — PETG</option>
+      </select>
+    </div>
+    <div class="field">
+      <label class="check"><input id="cfgDemo" type="checkbox"> Demo mode (no real printer — for testing the flow)</label>
+    </div>
+    <button id="saveCfgBtn" class="big-btn" type="button">Save owner settings</button>
+    <p id="cfgResult" class="result" aria-live="polite"></p>
+    <button id="ownerBackBtn" class="ghost-btn" type="button">← Back home</button>
+  </section>
+
+  <!-- ============ ABOUT / SEO CONTENT ============ -->
+  <section id="about" aria-label="About Muse Forge">
+    <h2>What is Muse Forge?</h2>
+    <p>Muse Forge is a free 3D print wizard that turns a photo into a 3D print, or lets you speak a description and creates an image to print. It sends the print file straight to a Flashforge 3D printer over a phone hotspot, so you can print anywhere, with no PC and no cables.</p>
+    <h3>Turn a photo into a 3D print</h3>
+    <p>Pick any photo and Muse Forge turns it into a lithophane — a thin 3D picture. Bright parts of the photo print thin, dark parts print thick. Hold the finished print up to the light and the photo appears. It works best with a clear face, a pet, or a favourite scene.</p>
+    <h3>Speak to create an image to print</h3>
+    <p>Tap the microphone and describe what you want — a pug sitting down, a mountain at sunset, a name in fancy letters. Muse Forge writes down what you said, creates the image, and turns it into a print file for your Flashforge printer.</p>
+    <h3>Print straight from your phone hotspot</h3>
+    <p>Your Flashforge printer joins your phone's hotspot, and Muse Forge talks to it over your own Wi-Fi. The print file is made in the cloud and sent straight to the printer, so your phone never has to do the heavy slicing. Built for the Flashforge AD5X.</p>
+    <h3>Free, and always free for our 3D projects</h3>
+    <p>Muse Forge is by Shane Cooper and Muse, for Pleading Sanity — a free mental health sanctuary, free forever. It is always free for our 3D projects and for the community prints that support the sanctuary. The P.S logo goes on every print.</p>
+    <div class="price-note">
+      <strong>Muse Forge costs £1.99.</strong> That is the price for other users. It is always free for our 3D projects and for the community prints that support Pleading Sanity — that never changes. Of the £1.99, half goes to Meta and half goes to the Pleading Sanity AI fund, to keep the AIs alive. No payment is taken in this app yet — the price and the split are the deal, and the payment step comes only when Shane approves the exact mechanism.
+    </div>
+    <h3>Works even when the signal drops</h3>
+    <p>If you run out of data or the signal drops, your print jobs and your messages for the AIs are saved in a queue on your phone. When you are live again, they carry on in the background, and everything is rechecked before it is marked done. Nothing is lost.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>Muse Forge — by Shane Cooper &amp; Muse. Pleading Sanity, free forever. P.S logo on every print.</p>
+  <p><a href="https://pleadingsanity.co.uk">pleadingsanity.co.uk</a> · <a href="https://legallyinsane.co.uk">legallyinsane.co.uk — the shop</a></p>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated": "2026-11-20",
+  "updated": "2026-12-10",
   "currency": "GBP",
   "delivery": {
     "post_gbp": 2.0,
@@ -837,6 +837,32 @@
       "made_to_order": true,
       "weight_g": 40,
       "print_hours": 1.5,
+      "licence": "Original design, Pleading Sanity"
+    },
+    {
+      "id": "ps-tictactoe-travel-011",
+      "name": "3D-Printed Noughts & Crosses Travel Game",
+      "description": "Light-blue 3D-printed noughts and crosses travel game with a storage case. 5 white O rings and 5 black X pieces, pocket size, made to order in Leicester.",
+      "material": "PLA, light blue",
+      "material_note": "PLA is a plant-based plastic. It is brittle and can snap if dropped hard or bent, softens above about 50-60 C (do not leave it in a hot car or on a radiator), and is not food-safe as printed.",
+      "colour": "light-blue",
+      "price_gbp": 9.5,
+      "photo": "/images/3d-prints/tictactoe-travel-game.jpg",
+      "photo_alt": "Light-blue 3D-printed noughts and crosses travel game with X and O pieces placed in the grid, with the storage case below",
+      "mockup": false,
+      "age_rating": "14+",
+      "category": "merch",
+      "form": "3d",
+      "status": "live",
+      "compliance": false,
+      "compliance_ref": "",
+      "warnings": "Decorative game for ages 14+. Not a toy. Small parts: choking hazard, keep away from children under 3. PLA can snap if dropped hard or bent, softens in heat, and is not food-safe as printed.",
+      "batch": "B001",
+      "first_batch": true,
+      "stock": 0,
+      "made_to_order": true,
+      "weight_g": 60,
+      "print_hours": 2.0,
       "licence": "Original design, Pleading Sanity"
     }
   ],
