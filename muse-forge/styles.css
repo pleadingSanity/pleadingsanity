@@ -1,0 +1,155 @@
+/* Muse Forge — dark purple-pink, near-black. Founder direction: Shane's theme. */
+:root {
+  --bg: #0b0014;
+  --bg2: #160a24;
+  --card: #1e0f30;
+  --card2: #261338;
+  --pink: #ff4fd8;
+  --purple: #a855f7;
+  --violet: #7c3aed;
+  --text: #f5eefc;
+  --muted: #c9b3dd;
+  --line: #3d2358;
+  --ok: #34d399;
+  --warn: #fbbf24;
+  --bad: #f87171;
+  --radius: 18px;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: radial-gradient(1200px 600px at 80% -10%, #2a0a4a 0%, transparent 60%),
+              radial-gradient(900px 500px at -10% 30%, #3b0f4f 0%, transparent 55%),
+              var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  min-height: 100vh;
+}
+.topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; position: sticky; top: 0; z-index: 10;
+  background: rgba(11, 0, 20, .85); backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.brand { display: flex; align-items: baseline; gap: 8px; }
+.logo { color: var(--pink); font-size: 22px; }
+.brand-name { font-weight: 800; font-size: 19px; letter-spacing: .2px; }
+.brand-tag { color: var(--muted); font-size: 12px; }
+.top-actions { display: flex; align-items: center; gap: 8px; }
+.net-dot { color: var(--ok); font-size: 13px; }
+.net-dot.off { color: var(--bad); }
+.net-label { color: var(--muted); font-size: 12px; }
+main { max-width: 560px; margin: 0 auto; padding: 18px 16px 40px; }
+.screen { display: none; }
+.screen.active { display: block; }
+h1 { font-size: 34px; line-height: 1.08; margin: 10px 0 8px; }
+h2 { font-size: 24px; margin: 6px 0 8px; }
+h3 { font-size: 16px; margin: 18px 0 6px; }
+.lede { color: var(--muted); font-size: 16px; line-height: 1.5; }
+.status-card, .file-card {
+  background: linear-gradient(160deg, var(--card), var(--bg2));
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; margin: 16px 0;
+}
+.status-row { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0; font-size: 14px; }
+.status-label { color: var(--muted); }
+.status-value { font-weight: 700; text-align: right; }
+.big-btn {
+  display: block; width: 100%; margin: 12px 0; padding: 16px;
+  border: 0; border-radius: var(--radius); cursor: pointer;
+  font-size: 17px; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, var(--violet), var(--pink));
+  box-shadow: 0 6px 24px rgba(255, 79, 216, .35);
+}
+.big-btn:disabled { opacity: .45; cursor: not-allowed; box-shadow: none; }
+.big-btn.secondary { background: var(--card2); color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+.ghost-btn {
+  background: transparent; color: var(--text); border: 1px solid var(--line);
+  border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: 14px;
+}
+.link-btn {
+  background: none; border: 0; color: var(--pink); cursor: pointer;
+  font-size: 14px; padding: 8px 4px; text-decoration: underline;
+}
+.mini-links { display: flex; gap: 18px; margin-top: 6px; }
+.fineprint { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 18px; }
+.wizard-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.steps { display: flex; gap: 8px; }
+.dot {
+  width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center;
+  border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 700;
+}
+.dot.active { background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; border-color: transparent; }
+.dot.done { background: var(--ok); color: #06281a; border-color: transparent; }
+.step { display: none; }
+.step.active { display: block; }
+.how-list { line-height: 1.65; color: var(--text); padding-left: 20px; }
+.how-list li { margin-bottom: 8px; }
+.field { margin: 14px 0; }
+.field label { display: block; font-weight: 700; font-size: 14px; margin-bottom: 6px; }
+.field input[type="text"], .field input[type="url"], .field select, .field textarea {
+  width: 100%; padding: 13px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg2); color: var(--text); font-size: 16px;
+}
+.hint { color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+.result { font-size: 14px; line-height: 1.5; min-height: 20px; }
+.result.ok { color: var(--ok); }
+.result.bad { color: var(--bad); }
+.pick-grid { display: grid; gap: 10px; margin: 12px 0; }
+.pick-card {
+  display: block; padding: 14px; border: 1px solid var(--line); border-radius: var(--radius);
+  background: var(--card); cursor: pointer;
+}
+.pick-card:has(input:checked) { border-color: var(--pink); box-shadow: 0 0 0 2px rgba(255, 79, 216, .35); }
+.pick-card input { accent-color: var(--pink); }
+.pick-title { display: block; font-weight: 800; font-size: 16px; margin: 4px 0; }
+.pick-sub { display: block; color: var(--muted); font-size: 13px; line-height: 1.45; }
+.preview { margin-top: 10px; }
+.preview img { max-width: 100%; border-radius: 12px; border: 1px solid var(--line); }
+.progress { height: 12px; background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; margin: 14px 0; }
+.progress-bar { height: 100%; background: linear-gradient(90deg, var(--violet), var(--pink)); transition: width .4s ease; }
+.job-list { list-style: none; padding: 0; margin: 10px 0; }
+.job-list li { padding: 9px 4px; color: var(--muted); border-bottom: 1px solid var(--line); }
+.job-list li::before { content: "○ "; }
+.job-list li.doing { color: var(--text); }
+.job-list li.doing::before { content: "◌ "; color: var(--warn); }
+.job-list li.done { color: var(--ok); }
+.job-list li.done::before { content: "● "; }
+.job-list li.failed { color: var(--bad); }
+.job-list li.failed::before { content: "✕ "; }
+.queue-list { list-style: none; padding: 0; margin: 8px 0; }
+.queue-list li {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px; margin-bottom: 10px; font-size: 14px; line-height: 1.5;
+}
+.queue-list .q-meta { color: var(--muted); font-size: 12px; display: block; margin-top: 4px; }
+.check { font-weight: 600 !important; }
+.foot { max-width: 560px; margin: 0 auto; padding: 0 16px 28px; color: var(--muted); font-size: 12px; text-align: center; }
+@media (max-width: 380px) { h1 { font-size: 28px; } }
+
+/* ---- Muse Forge v2: brain logo, create-your-own, voice, pricing -------- */
+.logo-img { width: 36px; height: 36px; border-radius: 50%; display: block; }
+.brand { align-items: center; }
+.voice-row { display: flex; align-items: center; gap: 12px; margin: 10px 0; flex-wrap: wrap; }
+.mic-btn {
+  padding: 14px 18px; border-radius: 999px; border: 1px solid var(--pink);
+  background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff;
+  font-size: 16px; font-weight: 800; cursor: pointer;
+}
+.mic-btn.listening { background: var(--bad); border-color: var(--bad); animation: pulse 1.2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(248, 113, 113, .5); } 70% { box-shadow: 0 0 0 12px rgba(248, 113, 113, 0); } 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0); } }
+.mic-state { color: var(--muted); font-size: 13px; line-height: 1.45; flex: 1; min-width: 180px; }
+#lithoPreview { width: 100%; max-width: 240px; border-radius: 12px; border: 1px solid var(--line); display: block; margin: 8px 0; background: #000; }
+input[type="range"] { width: 100%; accent-color: var(--pink); }
+#voicePrompt { width: 100%; padding: 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--text); font-size: 16px; margin: 10px 0; }
+#about { margin-top: 28px; border-top: 1px solid var(--line); padding-top: 10px; }
+#about h2 { font-size: 20px; }
+#about h3 { font-size: 16px; margin-top: 16px; }
+#about p { color: var(--muted); font-size: 15px; line-height: 1.6; }
+.price-note {
+  background: linear-gradient(160deg, var(--card), var(--bg2));
+  border: 1px solid var(--pink); border-radius: var(--radius);
+  padding: 14px 16px; margin: 16px 0; font-size: 14px; line-height: 1.6;
+}
+.price-note strong { color: var(--pink); }
+.foot a { color: var(--pink); }
