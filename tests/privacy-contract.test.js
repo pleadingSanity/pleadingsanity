@@ -2,7 +2,9 @@
 // Run with: node --test tests/privacy-contract.test.js
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, relative } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 const arron = readFileSync(new URL('../netlify/functions/arron.mts', import.meta.url), 'utf8');
 const finance = readFileSync(new URL('../js/finance.js', import.meta.url), 'utf8');
@@ -41,3 +43,31 @@ test('Existing AI chain remains present; do not replace with a new router', () =
 
 // These source checks are baseline guards, NOT proof of live deletion,
 // in-flight cancellation, provider privacy, or complete local-data removal.
+
+
+test('No GA4 or Meta Pixel tracking code is present in public HTML pages', () => {
+  const root = fileURLToPath(new URL('../', import.meta.url));
+  const ignored = new Set(['.git', 'node_modules', 'binary-src', 'dist', 'build', '.netlify']);
+  const htmlFiles = [];
+  const walk = dir => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        if (!ignored.has(entry.name)) walk(join(dir, entry.name));
+      } else if (entry.isFile() && entry.name.toLowerCase().endsWith('.html')) {
+        htmlFiles.push(join(dir, entry.name));
+      }
+    }
+  };
+  walk(root);
+  const markers = [
+    'googletagmanager.com/gtag/js',
+    'G-N4FRVXT79X',
+    'connect.facebook.net/en_US/fbevents.js',
+    '4637420449912335'
+  ];
+  const offenders = htmlFiles.filter(file => {
+    const html = readFileSync(file, 'utf8');
+    return markers.some(marker => html.includes(marker));
+  }).map(file => relative(root, file));
+  assert.deepEqual(offenders, [], 'Tracking markers found in: ' + offenders.join(', '));
+});

@@ -1,7 +1,7 @@
 /* Insane Radio — perfection buff (loaded LAST, additive only).
    Covers: station-card art via existing --theme-bg hook, prominent Stop,
    floating global Stop, now-playing album art, vote/tracklist polish.
-   Palette: teal #00fff0 / amber #f59e0b / navy #0b0f19. No purple. */
+   Palette: teal #00fff0 / amber #f59e0b / navy #0b0f19. No rose. */
 
 /* ---- 1. Station cover art (grouped themes, dark overlay keeps text readable) ---- */
 .station-card.theme-reprezent,
@@ -110,6 +110,7 @@ body.radio-page { padding-bottom: 96px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   .radio-float-stop, .station-card { animation: none !important; transition: none !important; }
 }
 

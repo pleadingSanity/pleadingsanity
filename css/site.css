@@ -39,7 +39,8 @@ html:root body.ps-calm h1{text-shadow:none}
 html:root[data-theme="light"] .ps-city-copy .tagline{color:#1c5257}
 html:root[data-theme="light"] .ps-city-kicker{color:#71500f}
 @media(max-width:760px){.ps-city-home .ps-city-intro{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:1rem;margin-bottom:1.5rem}.ps-city-home .ps-city-copy h1{font-size:clamp(3rem,15vw,5rem)}.ps-city-art{box-shadow:4px 4px 0 #071018}.ps-city-art img{max-height:350px;object-fit:contain}.ps-city-home .ps-city-copy .home-primary-actions{display:grid;grid-template-columns:minmax(0,1fr)}.ps-city-home .ps-city-copy .home-primary-actions a{justify-content:center}.ps-city-home .ps-city-copy .atmosphere-hint{display:none}}
-@media(prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}html:root :is(.ps-city-art,.ps-start-grid>a,.home-tool-card,.game-card){animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  @view-transition { navigation: none; }html:root{scroll-behavior:auto}html:root :is(.ps-city-art,.ps-start-grid>a,.home-tool-card,.game-card){animation:none!important;transition:none!important}}
 @media print{html:root body{background:#fff!important;color:#000!important}.ps-city-art{box-shadow:none}.ps-city-home .ps-city-intro{display:block}}
 
 html:root[data-theme="light"] :is(a,button,input,select,textarea,summary):focus-visible{outline-color:#71500f}
@@ -108,7 +109,7 @@ a, button, [role="button"] {
 .click-card>*:not(.click-card-link){position:relative;z-index:2}
 .click-card[aria-disabled="true"],.click-card.is-disabled{opacity:.6;border-style:dashed}
 @media(prefers-reduced-motion:reduce){.click-card,.click-card:hover{transition:none!important;transform:none!important}}
-/* Income / support strip — opt-in, ships in site.css so no layout shift. Dark/teal/amber, no purple. */
+/* Income / support strip — opt-in, ships in site.css so no layout shift. Dark/teal/amber, no rose. */
 .ps-donate-strip{box-sizing:border-box;max-width:760px;margin:2rem auto 0;padding:18px 20px;border-radius:18px;border:1px solid rgba(232,121,249,.35);background:linear-gradient(135deg,rgba(232,121,249,.10),rgba(245,158,11,.07)),#0d1b2a;text-align:center;color:#eef6ff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 .ps-donate-strip-lead{margin:0 0 6px;font-size:1.05rem;font-weight:700;line-height:1.5;color:#eef6ff}
 .ps-donate-strip-sub{margin:0 0 12px;font-size:.92rem;line-height:1.55;color:#a9c7d1}
@@ -226,7 +227,7 @@ html[data-theme="light"] .ps-join-kicker{color:#92400e}
 @media (max-width:440px){html body .ps-nav .ps-nav-inner button.ps-theme{padding:0 11px;font-size:0.86rem;border-radius:999px;gap:0}}
 @media (max-width:370px){html body .ps-nav .ps-nav-inner button.ps-theme{padding:0 9px;font-size:0.82rem}}
 
-/* Round images — shared helpers (Dec 2026, dark purple-pink space direction).
+/* Round images — shared helpers (Dec 2026, dark rose-mauve space direction).
    .ps-round / .ps-circle mean circle, same as css/ps-space-journey.css. */
 .ps-round{border-radius:50%;object-fit:cover}
 .ps-circle{border-radius:50%;object-fit:cover}

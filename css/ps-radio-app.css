@@ -23,8 +23,8 @@
 .ps-pl-tracks li{margin:0}
 .ps-track-btn{width:100%;min-height:48px;text-align:left;display:flex;align-items:center;gap:.75rem;padding:.55rem .7rem;border-radius:12px;border:1px solid rgba(232,143,184,.28);background:#2F2440;color:#F0E6F8;font:inherit;cursor:pointer}
 .ps-track-btn:hover,.ps-track-btn:focus-visible{border-color:#E88FB8;box-shadow:0 0 0 2px rgba(232,143,184,.25)}
-.ps-track-btn:focus-visible{outline:3px solid #a855f7;outline-offset:2px}
-.ps-track-btn.is-current{border-color:#a855f7;background:rgba(168,85,247,.08)}
+.ps-track-btn:focus-visible{outline:3px solid #e879f9;outline-offset:2px}
+.ps-track-btn.is-current{border-color:#e879f9;background:rgba(168,85,247,.08)}
 .ps-track-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
 .ps-track-title{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ps-track-sub{font-size:.82rem;color:#C9B8E0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -54,7 +54,7 @@
 .ps-app-controls button,.ps-recent-clear{min-height:48px;min-width:48px;border-radius:12px;border:1px solid rgba(232,143,184,.4);background:#2F2440;color:#F0E6F8;font:inherit;font-weight:700;padding:.4rem .75rem;cursor:pointer}
 .ps-app-controls button:focus-visible,.ps-recent-clear:focus-visible,.ps-mini button:focus-visible{outline:3px solid #E88FB8;outline-offset:2px}
 .ps-app-controls #ps-app-play{background:#E88FB8;color:#231A30;border-color:#E88FB8;box-shadow:0 0 0 4px rgba(232,143,184,.18),0 0 22px rgba(232,143,184,.4)}
-.ps-app-controls #ps-app-radio[aria-pressed="true"]{background:rgba(168,85,247,.16);border-color:#a855f7;color:#f0abfc}
+.ps-app-controls #ps-app-radio[aria-pressed="true"]{background:rgba(168,85,247,.16);border-color:#e879f9;color:#f0abfc}
 .ps-app-seek,.ps-app-vol{display:flex;align-items:center;gap:.5rem;flex:1 1 160px;color:#C9B8E0;font-size:.82rem}
 .ps-app-seek input,.ps-app-vol input,.ps-mini input[type="range"]{width:100%;min-height:44px;accent-color:#E88FB8;cursor:pointer}
 

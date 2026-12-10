@@ -2,7 +2,7 @@
    PLEADING SANITY — UI POLISH (light touch, additive)
    Reusable classes: .gradient-text, .glass, .reveal
    Plus global: consistent transitions, focus-visible,
-   hover lift+glow. Teal + amber only — no purple/indigo.
+   hover lift+glow. Teal + amber only — no rose/mauve-blue.
 ===================================================== */
 
 /* ---- Gradient text: teal -> amber ---- */
@@ -45,6 +45,7 @@
 .reveal-js .reveal-delay-3 { transition-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   .reveal-js .reveal { opacity: 1; transform: none; transition: none; }
 }
 

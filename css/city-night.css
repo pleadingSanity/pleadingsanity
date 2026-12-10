@@ -38,7 +38,8 @@ html:root body.ps-calm h1{text-shadow:none}
 html:root[data-theme="light"] .ps-city-copy .tagline{color:#1c5257}
 html:root[data-theme="light"] .ps-city-kicker{color:#71500f}
 @media(max-width:760px){.ps-city-home .ps-city-intro{grid-template-columns:minmax(0,1fr);gap:1.5rem;padding:1rem;margin-bottom:1.5rem}.ps-city-home .ps-city-copy h1{font-size:clamp(2.25rem,12.5vw,5rem)}.ps-city-art{box-shadow:4px 4px 0 #071018}.ps-city-art img{max-height:350px;object-fit:contain}.ps-city-home .ps-city-copy .home-primary-actions{display:grid;grid-template-columns:minmax(0,1fr)}.ps-city-home .ps-city-copy .home-primary-actions a{justify-content:center}.ps-city-home .ps-city-copy .atmosphere-hint{display:none}}
-@media(prefers-reduced-motion:reduce){html:root{scroll-behavior:auto}html:root :is(.ps-city-art,.ps-start-grid>a,.home-tool-card,.game-card){animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){
+  @view-transition { navigation: none; }html:root{scroll-behavior:auto}html:root :is(.ps-city-art,.ps-start-grid>a,.home-tool-card,.game-card){animation:none!important;transition:none!important}}
 @media print{html:root body{background:#fff!important;color:#000!important}.ps-city-art{box-shadow:none}.ps-city-home .ps-city-intro{display:block}}
 
 html:root[data-theme="light"] :is(a,button,input,select,textarea,summary):focus-visible{outline-color:#71500f}
