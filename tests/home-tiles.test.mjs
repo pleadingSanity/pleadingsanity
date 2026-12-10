@@ -12,9 +12,10 @@ test('home has six image-led jump tiles with real images', () => {
   for (const t of tiles) assert.ok(existsSync(new URL('.' + t[2], root)), t[2]);
 });
 
-test('drop teaser: exact wording, no price, no designer name, safe external link', () => {
+test('public drop keeps the workshop item off the homepage, has no price or designer name, and uses a safe external link', () => {
+  assert.doesNotMatch(html, /Flexi Mech Dragon|flexi-mech-dragon/i);
   const drop = html.slice(html.indexOf('<aside class="hx-drop"'), html.indexOf('</aside>', html.indexOf('<aside class="hx-drop"')));
-  assert.match(drop, /New drop coming soon: Flexi Mech Dragon in silk rainbow/);
+  assert.ok(drop.includes('hx-drop'), 'public drop card remains present');
   assert.match(drop, /href="https:\/\/legallyinsane\.co\.uk" target="_blank" rel="noopener noreferrer"/);
   assert.doesNotMatch(drop, /£|\$|price|WinsomeBog|croc/i);
 });

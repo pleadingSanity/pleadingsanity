@@ -66,9 +66,11 @@ test('banner URLs never carry the Identity id; id route stays owner-only', () =>
   assert.match(api, /images\/banner-of\/\$\{encodeURIComponent\(p\.username\)\}/);
 });
 
-test('Ocean Neon stays on the brand lock', () => {
+test('16 private-space themes avoid retired bright leftovers and keep the locked dark base', () => {
   assert.doesNotMatch(js + css, /#a3e635|#22d3ee|#67e8f9/i);
-  assert.match(js, /\{ id: 'neon', name: 'Ocean Neon', s: \['#0b0f19', '#38bdf8', '#00fff0'\] \}/);
+  const themeRows = js.match(/\{ id: '[a-z0-9-]+', name: '[^']+', s: \[/g) || [];
+  assert.equal(themeRows.length, 16, 'the approved 16 private-space themes remain present');
+  assert.match(js, /'#0b0f19'/);
 });
 
 test('YouTube player loads only on a tap, from the privacy-enhanced host', () => {
