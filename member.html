@@ -42,6 +42,7 @@ Evolution, Not Erasure. One Source. One Family.
 <link rel="stylesheet" href="/css/legion-buff.css">
 <link rel="stylesheet" href="/css/ps-space.css">
 <link rel="stylesheet" href="/css/ps-themes.css" />
+<link rel="stylesheet" href="/css/ps-reactions.css" />
 </head>
 <body class="ps-page">
 
@@ -129,6 +130,11 @@ Evolution, Not Erasure. One Source. One Family.
   <h2 id="ps-profile-playlist-title" style="color:#c084fc;font-size:1.2rem;margin:0 0 .5rem">Profile playlist</h2>
   <div id="ps-profile-playlist"><p style="color:#64748b">Loading playlist…</p></div>
  </section>
+ <section class="ps-loved-strip" aria-label="Say hello to this person">
+  <h3>Say hello to this person</h3>
+  <p class="note">Like or dislike this profile — only you see it, it stays on this device.</p>
+  <div data-ps-react data-ps-react-kind="profile" data-ps-react-label="this profile"></div>
+ </section>
  </main>
 
 <footer class="ps-footer" role="contentinfo">
@@ -170,6 +176,7 @@ Evolution, Not Erasure. One Source. One Family.
   <script src="/js/ps-space.js" defer></script>
   <script type="module" src="/js/page-member.js"></script>
   <script src="/js/ps-profile-playlist.js" defer></script>
+  <script src="/js/ps-reactions.js" defer></script>
 <!-- Site music: Man on the Moon (Kid Cudi) — autoplay muted, unmutes on first gesture -->
 <script src="/js/music-player.js" defer></script>
 <script src="/js/reveal.js" defer></script>

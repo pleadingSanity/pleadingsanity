@@ -258,6 +258,7 @@
 <link rel="stylesheet" href="/css/music-shelves.css">
 <link rel="stylesheet" href="/css/ps-buff.css">
 <link rel="stylesheet" href="/css/ps-space-journey.css">
+<link rel="stylesheet" href="/css/ps-reactions.css">
 </head>
 <body class="music-room ps-journey">
 <!-- Space journey layers: real NASA photos, public domain. Static under prefers-reduced-motion / Calmer View. -->
@@ -503,6 +504,11 @@
     <div id="liked-songs-list" aria-live="polite"><p class="note">Loading liked songs.</p></div>
     <p class="note">More of Shane's mixes: <a href="https://music.youtube.com/playlist?list=PLYwYYbhm_674" target="_blank" rel="noopener noreferrer">Shane's main playlist ↗</a> · <a href="https://music.youtube.com/playlist?list=PLhZnPPln9EKVzn2CBtCscdniW7_NrB5r_" target="_blank" rel="noopener noreferrer">hop to the hippy ↗</a> · <a href="https://music.youtube.com/playlist?list=PLhZnPPln9EKXpOTYoX6GHt7MEATzJtxy9" target="_blank" rel="noopener noreferrer">my game music ↗</a></p>
   </section>
+  <section class="ps-loved-strip" aria-labelledby="ps-loved-title">
+    <h3 id="ps-loved-title">Loved by you</h3>
+    <p class="note">The P.S AI tracks you liked, on this device only. Tap Like on any track and it shows up here. Your likes are never shared or counted publicly.</p>
+    <div data-ps-loved="track"><p class="ps-loved-empty">Nothing loved yet — tap Like on a track and it will show up here, only on this device.</p></div>
+  </section>
 <aside class="ps-donate-strip" aria-label="Support the movement">
   <p class="ps-donate-strip-lead">Keep the AIs online &amp; the movement free — every bit helps.</p>
   <p class="ps-donate-strip-sub">Hosting, the AI companion and the free games run on community support. No paywall, no ads, no data sales.</p>
@@ -554,6 +560,7 @@
 <script src="/js/music-app-player.js" defer></script>
 <script src="/js/ps-radio-persist.js" defer data-ps-radio-persist></script>
 <script src="/js/music-discover.js" defer></script>
+<script src="/js/ps-reactions.js" defer></script>
 <script src="/js/ps-playlists.js" defer></script>
 <script src="/js/ps-user-playlists.js" defer></script>
 <script src="/js/ps-scroll-polish.js" defer></script>

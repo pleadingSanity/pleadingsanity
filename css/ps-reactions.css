@@ -1,0 +1,247 @@
+/* ============================================================
+   PLEADING SANITY — REACTIONS + VISION POLISH (ps-reactions.css)
+   Round like / dislike buttons, round track art, and the
+   "Loved by you" strip. Dark purple-pink, same as the rest of
+   the sanctuary. Nothing here touches crisis help, and no
+   tracking is added. Reactions are private: only your own
+   reaction is ever shown, never a public count.
+   ============================================================ */
+
+/* --- Like / Dislike buttons: round, obvious, kind --- */
+.ps-reactions {
+  display: inline-flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.ps-react {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  background: rgba(47, 36, 64, 0.85);
+  color: #F0E6F8;
+  font: inherit;
+  font-weight: 650;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ps-react:hover {
+  transform: translateY(-2px);
+  border-color: #e879f9;
+  box-shadow: 0 4px 18px rgba(232, 121, 249, 0.35);
+}
+
+.ps-react:focus-visible {
+  outline: 2px solid #E88FB8;
+  outline-offset: 2px;
+}
+
+.ps-react.is-on {
+  background: #e879f9;
+  border-color: #e879f9;
+  color: #231A30;
+}
+
+.ps-react-dislike.is-on {
+  background: #7c5a86;
+  border-color: #7c5a86;
+  color: #F0E6F8;
+}
+
+.ps-reactions-row {
+  margin-top: 12px;
+}
+
+.ps-reactions-note {
+  margin: 6px 0 0;
+  font-size: 0.82rem;
+  color: #C9B8E0;
+}
+
+/* --- Track cards: round art, alive --- */
+.ps-track-card .ps-art,
+.ps-track-card .ps-track-art {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.ps-track-card .ps-art img,
+.ps-track-card .ps-track-art img {
+  border-radius: 50%;
+}
+
+/* The now-playing art is round too, so the player feels like the cards. */
+.ps-app-now-art {
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+/* --- "Loved by you" strip --- */
+.ps-loved-strip {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  background: rgba(47, 36, 64, 0.72);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+}
+
+.ps-loved-strip h3 {
+  margin: 0 0 0.25rem;
+  color: #E8D4F2;
+}
+
+.ps-loved-strip .ps-loved-empty {
+  margin: 0.5rem 0 0;
+  color: #C9B8E0;
+}
+
+.ps-loved-list {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ps-loved-item {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(232, 121, 249, 0.18);
+  border: 1px solid rgba(232, 121, 249, 0.45);
+  color: #F0E6F8;
+  font-weight: 650;
+  font-size: 0.92rem;
+}
+
+/* --- Theme / image of the day strip --- */
+.ps-day-strip {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  background: rgba(35, 26, 48, 0.72);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+
+.ps-day-strip .ps-day-block {
+  flex: 1 1 220px;
+  min-width: 220px;
+}
+
+.ps-day-strip h3 {
+  margin: 0 0 0.25rem;
+  color: #E8D4F2;
+}
+
+.ps-day-strip p {
+  margin: 0.25rem 0 0.75rem;
+  color: #C9B8E0;
+}
+
+.ps-day-swatch {
+  display: inline-block;
+  width: 100%;
+  max-width: 220px;
+  height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.ps-day-img {
+  width: 100%;
+  max-width: 320px;
+  border-radius: 50%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border: 2px solid rgba(232, 121, 249, 0.5);
+}
+
+.ps-day-btn {
+  display: inline-block;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid #e879f9;
+  background: #e879f9;
+  color: #231A30;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.ps-day-btn.ghost {
+  background: transparent;
+  color: #F0E6F8;
+  border-color: rgba(192, 132, 252, 0.55);
+}
+
+.ps-day-btn:hover {
+  transform: translateY(-2px);
+}
+
+.ps-day-btn:focus-visible {
+  outline: 2px solid #E88FB8;
+  outline-offset: 2px;
+}
+
+/* --- Humans + AIs, together strip --- */
+.ps-together-strip {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1.5rem;
+  border-radius: 16px;
+  background: rgba(47, 36, 64, 0.72);
+  border: 1px solid rgba(192, 132, 252, 0.35);
+}
+
+.ps-together-strip h2,
+.ps-together-strip h3 {
+  margin: 0 0 0.25rem;
+  color: #E8D4F2;
+}
+
+.ps-together-strip p {
+  margin: 0.25rem 0 0.75rem;
+  color: #F0E6F8;
+}
+
+.ps-together-strip .ps-together-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 0.75rem;
+}
+
+.ps-together-strip .ps-together-links a {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(192, 132, 252, 0.55);
+  color: #F0E6F8;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.ps-together-strip .ps-together-links a:hover {
+  border-color: #e879f9;
+  background: rgba(232, 121, 249, 0.15);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ps-react,
+  .ps-day-btn {
+    transition: none;
+    transform: none !important;
+  }
+}
