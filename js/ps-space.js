@@ -1,24 +1,36 @@
-/* P.S Space: a new-gen profile studio (themes, cover, profile song, bio, mood,
-   Top 8 with AI and human members side by side, links, privacy).
+/* P.S Space: a new-gen profile studio — themes, cover, profile song, bio, mood,
+   Top 8 with AI and human members side by side, links, privacy, and a
+   profile playlist of P.S library tracks (space.playlist, max 20).
    Signed-in members: saved to their account through /api/me/space and shown
    on their public /@username page. Guests: saved in this browser only.
+   Theme is also applied to the whole page (data-ps-theme on <html>)
+   the moment it is picked. Nothing autoplays.
    Songs are the site's own approved P.S library tracks or the member's own
    YouTube links. Nothing autoplays: library audio is created on a tap with
    preload none, and a YouTube player only loads after a tap (no autoplay flag).
    Only same-origin requests. No tracking. */
 (function () {
   'use strict';
-  var KEY = 'ps-space-v1';
+  var KEY = 'ps-space-local-v1';
+  var LEGACY_KEY = 'ps-space-v1'; // older guest saves; read once, then moved to KEY
 
   var THEMES = [
-    { id: 'deep-space', name: 'Deep Space', s: ['#0b0f19', '#00fff0', '#f59e0b'] },
-    { id: 'chrome', name: 'Chrome', s: ['#0d1014', '#e5e7eb', '#38bdf8'] },
-    { id: 'aurora', name: 'Aurora', s: ['#03140f', '#34d399', '#00fff0'] },
-    { id: 'ember', name: 'Ember Gold', s: ['#140a04', '#f59e0b', '#f97316'] },
-    { id: 'ice', name: 'Ice', s: ['#06121c', '#bae6fd', '#38bdf8'] },
-    { id: 'mono', name: 'Midnight Mono', s: ['#050607', '#f8fafc', '#94a3b8'] },
-    { id: 'sunrise', name: 'Solar Sunrise', s: ['#170d05', '#fb923c', '#fde047'] },
-    { id: 'neon', name: 'Ocean Neon', s: ['#0b0f19', '#38bdf8', '#00fff0'] }
+    { id: 'deep-space', name: 'Deep Space', s: ['#231A30', '#2F2440', '#E88FB8'] },
+    { id: 'sanctuary-rose', name: 'Sanctuary Rose', s: ['#2B1A28', '#3C2437', '#E88FB8'] },
+    { id: 'midnight-plum', name: 'Midnight Plum', s: ['#271A30', '#382644', '#B992D0'] },
+    { id: 'cosmic-lavender', name: 'Cosmic Lavender', s: ['#231A35', '#342848', '#BFA8E8'] },
+    { id: 'ocean-calm', name: 'Ocean Calm', s: ['#1A2630', '#243848', '#8FB8E8'] },
+    { id: 'forest-calm', name: 'Forest Calm', s: ['#1A2923', '#243C34', '#8FE8B8'] },
+    { id: 'sunset-blush', name: 'Sunset Blush', s: ['#2E1F28', '#402C38', '#E8B38F'] },
+    { id: 'galaxy-ink', name: 'Galaxy Ink', s: ['#1E1A28', '#2F2840', '#D0B8E8'] },
+    { id: 'velvet-night', name: 'Velvet Night', s: ['#241A28', '#36263C', '#E8A8C0'] },
+    { id: 'deep-lilac-dusk', name: 'Deep Lilac Dusk', s: ['#251B33', '#37294A', '#C9A8E8'] },
+    { id: 'mauve-shadow', name: 'Mauve Shadow', s: ['#2C1F38', '#3E2D50', '#D8B8E8'] },
+    { id: 'blossom-dusk', name: 'Blossom Dusk', s: ['#2E1C2E', '#402840', '#E8A8D0'] },
+    { id: 'grape-mist', name: 'Grape Mist', s: ['#281B35', '#3A294D', '#D4B8E8'] },
+    { id: 'orchid-silence', name: 'Orchid Silence', s: ['#2A1C32', '#3C2A48', '#E0B8E8'] },
+    { id: 'plum-veil', name: 'Plum Veil', s: ['#2B1C30', '#3D2A46', '#D8A8E8'] },
+    { id: 'pink-mist', name: 'Pink Mist', s: ['#2F1E35', '#412C4B', '#E8B8D8'] }
   ];
   var G = '/assets/images/optimized/generated/';
   var E = '/assets/images/editorial/';
@@ -53,7 +65,7 @@
     { id: 'sol', name: 'Sol', role: 'AI Studio', href: '/ai-studio.html', img: H + 'ai-welcome-hero.webp' }
   ];
   var PRIVACY = { public: 'Public, anyone with the link', members: 'Members, signed-in people only', friends: 'Friends only' };
-  var DEFAULTS = { theme: 'deep-space', cover: 'brain-nebula', name: '', mood: '', bio: '', song: null, top8: ['ai:arron', 'space:ps-radio', 'space:healing-hz', 'space:feed'], links: [], privacy: 'private' };
+  var DEFAULTS = { theme: 'deep-space', cover: 'brain-nebula', name: '', mood: '', bio: '', song: null, top8: ['ai:arron', 'space:ps-radio', 'space:healing-hz', 'space:feed'], links: [], playlist: [], privacy: 'private' };
 
   var tracks = [];
   var audio = null;
@@ -107,13 +119,25 @@
     if (!find(COVERS, out.cover) && out.cover !== 'my-banner') out.cover = DEFAULTS.cover;
     out.top8 = (Array.isArray(out.top8) ? out.top8 : []).map(normTop).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 8);
     out.links = (Array.isArray(out.links) ? out.links : []).filter(safeUrl).slice(0, 4);
+    // Profile playlist: P.S library track ids only (same shape as the server:
+    // /^[a-z0-9_-]{1,64}$/i, lowercased, deduped, max 20). Missing means [].
+    out.playlist = (Array.isArray(out.playlist) ? out.playlist : []).filter(function (t) { return typeof t === 'string' && /^[a-z0-9_-]{1,64}$/i.test(t); }).map(function (t) { return t.toLowerCase(); }).filter(function (v, i, a) { return a.indexOf(v) === i; }).slice(0, 20);
     out.song = normSong(out.song);
     return out;
   }
 
-  function loadLocal() { var d = {}; try { d = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { d = {}; } return normalise(d); }
-  function hasLocal() { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
+  function readRaw(key) { try { return JSON.parse(localStorage.getItem(key)) || {}; } catch (e) { return {}; } }
+  function loadLocal() {
+    var d = readRaw(KEY);
+    if (!Object.keys(d).length) { // one-time move from the older guest key
+      var legacy = readRaw(LEGACY_KEY);
+      if (Object.keys(legacy).length) { d = legacy; saveLocal(d); try { localStorage.removeItem(LEGACY_KEY); } catch (e) {} }
+    }
+    return normalise(d);
+  }
+  function hasLocal() { try { return !!localStorage.getItem(KEY) || !!localStorage.getItem(LEGACY_KEY); } catch (e) { return false; } }
   function saveLocal(d) { try { localStorage.setItem(KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
+  function applyPageTheme(theme) { try { if (find(THEMES, theme)) document.documentElement.setAttribute('data-ps-theme', theme); } catch (e) {} }
 
   var NOTE = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>';
   var PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>';
@@ -194,9 +218,17 @@
       '<p class="sp-mood">' + esc(d.mood || (ctx.readonly ? '' : 'Set a mood line, how you are really doing.')) + '</p>' +
       privacyChip(d, ctx) + '</div></div>' +
       '<div class="sp-body"><div class="sp-panel"><h3>About me</h3><p class="sp-bio">' + esc(d.bio || (ctx.readonly ? 'No bio yet.' : 'Write a few lines about you. What keeps you going, what you make, what you love.')) + '</p>' + (links ? '<ul class="sp-links">' + links + '</ul>' : '') + '</div>' +
-      '<div class="sp-panel"><h3>Profile song</h3>' + songHTML(d.song, ctx) + '</div>' +
+      '<div class="sp-panel"><h3>Profile song</h3>' + songHTML(d.song, ctx) + (d.playlist && d.playlist.length ? '<p class="sp-note" style="margin-top:.5rem">Profile playlist: ' + d.playlist.length + ' P.S track' + (d.playlist.length === 1 ? '' : 's') + ' — tap play on my profile. Nothing autoplays.</p>' : '') + '</div>' +
       '<div class="sp-panel sp-wide"><h3>' + (ctx.readonly ? 'Top 8' : 'My Top 8') + ' <small>AI and human, side by side</small></h3>' + (top.length ? '<div class="sp-top8">' + top.map(tileHTML).join('') + '</div>' : '<p class="sp-empty">' + (ctx.readonly ? 'Nothing here yet.' : 'Choose up to 8: the AI family, your friends, spaces or tracks.') + '</p>') + '</div></div>' +
       '</article>';
+  }
+
+  // pick/sw live inside renderForm, so the playlist grid is built with them.
+  function playlistField(d, pick, sw) {
+    if (!tracks.length) return '<p class="sp-note">Loading the P.S library… save once and come back, or wait a moment and the tracks appear.</p>';
+    return '<div class="sp-grid" role="group" aria-label="Profile playlist">' + tracks.map(function (t, i) {
+      return pick('checkbox', 'playlist', String(t.id).toLowerCase(), (d.playlist || []).indexOf(String(t.id).toLowerCase()) > -1, sw(THEMES[(i % (THEMES.length - 1)) + 1].s), esc(t.title) + '<br><small class="sp-ai">' + esc(t.label || 'AI-generated') + '</small>');
+    }).join('') + '</div>';
   }
 
   function renderForm(d, ctx) {
@@ -223,7 +255,7 @@
       var items = all.filter(function (p) { return p.kind === kind; });
       if (!items.length) return '';
       return '<p class="sp-sub">' + title + '</p><div class="sp-grid">' + items.map(function (p) {
-        var art = p.person ? '<span class="sp-pick-person">' + avatarHTML(p.person) + '</span>' : p.img ? '<img src="' + esc(p.img) + '" alt="" width="320" height="180" loading="lazy" decoding="async">' : sw(['#0b0f19', '#00fff0', '#f59e0b']);
+        var art = p.person ? '<span class="sp-pick-person">' + avatarHTML(p.person) + '</span>' : p.img ? '<img src="' + esc(p.img) + '" alt="" width="320" height="180" loading="lazy" decoding="async">' : sw(['#231A30', '#2F2440', '#E88FB8']);
         return pick('checkbox', 'top8', p.id, d.top8.indexOf(p.id) > -1, art, esc(p.name) + (p.kind === 'track' ? ' (AI)' : ''));
       }).join('') + '</div>';
     };
@@ -242,6 +274,7 @@
       '<label class="sp-field"><span>Mood or status line</span><input type="text" name="mood" maxlength="' + (acct ? 280 : 90) + '" value="' + esc(d.mood) + '" placeholder="Rising, one day at a time"></label>' +
       '<label class="sp-field"><span>Bio</span><textarea name="bio" rows="4" maxlength="' + (acct ? 300 : 600) + '">' + esc(d.bio) + '</textarea></label></div></fieldset>' +
       '<fieldset><legend>Profile song</legend><p class="sp-note" style="margin-bottom:.6rem">' + songNote + '</p><div class="sp-grid" role="radiogroup" aria-label="Profile song">' + songs + '</div>' + ytField + '</fieldset>' +
+      '<fieldset><legend>Profile playlist</legend><p class="sp-note" style="margin-bottom:.6rem">Pick up to 20 P.S tracks. They play on your profile when someone taps play — nothing autoplays. <span class="sp-count" data-sp-playlist-count></span></p>' + playlistField(d, pick, sw) + '</fieldset>' +
       '<fieldset><legend>My Top 8</legend><p class="sp-note" style="margin-bottom:.6rem">Pick up to 8. AI and human members sit side by side. <span class="sp-count" data-sp-count></span></p>' + top + '</fieldset>' +
       '<fieldset><legend>Links</legend><div style="display:grid;gap:.6rem">' + links + '</div></fieldset>' +
       '<fieldset><legend>Privacy</legend><div class="sp-row" role="radiogroup" aria-label="Who can see my space">' + privacy + '</div></fieldset>' +
@@ -267,6 +300,7 @@
       bio: String(fd.get('bio') || '').trim().slice(0, ctx.mode === 'account' ? 300 : 600),
       song: song,
       top8: fd.getAll('top8').slice(0, 8),
+      playlist: fd.getAll('playlist').map(function (t) { return String(t).toLowerCase(); }).filter(function (t, i, a) { return /^[a-z0-9_-]{1,64}$/i.test(t) && a.indexOf(t) === i; }).slice(0, 20),
       links: fd.getAll('link').map(function (s) { return String(s).trim(); }).filter(safeUrl).slice(0, 4),
       privacy: ctx.mode === 'account' ? (String(fd.get('privacy') || 'public')) : 'private'
     };
@@ -365,6 +399,7 @@
 
     function paint(keepForm) {
       root.dataset.theme = d.theme;
+      applyPageTheme(d.theme); // whole page wears the theme the moment it is picked
       var preview = root.querySelector('[data-sp-preview]');
       preview.innerHTML = renderCard(d, ctx);
       wireSong(preview, d);
@@ -380,10 +415,15 @@
         var n = form.querySelectorAll('input[name=top8]:checked').length;
         boxes.forEach(function (b) { b.disabled = !b.checked && n >= 8; });
         if (count) count.textContent = n + ' of 8 chosen';
+        var pBoxes = form.querySelectorAll('input[name=playlist]');
+        var pn = form.querySelectorAll('input[name=playlist]:checked').length;
+        pBoxes.forEach(function (b) { b.disabled = !b.checked && pn >= 20; });
+        var pCount = form.querySelector('[data-sp-playlist-count]');
+        if (pCount) pCount.textContent = pn + ' of 20 tracks';
       }
       limit();
       form.addEventListener('change', function (e) {
-        if (e.target.name === 'top8') limit();
+        if (e.target.name === 'top8' || e.target.name === 'playlist') limit();
         var live = read(form, d, ctx);
         if (JSON.stringify(live.song) !== JSON.stringify(d.song)) stopSong();
         d = live; paint(true);
@@ -401,7 +441,7 @@
         button.disabled = true; status.textContent = 'Saving…';
         callAPI('/api/me/space', {
           method: 'PUT',
-          body: { space: { theme: d.theme, cover: d.cover, song: d.song, top8: d.top8, links: d.links }, displayName: d.name, bio: d.bio, statusText: d.mood, privacy: d.privacy }
+          body: { space: { theme: d.theme, cover: d.cover, song: d.song, top8: d.top8, links: d.links, playlist: d.playlist }, displayName: d.name, bio: d.bio, statusText: d.mood, privacy: d.privacy }
         }).then(function (res) {
           if (!res.ok) throw new Error(res.status === 401 ? 'You have been signed out, so this was not saved to your account. Sign in and save again.' : (res.body && res.body.error) || res.message || 'Could not save to your account. Nothing was changed.');
           ctx.saved = true;
@@ -437,7 +477,7 @@
       d = normalise(b.space);
       d.name = b.profile.displayName || ''; d.bio = b.profile.bio || ''; d.mood = b.profile.statusText || ''; d.privacy = b.profile.privacy;
       // First time on an account: carry over anything they built as a guest on this device.
-      if (!b.saved && hasLocal()) { var local = loadLocal(); d.theme = local.theme; d.cover = local.cover; d.song = local.song && local.song.type === 'library' ? local.song : d.song; d.top8 = local.top8; d.links = local.links.length ? local.links : d.links; }
+      if (!b.saved && hasLocal()) { var local = loadLocal(); d.theme = local.theme; d.cover = local.cover; d.song = local.song && local.song.type === 'library' ? local.song : d.song; d.top8 = local.top8; d.links = local.links.length ? local.links : d.links; d.playlist = local.playlist && local.playlist.length ? local.playlist : d.playlist; }
       paint();
       Promise.all([getJSON('/api/friends'), getJSON('/api/profile-songs')]).then(function (more) {
         var friends = more[0].ok && Array.isArray(more[0].body.friends) ? more[0].body.friends : [];
@@ -471,6 +511,7 @@
       d.name = b.profile.displayName; d.bio = b.profile.bio; d.mood = b.profile.statusText; d.privacy = 'public';
       var ctx = { readonly: true, embed: el.getAttribute('data-embed') === 'youtube', profile: b.profile, bannerUrl: b.bannerUrl, people: b.people || [] };
       el.dataset.theme = d.theme;
+      applyPageTheme(d.theme); // the member's page wears their theme
       el.innerHTML = renderCard(d, ctx);
       el.querySelector('.sp-privacy') && el.querySelector('.sp-privacy').remove();
       wireSong(el, d);
@@ -479,7 +520,7 @@
     if (!el._spWatch) { el._spWatch = true; window.addEventListener('pagehide', stopSong); onAuth(function () { if (el.isConnected) { el._spTries = 0; mountPublic(el); } }); }
   }
 
-  window.PSSpace = { mountPublic: mountPublic };
+  window.PSSpace = { mountPublic: mountPublic, localKey: KEY, applyTheme: applyPageTheme };
   var studio = document.getElementById('ps-space');
   if (studio) mountStudio(studio);
   var pub = document.getElementById('ps-space-public');

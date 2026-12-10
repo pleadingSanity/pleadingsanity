@@ -76,31 +76,77 @@
     return map;
   }
 
+  // Share one track: native share sheet where the browser has one,
+  // otherwise copy the track link to the clipboard. Never navigates
+  // away, never autoplays. The button briefly confirms what happened.
+  var MUSIC_PAGE_URL = 'https://pleadingsanity.co.uk/music/index.html';
+  function shareTrack(track, btn) {
+    var text = (track.title || 'A track') + ' — Pleading Socially · Pleading Sanity';
+    var done = function (msg) {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    };
+    if (navigator.share) {
+      navigator.share({ title: 'Pleading Sanity Music', text: text, url: MUSIC_PAGE_URL })
+        .then(function () { done('Shared'); })
+        .catch(function () { /* user closed the sheet — nothing to say */ });
+      return;
+    }
+    var payload = text + ' ' + MUSIC_PAGE_URL;
+    function legacyCopy() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = payload;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done('Link copied');
+      } catch (e) { done('Share'); }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(function () { done('Link copied'); }, legacyCopy);
+    } else legacyCopy();
+  }
+
+  // One track as its own card: square art block, name + genre +
+  // duration, a one-line "why this matters", then Play / Queue /
+  // Share / Add to playlist. Only the Play button carries
+  // data-track-id, so the delegated play handler (bindTrackClicks)
+  // fires from Play and nowhere else on the card.
   function trackButton(track, extraLabel) {
     var li = document.createElement('li');
     li.className = 'ps-track-card';
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'ps-track-btn';
-    btn.setAttribute('data-track-id', track.id);
-    btn.setAttribute('data-ps-share', 'song');
-    btn.setAttribute('data-ps-title', track.title || '');
-    btn.setAttribute('data-ps-artist', track.artist || 'Pleading Socially');
-    btn.setAttribute('data-ps-url', 'https://pleadingsanity.co.uk/music/index.html?track=' + encodeURIComponent(track.id));
+    var art = artFor(track);
+    li.appendChild(art);
+    var body = el('div', 'ps-track-body');
     var label = track.title + (track.label ? ' (' + track.label + ')' : '');
     if (extraLabel) label += ' — ' + extraLabel;
     var origin = badgeInfo(track);
-    btn.setAttribute('aria-label', 'Play ' + label + ', ' + origin.name);
-    btn.appendChild(artFor(track));
-    var meta = el('span', 'ps-track-meta');
-    meta.appendChild(el('span', 'ps-track-title', track.title));
+    var title = el('span', 'ps-track-title', track.title);
+    title.title = label;
+    body.appendChild(title);
     var sub = (track.artist || 'Pleading Socially');
     if (track.genre) sub += ' · ' + track.genre;
     var tempo = discover() && discover().bpmValue(track);
     if (tempo !== null && tempo !== undefined) sub += ' · ' + tempo + ' BPM';
     if (track.durationSeconds) sub += ' · ' + fmtDuration(track.durationSeconds);
-    meta.appendChild(el('span', 'ps-track-sub', sub));
-    btn.appendChild(meta);
+    body.appendChild(el('span', 'ps-track-sub', sub));
+    if (track.why) body.appendChild(el('p', 'ps-track-why', track.why));
+    li.appendChild(body);
+    var actions = el('div', 'ps-track-actions');
+    var play = document.createElement('button');
+    play.type = 'button';
+    play.className = 'ps-track-play';
+    play.textContent = 'Play';
+    play.setAttribute('data-track-id', track.id);
+    play.setAttribute('aria-label', 'Play ' + label + ', ' + origin.name);
+    actions.appendChild(play);
     var queue = document.createElement('button');
     queue.type = 'button';
     queue.className = 'ps-queue-add';
@@ -110,8 +156,22 @@
       var r = radio();
       if (r && r.enqueue) r.enqueue(track.id);
     });
-    li.appendChild(btn);
-    li.appendChild(queue);
+    actions.appendChild(queue);
+    var share = document.createElement('button');
+    share.type = 'button';
+    share.className = 'ps-track-share';
+    share.textContent = 'Share';
+    share.setAttribute('aria-label', 'Share ' + track.title);
+    share.addEventListener('click', function () { shareTrack(track, share); });
+    actions.appendChild(share);
+    var addpl = document.createElement('button');
+    addpl.type = 'button';
+    addpl.className = 'ps-track-addpl';
+    addpl.textContent = 'Add to playlist';
+    addpl.setAttribute('aria-label', 'Add ' + track.title + ' to one of your playlists');
+    addpl.setAttribute('data-ps-add-playlist', track.id);
+    actions.appendChild(addpl);
+    li.appendChild(actions);
     return li;
   }
 

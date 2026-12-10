@@ -4,8 +4,8 @@
 // Evolution Not Erasure • One Source • One Consciousness • One Family
 // ==============================================================
 
-const VERSION = '5.13.6'; // v5.13.6: log fetch and cache failures and fall through to the network. v5.13.5: stardust 30, one-suit spider, world scenes + game level paths rebased onto new main.
-const STATIC_CACHE = 'pleading-sanity-static-v123'; // v123: error logging. v122: spider script + world scenes + game-campaign.js precache.
+const VERSION = '5.13.7'; // v5.13.7: consolidated PR (Dec 2026) — precache new theme/playlist/space files. v5.13.6: log fetch and cache failures and fall through to the network.
+const STATIC_CACHE = 'pleading-sanity-static-v124'; // v124: consolidated PR precache. v123: error logging.
 
 const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
@@ -70,6 +70,14 @@ const PRECACHE_URLS = [
     '/js/progress-merge.js',
     '/js/game-scores.js',
     '/css/ps-game-art.css',
+  '/css/ps-themes.css',
+  '/css/ps-buff.css',
+  '/css/ps-space-journey.css',
+  '/js/ps-user-playlists.js',
+  '/js/ps-profile-playlist.js',
+  '/js/ps-autofollow.js',
+  '/js/ps-parallax.js',
+  '/js/ps-scroll-polish.js',
     '/assets/games/characters/blinky-128.webp',
     '/assets/games/characters/blinky-v2.webp',
     '/assets/games/characters/bruno-128.webp',

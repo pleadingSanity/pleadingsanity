@@ -1,0 +1,181 @@
+/* ============================================================
+   P.S SPACE JOURNEY — parallax starfield + homepage showcase.
+   Shane's direction (Dec 2026): the site should feel like you
+   are IN space. Three fixed photo layers (NASA public-domain
+   starfield / nebula / galaxy) drift at different speeds as you
+   scroll, so scrolling feels like travelling through space.
+   Dola lock still rules the UI chrome: page #231A30, card
+   #2F2440, headings #E8D4F2, body #F0E6F8, muted #C9B8E0,
+   accent #E88FB8. Space photos keep their NATURAL colours —
+   nebula pinks, blues and golds are the point, not a palette
+   violation. Images are round: square photos render as circles.
+   Motion: js/ps-parallax.js moves the layers; it does nothing
+   under prefers-reduced-motion or in Calmer View (body.ps-calm),
+   where the layers sit still as a static starfield.
+   ============================================================ */
+
+/* --- Parallax layers: fixed, behind content, above body bg --- */
+.ps-journey-layer {
+  position: fixed;
+  inset: -12% 0;
+  z-index: -1;
+  pointer-events: none;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  will-change: transform;
+}
+body.ps-journey .ps-journey-far {
+  opacity: 0.5;
+  background-position: center 20%;
+}
+body.ps-journey .ps-journey-mid {
+  opacity: 0.38;
+  background-size: 125%;
+  background-position: 82% 18%;
+  mix-blend-mode: screen;
+}
+body.ps-journey .ps-journey-near {
+  opacity: 0.32;
+  background-size: 145%;
+  background-position: 12% 82%;
+  mix-blend-mode: screen;
+}
+/* Calmer View: no journey imagery at all. */
+body.ps-calm .ps-journey-layer {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-journey-layer {
+    transform: none !important;
+  }
+}
+
+/* --- Round imagery: every square image is a circle --- */
+.ps-round,
+img.ps-round {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* --- Homepage showcase: long-scroll, clickable round cards --- */
+.ps-showcase {
+  max-width: 1120px;
+  margin: 0 auto 3rem;
+  padding: 0 1.25rem;
+  box-sizing: border-box;
+  text-align: center;
+}
+.ps-showcase-head {
+  border-radius: 16px;
+  padding: 24px;
+  margin-bottom: 32px;
+  background:
+    linear-gradient(180deg, rgba(35, 26, 48, 0.82) 0%, rgba(35, 26, 48, 0.94) 100%),
+    url("https://images-assets.nasa.gov/image/carina_nebula/carina_nebula~large.jpg") center/cover no-repeat;
+  border: 1px solid rgba(232, 143, 184, 0.35);
+}
+.ps-showcase-kicker {
+  color: #E88FB8;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+.ps-showcase-head h2 {
+  color: #E8D4F2;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.02em;
+}
+.ps-showcase-head p {
+  color: #F0E6F8;
+  max-width: 40rem;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+.ps-show-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 32px 24px;
+  text-align: center;
+}
+.ps-show-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 24px;
+  border-radius: 16px;
+  border: 1px solid rgba(232, 143, 184, 0.25);
+  background: #2F2440;
+  color: #F0E6F8;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.ps-show-card:hover,
+.ps-show-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: #E88FB8;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4), 0 0 22px rgba(232, 143, 184, 0.18);
+  outline: none;
+}
+.ps-show-card:focus-visible {
+  outline: 3px solid #E88FB8;
+  outline-offset: 2px;
+}
+.ps-show-img {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(232, 143, 184, 0.55);
+  box-shadow: 0 0 0 4px rgba(232, 143, 184, 0.14), 0 0 28px rgba(232, 143, 184, 0.3);
+  margin-bottom: 16px;
+  background: #231A30;
+}
+.ps-show-text strong {
+  display: block;
+  color: #E8D4F2;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.35rem;
+}
+.ps-show-text small {
+  display: block;
+  color: #C9B8E0;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.ps-show-credits {
+  color: #C9B8E0;
+  font-size: 0.8rem;
+  margin: 24px 0 0;
+  line-height: 1.6;
+}
+.ps-show-credits a {
+  color: #E88FB8;
+}
+@media (max-width: 420px) {
+  .ps-show-img {
+    width: 128px;
+    height: 128px;
+  }
+  .ps-show-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-show-card {
+    transition: none;
+  }
+  .ps-show-card:hover,
+  .ps-show-card:focus-visible {
+    transform: none;
+  }
+}
+
+/* Space backdrop credit line (same styling as the music page). */
+.ps-space-credit { color: #cbd5e1; font-size: .8rem; }
+.ps-space-credit a { color: #7dd3fc; }

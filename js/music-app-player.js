@@ -5,7 +5,7 @@
    controls. Also renders Shane's playlist slots (YouTube / Sonos / Amazon Music)
    from /data/music-playlists.json as big themed buttons with an honest empty
    state when a URL is not filled. No external requests until a track is played.
-   No purple/indigo. SVG-free text icons only. Evolution, not erasure. */
+   SVG-free text icons only. Evolution, not erasure. */
 (function () {
   'use strict';
   if (document.getElementById('music-app-player-done')) return;
@@ -58,11 +58,11 @@
         var src = trackSrc(t);
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.style.cssText = 'width:100%;min-height:48px;text-align:left;display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem;border-radius:12px;border:1px solid ' + (src ? 'rgba(0,255,240,.45)' : 'rgba(148,163,184,.3)') + ';background:#111827;color:#e8eef7;font:inherit;cursor:' + (src ? 'pointer' : 'default') + ';';
+        btn.style.cssText = 'width:100%;min-height:48px;text-align:left;display:flex;align-items:center;gap:.7rem;padding:.6rem .9rem;border-radius:12px;border:1px solid ' + (src ? 'rgba(232,121,249,.45)' : 'rgba(148,163,184,.3)') + ';background:#111827;color:#e8eef7;font:inherit;cursor:' + (src ? 'pointer' : 'default') + ';';
         var icon = document.createElement('span');
         icon.setAttribute('aria-hidden', 'true');
         icon.innerHTML = src
-          ? '<svg width="16" height="16" viewBox="0 0 24 24" style="display:block;flex:0 0 auto;"><polygon points="6 4 20 12 6 20 6 4" fill="#00fff0"/></svg>'
+          ? '<svg width="16" height="16" viewBox="0 0 24 24" style="display:block;flex:0 0 auto;"><polygon points="6 4 20 12 6 20 6 4" fill="#e879f9"/></svg>'
           : '<svg width="16" height="16" viewBox="0 0 24 24" style="display:block;flex:0 0 auto;"><line x1="5" y1="12" x2="19" y2="12" stroke="#64748b" stroke-width="2" stroke-linecap="round"/></svg>';
         icon.style.cssText = 'flex:0 0 auto;';
         var meta = document.createElement('span');
@@ -83,8 +83,8 @@
           btn.setAttribute('aria-label', (t.title || 'Untitled track') + ' has no audio file yet');
         }
         if (i === index) {
-          btn.style.borderColor = '#f59e0b';
-          btn.style.background = 'rgba(245,158,11,.12)';
+          btn.style.borderColor = '#a855f7';
+          btn.style.background = 'rgba(168,85,247,.12)';
           btn.setAttribute('aria-current', 'true');
         }
         li.appendChild(btn);
@@ -278,8 +278,8 @@
   // ---------- playlist slots (YouTube / Sonos / Amazon Music) ----------
   var PLATFORMS = [
     { key: 'youtube_url', name: 'YouTube', accent: '#ff0000' },
-    { key: 'sonos_url', name: 'Sonos', accent: '#00fff0' },
-    { key: 'amazon_music_url', name: 'Amazon Music', accent: '#f59e0b' }
+    { key: 'sonos_url', name: 'Sonos', accent: '#e879f9' },
+    { key: 'amazon_music_url', name: 'Amazon Music', accent: '#a855f7' }
   ];
   function ytNocookieUrl(url) {
     try {
@@ -296,31 +296,26 @@
     wrap.innerHTML = '';
     var title = document.createElement('h2');
     title.textContent = (cfg.label && cfg.label.trim()) ? cfg.label.trim() : "Shane's playlists";
-    title.style.cssText = 'font-size:1.1rem;color:#00fff0;margin:1.2rem 0 .4rem;';
+    title.style.cssText = 'font-size:1.1rem;color:#e879f9;margin:1.2rem 0 .4rem;';
     wrap.appendChild(title);
     var intro = document.createElement('p');
     intro.className = 'note';
-    intro.textContent = 'Open Shane\'s playlists in the official app. Sonos and Amazon Music cannot be embedded here — the button opens their app honestly. Empty slots are waiting for a link in data/music-playlists.json.';
+    intro.textContent = 'Open Shane\'s playlists in the official app. Sonos and Amazon Music cannot be embedded here — the button opens their app honestly.';
     wrap.appendChild(intro);
     for (var i = 0; i < PLATFORMS.length; i++) {
       (function (plat) {
         var url = (cfg[plat.key] || '').trim();
+        if (!url) return; // Empty platforms stay hidden — no setup hints for visitors.
         var slot = document.createElement('div');
         slot.style.cssText = 'margin:.5rem 0;';
-        if (!url) {
-          var hint = document.createElement('div');
-          hint.setAttribute('role', 'note');
-          hint.style.cssText = 'min-height:48px;display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border-radius:12px;border:1px dashed rgba(148,163,184,.4);color:#94a3b8;font-size:.9rem;font-weight:600;';
-          hint.textContent = 'Add your ' + plat.name + ' playlist link → data/music-playlists.json';
-          slot.appendChild(hint);
-        } else if (plat.key === 'youtube_url') {
+        if (plat.key === 'youtube_url') {
           var embedUrl = ytNocookieUrl(url);
           if (embedUrl) {
             var playHere = document.createElement('button');
             playHere.type = 'button';
             playHere.textContent = 'Play ' + plat.name + ' playlist here';
             playHere.setAttribute('aria-label', 'Play ' + plat.name + ' playlist inline (privacy-enhanced, no cookies)');
-            playHere.style.cssText = 'width:100%;min-height:48px;margin-bottom:.4rem;border-radius:12px;border:1px solid rgba(0,255,240,.5);background:rgba(0,255,240,.12);color:#e8eef7;font:inherit;font-weight:700;cursor:pointer;';
+            playHere.style.cssText = 'width:100%;min-height:48px;margin-bottom:.4rem;border-radius:12px;border:1px solid rgba(232,121,249,.5);background:rgba(232,121,249,.12);color:#e8eef7;font:inherit;font-weight:700;cursor:pointer;';
             var frameWrap = document.createElement('div');
             frameWrap.hidden = true;
             playHere.addEventListener('click', function () {

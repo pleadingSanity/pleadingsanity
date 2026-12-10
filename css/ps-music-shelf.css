@@ -2,9 +2,9 @@
    Uses verified local artwork already present in the repository.
    Platform links remain official destinations; no autoplay or third-party scripts. */
 .ps-platform-shelf{
-  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;
-  margin:1.25rem 0 1.5rem;padding:1rem;border:1px solid rgba(0,255,240,.18);
-  border-radius:22px;background:linear-gradient(145deg,rgba(18,31,44,.92),rgba(7,11,20,.96));
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;
+  margin:1.25rem 0 1.5rem;padding:24px;border:1px solid rgba(192,132,252,.18);
+  border-radius:16px;background:linear-gradient(145deg,#2F2440,#231A30);
   box-shadow:0 18px 46px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.05)
 }
 .ps-platform-shelf h2{grid-column:1/-1;margin:.1rem 0 0!important;color:#f1f7f7!important;font-size:1.25rem!important;letter-spacing:.01em}
@@ -12,7 +12,7 @@
 .ps-platform-shelf>div{
   position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;gap:.5rem;
   min-width:0;min-height:174px;padding:3.2rem .85rem .85rem;overflow:hidden;
-  border:1px solid rgba(255,255,255,.15);border-radius:17px;background-color:#101b24;
+  border:1px solid rgba(255,255,255,.15);border-radius:16px;background-color:#2F2440;
   background-size:cover;background-position:center;box-shadow:0 8px 22px rgba(0,0,0,.28)
 }
 .ps-platform-shelf>div::before{
@@ -29,11 +29,11 @@
 .ps-platform-shelf>div button,.ps-platform-shelf>div a{
   position:relative;z-index:1;width:100%;min-height:46px!important;justify-content:center;
   border-radius:12px!important;background:rgba(5,10,18,.88)!important;color:#f8fafc!important;
-  border:1px solid rgba(0,255,240,.68)!important;text-decoration:none!important;backdrop-filter:blur(8px)
+  border:1px solid rgba(192,132,252,.68)!important;text-decoration:none!important;backdrop-filter:blur(8px)
 }
 .ps-platform-shelf>div a{display:flex;align-items:center;padding:.55rem .8rem;font-weight:800}
 .ps-platform-shelf>div:nth-of-type(1) a{border-color:rgba(255,255,255,.65)!important}
-.ps-platform-shelf>div:nth-of-type(3) a{border-color:rgba(245,158,11,.75)!important}
+.ps-platform-shelf>div:nth-of-type(3) a{border-color:rgba(168,85,247,.75)!important}
 @media(max-width:680px){
   .ps-platform-shelf{grid-template-columns:1fr;padding:.8rem;gap:.7rem}
   .ps-platform-shelf>div{min-height:132px;padding:2.8rem .8rem .8rem;background-position:center 42%}
@@ -43,8 +43,8 @@
 
 /* The AI catalogue is intentionally the final music collection on this page. */
 .ps-ai-section{
-  margin:2.4rem 0 1.2rem;padding:1.25rem;border:1px solid rgba(245,158,11,.34);
-  border-radius:22px;background:linear-gradient(150deg,rgba(35,27,15,.62),rgba(11,15,25,.96));
+  margin:2.4rem 0 1.2rem;padding:24px;border:1px solid rgba(245,158,11,.34);
+  border-radius:16px;background:linear-gradient(150deg,rgba(35,27,15,.62),rgba(11,15,25,.96));
   box-shadow:0 18px 42px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.04)
 }
 .ps-ai-section .radio-kicker{color:#fbbf24}
