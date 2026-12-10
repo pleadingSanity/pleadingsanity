@@ -14,7 +14,7 @@
     "audit:site": "node scripts/audit-ecosystem.mjs --strict"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.8.0",
+    "@anthropic-ai/sdk": "^1.17.0",
     "@google/genai": "^3.7.0",
     "@libsql/client": "^0.15.15",
     "@netlify/blobs": "^11.1.7",
@@ -28,6 +28,6 @@
     "glob": "^15.0.0",
     "openai": "^7.57.0",
     "pg": "^8.23.1",
-    "terser": "^5.51.3"
+    "terser": "^5.51.4"
   }
 }
