@@ -17,6 +17,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '24'
+      - name: Materialize committed binary assets before audit
+        run: node scripts/materialize-binary-assets.cjs
+
       - name: Check pages, assets, browser scripts and TypeScript backend syntax
         run: python3 scripts/audit-site.py
 
