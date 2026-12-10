@@ -22,7 +22,7 @@ import type { Config, Context } from "@netlify/functions";
 import { getStore } from "@netlify/blobs";
 import { and, arrayContains, asc, desc, eq, inArray, lt, ne, notInArray, or, sql, type SQL } from "drizzle-orm";
 import { db } from "../../db/index.js";
-import { comments, likes, posts, profiles, saves } from "../../db/schema.js";
+import { comments, follows, likes, posts, profiles, saves } from "../../db/schema.js";
 import {
   areFriends,
   badgesFor,
@@ -152,6 +152,10 @@ async function feed(viewer: Viewer, url: URL) {
   const before = Number(url.searchParams.get("before"));
 
   const [blocked, friendList] = await Promise.all([blockedIds(viewer.id), friendIds(viewer.id)]);
+  const followingIds =
+    filter === "following"
+      ? (await db.select({ id: follows.followingId }).from(follows).where(eq(follows.followerId, viewer.id))).map((r) => r.id)
+      : [];
   const savedIds =
     filter === "saved"
       ? (await db.select({ postId: saves.postId }).from(saves).where(eq(saves.userId, viewer.id))).map((r) => r.postId)
@@ -178,6 +182,7 @@ async function feed(viewer: Viewer, url: URL) {
         // On someone's page, their private and pending posts stay theirs.
         authorId && authorId !== viewer.id ? eq(posts.status, "live") : undefined,
         filter === "friends" ? inArray(posts.authorId, friendList.length ? friendList : ["-"]) : undefined,
+        filter === "following" ? inArray(posts.authorId, followingIds.length ? followingIds : ["-"]) : undefined,
         filter === "uplifting"
           ? and(inArray(posts.mood, UPLIFTING_MOODS), eq(posts.crisis, false), eq(posts.contentWarning, false))
           : undefined,

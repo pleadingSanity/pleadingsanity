@@ -107,8 +107,14 @@ input[aria-busy="true"], textarea[aria-busy="true"] { opacity: .6; }
 <link rel="stylesheet" href="/css/shard-copy.css">
 <link rel="stylesheet" href="/css/legion-buff.css">
 <link rel="stylesheet" href="/css/tactile-20261124.css">
+<link rel="stylesheet" href="/css/ps-space-journey.css">
 </head>
-<body class="ps-page">
+<body class="ps-journey ps-page">
+<!-- Space journey layers: real NASA photos, public domain. Static under prefers-reduced-motion / Calmer View. -->
+<div class="ps-journey-layer ps-journey-far" data-ps-speed="0.06" style="background-image:url('https://images-assets.nasa.gov/image/PIA14096/PIA14096~large.jpg')" aria-hidden="true"></div>
+<div class="ps-journey-layer ps-journey-mid" data-ps-speed="0.14" style="background-image:url('https://images-assets.nasa.gov/image/PIA25434/PIA25434~large.jpg')" aria-hidden="true"></div>
+<div class="ps-journey-layer ps-journey-near" data-ps-speed="0.24" style="background-image:url('https://images-assets.nasa.gov/image/PIA04921/PIA04921~large.jpg')" aria-hidden="true"></div>
+
 
  <a href="#main-content" class="skip-link">Skip to Arron</a>
 
@@ -260,6 +266,23 @@ input[aria-busy="true"], textarea[aria-busy="true"] { opacity: .6; }
  <p>Some memories stay on this device. Signed-in chat or cloud memory can also store information on the server. Forget Me clears local memory and requests deletion of cloud memory. Check the result to see whether the request succeeded.</p>
  </div>
  </details>
+
+ <section aria-labelledby="arron-can-title" style="margin:1.25rem 0;padding:1.25rem 1.5rem;border:1px solid rgba(232,121,249,.4);border-radius:16px;background:rgba(35,26,48,.55)">
+ <h2 id="arron-can-title" style="margin:0 0 .75rem;color:#e879f9;font-size:1.25rem">What Arron can do — and what he can&rsquo;t</h2>
+ <h3 style="margin:.75rem 0 .35rem;color:#eef6ff;font-size:1.05rem">What Arron can do</h3>
+ <ul style="line-height:1.7;margin:0 0 .75rem;padding-left:1.25rem">
+ <li>Listen, any time, about anything — no judgement, no rush.</li>
+ <li>Remember what you ask him to — your story, what helps, who matters.</li>
+ <li>Suggest tools that fit the moment — breathing, the journal, a game, a frequency.</li>
+ <li>Point you to real human help when that is what you need.</li>
+ </ul>
+ <h3 style="margin:.75rem 0 .35rem;color:#eef6ff;font-size:1.05rem">What Arron is not</h3>
+ <ul style="line-height:1.7;margin:0 0 .75rem;padding-left:1.25rem">
+ <li>Not a therapist, not a doctor, not a crisis service.</li>
+ <li>He can get things wrong — he is an AI, and if something feels off, trust yourself over him.</li>
+ <li>He does not replace a real person. If you are in crisis, the help lines at the bottom of this page are one tap away — real people, right now. <a href="/crisis.html" style="color:#f5c542;font-weight:650">Urgent help is here</a>.</li>
+ </ul>
+ </section>
  <details open>
  <summary> Your Story</summary>
  <form id="arron-story-form" class="panel">
@@ -369,7 +392,8 @@ input[aria-busy="true"], textarea[aria-busy="true"] { opacity: .6; }
  </div>
  </form>
  </dialog>
- </main>
+ <p class="ps-space-credit">Space backdrops: real NASA photos, public domain — NASA/JPL-Caltech.</p>
+</main>
 
  <script src="/js/site.js" defer></script>
   <script type="module" src="/js/auth.js"></script>
@@ -381,5 +405,6 @@ input[aria-busy="true"], textarea[aria-busy="true"] { opacity: .6; }
 <!-- Site music: Man on the Moon (Kid Cudi) — autoplay muted, unmutes on first gesture -->
 <!-- Arron is a quiet, sensitive support space: no third-party background music iframe. -->
 <script src="/js/reveal.js" defer></script>
+<script src="/js/ps-parallax.js" defer></script>
 <div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div></body>
 </html>
