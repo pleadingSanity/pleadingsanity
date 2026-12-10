@@ -152,9 +152,20 @@ export function safeNext(fallback = '/feed.html') {
  return fallback || '/';
 }
 // After any successful sign-in: onboarding first, then wherever they were heading.
+// Also runs auto-follow (best effort, never blocks the redirect): a friend
+// request to Shane on Pleading Sanity + Shane's accounts added to the member's
+// following list. A slow or down database must never trap someone on this page,
+// so the attempt races a 4-second timeout and every failure is swallowed.
 export async function afterSignIn(fallback = '/feed.html') {
  clearMe();
  const me = await loadMe({ fresh: true });
+ try {
+ const { runAutoFollow } = await import('./ps-autofollow.js');
+ await Promise.race([
+ runAutoFollow({ source: 'signin' }),
+ new Promise((resolve) => setTimeout(resolve, 4000)),
+ ]);
+ } catch { /* auto-follow is best effort — sign-in already succeeded */ }
  const next = safeNext(fallback);
  location.replace(me?.profile?.onboarded ? next : '/onboarding.html?next=' + encodeURIComponent(next));
 }

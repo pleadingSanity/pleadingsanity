@@ -1,0 +1,153 @@
+/* ps-buff.css — Pleading Sanity full-works polish (Dec 2026).
+   Shared by index, about, community, the-way, muse, support-us.
+   Founder direction: DARK near-black, purple-and-pink, alive.
+   Presentation only: no layout, nav, footer, crisis or analytics changes.
+   Loaded LAST in <head> so its reveal "in" state wins ties. */
+
+/* (a) AWESOME SCROLL — double the whitespace between major blocks.
+   margin-top/bottom only, so centred blocks keep their auto side margins.
+   Inline style="" margins still win where a page sets them; that is fine. */
+main#main-content > section,
+main#main-content > aside,
+main#main-content > figure,
+main#main-content > details,
+main#main-content > header,
+main#main > section,
+main#main > aside,
+main#main > figure {
+  margin-top: clamp(2.75rem, 7vw, 5rem);
+  margin-bottom: clamp(2.75rem, 7vw, 5rem);
+}
+
+/* Gentle, calm section rhythm inside long pages. */
+main#main-content > section > h2,
+main#main > section > h2 {
+  margin-top: 0;
+  line-height: 1.25;
+}
+
+/* (a) FADE-IN ON SCROLL — hidden state applies ONLY when js/reveal.js
+   has run (it adds .reveal-js to <html>), so no-JS visitors always see
+   the content. Calm: short rise, no spin. .reveal itself is left entirely
+   to the site's existing CSS; this block only covers .ps-reveal. */
+html.reveal-js .ps-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+html.reveal-js .ps-reveal.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.reveal-js .ps-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* (b) IMAGERY — shared figure treatment for repo photos and art. */
+.ps-buff-figure {
+  margin-left: auto;
+  margin-right: auto;
+  max-width: 860px;
+  text-align: center;
+}
+.ps-buff-figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 18px;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  box-shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6), 0 0 40px -18px rgba(236, 72, 153, 0.45);
+}
+.ps-buff-figure figcaption {
+  color: #c9b8e0;
+  font-size: 0.9rem;
+  margin-top: 0.75rem;
+  line-height: 1.55;
+}
+
+/* Cosmic gradient art where no photo fits: purple-to-pink, near-black. */
+.ps-buff-divider {
+  height: 2px;
+  border: 0;
+  margin: clamp(2.75rem, 7vw, 5rem) auto;
+  max-width: 860px;
+  background: linear-gradient(90deg, transparent, #a855f7 30%, #ec4899 65%, transparent);
+  opacity: 0.7;
+}
+.ps-buff-glow {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(168, 85, 247, 0.22), transparent 55%),
+    radial-gradient(ellipse at 85% 100%, rgba(236, 72, 153, 0.16), transparent 50%),
+    #0b0f19;
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-radius: 20px;
+}
+
+/* (d) CLEAN + CONSISTENT — shared card, eyebrow and button for new blocks. */
+.ps-buff-card {
+  background: linear-gradient(160deg, rgba(168, 85, 247, 0.12), rgba(11, 15, 25, 0.65));
+  border: 1px solid rgba(192, 132, 252, 0.35);
+  border-radius: 18px;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  text-align: left;
+  max-width: 860px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.ps-buff-card h2 {
+  color: #f0abfc;
+  margin-top: 0.4rem;
+}
+.ps-buff-card p {
+  color: #e6d9f5;
+  line-height: 1.75;
+}
+.ps-buff-card ul {
+  color: #e6d9f5;
+  line-height: 1.7;
+}
+.ps-buff-card a {
+  color: #f0abfc;
+}
+.ps-buff-eyebrow {
+  color: #f0abfc;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+.ps-buff-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: linear-gradient(100deg, #a855f7, #ec4899);
+  color: #fff;
+  font-weight: 700;
+  text-decoration: none;
+  border: 0;
+}
+.ps-buff-btn:hover,
+.ps-buff-btn:focus-visible {
+  filter: brightness(1.12);
+  outline: 3px solid #f0abfc;
+  outline-offset: 3px;
+}
+
+/* Honest "coming soon" card — dashed, plain words, never a fake link. */
+.ps-buff-soon {
+  border: 1px dashed rgba(201, 184, 224, 0.4);
+  background: rgba(201, 184, 224, 0.04);
+  border-radius: 14px;
+  padding: 1rem 1.1rem;
+  color: #c9b8e0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+}

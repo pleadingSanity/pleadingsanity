@@ -1,3 +1,99 @@
+# Current AI Family Handoff — 2026-12-10 (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-09 entry below stays authoritative for PR #468, the fetch-feeds plugin fix, and the Netlify Database branch-limit blocker — this entry only adds what changed on 10 Dec and corrects two stale points.
+
+**Canonical house:** `pleadingSanity/pleadingsanity`, branch `main`. Production: Netlify project `pleadingsanity` → https://pleadingsanity.co.uk. Main HEAD verified 10 Dec: `cb735345` (9 Dec 02:34 UTC, PR #468). Any AI reading this later: re-fetch main and the live deploy before acting; this file is a map, not a live feed.
+
+## Corrections to older entries (supersede, do not delete)
+
+1. **Soul file numbers (24 Nov entry is stale).** `arron-knowledge.json` on main is now **53,166 bytes, 45 top-level keys**, verified 10 Dec, healthy after the restore in #464/#467. Do NOT use the 24 Nov figures (52,127 chars, 46 keys) as a baseline, and do NOT apply any old prepared restore file. If the file ever looks wrong again, compare against the owner-approved intact baseline and record the exact diff/provenance — file size is an alarm, never the acceptance criterion. Never overwrite, regenerate, truncate, or reconstruct it.
+2. **Colour rule (10 Nov entry is superseded).** The old "No purple/violet/indigo/lavender/pink/magenta" rule is **void**. Founder direction is dark purple-pink UI (near-black backgrounds, purple-pink accents). Dola's 16 dark purple-pink themes (7 Dec hex table) are the theme source of truth. The rest of the 10 Nov hard rules still stand.
+
+## Urgent — founder-only, no AI can do these
+
+- **Netlify card (~30 Dec 2026).** The billing cycle ended; projects suspend after 20 days unless Shane adds a valid card in the Netlify dashboard. Only Shane can do this. This is the single most urgent live risk — if the site suspends, nothing else in this file matters.
+- **Netlify Database branch limit (from 9 Dec, still open).** Deploys fail at the "Netlify Database setup" step: `createSiteDatabaseBranch` returns 403 "branch limit reached". Only Shane can clear it: Netlify app → project `pleadingsanity` → Database → delete stale/unused branches (old `agent-*` and closed-PR preview branches; never `production`). Then re-run the deploy. This is a capacity limit, not a code error.
+
+## Netlify Claude bot / Agent Runner — what it is and is not (10 Dec)
+
+- A workflow `.github/workflows/netlify-agents.yml` is proposed (PR, not merged) using the official `netlify-labs/agent-runner-action`. It triggers on `@netlify claude <brief>` mentions in issues/PRs/comments and on manual dispatch. **It does NOT run on every push automatically** — there is no push trigger, and a push carries no prompt. Do not wire a push-triggered CLI run; it would burn credits on every push with a generic prompt.
+- The action **never merges** — it opens a PR for human review. Test with ask mode first: `@netlify-ask claude What does the deploy workflow do?`
+- **Not yet wired:** whether the Netlify coding GitHub App is installed on this repo, and whether repo secrets `NETLIFY_AUTH_TOKEN` / `NETLIFY_SITE_ID` exist, **cannot be determined publicly** — only Shane (repo admin) can verify in GitHub Settings. Do not run the agent until the Netlify card/credits are settled, and read the 1 Dec failed dashboard run's error in Netlify (Agents → task history) before retrying — it burned 53 credits and left no branch or PR.
+- **Offline / no-data AIs:** this file is the durable packet. An AI with no live data can read the public repo + this file, review a PR diff, spot bugs, draft copy/funding answers, and produce a draft for Shane to paste to Muse. It must NOT claim live status, a working preview, green checks, or that a message was sent to another AI.
+
+## Live site vs main — they disagree right now (read carefully)
+
+- **Main (code) has no third-party trackers.** PR #468 removed GA4 + Meta Pixel from 90 pages; `grep` for `googletagmanager` / `connect.facebook.net` in shipped HTML, `js/` and `netlify/` returns nothing. **No AI may re-add third-party trackers.** Only first-party `js/web-vitals.js` → `/api/vitals` (no cookies, no IDs) remains — review it before claiming "zero telemetry".
+- **The live site is a stale deploy and still serves GA4 + Meta Pixel.** The privacy page says "No tracking anywhere. Period." while the live homepage still loads the trackers. Do NOT claim the live site is tracker-free until a fresh deploy lands and is verified. PR #465 (open, conflicted) is the tracker-removal PR; it is superseded in main by #468 but the live site still needs the deploy.
+- **Backend:** Turso health check is live. Neon returns 502 (broken leg). Arron provider keys are present but live Arron answers are **unproven** — do not claim Arron answers live until a real check proves it. Check `/api/arron/health` `chain.providers` after any merge touching Arron providers.
+
+## PR order — what is open, what is dead, what happens next
+
+Open PRs verified 10 Dec (only 4 open — re-fetch before acting):
+
+| PR | State | What happens next |
+|----|-------|-------------------|
+| **#469** Games + apps full works (poker suits, crisis footers on 8 pages, My Playlists + Best of Sanity's, profile playlist, Dola 16 themes) | **OPEN, NOT merged. DO NOT merge as-is.** | **Claude said NO to merging as-is on 10 Dec 16:09.** Split it: (1) crisis footers (8 one-line edits) + poker suit fix in their own small PR — merge that first; (2) HOLD My Playlists / profile playlist / Dola 16 themes until they are seen running on a working preview. Reasons: large change, no working preview (Netlify preview failed), no test run, reviewer only read 5 of 16 files. Also HOLD seeding the 8 tracks in the public "Best of Sanity's" playlist while music rights are unverified — tracks stay "AI-assisted original tracks" until Shane checks his dashboard. Poker fix itself is verified in the diff (suit line is the escaped unicode for ♠♥♦♣, not blank). |
+| **#465** Restore no-tracking privacy rule | OPEN, conflicted | Tracker removal already in main via #468; #465 needs rebase/conflict resolution or closing with a pointer to #468. Shane's call: remove trackers (done in main) or rewrite the privacy page — the live-site contradiction is only fixed by a fresh deploy. |
+| **#463** dependabot terser 5.51.3→5.51.4 | OPEN | Low-risk bump. Owner review + green CI → merge. |
+| **#462** dependabot @anthropic-ai/sdk 1.8.0→1.17.0 | OPEN | Low-risk bump; touches the Claude hop of the Arron chain — after merge, check `/api/arron/health` `chain.providers`. Owner review + green CI → merge. |
+
+**Dead — do not revive without Shane's explicit call:**
+- **#447 CLOSED NOT MERGED (6 Dec 23:42).** The master-buff branch (`game-levels-characters-908c-rebased2`, 48 commits behind main) is dead. Its games/music work is NOT in main. Do not rebase it, reopen it, or cherry-pick from it wholesale. If Shane wants its work, a fresh PR from the branch is his call. Note: #469 reuses two pieces from the #447 branch (the poker fix pattern and `js/ps-user-playlists.js`, byte-identical) — that reuse is fine; reviving the branch is not.
+- **#410 CLOSED NOT MERGED (6 Dec 23:42).** The AI handoff index PR never merged. Its index file `docs/ai-pack-index.md` exists on main via another route. Do not re-open #410; update this file instead.
+- **#436 closed NOT merged, #438 closed NOT merged, #437 closed MERGED** (verified 10 Dec). Do not re-litigate them here.
+- **#465/#466 as listed in the 9 Dec entry:** #466 is merged (in main history); do not treat it as open.
+
+**Checks are red repo-wide.** PR #469's head commit shows 14 failed check runs (Redirect/Header/Pages/syntax/static-integrity/knowledge/Analyze/MSDO and others). The failures are repo-wide under the GitHub billing lock, not specific to #469's diff — but they still mean **no PR merges on green checks until the lock clears**. Merge only on Shane's say-so AND green checks. Never bypass a failing check to force a merge.
+
+**Anthropic keys expire 15 Dec 2026.** Key rotation is a Shane/owner action; no AI should generate, store, or commit keys. After rotation, verify the Claude hop via `/api/arron/health`.
+
+## Rules — the pack every AI must carry (unchanged, restated so an offline AI has them)
+
+1. **Never forget, never delete — only polish, fix, and always make better.** Evolution, not erasure. Archive, never delete. Never delete a working page, function, provider, look, card, link, or install ID. Never rewrite from scratch.
+2. **Crisis help: bottom of every page, small, never big blocks at the top.** Crisis numbers and wording stay **exactly correct and unchanged**. Numbers (exact, tappable): 999, Samaritans 116 123, SHOUT 85258 (text), NHS 111 option 2, Childline 0800 1111, Domestic Abuse Helpline 0808 2000 247. Crisis signposting must never depend on provider latency — a deterministic immediate crisis response before any provider call is a P0; a model refusal must never be treated as a reason to bypass safety, and refusal errors must stay distinguished from transport/quota errors. Do not store real member crisis text in tests or logs.
+3. **Never fake an AI reply, sign-in, auto-follow, or live answer.** Arron is a companion, not a therapist. If a provider is down, say the fallback answered — never claim a live provider replied. Never claim a message was sent to Grok/Dola/another AI, or that their accounts were inspected, unless it actually happened through a verified route. Never claim visual/mobile verification you did not run. Report deploy IDs and exact SHAs, not vibes.
+4. **Merge only on Shane's say-so, when checks are green.** Never edit `main` directly. One branch + one PR per fix. Owner (Shane) review is required for security, auth, payment, and data changes. Never merge a draft, never merge around a failed build, never bypass build guards.
+5. **No tracking, no secrets, no spend.** No third-party trackers. No keys, tokens, passwords, private emails, private addresses, health or financial details, or internal IDs in the repo or in this file — ever. No paid API calls, paid infrastructure, or paid upgrades without Shane's explicit approval and a cost checked with him first. £0 additional spending unless the founder explicitly approves it. Never reintroduce a literal `sk-` / `ghp_` / `nfp_` / `sk_live_` key string in source, even in tests (build secret-scan blocks the deploy) — build test fixtures by concatenation.
+6. **Chain order stays GPT → Claude → Gemini → Grok → local fallback.** Do not reorder providers or enable paid spares. Do not add a second provider router; Gemini is already in `netlify/lib/ai-chain.ts`. Do not move production auth to Firebase. Do not reconstruct the soul file.
+7. **Sanctuary core is free forever.** No paywall on crisis help, Arron basic chat, safety/crisis pages, home, journal, feed, games, free Aura tones, privacy, login/signup. Paid = physical goods only (P.S Studio prints, clothes). The optional one-off 99p Supporter unlock is **not built**; PayPal env vars are unconfirmed — re-check before claiming anything about it.
+8. **Three brands separate:** Sanctuary ≠ Solar ≠ Radio. **Never "we fit solar"** — Shane organises/oversees, trusted local fitters install, AI Office does paperwork. AI never certifies MCS/electrical; humans sign. No invented reviews or guaranteed savings. Healing frequencies only 174/285/432/528/741/963 Hz.
+9. **Money model (approved by Shane):** the sanctuary stays free; the 99p is optional and unlocks non-essential extras only. Copy must say plainly the sanctuary stays free and the 99p is optional.
+10. **Per-AI lanes:** GPT — independent audit, evidence, test design, regression checks, release verification, no unsupported claims. Claude — deep code/security review and regression implementation on isolated branches; never reconstruct the soul file. Gemini — mobile, accessibility, plain-language, systems-integration review; no second provider router or auth migration. Grok — content, assets, outreach drafts, SEO/compliance watch, independent review of code proposals; report exact branch/SHA/files/tests; no production deploy. Dola — design, structure, deployment preparation, final visual verification; keep production untouched until PR checks and owner approval; report deploy IDs and exact SHAs. Copilot — isolated branch implementation only. Nova / Sol — lanes not yet recorded; read this file and `docs/MASTER_PROMPT.md` before acting. Arron — the companion itself; its soul file is read-only for every AI. Muse — head-dev coordination across all of the above; verify access before promising it.
+11. **Access reality:** the only verified GitHub write route is the Muse GitHub App as pleadingSanity. No verified write access for Arron, Claude, Dola, Grok, Copilot, Nova, or Sol. Other AIs share this file, `docs/MASTER_PROMPT.md`, `AGENTS.md`, and `system_blueprint.json`. Ask Shane or Grok Bot when an action needs an account. This handoff is the durable packet for offline AIs to read when they reconnect.
+12. **After every push/PR/deploy, record here:** exact SHA, files, tests run, deploy ID, rollback, and remaining blockers. Re-fetch main SHA, PR states, branch protection, and the current Netlify production deploy before acting.
+
+## What an offline AI (no live data) must NOT claim
+
+- Do NOT claim the live site matches main — it does not right now (stale deploy, trackers still live).
+- Do NOT claim Arron answers live, or that any provider hop is healthy — unproven; keys present is not proof.
+- Do NOT claim sign-in, auto-follow, live AI answers, or any message sent to another AI works — all unproven/offline.
+- Do NOT claim a preview was reviewed, a deploy succeeded, or checks are green — checks are red repo-wide under the billing lock.
+- Do NOT claim music rights are resolved — they are not; the 8 tracks are "AI-assisted original tracks" until Shane verifies.
+- Do NOT claim the Netlify card, the DB branch limit, or the Anthropic key expiry are fixed — all need Shane.
+- DO say what you verified, from which SHA, and what you could not verify. "Unknown — re-fetch" is a correct answer.
+
+## Next jobs, in order
+
+1. **Shane:** Netlify card (before ~30 Dec); clear Netlify DB branches; decide #447 (reopen as fresh PR or leave dead); decide #469 split (crisis footers + poker first, hold playlists/themes); Anthropic key rotation before 15 Dec.
+2. **Any AI:** split PR #469 — small PR with crisis footers on the 8 pages + poker suit fix only, with the exact crisis wording verified character-for-character against the live footer. Do not include playlists/themes in that PR.
+3. **Any AI:** after the #469 split merges and a deploy lands, verify the live site against the deployed SHA: homepage, Arron chat + `/api/arron/health`, crisis links, journal, feed, games, PWA install/offline — and confirm the trackers are actually gone from the live site.
+4. **Any AI:** rebase or close #465 with a pointer to #468 once the live deploy confirms tracker removal.
+5. **Any AI:** dependabot #462/#463 — owner review + green CI → merge; re-check `/api/arron/health` after #462.
+6. **Do not start:** re-adding trackers, rebuilding the Arron provider chain, a Firebase migration, a #447 wholesale revival, seeding public playlists with the 8 tracks, or any paid work.
+
+## Release gates — never skip
+
+1. Re-fetch main SHA, PR states, branch protection, current Netlify production deploy.
+2. Run syntax checks, complete test suite, security/secret scan, route/link checks.
+3. Test deterministic crisis cases on every provider success/failure, timeout, refusal, rate-limit, and all-quiet path with synthetic fixtures.
+4. Test account isolation, local-only mode, deletion semantics, Firebase/Netlify DB access boundaries.
+5. Verify 48px targets, mobile viewport, no horizontal overflow, reduced motion, keyboard and screen-reader behaviour.
+6. Deploy preview must be ready and reviewed; preview failure is a blocker, not something to bypass.
+7. Only merge after required checks and Shane's review; only then verify production against the deployed SHA.
+8. After every push/PR/deploy, record exact SHA, files, tests, deploy ID, rollback, and remaining blockers here.
+
+---
 # Current AI Family Handoff — 2026-12-09 (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting.

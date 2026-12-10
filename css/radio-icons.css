@@ -2,17 +2,15 @@
    INSANE RADIO — COSMIC ICONOGRAPHY + SHARE + ACTIVE-STATION
    Additive, loaded LAST on insane-radio.html (after radio-glow.css)
    and on /music/index.html. Pure CSS overrides; every JS hook/ID/
-   class preserved. Palette: cosmic teal (#2dd4bf/#00fff0) + amber
-   (#fbbf24) + brand amber (#f59e0b) on near-black, with a single subtle
-   teal accent only. No purple, indigo or violet.
+   class preserved. Palette: Dola lock — page #231A30, card #2F2440, accent #E88FB8. Amber kept ONLY for the LIVE badge.
    No external icon fonts, no hotlinks.
    ============================================================ */
 :root{
-  --psr-teal:#2dd4bf;
-  --psr-teal-bright:#00fff0;
-  --psr-amber:#fbbf24;
-  --psr-coral:#f59e0b;
-  --psr-teal-soft:rgba(0,255,240,.18); /* brand teal accent only */
+  --psr-teal:#c084fc;
+  --psr-teal-bright:#E88FB8;
+  --psr-amber:#f0abfc;
+  --psr-coral:#a855f7;
+  --psr-teal-soft:rgba(232,143,184,.18); /* glow-pink accent */
   --psr-ink:#070a12;
   --psr-line:rgba(255,255,255,.1);
 }
@@ -22,25 +20,21 @@
 .ps-share-btn{
   display:inline-flex;align-items:center;gap:.35rem;
   min-height:36px;min-width:36px;padding:.3rem .65rem;
-  border-radius:999px;border:1px solid rgba(45,212,191,.4);
-  background:rgba(13,27,42,.7);color:#99f6e4;
+  border-radius:999px;border:1px solid rgba(192,132,252,.4);
+  background:rgba(35,26,48,.7);color:#F0E6F8;
   font:inherit;font-size:.78rem;font-weight:700;letter-spacing:.02em;
   cursor:pointer;touch-action:manipulation;white-space:nowrap;
   transition:background .15s ease,border-color .15s ease,color .15s ease,box-shadow .15s ease,transform .12s ease;
 }
-.ps-share-btn:hover{background:rgba(45,212,191,.18);border-color:var(--psr-teal);color:#fff;box-shadow:0 0 14px rgba(45,212,191,.35);transform:translateY(-1px);}
+.ps-share-btn:hover{background:rgba(192,132,252,.18);border-color:var(--psr-teal);color:#fff;box-shadow:0 0 14px rgba(192,132,252,.35);transform:translateY(-1px);}
 .ps-share-btn:active{transform:scale(.96);}
 .ps-share-btn:focus-visible{outline:2px solid var(--psr-amber);outline-offset:2px;}
 .ps-share-icon{display:inline-flex;width:15px;height:15px;flex:0 0 auto;color:var(--psr-teal-bright);}
 .ps-share-icon svg{width:15px;height:15px;display:block;}
-.ps-share-playlist{border-color:rgba(251,191,36,.45);color:#fde68a;background:rgba(251,191,36,.08);}
-.ps-share-playlist:hover{background:rgba(251,191,36,.18);border-color:var(--psr-amber);box-shadow:0 0 14px rgba(251,191,36,.3);}
+.ps-share-playlist{border-color:rgba(240,171,252,.45);color:#F0E6F8;background:rgba(240,171,252,.08);}
+.ps-share-playlist:hover{background:rgba(240,171,252,.18);border-color:var(--psr-amber);box-shadow:0 0 14px rgba(240,171,252,.3);}
 .ps-share-playlist .ps-share-icon{color:var(--psr-amber);}
 .ps-share-on-card{margin-top:.5rem;align-self:flex-start;}
-.ps-share-sheet{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:80;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;max-width:calc(100% - 1rem);padding:.8rem;border-radius:14px;border:1px solid rgba(0,255,240,.45);background:#0b0f19;color:#e8eef7;box-shadow:0 12px 40px rgba(0,0,0,.45)}
-.ps-share-sheet p{margin:0;flex:1 1 100%}
-.ps-share-sheet a,.ps-share-sheet button{min-height:48px;display:inline-flex;align-items:center;padding:.4rem .8rem;border-radius:12px;border:1px solid rgba(0,255,240,.45);background:#111827;color:#e8eef7;font:inherit;font-weight:700;text-decoration:none}
-.ps-share-sheet a:focus-visible,.ps-share-sheet button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
 /* track rows: make play button + share button sit together */
 .radio-upnext li, .radio-tracklist li{display:flex;align-items:center;gap:.35rem;}
 .radio-upnext li > button, .radio-tracklist li > button{flex:1 1 auto;min-width:0;}
@@ -54,9 +48,9 @@
   position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));
   transform:translateX(-50%) translateY(16px);
   max-width:min(420px,90vw);padding:.7rem 1.1rem;border-radius:999px;
-  background:rgba(10,16,28,.95);border:1px solid rgba(45,212,191,.5);
+  background:rgba(10,16,28,.95);border:1px solid rgba(192,132,252,.5);
   color:#e2e8f0;font-size:.88rem;font-weight:600;text-align:center;
-  box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 22px rgba(45,212,191,.25);
+  box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 22px rgba(192,132,252,.25);
   -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
   opacity:0;pointer-events:none;z-index:999999;
   transition:opacity .25s ease,transform .25s ease;
@@ -68,7 +62,7 @@
 .station-play .ps-station-eq{
   position:absolute;top:.6rem;right:.6rem;width:26px;height:26px;
   color:var(--psr-amber);display:none;pointer-events:none;
-  filter:drop-shadow(0 0 6px rgba(251,191,36,.6));
+  filter:drop-shadow(0 0 6px rgba(240,171,252,.6));
 }
 .station-play.is-active .ps-station-eq{display:block;}
 .ps-eq-bars{width:100%;height:100%;display:block;}
@@ -114,7 +108,7 @@
 .ps-station-volume{
   display:flex;align-items:center;gap:.5rem;justify-content:center;
   margin-top:.6rem;padding:.5rem .8rem;border-radius:999px;
-  background:rgba(13,27,42,.6);border:1px solid var(--psr-line);
+  background:rgba(35,26,48,.6);border:1px solid var(--psr-line);
   width:fit-content;margin-left:auto;margin-right:auto;
 }
 .ps-station-volume .psr-ic{width:18px;height:18px;color:var(--psr-teal);display:inline-flex;flex:0 0 auto;}
@@ -125,17 +119,17 @@
 }
 .ps-station-volume input[type=range]::-webkit-slider-thumb{
   -webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;
-  background:var(--psr-amber);border:2px solid #0f172a;box-shadow:0 0 6px rgba(251,191,36,.55);cursor:pointer;
+  background:var(--psr-amber);border:2px solid #0f172a;box-shadow:0 0 6px rgba(240,171,252,.55);cursor:pointer;
 }
 .ps-station-volume input[type=range]::-moz-range-thumb{
   width:14px;height:14px;border-radius:50%;background:var(--psr-amber);
-  border:2px solid #0f172a;box-shadow:0 0 6px rgba(251,191,36,.55);cursor:pointer;
+  border:2px solid #0f172a;box-shadow:0 0 6px rgba(240,171,252,.55);cursor:pointer;
 }
 .ps-station-volume input[type=range]:focus-visible{outline:2px solid var(--psr-teal);outline-offset:3px;border-radius:2px;}
-.ps-station-volume .ps-station-vol-label{font-size:.72rem;color:#94a3b8;font-weight:700;min-width:32px;text-align:right;}
+.ps-station-volume .ps-station-vol-label{font-size:.72rem;color:#C9B8E0;font-weight:700;min-width:32px;text-align:right;}
 
 /* ---------- now-playing glow enhancement (subtle teal rim) ---------- */
-.radio-card.is-playing{border-color:rgba(45,212,191,.5) !important;}
+.radio-card.is-playing{border-color:rgba(192,132,252,.5) !important;}
 .radio-card.is-playing::after{
   content:"";position:absolute;inset:0;pointer-events:none;border-radius:28px;
   box-shadow:inset 0 0 0 1px var(--psr-teal-soft);
@@ -152,3 +146,9 @@
 @media (prefers-reduced-motion:reduce){
   .ps-share-btn,.station-play::before{transition:none;}
 }
+
+/* Share sheet (kept from main; recolored to the purple-pink accent). */
+.ps-share-sheet{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:80;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;max-width:calc(100% - 1rem);padding:.8rem;border-radius:14px;border:1px solid rgba(232,121,249,.45);background:#0b0f19;color:#e8eef7;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.ps-share-sheet p{margin:0;flex:1 1 100%}
+.ps-share-sheet a,.ps-share-sheet button{min-height:48px;display:inline-flex;align-items:center;padding:.4rem .8rem;border-radius:12px;border:1px solid rgba(232,121,249,.45);background:#111827;color:#e8eef7;font:inherit;font-weight:700;text-decoration:none}
+.ps-share-sheet a:focus-visible,.ps-share-sheet button:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}

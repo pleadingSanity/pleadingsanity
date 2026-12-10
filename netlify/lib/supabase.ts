@@ -1,5 +1,6 @@
-// Supabase Postgres (direct pg) client — used for NEW features only (Arron memory).
-// Existing Drizzle/Postgres tables are NOT migrated or duplicated.
+// Legacy direct-pg Postgres client — used ONLY by the supabase-health
+// endpoint to report on DATABASE_URL. App data goes through Drizzle over
+// the Netlify Database integration (db/index.ts), NOT this pool.
 // Env vars (set in Netlify, never committed): DATABASE_URL (primary), DATABASE_URL_2 (replica).
 import pg from "pg";
 
@@ -17,6 +18,9 @@ export function supabasePool(): pg.Pool {
       ssl: { rejectUnauthorized: false },
       max: 3,
       idleTimeoutMillis: 30000,
+      // pg has no connect timeout by default: a hung DATABASE_URL would
+      // hang the function until Netlify kills it. Fail fast instead.
+      connectionTimeoutMillis: 5000,
     });
   }
   return _pool;

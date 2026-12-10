@@ -39,7 +39,7 @@
       line: base.line || g.line,
       portrait: g.portrait,
       art: base.art || '',
-      accent: base.accent || '#00fff0',
+      accent: base.accent || '#e879f9',
       from: base.from || 0,
       to: base.to || 0
     };
@@ -58,80 +58,80 @@
   }
 
   var FOCUS_WORLDS = [
-    world({ id: 'aurora', name: 'Aurora Still', guide: 'ollie', art: '/assets/games/worlds/aurora-lakes-v2.webp', accent: '#00fff0' }),
-    world({ id: 'forest', name: 'Forest Paths', guide: 'zara', art: '/assets/games/worlds/forest-tavern-v2.webp', accent: '#f59e0b' }),
-    world({ id: 'ocean', name: 'Ocean Echo', guide: 'mia', accent: '#38bdf8' }),
+    world({ id: 'aurora', name: 'Aurora Still', guide: 'ollie', art: '/assets/games/worlds/aurora-lakes-v2.webp', accent: '#e879f9' }),
+    world({ id: 'forest', name: 'Forest Paths', guide: 'zara', art: '/assets/games/worlds/forest-tavern-v2.webp', accent: '#a855f7' }),
+    world({ id: 'ocean', name: 'Ocean Echo', guide: 'mia', accent: '#c084fc' }),
     world({ id: 'nebula', name: 'Nebula Drift', guide: 'nova', accent: '#e8eef7' }),
-    world({ id: 'summit', name: 'Silver Summit', guide: 'blinky', accent: '#00fff0' })
+    world({ id: 'summit', name: 'Silver Summit', guide: 'blinky', accent: '#e879f9' })
   ];
 
   var NEBULA_WORLDS = [
-    world({ id: 'count', name: 'Counting Stars', guide: 'blinky', accent: '#00fff0' }),
-    world({ id: 'take', name: 'Gentle Takeaway', guide: 'ollie', accent: '#38bdf8' }),
-    world({ id: 'times', name: 'Times Tables', guide: 'mia', accent: '#f59e0b' }),
+    world({ id: 'count', name: 'Counting Stars', guide: 'blinky', accent: '#e879f9' }),
+    world({ id: 'take', name: 'Gentle Takeaway', guide: 'ollie', accent: '#c084fc' }),
+    world({ id: 'times', name: 'Times Tables', guide: 'mia', accent: '#a855f7' }),
     world({ id: 'hunt', name: 'Pattern Hunt', guide: 'zara', accent: '#e8eef7' }),
-    world({ id: 'rules', name: 'Rule Lights', guide: 'nova', accent: '#00fff0' })
+    world({ id: 'rules', name: 'Rule Lights', guide: 'nova', accent: '#e879f9' })
   ];
 
   var PATTERN_WORLDS = [
-    world({ id: 'spiral', name: 'Spiral Arm', guide: 'zara', accent: '#00fff0' }),
-    world({ id: 'ring', name: 'Ring World', guide: 'ollie', accent: '#38bdf8' }),
-    world({ id: 'cluster', name: 'Quiet Cluster', guide: 'pip', accent: '#f59e0b' }),
+    world({ id: 'spiral', name: 'Spiral Arm', guide: 'zara', accent: '#e879f9' }),
+    world({ id: 'ring', name: 'Ring World', guide: 'ollie', accent: '#c084fc' }),
+    world({ id: 'cluster', name: 'Quiet Cluster', guide: 'pip', accent: '#a855f7' }),
     world({ id: 'field', name: 'Deep Field', guide: 'nova', accent: '#e8eef7' }),
-    world({ id: 'edge', name: 'Galaxy Edge', guide: 'blinky', accent: '#00fff0' })
+    world({ id: 'edge', name: 'Galaxy Edge', guide: 'blinky', accent: '#e879f9' })
   ];
 
   var OCEAN_WORLDS = [
-    world({ id: 'shallows', name: 'Shallows', guide: 'mia', accent: '#38bdf8' }),
-    world({ id: 'reef', name: 'Reef', guide: 'pip', accent: '#00fff0' }),
-    world({ id: 'deep', name: 'Deep Water', guide: 'ollie', accent: '#38bdf8' }),
+    world({ id: 'shallows', name: 'Shallows', guide: 'mia', accent: '#c084fc' }),
+    world({ id: 'reef', name: 'Reef', guide: 'pip', accent: '#e879f9' }),
+    world({ id: 'deep', name: 'Deep Water', guide: 'ollie', accent: '#c084fc' }),
     world({ id: 'abyss', name: 'Abyss', guide: 'bruno', accent: '#e8eef7' }),
-    world({ id: 'trench', name: 'Trench', guide: 'nova', accent: '#f59e0b' })
+    world({ id: 'trench', name: 'Trench', guide: 'nova', accent: '#a855f7' })
   ];
 
   var RHYTHM_WORLDS = [
-    world({ id: 'waves', name: 'Calm Waves', guide: 'max', accent: '#38bdf8' }),
-    world({ id: 'harbour', name: 'Harbour Lights', guide: 'mia', accent: '#00fff0' }),
+    world({ id: 'waves', name: 'Calm Waves', guide: 'max', accent: '#c084fc' }),
+    world({ id: 'harbour', name: 'Harbour Lights', guide: 'mia', accent: '#e879f9' }),
     world({ id: 'current', name: 'Night Current', guide: 'ollie', accent: '#e8eef7' }),
-    world({ id: 'silver', name: 'Silver Beat', guide: 'blinky', accent: '#f59e0b' }),
-    world({ id: 'chime', name: 'Summit Chime', guide: 'nova', accent: '#00fff0' })
+    world({ id: 'silver', name: 'Silver Beat', guide: 'blinky', accent: '#a855f7' }),
+    world({ id: 'chime', name: 'Summit Chime', guide: 'nova', accent: '#e879f9' })
   ];
 
   var SHED_WORLDS = [
-    world({ id: 'tavern', name: 'Tavern Table', guide: 'pip', art: '/assets/games/worlds/forest-tavern-v2.webp', accent: '#f59e0b' }),
-    world({ id: 'lakes', name: 'Lake Table', guide: 'ollie', art: '/assets/games/worlds/aurora-lakes-v2.webp', accent: '#00fff0' }),
-    world({ id: 'nebula', name: 'Nebula Table', guide: 'zara', accent: '#38bdf8' }),
+    world({ id: 'tavern', name: 'Tavern Table', guide: 'pip', art: '/assets/games/worlds/forest-tavern-v2.webp', accent: '#a855f7' }),
+    world({ id: 'lakes', name: 'Lake Table', guide: 'ollie', art: '/assets/games/worlds/aurora-lakes-v2.webp', accent: '#e879f9' }),
+    world({ id: 'nebula', name: 'Nebula Table', guide: 'zara', accent: '#c084fc' }),
     world({ id: 'summit', name: 'Summit Table', guide: 'blinky', accent: '#e8eef7' })
   ];
 
   var NIGHT_WORLDS = [
-    world({ id: 'forest', name: 'Forest Table', guide: 'ollie', art: '/assets/games/worlds/forest-tavern-v2.webp', accent: '#f59e0b' }),
-    world({ id: 'ocean', name: 'Ocean Dome', guide: 'mia', accent: '#38bdf8' }),
+    world({ id: 'forest', name: 'Forest Table', guide: 'ollie', art: '/assets/games/worlds/forest-tavern-v2.webp', accent: '#a855f7' }),
+    world({ id: 'ocean', name: 'Ocean Dome', guide: 'mia', accent: '#c084fc' }),
     world({ id: 'moon', name: 'Moon Base', guide: 'nova', accent: '#e8eef7' }),
-    world({ id: 'asteroid', name: 'Asteroid Lounge', guide: 'blinky', accent: '#00fff0' }),
-    world({ id: 'solar', name: 'Solar Empire', guide: 'bruno', accent: '#f59e0b' })
+    world({ id: 'asteroid', name: 'Asteroid Lounge', guide: 'blinky', accent: '#e879f9' }),
+    world({ id: 'solar', name: 'Solar Empire', guide: 'bruno', accent: '#a855f7' })
   ];
 
   var CONNECT_WORLDS = [
-    world({ id: 'lantern-sky', name: 'Lantern Sky', guide: 'nova', art: '/assets/games/worlds/aurora-lakes-v2.webp', accent: '#00fff0' }),
-    world({ id: 'high-sky', name: 'High Sky', guide: 'ollie', accent: '#38bdf8' })
+    world({ id: 'lantern-sky', name: 'Lantern Sky', guide: 'nova', art: '/assets/games/worlds/aurora-lakes-v2.webp', accent: '#e879f9' }),
+    world({ id: 'high-sky', name: 'High Sky', guide: 'ollie', accent: '#c084fc' })
   ];
 
   var TRUTH_WORLDS = [
-    world({ id: 'everyday', name: 'Everyday Facts', guide: 'ollie', accent: '#00fff0' }),
-    world({ id: 'money', name: 'Money Myths', guide: 'blinky', accent: '#f59e0b' }),
-    world({ id: 'internet', name: 'Internet Myths', guide: 'max', accent: '#38bdf8' }),
-    world({ id: 'food', name: 'Food Myths', guide: 'zara', accent: '#00fff0' }),
+    world({ id: 'everyday', name: 'Everyday Facts', guide: 'ollie', accent: '#e879f9' }),
+    world({ id: 'money', name: 'Money Myths', guide: 'blinky', accent: '#a855f7' }),
+    world({ id: 'internet', name: 'Internet Myths', guide: 'max', accent: '#c084fc' }),
+    world({ id: 'food', name: 'Food Myths', guide: 'zara', accent: '#e879f9' }),
     world({ id: 'sleep', name: 'Sleep Myths', guide: 'mia', accent: '#e8eef7' }),
-    world({ id: 'mind', name: 'Mind Myths', guide: 'bruno', accent: '#f59e0b' })
+    world({ id: 'mind', name: 'Mind Myths', guide: 'bruno', accent: '#a855f7' })
   ];
 
   var SOL_WORLDS = [
-    world({ id: 'aurora', name: 'Aurora Lakes', guide: 'ollie', art: '/assets/games/worlds/aurora-lakes-v2.webp', accent: '#00fff0', from: 1, to: 12 }),
-    world({ id: 'woods', name: 'Whispering Woods', guide: 'zara', art: '/assets/games/worlds/forest-tavern-v2.webp', accent: '#f59e0b', from: 13, to: 25 }),
-    world({ id: 'shores', name: 'Crystal Shores', guide: 'mia', accent: '#38bdf8', from: 26, to: 40 }),
+    world({ id: 'aurora', name: 'Aurora Lakes', guide: 'ollie', art: '/assets/games/worlds/aurora-lakes-v2.webp', accent: '#e879f9', from: 1, to: 12 }),
+    world({ id: 'woods', name: 'Whispering Woods', guide: 'zara', art: '/assets/games/worlds/forest-tavern-v2.webp', accent: '#a855f7', from: 13, to: 25 }),
+    world({ id: 'shores', name: 'Crystal Shores', guide: 'mia', accent: '#c084fc', from: 26, to: 40 }),
     world({ id: 'starlight', name: 'Starlight Peaks', guide: 'bruno', accent: '#e8eef7', from: 41, to: 55 }),
-    world({ id: 'sanctuary', name: 'Eternal Sanctuary', guide: 'nova', accent: '#00fff0', from: 56, to: 70 })
+    world({ id: 'sanctuary', name: 'Eternal Sanctuary', guide: 'nova', accent: '#e879f9', from: 56, to: 70 })
   ];
 
   var SOL_MODES = [
@@ -535,7 +535,7 @@
       var spec = cat.level(state.playing);
       var section = document.createElement('section');
       section.className = 'ps-camp';
-      section.style.setProperty('--ps-camp', spec.world.accent || '#00fff0');
+      section.style.setProperty('--ps-camp', spec.world.accent || '#e879f9');
       section.setAttribute('aria-label', 'Level path');
 
       var guideRow = document.createElement('div');
@@ -605,6 +605,34 @@
       section.appendChild(guideRow);
       section.appendChild(progress);
       section.appendChild(nav);
+      // Level grid: every level at a glance, with a star for each one
+      // cleared, a lock for levels not reached yet, and the level you are
+      // on highlighted. Same unlock rules as the dropdown above it.
+      var grid = document.createElement('div');
+      grid.className = 'ps-camp-grid';
+      grid.setAttribute('role', 'group');
+      grid.setAttribute('aria-label', 'Choose a level');
+      var n2;
+      for (n2 = 1; n2 <= cat.total; n2 += 1) {
+        var item = cat.level(n2);
+        var done = state.cleared.indexOf(n2) >= 0;
+        var locked = n2 > state.frontier;
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'ps-camp-lvl' + (done ? ' is-done' : '') + (n2 === state.playing ? ' is-now' : '');
+        b.disabled = locked;
+        b.setAttribute('aria-label', 'Level ' + n2 + ', ' + item.world.name + (done ? ', cleared' : locked ? ', locked' : n2 === state.playing ? ', current level' : ''));
+        var num = document.createElement('span');
+        num.textContent = String(n2);
+        var mark = document.createElement('small');
+        mark.setAttribute('aria-hidden', 'true');
+        mark.textContent = done ? '\u2605' : locked ? '\uD83D\uDD12' : n2 === state.playing ? '\u25B6' : '\u00B7';
+        b.appendChild(num);
+        b.appendChild(mark);
+        (function (lvl) { b.addEventListener('click', function () { api.select(lvl); }); })(n2);
+        grid.appendChild(b);
+      }
+      section.appendChild(grid);
       if (spec.world.art) {
         var art = document.createElement('img');
         art.className = 'ps-camp-art';
@@ -694,16 +722,24 @@
     styled = true;
     var style = document.createElement('style');
     style.textContent = [
-      '.ps-camp{margin:12px 0;padding:12px;border:1px solid var(--ps-camp,#00fff0);border-radius:16px;background:#0b0f19;color:#e8eef7}',
+      '.ps-camp{margin:12px 0;padding:12px;border:1px solid var(--ps-camp,#e879f9);border-radius:16px;background:#0b0f19;color:#e8eef7}',
       '.ps-camp-guide{display:flex;gap:12px;align-items:center}',
-      '.ps-camp-guide img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid #00fff0;background:#0b0f19}',
-      '.ps-camp-world{margin:0;font-weight:800;color:#00fff0}',
+      '.ps-camp-guide img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid #e879f9;background:#0b0f19}',
+      '.ps-camp-world{margin:0;font-weight:800;color:#e879f9}',
       '.ps-camp-line,.ps-camp-detail,.ps-camp-progress{margin:4px 0 0;color:#e8eef7;line-height:1.4}',
       '.ps-camp-nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}',
-      '.ps-camp-nav button,.ps-camp-nav select{min-height:48px;min-width:48px;padding:10px 14px;border-radius:12px;border:1px solid #00fff0;background:#0b0f19;color:#e8eef7;font:600 1rem system-ui,sans-serif}',
+      '.ps-camp-nav button,.ps-camp-nav select{min-height:48px;min-width:48px;padding:10px 14px;border-radius:12px;border:1px solid #e879f9;background:#0b0f19;color:#e8eef7;font:600 1rem system-ui,sans-serif}',
       '.ps-camp-nav button:disabled{opacity:.45}',
       '.ps-camp-nav label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:#e8eef7;flex:1 1 160px}',
-      '.ps-camp-art{display:block;width:100%;max-height:140px;object-fit:cover;border-radius:12px;margin-top:10px;border:1px solid #38bdf8}',
+      '.ps-camp-art{display:block;width:100%;max-height:140px;object-fit:cover;border-radius:12px;margin-top:10px;border:1px solid #c084fc}',
+      '.ps-camp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px;margin-top:12px}',
+      '.ps-camp-lvl{min-height:48px;min-width:44px;padding:6px 2px;border-radius:12px;border:1px solid rgba(168,85,247,.45);background:#12101f;color:#e8eef7;font:700 .9rem/1.2 system-ui,sans-serif;cursor:pointer}',
+      '.ps-camp-lvl small{display:block;font-size:.68rem;color:#f0abfc;font-weight:600}',
+      '.ps-camp-lvl.is-done{border-color:#ec4899;background:linear-gradient(135deg,rgba(168,85,247,.35),rgba(236,72,153,.35))}',
+      '.ps-camp-lvl.is-done small{color:#fbcfe8}',
+      '.ps-camp-lvl.is-now{border-color:#f0abfc;box-shadow:0 0 0 2px rgba(236,72,153,.55);background:rgba(168,85,247,.3)}',
+      '.ps-camp-lvl:disabled{opacity:.45;cursor:not-allowed}',
+      '.ps-camp-lvl:focus-visible{outline:3px solid #ec4899;outline-offset:2px}',
       '@media (prefers-reduced-motion:reduce){.ps-camp,.ps-camp *{animation:none!important;transition:none!important}}'
     ].join('');
     document.head.appendChild(style);
