@@ -171,6 +171,12 @@
     addpl.setAttribute('aria-label', 'Add ' + track.title + ' to one of your playlists');
     addpl.setAttribute('data-ps-add-playlist', track.id);
     actions.appendChild(addpl);
+    // Like / Dislike (positive + negative). Front-end only, on this
+    // device — see js/ps-reactions.js. Guarded so the card still
+    // renders if the reactions script did not load.
+    if (window.PSReactions && window.PSReactions.reactionButtons) {
+      actions.appendChild(window.PSReactions.reactionButtons('track', track.id, track.title));
+    }
     li.appendChild(actions);
     return li;
   }
