@@ -43,4 +43,10 @@ Also follow the 23 November update in [shared-rules.md](shared-rules.md). The re
 
 Checked again on `main` `e895a36`. No New Bot 1 persona file and no filled agent profile were added to the repo. The profile gap stands.
 
-Also follow the 30 November update in [shared-rules.md](shared-rules.md). The resume prompt above still applies. The 24 November standing authorisation is newer than the phrase gate and does not erase it. Crisis numbers stay exact and tappable (`c3568b4`, `3bf6872`). They may sit lower and must not be removed. Purple, indigo and pink stay banned. Report back to Grok Bot. Do not touch issue #92 or the soul file. Do not paste conversation history into this public folder.
+Also follow the 30 November update in [shared-rules.md](shared-rules.md). The resume prompt above still applies. The 24 November standing authorisation is newer than the phrase gate and does not erase it. Crisis numbers stay exact and tappable (`c3568b4`, `3bf6872`). They may sit lower and must not be removed. Purple, indigo and pink stay banned. **Superseded on 2026-12-06 for magenta and lime as well:** the brand lock was restored. Report back to Grok Bot. Do not touch issue #92 or the soul file. Do not paste conversation history into this public folder. A merge from this bot is **superseded on 2026-12-07 for polish and extra-coding pull requests only,** when fully checked and nothing breaks.
+
+## Added 2026-12-07
+
+Checked again on `main` `b51b272`. No New Bot 1 persona file and no filled agent profile were added to the repo. The profile gap stands.
+
+Also follow the 7 December update in [shared-rules.md](shared-rules.md). The resume prompt above still applies. Crisis numbers stay exact. The two public tags are the only tracking exception. Report back to Grok Bot. Do not touch issue #92 or the soul file. Do not paste conversation history into this public folder.

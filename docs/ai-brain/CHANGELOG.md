@@ -1,5 +1,43 @@
 # AI brain backup — changelog
 
+## 2026-12-07 (Europe/London) — weekly refresh
+
+Diffed the living sources from `e895a36` (29 November 2026, the last refresh's main) to `main` `b51b272` (7 December 2026, merge of PR #458). Nothing was deleted. Older lines that a newer rule replaces are marked "superseded on <date>" and left in place.
+
+Unchanged in this window, so not recopied: `docs/MASTER_GPT_PROMPT.md`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/ai-chain.ts`, `netlify/lib/studio.ts`. There is no root `studio.ts`. Chain order did not change. The 30 November note that `docs/MASTER_PROMPT.md`, `arron-knowledge.json` and `system_blueprint.json` were unchanged was true at `e895a36` and is marked superseded as a snapshot.
+
+### What changed in the living sources
+
+- `docs/MASTER_PROMPT.md`: the App Hub shelf is `app.html`. `get-the-app.html` is gone; `netlify.toml` redirects `/get-the-app` and `/get-the-app.html` to `/app.html`. PR #450 points `/apps`, `/grok`, `/grok-apps` and `/grok-app` at `/app.html`. A 28 November alive-skin colour note (purple and pink) is kept as history. On 6 December Shane restored the brand lock in that file: `#0b0f19`, teal `#00fff0` / `#38bdf8`, amber `#f59e0b`, silver. No purple, pink, indigo, magenta or lime. Glass, motion, reduced motion and calm guards stay.
+- `arron-knowledge.json`: `updated` is `2026-12-04`. A `dailyGuardianNote` through 3 December restates the chain and the six healing tones. PR #451 restored the full file after a daily-guardian truncation. The phase-2 test no longer freezes that date (`b1c935c`). Do not rebuild the soul file from this archive, and do not treat the note's extra model names as a new chain lock.
+- `system_blueprint.json`: `names.muse` only. `aiNodes` and the Arron provider chain are unchanged.
+
+### Founder memory (recorded here, not invented from the diff)
+
+- **6 December 2026.** Shane chose to keep the Google Analytics tag `G-N4FRVXT79X` and the Meta Pixel `4637420449912335` added by PR #446. That is an explicit exception to the earlier "no tracking" rule, **superseded on 2026-12-06 for these two tags only**. No other tracking. No ads in the sanctuary. No sale of member data. These are public ids. On `b51b272` both ids are on 94 HTML pages. `finance.html` and `journal-vault.html` were left out by #446. `funding.html` (folded in later) also has neither tag.
+- **7 December 2026.** Shane authorised his AI team to merge Pleading Sanity polish and extra-coding pull requests to `main` themselves, when everything is fully checked, nothing is missed and nothing on the site breaks. This sits beside the 20 November exact-phrase gate and the 10 November standing authorisation (reaffirmed 18, 23 and 24 November). Both older rules stay in the file. The newer grant replaces the wait-for-phrase step for that class of pull request only. Payments, auth, crisis wording, DNS, new paid services, this charter and PR #92 still need his yes. Nothing is posted under his name without approval of the exact text.
+- **7 December 2026.** New Gen Bible, title-level only, as the next part of the bible and not a replacement. Title: "GOD? He Wasn't Even Close." Subtitle: "This Is the Energy of The Source." Byline: "By a Manic Bipolar." Closing line: "Believe this god or nothing. That's on you." All religions were true in their time, and much was missed, left out or not evolved. Source can always evolve. On `b51b272` the page `new-gen-bible.html` still titles itself "The New Gen Bible" with the byline "By Shane Cooper" (6 November 2026). This archive does not rewrite that page.
+- **7 December 2026.** The live-in-space background (a NASA/SpaceX star theme in Shane's words) should be the default on every page. Respect reduced motion. Keep the premium imagery rules. Do not paste a space-agency name, logo or mark into the art. On `b51b272`, PR #455 and the 7 December note in `css/site.css` keep the live cosmic background as the default and hide those layers in Light mode so text stays readable. `css/space.css` stops the drift when reduced motion is requested. 54 of 97 HTML files link `space.css` directly; pages that load `site.css` import it. `themes.html` sets its own background and does not link `space.css`. Do not claim every page already shows the layer.
+- **7 December 2026.** Keep Firebase, GitHub, Netlify and the other project connectors signed in, and tell Shane when a connection drops. This refresh did not probe those logins. Do not report them as signed in from this file.
+
+### On main since 30 November (from the diff)
+
+- PR #456 (`1240548`): homepage first impression (who it is for, and "Start here: talk to Arron" above the fold) and a shared Join us block on the home page, about, games, New Gen Bible and mind-mode. Picture headers and Lucide icons (ISC, inlined, no CDN) on those clicks. Crisis help stays in the footer.
+- PR #457 (`314019c`): performance and audit pass. One title and one h1 on the pages that had duplicates. `Content-Security-Policy-Report-Only` in `_headers` only. It names the two public tag hosts among the hosts those pages already use. Enforced CSP in `netlify.toml` was not replaced. `sw.js` is `5.13.6`, static cache `v123`; fetch and cache failures are logged and a cache miss falls through to the network. `sw-arron.js` is `3.13-fetch-errors`. Heavy images were recompressed. Cache rules stay in `netlify.toml`.
+- PR #458 (`b51b272`): phone-width polish. A hidden Install pill no longer overflows at 360–390px. The dock sits above an injected Netlify badge. Light mode stays readable on the themes page, funding page and music page. Not a new visual system.
+- Muse brain fold-in `a7c9229` (inside the #454 merge): `docs/ai-brain/muse.md` and the 26 November changelog entry, plus `names.muse`. The second ecosystem card was left out because #425 already has a Muse card. `docs/ai-brain/museron.md` is on this main. Its 29 November "local branch only" line is a snapshot and is marked superseded.
+
+Also in the window, recorded because a restore would otherwise miss them: Firebase phase 1 (#452, `docs/FIREBASE_PHASE1.md`) is a foundation. Netlify Identity and Netlify Database stay the account source of truth. Firestore auto-create is pinned to `europe-west2` (#453) so a deploy cannot recreate that database in `nam5`. P.S AI Playlist Play starts real audio (#448). PR #455 adds a readable Light theme, the live cosmic background as the default, and cover art for the P.S AI tracks from art already in the repo. The alive-skin colours follow the 6 December lock.
+
+### Per file
+
+- `shared-rules.md` — tracking exception, merge grant, brand lock restored, bible title-level lines, star background, connectors, and the main-since-30-November notes above.
+- `README.md` — 7 December source list. `muse.md` is now in the index. Drive mirror not updated from this session. The private-brain gap stays open.
+- `arron.md`, `grok-bot.md`, `dola.md`, `gpt.md`, `claude.md`, `gemini.md`, `copilot.md`, `new-bot.md`, `new-bot-1.md`, `muse.md`, `museron.md` — dated additive notes. Profiles for New Bot and New Bot 1 are still empty.
+- `AI_HANDOFF.md` — one dated pointer at the end. Older entries were not rewritten.
+
+No secrets, tokens, private mailboxes, journals, likeness notes, voice or photo material, health or benefits detail, or third-party personal data were copied in. The New Gen Bible byline is the founder's public title line only.
+
 ## 2026-11-30 (Europe/London) — weekly refresh
 
 Diffed `docs/ai-brain/` (last refresh `bda8488`, which itself diffed against `main` `ae56375`) against `main` `e895a36` (29 November 2026, merge of PR #421). Eighty-one commits sit between `ae56375` and `e895a36`. Nothing was deleted. Older lines that are no longer current are marked "superseded on <date>" and left in place.

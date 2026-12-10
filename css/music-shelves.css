@@ -1,0 +1,128 @@
+/* Genre shelves, My Liked Mix and the P.S audio desk.
+   Brand lock: #0b0f19, teal, sky, amber, silver. */
+.ps-shelves, .ps-desk {
+  margin: 1.5rem 0 2rem;
+  color: #e8eef7;
+}
+.ps-shelves h2, .ps-desk h2 { margin: 0 0 .4rem; }
+.ps-shelf-note, .ps-desk .note { color: #cbd5e1; }
+.ps-genre-rail, .ps-shelf-grid, .ps-mix-row, .ps-desk-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+.ps-genre-rail { margin: .8rem 0 1rem; }
+.ps-genre-pick, .ps-mix-btn, .ps-desk button, .ps-desk select, .ps-video-card {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 255, 240, .45);
+  background: #111827;
+  color: #e8eef7;
+  font: inherit;
+}
+.ps-genre-pick {
+  width: 7.5rem;
+  padding: .4rem;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-genre-pick[aria-pressed="true"] { border-color: #f59e0b; background: rgba(245, 158, 11, .12); }
+.ps-genre-pick img, .ps-playlist-card img, .ps-desk-art, .ps-mix-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #0b0f19;
+}
+.ps-genre-pick span, .ps-playlist-card strong, .ps-video-card span { display: block; }
+.ps-genre-pick small, .ps-video-card small { color: #cbd5e1; font-size: .8rem; }
+.ps-playlist-card, .ps-shelf-block, .ps-mix-panel, .ps-desk {
+  border: 1px solid rgba(56, 189, 248, .35);
+  border-radius: 16px;
+  padding: .8rem;
+  background: rgba(11, 15, 25, .72);
+}
+.ps-playlist-card { width: min(100%, 16rem); }
+.ps-playlist-card img { width: 8rem; height: 8rem; }
+.ps-video-card {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  width: min(100%, 22rem);
+  padding: .4rem;
+  text-align: left;
+  cursor: pointer;
+}
+.ps-video-card img { width: 4.5rem; height: 3.4rem; object-fit: cover; border-radius: 8px; flex: 0 0 auto; }
+.ps-yt-frame {
+  width: 100%;
+  max-width: 40rem;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 12px;
+  background: #0b0f19;
+}
+.ps-mix-cover { width: 8rem; height: 8rem; }
+.ps-desk-art { width: 7rem; height: 7rem; }
+.ps-desk label { display: flex; flex-direction: column; gap: .25rem; min-width: 8rem; font-size: .9rem; }
+.ps-desk input[type="range"] { min-height: 48px; width: 100%; }
+.ps-desk-bands { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ps-desk-bands label { width: 4.5rem; }
+.ps-viz { display: flex; align-items: flex-end; gap: 4px; height: 48px; }
+.ps-viz i {
+  display: block;
+  width: 6px;
+  height: 20%;
+  background: #00fff0;
+  border-radius: 3px;
+}
+.ps-viz.is-live i { height: 70%; }
+.ps-desk-status { min-height: 1.4em; }
+button:focus-visible, .ps-genre-pick:focus-visible, .ps-video-card:focus-visible {
+  outline: 3px solid #f59e0b;
+  outline-offset: 2px;
+}
+@media (max-width: 390px) {
+  .ps-genre-pick { width: calc(50% - .4rem); }
+  .ps-video-card, .ps-playlist-card { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ps-viz i { transition: none; height: 30%; }
+}
+/* Licensed astronomy photos sit behind existing sections only.
+   The live sky on the page body stays the default. */
+.music-room #ps-app,
+.music-room #ps-channel-music,
+.radio-page .listening-hero,
+.radio-page .station-grid,
+body:not(.music-room):not(.radio-page) .player {
+  background-color: #0b0f19;
+  background-position: center;
+  background-size: cover;
+}
+.music-room #ps-app {
+  background-image: linear-gradient(180deg, rgba(11,15,25,.86), rgba(11,15,25,.94)), url("/images/space/pillars-800.webp");
+}
+.music-room #ps-channel-music {
+  background-image: linear-gradient(180deg, rgba(11,15,25,.84), rgba(11,15,25,.94)), url("/images/space/lagoon-800.webp");
+  border-radius: 16px;
+  padding: .8rem;
+}
+.radio-page .listening-hero {
+  background-image: linear-gradient(180deg, rgba(11,15,25,.78), rgba(11,15,25,.92)), url("/images/space/carina-800.webp");
+}
+.radio-page .station-grid,
+body:not(.music-room):not(.radio-page) .player {
+  background-image: linear-gradient(180deg, rgba(11,15,25,.86), rgba(11,15,25,.94)), url("/images/space/orion-infrared-800.webp");
+}
+@media (min-width: 800px) {
+  .music-room #ps-app { background-image: linear-gradient(180deg, rgba(11,15,25,.86), rgba(11,15,25,.94)), url("/images/space/pillars-1600.webp"); }
+  .music-room #ps-channel-music { background-image: linear-gradient(180deg, rgba(11,15,25,.84), rgba(11,15,25,.94)), url("/images/space/lagoon-1600.webp"); }
+  .radio-page .listening-hero { background-image: linear-gradient(180deg, rgba(11,15,25,.78), rgba(11,15,25,.92)), url("/images/space/carina-1600.webp"); }
+  .radio-page .station-grid,
+  body:not(.music-room):not(.radio-page) .player { background-image: linear-gradient(180deg, rgba(11,15,25,.86), rgba(11,15,25,.94)), url("/images/space/orion-infrared-1600.webp"); }
+}
+.ps-space-credit { color: #cbd5e1; font-size: .8rem; }
+.ps-space-credit a { color: #7dd3fc; }

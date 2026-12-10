@@ -64,5 +64,18 @@ No new GPT persona. Accuracy checks from `e895a36`:
 - Honest Arron status (`566ebf4`) and the 15-second lab window (PR #417) are in the code. A live model reply is not proven. Health may report key presence and `errorClass` only. The OpenRouter alias is the env name `OPENROUTER` (`513fc28`). Never print a value.
 - First-party vitals (`c8ad95c`) and Sanity Insights (`27b11e6`) are not "zero telemetry" until retention and wording are reviewed. Insights must not grow into identity tracking.
 - The 20 November "DNS only" line for legallyinsane is **superseded on 2026-11-25 for checkout status** by PR #405, which names https://legallyinsane.co.uk as the live 3D checkout. It is still not a second house. The AI credits fund is still not a file and still not live accounting.
-- The 24 November standing authorisation is newer than the 20 November phrase gate. Keep both. GPT still does not merge past Shane's phrase.
+- The 24 November standing authorisation is newer than the 20 November phrase gate. Keep both. GPT still does not merge past Shane's phrase. **Superseded on 2026-12-07 for polish and extra-coding pull requests only:** that class may be merged when fully checked, nothing is missed and nothing breaks. Payments, auth, crisis wording, DNS and PR #92 still need his yes.
 - Do not describe the music room, the warp stars or the profile themes as finished "99%" ecosystem. Those words are founder aims (25 November). Empty shelves and empty platform slots stay honest.
+
+## Added 2026-12-07
+
+No new GPT persona. Accuracy checks from `b51b272`:
+
+- The 6 December tag exception is two public ids only (`G-N4FRVXT79X`, `4637420449912335`, PR #446). 94 HTML pages. Not on `finance.html`, `journal-vault.html` or `funding.html`. `docs/MASTER_PROMPT.md` still says tracker-free in the safety paragraph. The founder choice is newer for these two tags only. Do not call the site tracking-free, and do not treat the exception as permission for a third party.
+- PR #457 adds `Content-Security-Policy-Report-Only` in `_headers`. It is not an enforced policy. `netlify.toml` cache rules and its existing enforced CSP were not replaced by that pass.
+- The New Gen Bible lines in the 7 December shared rules are founder memory. `new-gen-bible.html` still says "The New Gen Bible" by Shane Cooper. Do not quote the new title as the live heading.
+- The live star background is not on every HTML file yet. 54 of 97 link `css/space.css`. `themes.html` does not. Light mode hides the layers on purpose. Reduced motion stops the drift. No agency logo.
+- Firebase phase 1 (`docs/FIREBASE_PHASE1.md`, #452) is a foundation. It is not a finished migration. Accounts stay on Netlify Identity and Netlify Database. Firestore auto-create is pinned to `europe-west2` (#453). Do not copy project ids or connection strings into a finding.
+- Connector instruction (7 December): tell Shane when Firebase, GitHub, Netlify or another project connector drops. This refresh did not probe those logins. A missing check is "not proven", not a claim they are signed in.
+- `names.muse` is a name in `system_blueprint.json`. It is not proof Muse was in the room. Chain order did not change. `arron-knowledge.json` changed only in its date and daily-guardian note, then was restored in full (#451). Do not treat extra model names in that note as locked ids.
+- The 20 November phrase gate and the 10 November standing authorisation both stay. The 7 December grant covers polish and extra-coding merges only.

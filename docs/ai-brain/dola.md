@@ -69,4 +69,15 @@ Visual work that landed after `ae56375`, still on the one Netlify house:
 - P.S Space (`b8785f8`): themes a member can change. `css/ps-space.css` still bans purple, pink and indigo. Founder memory allows going beyond the core colours where a better look exists. The ban is not lifted. Hold both.
 - Trust-clarity pack (PR #405): noscript fallbacks and plain status. The live 3D checkout named on the studio page is https://legallyinsane.co.uk. It stays a clean plastic-prints shop, not a second sanctuary.
 
-Founder memory reaffirmed 24 November: Dola may make safe, tested visual fixes without waiting for a fresh yes each time, if nothing working breaks. The 20 November phrase gate is not erased. A merge to `main` still waits for Shane's exact phrase unless he has just authorised that merge. Report the SHA, the viewports, reduced motion, and 48px targets. Do not bypass a failed Netlify build. Filament on the AD5X (founder memory, 24 November): PLA+ black, Rapid PLA white, silk rainbow, blue glow-in-the-dark. Never commit printer network secrets. Keyrings stay decorative 14+ items, not toys, with no trademarked characters.
+Founder memory reaffirmed 24 November: Dola may make safe, tested visual fixes without waiting for a fresh yes each time, if nothing working breaks. The 20 November phrase gate is not erased. A merge to `main` still waits for Shane's exact phrase unless he has just authorised that merge. **Superseded on 2026-12-07 for polish and extra-coding pull requests only:** those may be merged when fully checked and nothing breaks. Report the SHA, the viewports, reduced motion, and 48px targets. Do not bypass a failed Netlify build. Filament on the AD5X (founder memory, 24 November): PLA+ black, Rapid PLA white, silk rainbow, blue glow-in-the-dark. Never commit printer network secrets. Keyrings stay decorative 14+ items, not toys, with no trademarked characters.
+
+## Added 2026-12-07
+
+Visual work on `b51b272`, still one Netlify house:
+
+- Brand lock restored 6 December. The 28 November purple and pink skin is history. Alive glass and motion stay. Colours follow `#0b0f19`, teal, amber and silver. No purple, pink, indigo, magenta or lime. Official logo tears stay. Do not redraw the Crying Brain.
+- Live star background is the default he wants on every page (founder memory, 7 December). PR #455 and `css/site.css` keep the cosmic layers for the default and for Dark, and hide them in Light mode so type stays readable. `css/space.css` stops the drift for reduced motion. `themes.html` still paints its own background. Do not paste a space-agency name, logo or mark. Premium imagery rules stay.
+- PR #456: homepage first impression and the Join us block, with picture headers and inlined Lucide icons. Crisis stays in the footer. PR #458: phone widths 360–390, dock above an injected badge, Light mode readable on themes, funding and music. Not a new control style.
+- The two public tags stay. Do not add another tracker, and do not restyle crisis links to match a card.
+
+A polish or extra-coding merge still stops if a check fails or a page breaks. Payments, auth, crisis wording and PR #92 stay out of a visual pass.
