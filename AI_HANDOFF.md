@@ -18,16 +18,16 @@
 
 - Local Node test run after final model-allowlist revision: `node --test tests/cloudflare-ai-worker.test.mjs` — **8 passed, 0 failed**; `node --check` passed.
 - Wrangler TOML parsed successfully with Python `tomllib`.
-- Source syntax is exercised by the Node test runner.
 - Tests use a mocked AI binding and make no paid model calls.
-- Not verified: a full live GPT-OSS 120B response; live Worker deployment; secret configuration; end-to-end Netlify-to-Worker call; production latency, throughput, or cost. No deploy was performed.
+- Not verified: a full live GPT-OSS 20B or 120B completion through the deployed Worker; Worker deployment; secret configuration; end-to-end Netlify-to-Worker call; production latency, throughput, or cost. No deploy was performed.
+- Netlify created a PR deploy preview for #501. It was still building at the last read; this is a branch preview, not a production deployment. The production project’s published deploy was separately reported as ready.
 
 ## Implementation commits
 
-- `cloudflare/pleadingsanity/src/index.js` — `c7a063a548bb5dea1f6950038b0be6f329ace5b3`
+- `cloudflare/pleadingsanity/src/index.js` — `d1805be9dd748c79190a2101e9cc60e3d8170f14`
 - `cloudflare/pleadingsanity/wrangler.toml` — `1554f13e56aef0e2048b999f5a2f6cbaa38709a4`
-- `cloudflare/pleadingsanity/README.md` — `5582ab6be6d6c793327d9e255aca88082dea4a62`
-- `tests/cloudflare-ai-worker.test.mjs` — `cda7c00cf660df65337d8381153587fbf1690df0`
+- `cloudflare/pleadingsanity/README.md` — `230faa6d44569c1568d847d62be16d750dffb443`
+- `tests/cloudflare-ai-worker.test.mjs` — `65a9197a7e74139e9cef95d7391ff2aed40f6ae4`
 
 ## What still needs Shane
 
@@ -35,12 +35,11 @@
 2. After approval, arrange the Worker secret `PS_AI_API_TOKEN` through the secure Cloudflare secret workflow; never place it in GitHub.
 3. Approve a controlled deployment of the existing `pleadingsanity` Worker.
 4. Approve and review a server-side caller integration before any production traffic is routed.
-5. Decide whether to run a paid GPT-OSS 120B smoke test and whether to change the default model after reviewing cost and response quality.
-
+5. Decide whether to run a paid GPT-OSS 120B smoke test and whether to change the enabled model after reviewing cost and response quality.
 
 ---
 
- Current AI Family Handoff — 2026-12-11 — HTML validity fix: deploy unblocked (read this first)
+# Current AI Family Handoff — 2026-12-11 — HTML validity fix: deploy unblocked (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for PR #499 (Arron picture-words follow-up, rolled into this PR); the entry below that stays authoritative for PR #497 (Lighthouse fix + Forge bridge + stand, merged 11 Dec as `76793953`); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
 
