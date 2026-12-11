@@ -1,0 +1,24 @@
+name = "pleadingsanity"
+main = "./worker.mjs"
+compatibility_date = "2026-12-11"
+workers_dev = true
+preview_urls = false
+
+[vars]
+AI_GATEWAY_ID = "pleading-sanity-ai"
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = true
+head_sampling_rate = 1
+
+[observability.logs]
+enabled = false
+invocation_logs = false
+persist = false
+
+[observability.traces]
+enabled = false
+persist = false
