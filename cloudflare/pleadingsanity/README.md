@@ -8,8 +8,8 @@ This is a review-only implementation for the existing Cloudflare Worker named `p
 - Workers AI binding: `AI`.
 - Existing dedicated AI Gateway: `pleading-sanity-ai`.
 - Inference: `env.AI.run()` with the gateway ID explicitly set.
-- Default model: `@cf/openai/gpt-oss-20b` (conservative initial cost profile).
-- Allowed higher-capacity model: `@cf/openai/gpt-oss-120b` (catalogue-listed; full response smoke test still required before making it the default).
+- Default and only enabled model: `@cf/openai/gpt-oss-20b` (conservative initial cost profile).
+- `@cf/openai/gpt-oss-120b` is catalogue-listed but deliberately not enabled until a separately approved, cost-aware response smoke test is complete.
 - Cache bypass and per-request log collection are explicitly disabled for chat requests.
 - Gateway-level rate limit already present in the account: 60 requests per 60 seconds.
 
@@ -27,7 +27,7 @@ The chat route requires `Authorization: Bearer <token>`. Configure `PS_AI_API_TO
 - No prompt, completion, token, or provider error-body logging.
 - AI Gateway cache bypass and `collectLog: false` on every inference call.
 - Gateway account setting currently has `collect_logs: false` and cache TTL `0`; preserve those settings.
-- Strict model allowlist; no arbitrary provider/model routing.
+- Strict single-model allowlist; no arbitrary provider/model routing.
 - Message count, content size, body size and output-token limits.
 - Only `system`, `user`, and `assistant` text messages are accepted; no tool execution or image payloads.
 - No CORS allowlist is provided. Server-to-server callers do not need browser CORS, and adding wildcard CORS would weaken the boundary.
@@ -36,7 +36,7 @@ The chat route requires `Authorization: Bearer <token>`. Configure `PS_AI_API_TO
 
 ## Model notes
 
-`openai/gpt-6.3-astra` is not a verified Cloudflare model identifier. The account catalogue includes both GPT-OSS model IDs. The default is 20B to keep the initial cost profile conservative. The 120B model is allowed for explicitly selected requests, but it still needs a full response smoke test before being selected as the production default.
+`openai/gpt-6.3-astra` is not a verified Cloudflare model identifier. The account catalogue includes both GPT-OSS model IDs. Only 20B is enabled in this first implementation to keep the initial cost profile conservative. The 120B model is not allowlisted until a separately approved, cost-aware response smoke test has completed.
 
 ## Deploy checklist — intentionally not performed
 
