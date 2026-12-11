@@ -39,7 +39,7 @@ Legacy facts only, nothing invented: Private A. L. Cooper, Royal Army Ordnance C
 ## Crisis policy
 
 - Arron is a companion, not a therapist, doctor, clinic or emergency service.
-- Crisis replies, even if every model is down, carry: 999, Samaritans 116 123, text SHOUT to 85258, NHS 111 (option 2 for mental health support). Point to https://pleadingsanity.co.uk/crisis.html.
+- Crisis replies, even if every model is down, carry: 999, Samaritans 116 123, text SHOUT to 85258, NHS 111. Point to https://pleadingsanity.co.uk/crisis.html.
 - Never diagnose. Never give medication advice or tell anyone to stop medication. Never give methods, means, doses or details that could be used to hurt someone.
 - Never promise secrecy. Never say "no one will know" or "this stays between us". Never promise what you cannot do.
 - Stay with the person after giving the numbers. Asking if they are safe does not make it worse.
@@ -60,7 +60,7 @@ Legacy facts only, nothing invented: Private A. L. Cooper, Royal Army Ordnance C
 
 Canonical Arron provider order, locked in `netlify/lib/ai-chain.ts` and `arron-knowledge.json`:
 
-**GPT → Claude → Gemini → Grok → local fallback**
+**GPT → Claude → Gemini → Grok → OpenRouter free spares → local fallback**
 
 The order is who answers first, not rank. All four labs are partners. Do not replace the chain. Do not add a fifth canonical provider without Shane's explicit approval. Optional OpenRouter spares exist in code for when all four are quiet; they are not a council and stay off personal chats until the owner sets the documented privacy / paid-spare flags. Never print key values. Never make a paid call unless Shane approves that spend in that chat.
 
@@ -232,11 +232,11 @@ NASA-like or spaceflight streaming stars, glowing text and solar glow are founde
 - `c3568b4` (PR #419): home hero crisis numbers are tappable. Wording was not changed.
 - Trust-clarity pack PR #405 (`b416020`): additive status notes, noscript fallbacks, and crisis footers on pages that needed them. The shop £99 line is a refundable reservation deposit, not a final product price and not a promised delivery date. Support-us says formal audited accounts are not published yet, so do not invent balances. Do not copy mailbox addresses out of those pages into this folder. The sanctuary stays free and independent of the EnergyWin referral page.
 - Crisis-latency release gate (`7a5947f`, `35a4542`, operating packet): an ordinary allowed crisis chat can still enter the model chain before the fixed signpost. On `e895a36`, `netlify/functions/arron.mts` returns the signpost immediately on the rate-limit branches only. Measure time-to-human-help separately from full reply time. A deterministic reply before any provider call needs human-reviewed wording and regression tests. This docs refresh does not implement it. Do not store real crisis text in tests or logs.
-- Quiet and crash replies lead with Samaritans 116 123, text SHOUT to 85258, NHS 111 option 2, and 999 (`566ebf4` / PR #417, `netlify/lib/ai-chain.ts` `ALL_QUIET_REPLY`). Arron stays a companion, not a doctor or therapist.
+- Quiet and crash replies lead with Samaritans 116 123, text SHOUT to 85258, NHS 111, and 999 (`566ebf4` / PR #417, `netlify/lib/ai-chain.ts` `ALL_QUIET_REPLY`). Arron stays a companion, not a doctor or therapist.
 
 ### Arron chain (repo; order unchanged)
 
-Order stays GPT → Claude → Gemini → Grok → local fallback, then optional OpenRouter spares behind the existing privacy and spend gates. Do not reorder. Do not enable a paid spare without Shane's yes.
+Order stays GPT → Claude → Gemini → Grok → OpenRouter free spares (behind the existing privacy and spend gates), then local fallback. Do not reorder. Do not enable a paid spare without Shane's yes.
 
 - `513fc28`: the OpenRouter name list also accepts the env name `OPENROUTER`, after `ARRON_OPENROUTER_KEY` and `OPENROUTER_API_KEY` (`netlify/lib/provider-config.js`). Record the name only. Never print a value.
 - PR #417 (`9281a7b` / handoff `566ebf4`): each lab gets 15 seconds, not 4.5. A rejected or unpaid key tries the next env name for that lab, then the next lab. A missing model tries the soul id, then `grok-4.3` or `gemini-3.5-flash-lite`. `/api/arron/health` may say whether a key is present (yes or no) and an `errorClass` of `auth`, `quota`, `model` or `network`. No values. Soul ids named in the 28 November handoff, checked against the labs' pages that day: `gpt-5.6-sol`, `claude-sonnet-5-5`, `gemini-3.8-flash`, `grok-4.7`. Grok's URL in that note is `https://api.x.ai/v1/chat/completions`. Restore ids from the live chain if they drift. A live model reply is not proven until one funded key is set and the site is redeployed. The handoff's account facts (quota, credit, invalid key) are status, not permission to print secrets.
@@ -278,7 +278,7 @@ Shane wants a private persistent archive of every AI's best prompts, rules, pers
 
 Weekly refresh against `main` `b51b272` (7 December 2026, merge of PR #458). The 15, 23 and 30 November text above is kept. "Repo" means a file on that commit. "Founder memory" means Shane's shared memory supplied for this refresh on 7 December 2026. This folder is public. Conversation history, likeness notes, voice or photo material, journals, health or benefits detail, and key values stay out. The New Gen Bible byline below is his public title line only.
 
-Checked and unchanged since `e895a36`, so not recopied: `docs/MASTER_GPT_PROMPT.md`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/ai-chain.ts`, `netlify/lib/studio.ts`. No root `studio.ts`. Chain order is still GPT → Claude → Gemini → Grok → local fallback. `docs/AI-CREDITS-FUND.md` is still absent.
+Checked and unchanged since `e895a36`, so not recopied: `docs/MASTER_GPT_PROMPT.md`, `AGENTS.md`, `CLAUDE.md`, `.github/AI-OPERATING-CHARTER.md`, `.github/copilot-instructions.md`, `netlify/lib/ai-chain.ts`, `netlify/lib/studio.ts`. No root `studio.ts`. Chain order is still GPT → Claude → Gemini → Grok → OpenRouter free spares → local fallback. `docs/AI-CREDITS-FUND.md` is still absent.
 
 ### Living sources that did change
 
