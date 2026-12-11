@@ -124,7 +124,7 @@ test('music page keeps crisis numbers exact and tappable, and one H1', () => {
   assert.match(page, /href="tel:111"/);
   assert.match(page, /href="tel:999"/);
   assert.equal((page.match(/<h1\b/gi) || []).length, 1);
-  assert.match(page, /<title>Free Music &amp; Insane Radio \| Pleading Sanity<\/title>/);
+  assert.match(page, /<title>Free Mental Health Music &amp; Playlists \| Pleading Sanity<\/title>/);
   assert.match(page, /<meta name="description"/);
 });
 
