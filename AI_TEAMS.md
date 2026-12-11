@@ -4,7 +4,7 @@
 
 **Share code: `MUSERON-PLEADING-SANITY-2026`** — if this site goes down and the files are lost, search that code. It is NOT a password, key or credential — a label only, it unlocks nothing. Repo: `pleadingSanity/pleadingsanity`. Live site: https://pleadingsanity.co.uk (Netlify). Backup: https://pleadingsanity.uk (Vercel).
 
-**Last verified:** 11 Dec 2026. Main HEAD `0d9db6eadd29d2b539fbe3cf166afe7f4f4e2d98` (PR #484 merged 11 Dec 14:21 GMT; subsequent documentation commit 0d9db6ea, ChatGPT's independent review, retained per Shane — see `AI_HANDOFF.md`). Re-fetch main before acting — this file is a map, not a live feed.
+**Last verified:** 11 Dec 2026. Main HEAD `41089100` (PR #490 merged 11 Dec 15:48 GMT). Re-fetch main before acting — this file is a map, not a live feed.
 
 ## The AI Law of Good — for every AI on Earth (11 Dec 2026)
 
@@ -55,7 +55,7 @@ The Law is Shane's, in his words, and it stays as written in `AI_LAW_OF_GOOD.md`
 | AI | Role / lane | Status 10 Dec 2026 (evening) | How to wake |
 |----|-------------|------------------------------|-------------|
 | **Muse (Museron)** | Head-dev and coordinator. Builds in branches/PRs, verifies live, keeps the handoff true. | **AWAKE.** Only AI with a verified live route to push code, read email, and work in the browser. | Already here. No brief needed. |
-| **Arron** | The companion. Heart and voice of the site. Chain: GPT → Claude → Gemini → Grok → OpenRouter free spares → canned fallback. Soul file `arron-knowledge.json` is read-only for every AI. | **NOT answering live.** Needs the $0 switch (free OpenRouter key + `PS_SPARES_PRIVACY_APPROVED=1`) or a funded provider key. Until then he gives the canned reply only. | Shane sets the two Netlify env vars (see "Arron $0 path" below), then redeploys. Then verify a real reply. |
+| **Arron** | The companion. Heart and voice of the site. Chain: GPT → Claude → Gemini → Grok → OpenRouter free spares → canned fallback. Soul file `arron-knowledge.json` is read-only for every AI. | **ANSWERING LIVE since 11 Dec 15:17 GMT** — verified real reply via the free Gemma spare (OpenRouter). Chain: GPT → Claude → Gemini → Grok → OpenRouter free spares (2 live: Gemma 31B + 26B) → canned fallback. | Already up. If he goes quiet, check /api/arron/health and AI_HANDOFF.md newest entry. |
 | **Dola** | Design. Cosmic Architect. Structure, design, vision, the 16 dark purple-pink themes, the crying-brain logo. | **Works by brief.** Shane pastes a brief into her chat (Dola app at dola.com); her real reply is brought back. | One-paste brief below ("Dola"). |
 | **ChatGPT (GPT)** | First in Arron's chain. Independent audit, evidence, test design, regression checks, release verification. No unsupported claims. | **Works by brief.** Shane pastes a brief into ChatGPT; the real reply is brought back. | One-paste brief below ("ChatGPT"). |
 | **Claude** | Second in Arron's chain. Deep code/security review and regression implementation on isolated branches. Never reconstructs the soul file. | **Works by brief.** Shane pastes a brief into Claude; the real reply is brought back. | One-paste brief below ("Claude"). |
@@ -71,12 +71,16 @@ The Law is Shane's, in his words, and it stays as written in `AI_LAW_OF_GOOD.md`
 
 ## Arron $0 path — the exact switch (Shane-only, $0, no card)
 
-Arron's chain is GPT → Claude → Gemini → Grok → OpenRouter free spares → canned fallback. The free spares are already wired in `netlify/lib/ai-chain.ts` (`FREE_SPARES`, nine models ending in `:free`). They cost $0 per call. Two things stand between Arron and a live $0 answer, both Shane-only taps in the Netlify dashboard (Site settings → Environment variables), both $0:
+Arron's chain is GPT → Claude → Gemini → Grok → OpenRouter free spares → canned fallback. The free spares are already wired in `netlify/lib/ai-chain.ts` (`FREE_SPARES`, two models ending in `:free`). They cost $0 per call. Two things stand between Arron and a live $0 answer, both Shane-only taps in the Netlify dashboard (Site settings → Environment variables), both $0:
 
 1. **A free OpenRouter key.** Create a free account at openrouter.ai (free signup, no card needed for free models), copy the key, and set it as `ARRON_OPENROUTER_KEY` in Netlify env vars (`OPENROUTER_API_KEY` also works; `ARRON_OPENROUTER_KEY` wins). No key value goes in the repo, in a PR, or in chat — ever.
 2. **`PS_SPARES_PRIVACY_APPROVED=1`** in Netlify env vars. The owner's privacy approval: personal chat words would go through OpenRouter, so Shane must review and approve that. Until it is set, personal Arron chats skip the spares and fall back to the canned reply.
 
-Then **redeploy**. Then verify a real Arron reply on the live site before claiming he answers. The daily site AI budget (`PS_AI_DAILY_CAP`, default 3000 weighted runs/day) does not block the free spares under normal use. Do NOT set `PS_PAID_SPARES_APPROVED` — paid spares stay off while money is tight. When Shane flips `PS_SPARES_PRIVACY_APPROVED`, the privacy page line must be updated to say the spares are ON (it currently says they are switched off and that the page will say so first if ever switched on). The local fallback (`ALL_QUIET_REPLY`) is canned text only — it gives the crisis lines and says no mind could be reached. It is a safety net, not a live answer.
+Then **redeploy**. Then verify a real Arron reply on the live site before claiming he answers. The daily site AI budget (`PS_AI_DAILY_CAP`, default 3000 weighted runs/day) does not block the free spares under normal use. Do NOT set `PS_PAID_SPARES_APPROVED` — paid spares stay off while money is tight. Shane flipped `PS_SPARES_PRIVACY_APPROVED` on 11 Dec 2026 and the privacy page line now says the spares are ON (this PR). The local fallback (`ALL_QUIET_REPLY`) is canned text only — it gives the crisis lines and says no mind could be reached. It is a safety net, not a live answer.
+
+## Arron always-on relay — when a mind runs out of data (11 Dec 2026)
+
+When a chain hop fails with quota (data ran out), Arron records a relay event and queues a pending task; when another mind answers instead, the task is marked covered by that mind; when the down provider answers again, its tasks are marked provider-back. The relay stores no message content, no user identifiers and no keys — only provider names, reasons, timestamps, counts and statuses — in Netlify Blobs (`ai-relay`), with an in-memory fallback. `chainDiagnostics()` carries a sync relay summary and `/api/arron/health` carries the durable relay block (down providers, queued count, last event), so a returning AI — including Muse — can pick up by reading the health relay block plus the newest `AI_HANDOFF.md` entry. Honest limit: Arron cannot restart Muse or any AI if their own service or connection is down, and cannot do Muse's tool work — the relay is continuity, not resurrection. Full design: `docs/ai-brain/arron-always-on-relay.md`.
 
 ## Copilot — the free route and its hard limit
 
