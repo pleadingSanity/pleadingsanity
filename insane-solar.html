@@ -248,7 +248,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
 <header id="nav" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" style="background:rgba(13,17,23,.85); backdrop-filter:blur(12px); border-bottom:1px solid var(--border-dark);">
  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between h-[68px]">
  <a href="#top" class="flex items-center gap-2.5 no-underline">
- <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+ <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
  <circle cx="20" cy="20" r="9" fill="url(#sunGrad)"/>
  <g stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round">
  <line x1="20" y1="3" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="37"/>
@@ -275,13 +275,13 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <a href="#work" class="navlink" data-nav="work">Our Work</a>
  <a href="#compare" class="navlink" data-nav="compare">Compare</a>
  <a id="parentLinkNav" href="#" target="_blank" rel="noopener" class="hidden lg:inline-flex items-center gap-1.5 text-[.68rem] font-bold uppercase tracking-widest no-underline transition-colors" style="color:var(--muted-light);">
- <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+ <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
  <span id="parentLinkNavText">Pleading Sanity</span>
  </a>
  <a href="#quote" class="btn btn-amber !py-2.5 !px-5 !text-sm">Get a Quote</a>
  </nav>
- <button id="hamburger" class="lg:hidden p-2 rounded-lg" aria-label="Open menu" style="border:1px solid var(--border-dark); background:transparent;">
- <svg id="menuIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e7ebf0" stroke-width="2.4" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+ <button id="hamburger" class="lg:hidden p-2 rounded-lg" aria-label="Open menu" style="border:1px solid var(--border-dark); background:transparent;" type="submit">
+ <svg id="menuIcon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e7ebf0" stroke-width="2.4" stroke-linecap="round" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
  </button>
  </div>
  <div id="mobileMenu" class="mobile-menu lg:hidden">
@@ -301,7 +301,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
 </header>
 
 <!-- ============ HERO ============ -->
-<section id="top" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden ps-alive-hero" role="main" style="background:var(--ink);">
+<main id="top" class="relative pt-32 pb-20 lg:pt-40 lg:pb-28 overflow-hidden ps-alive-hero" style="background:var(--ink);">
  <div class="ps-solar-atmosphere" aria-hidden="true"></div>
  <div class="sunburst"><div class="rays"></div><div class="glow"></div><div class="gridtex"></div></div>
  <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10 grid lg:grid-cols-12 gap-10 items-center">
@@ -319,12 +319,12 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </p>
  <div class="flex flex-wrap gap-3 mb-10">
  <a href="#quote" class="btn btn-amber">
- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-6"/></svg>
  Get an instant ballpark
  </a>
  <a href="#catalog" class="btn btn-ghost-dark">
  Browse the kit we specify
- <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+ <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
  </a>
  </div>
  <div class="flex flex-wrap gap-3">
@@ -335,7 +335,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  <div class="lg:col-span-5 reveal">
  <!-- SVG roof + panel illustration -->
- <svg viewBox="0 0 460 380" class="w-full max-w-md mx-auto" fill="none" aria-hidden="true">
+ <svg viewBox="0 0 460 380" class="w-full max-w-md mx-auto" fill="none" aria-hidden="true" focusable="false">
  <defs>
  <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1">
  <stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#0f2540"/>
@@ -393,10 +393,10 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </svg>
  </div>
  </div>
-</section>
+</main>
 
 <figure class="shard-illustration" style="max-width:820px">
-  <svg viewBox="0 0 800 400" role="img" aria-label="Illustration: AI office prepares paperwork, then hands it to a human installer who signs the certificate">
+  <svg viewBox="0 0 800 400" role="img" aria-label="Illustration: AI office prepares paperwork, then hands it to a human installer who signs the certificate" focusable="false">
     <defs>
       <radialGradient id="shardSun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fbbf24" stop-opacity=".5"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
       <radialGradient id="shardTeal" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#00fff0" stop-opacity=".22"/><stop offset="1" stop-color="#00fff0" stop-opacity="0"/></radialGradient>
@@ -541,7 +541,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <h3 class="display text-2xl sm:text-3xl lg:text-4xl" style="color:var(--dark-text)">Digital assistants support the office. <span style="color:#047857;">People remain accountable.</span></h3>
  </div>
  <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-black uppercase tracking-widest self-start" style="background:var(--ink); color:var(--amber2);">
- <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
  Powered by <span id="poweredByPill">Pleading Sanity</span> AI
  </span>
  </div>
@@ -550,7 +550,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(245,158,11,.2), transparent 70%);"></div>
  <div class="flex items-center gap-4 mb-4 relative">
  <div style="width:3.4rem;height:3.4rem;border-radius:1rem;background:linear-gradient(135deg,#fbbf24,#f59e0b);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(245,158,11,.5);">
- <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
  </div>
  <div>
  <h4 class="font-black text-xl" style="color:var(--dark-text);">Pleading Sanity AI</h4>
@@ -568,7 +568,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <div class="absolute -right-10 -top-10 w-40 h-40 rounded-full pointer-events-none" style="background:radial-gradient(circle, rgba(16,185,129,.2), transparent 70%);"></div>
  <div class="flex items-center gap-4 mb-4 relative">
  <div style="width:3.4rem;height:3.4rem;border-radius:1rem;background:linear-gradient(135deg,#22c55e,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 8px 20px -6px rgba(16,185,129,.5);">
- <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#052e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+ <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#052e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
  </div>
  <div>
  <h4 class="font-black text-xl" style="color:var(--dark-text);">Arron AI</h4>
@@ -602,7 +602,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <!-- Search + tabs -->
  <div class="reveal mb-8 flex flex-col lg:flex-row gap-4 lg:items-center lg:justify-between">
  <div class="relative w-full lg:max-w-xs">
- <svg class="absolute left-3.5 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
+ <svg class="absolute left-3.5 top-1/2 -translate-y-1/2" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-linecap="round" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg>
  <input id="catalogSearch" type="text" aria-label="Search brand or product" placeholder="Search brand or product…" class="input !pl-10" style="background:var(--panel);">
  </div>
  <div id="catalogTabs" class="flex gap-2 overflow-x-auto pb-1 -mx-1 px-1 lg:mx-0 lg:px-0"></div>
@@ -614,7 +614,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
 
  <div id="catalogGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
  <div id="catalogEmpty" class="hidden text-center py-16" style="color:var(--muted-light);">
- <svg class="mx-auto mb-4" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+ <svg class="mx-auto mb-4" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#475569" stroke-width="1.6" stroke-linecap="round" focusable="false"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
  <p class="font-bold">No products match that search.</p>
  <p class="text-sm mt-1">Try a different brand or clear the search.</p>
  </div>
@@ -749,28 +749,28 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
  <div class="card-dark p-6 reveal">
  <div class="step-num mb-4" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15l2 2 4-4"/></svg>
  </div>
  <h3 class="font-extrabold text-lg mb-2" style="color:var(--ink-text)">Handover Pack</h3>
  <p class="text-sm" style="color:var(--muted-light); line-height:1.55;">MCS certificate (issued by the MCS-registered installer on the job), G98/G99 DNO confirmation, building control notice, inverter manual, all warranty docs — <strong style="color:var(--amber2);">the AI assembles the pack and emails it same day.</strong></p>
  </div>
  <div class="card-dark p-6 reveal">
  <div class="step-num mb-4" style="background:linear-gradient(135deg,#fbbf24,#f59e0b);">
- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
  </div>
  <h3 class="font-extrabold text-lg mb-2" style="color:var(--ink-text)">Monitoring App Setup</h3>
  <p class="text-sm" style="color:var(--muted-light); line-height:1.55;">GivCloud / SolarEdge monitoring / Sunsynk Connect — <strong style="color:var(--amber2);">the installing crew sets it up on your phone before they leave</strong> so you watch generation from day one.</p>
  </div>
  <div class="card-dark p-6 reveal">
  <div class="step-num mb-4" style="background:linear-gradient(135deg,#22c55e,#10b981);">
- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#052e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#052e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
  </div>
  <h3 class="font-extrabold text-lg mb-2" style="color:var(--ink-text)">Servicing, Cleans &amp; Mesh Checks</h3>
  <p class="text-sm" style="color:var(--muted-light); line-height:1.55;">Inverter servicing, panel cleaning, bird-mesh integrity checks — <strong style="color:var(--green2);">included in your annual check / small extra for deep cleans.</strong></p>
  </div>
  <div class="card-dark p-6 reveal">
  <div class="step-num mb-4" style="background:linear-gradient(135deg,#22c55e,#10b981);">
- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#052e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+ <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#052e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
  </div>
  <h3 class="font-extrabold text-lg mb-2" style="color:var(--ink-text)">Warranty Summary</h3>
  <p class="text-sm" style="color:var(--muted-light); line-height:1.55;"><strong style="color:var(--green2);">25yr workmanship</strong>, 10–25yr product (varies by brand), HIES insurance-backed guarantee. If the installing company ceases trading, HIES covers your install where membership applies.</p>
@@ -782,7 +782,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <p class="text-sm" style="color:var(--muted-light); line-height:1.55;">Fault reporting goes straight to the site manager's WhatsApp — not a ticket queue. Photo of the fault light, we diagnose remotely and send a lad if needed.</p>
  </div>
  <a id="aftercareWA" href="#" target="_blank" rel="noopener" class="btn btn-amber !py-3.5 !px-6">
- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
  Report a fault on WhatsApp
  </a>
  </div>
@@ -854,7 +854,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <h3 class="font-black text-xl mb-5 uppercase tracking-wide" style="color:var(--dark-text);">Frequently asked</h3>
  <div id="faqAccordion" class="space-y-3">
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>Do I need planning permission?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -863,7 +863,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>What if my roof faces east / west?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -872,7 +872,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>Can I add a battery later?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -881,7 +881,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>How long until payback?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -890,7 +890,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>Do I need a new meter?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -899,7 +899,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>What happens in a power cut?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -908,7 +908,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>How long does install take?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -917,7 +917,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>What about scaffolding?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -926,7 +926,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>Are you MCS registered?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -935,7 +935,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  </div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;">
+ <button class="acc-head w-full flex items-center justify-between gap-4 p-5 text-left font-bold" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit">
  <span>What if panels break?</span>
  <span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span>
  </button>
@@ -950,43 +950,43 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <h3 class="font-black text-xl mb-5 uppercase tracking-wide" style="color:var(--dark-text);">Plain-English glossary</h3>
  <div id="glossAccordion" class="space-y-3">
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>kWp vs kWh</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>kWp vs kWh</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;"><strong>kWp</strong> = peak power your panels can produce (size of system). <strong>kWh</strong> = energy actually generated/used over time (what you pay for). A 4kWp system makes ~3,000–4,000 kWh/yr.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>MCS</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>MCS</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">Microgeneration Certification Scheme — the kitemark that proves your install meets UK standards. Required for SEG payments and most warranties. The installing fitter is MCS-registered; AI files the cert.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>G98 / G99</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>G98 / G99</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">Grid connection rules. <strong>G98</strong> (≤3.68kW per phase): fit then notify DNO within 28 days. <strong>G99</strong> (bigger): pre-approval needed, ~45 working days. We handle the application.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>SEG</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>SEG</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">Smart Export Guarantee — suppliers pay you for solar you export to the grid. Typical 3–15p/kWh flat, up to ~27–30p peak with a battery on smart tariffs. Needs MCS + smart meter.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>Hybrid inverter</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>Hybrid inverter</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">Converts panel DC to house AC AND has battery charging built in. Add a battery later without changing the inverter. What we recommend if you're "maybe" on battery.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>AC-coupled battery</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>AC-coupled battery</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">A battery that connects on the AC side (after your existing inverter). Used when you already have solar and retro-fit a battery. Slightly less efficient than DC-coupled but no inverter swap.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>Export limiter (G100)</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>Export limiter (G100)</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">A smart meter that throttles your inverter so you never export more than your DNO allows. Required on some G99 installs (EREC/G100). The installing electrician configures it — you never notice it.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>EPC</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>EPC</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">Energy Performance Certificate — your home's energy rating. Not required for SEG. We still look at it at survey so you know where you stand if you later want other upgrades or grants.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>Part P</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>Part P</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">Building control approval for electrical work. We notify via NAPIT (or NICEIC). Electrical Installation Certificate signed off by a NAPIT/NICEIC-registered electrician on the job — legal requirement; the AI office logs it and sends it to you.</p></div>
  </div>
  <div class="acc-item card-light overflow-hidden">
- <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;"><span>HIES</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
+ <button class="acc-head w-full flex items-center justify-between gap-3 p-4 text-left font-bold text-sm" style="background:none; border:none; cursor:pointer; font-family:inherit;" type="submit"><span>HIES</span><span class="acc-icon flex-shrink-0 transition-transform" style="color:#b45309; font-weight:900;">+</span></button>
  <div class="acc-body overflow-hidden" style="max-height:0; transition:max-height .3s ease;"><p class="px-4 pb-4 text-sm" style="color:var(--muted-dark); line-height:1.6;">Home Insulation &amp; Energy Systems — protects your deposit and gives an insurance-backed guarantee on workmanship. If the installing company ceases trading, HIES covers your install where membership applies.</p></div>
  </div>
  </div>
@@ -1020,7 +1020,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <div class="text-center mt-10 reveal">
  <a href="#quote" class="btn btn-amber !text-base !py-4 !px-8">
  Want your roof to look like this? Get a free quote
- <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+ <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
  </a>
  </div>
  </div>
@@ -1029,16 +1029,16 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
 <!-- Lightbox -->
 <div id="lightbox" class="overlay" role="dialog" aria-modal="true" style="background:rgba(4,6,10,.94);">
  <button id="lbClose" type="button" aria-label="Close" class="absolute top-5 right-5 z-10 p-2.5 rounded-full" style="background:rgba(255,255,255,.1); border:none; cursor:pointer; color:#fff;">
- <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
  </button>
  <button id="lbPrev" type="button" aria-label="Previous" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full" style="background:rgba(255,255,255,.1); border:none; cursor:pointer; color:#fff;">
- <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M15 18l-6-6 6-6"/></svg>
  </button>
  <button id="lbNext" type="button" aria-label="Next" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 p-3 rounded-full" style="background:rgba(255,255,255,.1); border:none; cursor:pointer; color:#fff;">
- <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+ <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 18l6-6-6-6"/></svg>
  </button>
  <div class="max-w-4xl w-full px-4" style="text-align:center;">
- <img id="lbImg" src="" alt="" style="max-width:100%; max-height:70vh; border-radius:.8rem; box-shadow:0 30px 80px -20px rgba(0,0,0,.8); display:inline-block;" onerror="this.style.display='none'" loading="lazy" decoding="async">
+ <img id="lbImg" alt="" style="max-width:100%; max-height:70vh; border-radius:.8rem; box-shadow:0 30px 80px -20px rgba(0,0,0,.8); display:inline-block;" onerror="this.style.display='none'" loading="lazy" decoding="async" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7">
  <p id="lbCaption" class="mt-5 text-sm sm:text-base font-semibold px-4" style="color:#e7ebf0; line-height:1.5;"></p>
  <div id="lbCounter" class="mt-2 text-xs font-bold uppercase tracking-widest" style="color:#94a3b8;"></div>
  </div>
@@ -1069,15 +1069,15 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
 
  <div class="flex flex-col gap-3">
  <a id="contactCall" href="#" class="btn btn-ghost-dark justify-between w-full">
- <span class="flex items-center gap-2.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call us</span>
+ <span class="flex items-center gap-2.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> Call us</span>
  <span id="phoneLabel" class="font-bold" style="color:var(--amber2);"></span>
  </a>
  <a id="contactWA" href="#" target="_blank" rel="noopener" class="btn btn-green justify-between w-full">
- <span class="flex items-center gap-2.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp us</span>
+ <span class="flex items-center gap-2.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> WhatsApp us</span>
  <span class="font-bold">Fastest</span>
  </a>
  <a id="contactEmail" href="#" class="btn btn-ghost-dark justify-between w-full">
- <span class="flex items-center gap-2.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg> Email</span>
+ <span class="flex items-center gap-2.5"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg> Email</span>
  <span id="emailLabel" class="font-bold" style="color:var(--amber2);"></span>
  </a>
  </div>
@@ -1086,10 +1086,10 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
  <div class="lg:col-span-3 reveal">
  <!-- Hidden form so Netlify detects + captures solar enquiries -->
 <form name="solar-enquiry" netlify netlify-honeypot="bot-field" hidden aria-hidden="true">
- <input type="hidden" name="form-name" value="solar-enquiry" />
- <input name="name" aria-label="Full name" /><input name="postcode" aria-label="Postcode" /><input name="phone" aria-label="Phone number" /><input name="email" aria-label="Email address" />
- <input name="roof" aria-label="Roof type" /><input name="systemSize" aria-label="System size" /><input name="battery" aria-label="Battery storage" /><input name="evCharger" aria-label="EV charger" /><textarea name="message" aria-label="Message"></textarea>
-</form>
+ <input type="hidden" name="form-name" value="solar-enquiry" >
+ <input name="name" aria-label="Full name" type="text"><input name="postcode" aria-label="Postcode" type="text"><input name="phone" aria-label="Phone number" type="text"><input name="email" aria-label="Email address" type="text">
+ <input name="roof" aria-label="Roof type" type="text"><input name="systemSize" aria-label="System size" type="text"><input name="battery" aria-label="Battery storage" type="text"><input name="evCharger" aria-label="EV charger" type="text"><textarea name="message" aria-label="Message"></textarea>
+<button type="submit" hidden>Submit</button></form>
 <!-- PayPal Checkout — £50 refundable survey deposit -->
 <div id="paypal-deposit" class="card-dark p-6 sm:p-8 reveal" style="margin-top:2rem;">
  <span class="brand-badge mb-3" style="background:rgba(245,158,11,.12);color:#f59e0b;border-color:rgba(245,158,11,.35);">Secure your slot</span>
@@ -1263,7 +1263,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
           </div>
           <button type="submit" class="btn btn-amber w-full justify-center mt-7 !text-base !py-4">
             Send quote request via WhatsApp
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </button>
           <p class="text-xs mt-4 text-center" style="color:var(--muted-light); line-height:1.5;">Opens WhatsApp pre-filled with your details. No backend, no data stored on this page — it goes straight to us. Prefer email? We'll open that too.</p>
         </form>
@@ -1284,7 +1284,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
   <a class="btn btn-amber" href="/solar-trade.html" style="font-weight:900">Explore the Solar Trade Buyers Hub</a>
   </div>
   <a href="/solar-trade.html" aria-label="Open the Solar Trade Buyers Hub" style="display:block;border:1px solid rgba(159,233,224,.45);border-radius:22px;overflow:hidden;box-shadow:0 25px 70px rgba(0,0,0,.35);background:#091f2d">
-   <svg role="img" aria-label="Illustrated solar module, inverter, battery and procurement workflow" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block"><defs><linearGradient id="trbg" x2="1" y2="1"><stop stop-color="#164858"/><stop offset="1" stop-color="#071420"/></linearGradient></defs><rect width="640" height="380" fill="url(#trbg)"/><g stroke="#a2e8de" stroke-width="3" fill="#14354b"><path d="m70 260 90-165 190 0 85 165Z"/><path d="m170 95-55 165M255 95l35 165M95 177h295"/></g><g fill="#f7c66d"><circle cx="530" cy="80" r="32"/><path d="M530 28v-14m0 132v-14M478 80h-14m132 0h-14" stroke="#f7c66d" stroke-width="5"/></g><rect x="465" y="168" width="128" height="150" rx="15" fill="#102f3d" stroke="#a2e8de" stroke-width="3"/><rect x="482" y="187" width="94" height="46" rx="7" fill="#21536a"/><path d="m525 250-13 26h12l-5 18 24-31h-14l8-13Z" fill="#f7c66d"/><g fill="#d6f5f0" font-family="sans-serif" font-weight="bold"><text x="62" y="340" font-size="18">COMPARE · SOURCE · QUOTE</text><text x="479" y="218" font-size="14">TRADE</text></g></svg>
+   <svg role="img" aria-label="Illustrated solar module, inverter, battery and procurement workflow" viewBox="0 0 640 380" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;display:block" focusable="false"><defs><linearGradient id="trbg" x2="1" y2="1"><stop stop-color="#164858"/><stop offset="1" stop-color="#071420"/></linearGradient></defs><rect width="640" height="380" fill="url(#trbg)"/><g stroke="#a2e8de" stroke-width="3" fill="#14354b"><path d="m70 260 90-165 190 0 85 165Z"/><path d="m170 95-55 165M255 95l35 165M95 177h295"/></g><g fill="#f7c66d"><circle cx="530" cy="80" r="32"/><path d="M530 28v-14m0 132v-14M478 80h-14m132 0h-14" stroke="#f7c66d" stroke-width="5"/></g><rect x="465" y="168" width="128" height="150" rx="15" fill="#102f3d" stroke="#a2e8de" stroke-width="3"/><rect x="482" y="187" width="94" height="46" rx="7" fill="#21536a"/><path d="m525 250-13 26h12l-5 18 24-31h-14l8-13Z" fill="#f7c66d"/><g fill="#d6f5f0" font-family="sans-serif" font-weight="bold"><text x="62" y="340" font-size="18">COMPARE · SOURCE · QUOTE</text><text x="479" y="218" font-size="14">TRADE</text></g></svg>
   </a>
  </div>
 </section>
@@ -1307,7 +1307,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
     <div class="grid md:grid-cols-3 gap-10 mb-10">
       <div>
         <div class="flex items-center gap-2.5 mb-4">
-          <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 40 40" fill="none" aria-hidden="true" focusable="false">
             <circle cx="20" cy="20" r="9" fill="url(#sunGrad2)"/>
             <g stroke="#fbbf24" stroke-width="2.4" stroke-linecap="round">
               <line x1="20" y1="3" x2="20" y2="8"/><line x1="20" y1="32" x2="20" y2="37"/>
@@ -1321,7 +1321,7 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
         <p class="text-sm mb-4" style="color:var(--muted-light); line-height:1.6;">Share this page — it does the whole office job. One link, full catalog, instant quote, paperwork handled.</p>
         <p class="text-sm font-bold mb-4" style="color:var(--green2);">Roofer-led. AI office. Trusted local crews. Real roofs.</p>
         <a id="parentLinkFoot" href="#" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest no-underline transition-colors" style="color:var(--amber2);">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
           <span id="parentLinkFootText">Visit Pleading Sanity</span>
         </a>
       </div>
@@ -1370,26 +1370,26 @@ button, a.btn, input[type="submit"], select, textarea { min-height: 44px; }
     </div>
     <a href="#quote" class="btn btn-amber !py-2 !px-3 sm:!px-5 !text-xs sm:!text-sm flex-shrink-0">Get quote</a>
     <button id="closeSteps" type="button" aria-label="Dismiss" class="flex-shrink-0 p-1.5 rounded-md transition-colors" style="background:none; border:none; cursor:pointer; color:var(--muted-light);">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" focusable="false"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
     </button>
   </div>
 </div>
 
 <!-- Floating WhatsApp button (mobile only) -->
 <a id="floatWA" href="#" target="_blank" rel="noopener" aria-label="WhatsApp us" class="lg:hidden fixed z-40 flex items-center justify-center rounded-full shadow-lg" style="bottom:84px; right:1rem; width:54px; height:54px; background:linear-gradient(135deg,#22c55e,#10b981); box-shadow:0 10px 26px -6px rgba(16,185,129,.6);">
-  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#052e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#052e22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
 </a>
 
 <!-- ============ SUCCESS OVERLAY ============ -->
 <div id="successOverlay" class="overlay" role="dialog" aria-modal="true">
   <div class="overlay-card">
     <div class="mx-auto mb-5" style="width:4rem;height:4rem;border-radius:50%;background:rgba(16,185,129,.15);display:flex;align-items:center;justify-content:center;">
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M20 6L9 17l-5-5"/></svg>
     </div>
     <h3 class="display text-2xl mb-3" style="color:var(--ink-text)">Quote request sent.</h3>
     <p class="mb-2" style="color:var(--muted-light); line-height:1.6;">We'll call you within <strong style="color:var(--green2);">24 hours</strong>. WhatsApp should have opened in a new tab — just hit send there to confirm.</p>
     <p class="text-sm mb-6" style="color:var(--muted-light);">Didn't open? <a id="fallbackEmail" href="#" class="font-bold underline" style="color:var(--amber2);">Email us your details instead</a>.</p>
-    <button id="closeOverlay" class="btn btn-amber w-full justify-center">Done</button>
+    <button id="closeOverlay" class="btn btn-amber w-full justify-center" type="submit">Done</button>
   </div>
 </div>
 
@@ -1940,12 +1940,12 @@ const CATEGORIES = [
 
 })();
 </script>
-<form name="solar-chat-lead" netlify netlify-honeypot="bot-field" hidden style="display:none;"><input type="text" name="name" aria-label="Name"><input type="tel" name="phone" aria-label="Phone"><input type="text" name="source" aria-label="Source"></form>
-<form name="solar-estimator-lead" netlify netlify-honeypot="bot-field" hidden style="display:none;"><input type="text" name="name" aria-label="Name"><input type="text" name="contact" aria-label="Phone or email"><input type="text" name="postcode" aria-label="Postcode"><input type="text" name="roofSize" aria-label="Roof size"><input type="text" name="monthlyBill" aria-label="Monthly electricity bill"><input type="text" name="roofOrientation" aria-label="Roof orientation"><input type="text" name="estimateLow" aria-label="Estimate low"><input type="text" name="estimateHigh" aria-label="Estimate high"><input type="text" name="source" aria-label="Source"></form>
+<form name="solar-chat-lead" netlify netlify-honeypot="bot-field" hidden style="display:none;"><input type="text" name="name" aria-label="Name"><input type="tel" name="phone" aria-label="Phone"><input type="text" name="source" aria-label="Source"><button type="submit" hidden>Submit</button></form>
+<form name="solar-estimator-lead" netlify netlify-honeypot="bot-field" hidden style="display:none;"><input type="text" name="name" aria-label="Name"><input type="text" name="contact" aria-label="Phone or email"><input type="text" name="postcode" aria-label="Postcode"><input type="text" name="roofSize" aria-label="Roof size"><input type="text" name="monthlyBill" aria-label="Monthly electricity bill"><input type="text" name="roofOrientation" aria-label="Roof orientation"><input type="text" name="estimateLow" aria-label="Estimate low"><input type="text" name="estimateHigh" aria-label="Estimate high"><input type="text" name="source" aria-label="Source"><button type="submit" hidden>Submit</button></form>
 <!-- Floating AI assistant (calls Arron) -->
 <div id="ai-chat-widget" style="position:fixed;bottom:20px;right:20px;z-index:9999;font-family:inherit;">
   <button id="ai-chat-toggle" type="button" aria-label="Open solar assistant" aria-controls="ai-chat-panel" aria-expanded="false" style="background:linear-gradient(135deg,#00fff0,#38bdf8);color:#0b0f19;border:none;border-radius:50%;width:60px;height:60px;font-size:1.6rem;cursor:pointer;box-shadow:0 8px 30px rgba(0,255,240,.4);font-weight:900;">AI</button>
-  <div id="ai-chat-panel" role="region" aria-label="Solar assistant" style="display:none;position:absolute;bottom:75px;right:0;width:320px;max-width:calc(100vw - 40px);background:#0b0f19;border:1px solid rgba(0,255,240,.3);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;">
+  <section id="ai-chat-panel" aria-label="Solar assistant" style="display:none;position:absolute;bottom:75px;right:0;width:320px;max-width:calc(100vw - 40px);background:#0b0f19;border:1px solid rgba(0,255,240,.3);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden;">
     <div style="background:linear-gradient(135deg,#00fff0,#38bdf8);color:#0b0f19;padding:12px 16px;font-weight:900;">Insane Solar AI — ask me anything</div>
     <div id="ai-chat-messages" style="height:280px;overflow-y:auto;padding:12px;color:#e2e8f0;font-size:.9rem;line-height:1.5;">
       <div style="background:rgba(0,255,240,.1);padding:8px 12px;border-radius:12px;margin-bottom:8px;">Hi — I'm the Insane Solar AI. Ask me about solar panels, costs, VAT, MCS, the deposit, or anything. I never certify — humans sign — but I'll explain it all plain English.</div>
@@ -1962,13 +1962,13 @@ const CATEGORIES = [
       <button type="button" data-solar-send style="background:#00fff0;color:#0b0f19;border:none;padding:10px 14px;border-radius:8px;font-weight:900;cursor:pointer;">Send</button>
     </div>
     <div style="padding:8px 12px;border-top:1px solid rgba(255,255,255,.1);font-size:.72rem;line-height:1.45;color:#94a3b8;">Prefer a human? Call <a href="tel:07999899304" style="color:#00fff0;font-weight:700;">07999 899304</a> or <a href="https://wa.me/447711147663" target="_blank" rel="noopener" style="color:#00fff0;font-weight:700;">WhatsApp Shane</a> — your details go straight to him.</div>
-  </div>
+  </section>
 </div>
 <script src="/js/solar-assistant-v2.js?v=20261115" defer></script>
 <script src="/js/solar-estimator.js" defer></script>
 
 <p class="solar-note">VAT relief is subject to eligibility. See <a href="https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086">vat-on-energy-saving-materials-and-heating-equipment-notice-7086</a>. Generic illustration. Not a specific brand.</p>
 <p class="solar-kit"><picture><source type="image/webp" srcset="/assets/images/buff-20261123/solar-product-panel-1200.webp"><img width="1024" height="1024" loading="lazy" decoding="async" src="/images/solar-kit/solar-panel-black.webp" alt="Solar panel" srcset="/assets/images/optimized/auto/images__solar-kit__solar-panel-black-480.webp 480w, /assets/images/optimized/auto/images__solar-kit__solar-panel-black-960.webp 960w, /assets/images/optimized/auto/images__solar-kit__solar-panel-black-1024.webp 1024w" sizes="(max-width: 700px) 100vw, 1438px"></picture><img width="1024" height="1024" loading="lazy" decoding="async" src="/images/solar-kit/ev-charger-cable.webp" alt="EV charger cable"><picture><source type="image/webp" srcset="/assets/images/buff-20261123/solar-product-battery-1200.webp"><img width="1200" height="1200" loading="lazy" decoding="async" src="/assets/images/buff-20261123/solar-product-battery-1200.jpg" alt="Home battery"></picture></p>
-<footer class="ps-crisis-footer" role="contentinfo"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a> &middot; <a href="/crisis.html">More help</a></p></footer>
+<footer class="ps-crisis-footer"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a> &middot; <a href="/crisis.html">More help</a></p></footer>
 <noscript><aside style="padding:14px 16px;border:1px solid rgba(245,158,11,.35);border-radius:12px;background:rgba(245,158,11,.06);color:#cbd5e1;font-size:.9rem;line-height:1.6;max-width:720px;margin:12px auto"><strong style="color:#f59e0b">JavaScript is off.</strong> Pleading Sanity Solar publishes free guidance and a contact route. Shane organises and oversees enquiries; trusted local MCS/NAPIT-registered fitters carry out installation; the AI office prepares paperwork only, and registered humans sign every certificate. Email <a href="mailto:support@pleadingsanity.co.uk" style="color:#5eead4">support@pleadingsanity.co.uk</a> for a callback or quote. In crisis: 999 · Samaritans 116 123 · SHOUT 85258 · NHS 111.</aside></noscript></body>
 </html>

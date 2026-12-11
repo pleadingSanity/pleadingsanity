@@ -3,37 +3,37 @@
 <head>
 <script>try{if(localStorage.getItem("ps-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0f19" />
-  <link rel="icon" href="/assets/favicon.ico" sizes="any" />
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
-  <link rel="manifest" href="/manifest.json" />
-  <link rel="stylesheet" href="/css/styles.css" />
-  <link rel="stylesheet" href="/css/animations.css" />
-  <link rel="stylesheet" href="/css/accessibility.css" />
-  <link rel="stylesheet" href="/css/mobile-responsive.css" />
-  <meta name="robots" content="index, follow" />
-  <link rel="canonical" href="https://pleadingsanity.co.uk/community-dashboard.html" />
+  <meta charset="UTF-8" >
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" >
+  <meta name="theme-color" content="#0b0f19" >
+  <link rel="icon" href="/assets/favicon.ico" sizes="any" >
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" >
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" >
+  <link rel="manifest" href="/manifest.json" >
+  <link rel="stylesheet" href="/css/styles.css" >
+  <link rel="stylesheet" href="/css/animations.css" >
+  <link rel="stylesheet" href="/css/accessibility.css" >
+  <link rel="stylesheet" href="/css/mobile-responsive.css" >
+  <meta name="robots" content="index, follow" >
+  <link rel="canonical" href="https://pleadingsanity.co.uk/community-dashboard.html" >
   <title>Community Dashboard | Pleading Sanity</title>
-  <meta name="description" content="A sketch of a Pleading Sanity community board. Not a live ballot, elected council, set of accounts, or crisis team." />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="author" content="Shane Cooper / Pleading Sanity" />
-  
+  <meta name="description" content="A sketch of a Pleading Sanity community board. Not a live ballot, elected council, set of accounts, or crisis team." >
+  <meta name="twitter:card" content="summary_large_image" >
+  <meta name="author" content="Shane Cooper / Pleading Sanity" >
+
   <!-- Open Graph -->
-  <meta property="og:title" content="Community Dashboard — Pleading Sanity" />
-  <meta property="og:description" content="A sketch of a community board. Not a live ballot, council, accounts, or crisis team." />
-  <meta property="og:image" content="https://pleadingsanity.co.uk/assets/images/buff-20261123/community-hero-1920.webp" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://pleadingsanity.co.uk/community-dashboard.html" />
-  
-  
+  <meta property="og:title" content="Community Dashboard — Pleading Sanity" >
+  <meta property="og:description" content="A sketch of a community board. Not a live ballot, council, accounts, or crisis team." >
+  <meta property="og:image" content="https://pleadingsanity.co.uk/assets/images/buff-20261123/community-hero-1920.webp" >
+  <meta property="og:type" content="website" >
+  <meta property="og:url" content="https://pleadingsanity.co.uk/community-dashboard.html" >
+
+
   <!-- Core Styles — ALIGNED  -->
-  
+
   <style>:root{--transition-smooth:all 0.3s cubic-bezier(0.4,0,0.2,1);--surface-alpha:rgba(0,255,240,0.06);--border-alpha:rgba(0,255,240,0.13);--glow-soft:0 0 24px rgba(0,255,240,0.15);}body{background:radial-gradient(ellipse at top,#0d1b2a 0%,var(--deep) 45%,var(--dark) 100%);min-height:100vh;line-height:1.6;}.skip-link{position:absolute;top:-50px;left:6px;background:var(--cyan);color:#000;padding:12px 24px;z-index:10000;font-weight:700;border-radius:8px;transition:top 0.25s ease;}.skip-link:focus{top:12px;}header{text-align:center;padding:24px 20px 10px;position:sticky;top:0;z-index:100;background:rgba(0,0,0,0.75);backdrop-filter:blur(12px);border-bottom:1.5px solid rgba(0,255,240,0.2);}header h1{font-size:clamp(1.5rem,4vw,2.4rem);color:var(--cyan);text-shadow:0 0 25px var(--cyan-glow);margin-bottom:20px;}nav:not(.ps-nav):not(.ps-dock){display:flex;justify-content:center;flex-wrap:wrap;gap:8px 12px;margin-bottom:10px;}nav:not(.ps-nav):not(.ps-dock) a{color:var(--text-soft);font-weight:700;padding:10px 16px;border-radius:10px;background:rgba(0,255,240,0.08);border:1px solid transparent;transition:var(--transition-smooth);min-height:44px;display:inline-flex;align-items:center;text-decoration:none;}nav:not(.ps-nav):not(.ps-dock) a:hover,nav:not(.ps-nav):not(.ps-dock) a[aria-current="page"]{background:linear-gradient(135deg,var(--magenta),var(--cyan));color:#fff;border-color:transparent;transform:translateY(-2px);box-shadow:0 4px 15px rgba(0,255,240,0.2);}.dashboard-container{max-width:1200px;margin:0 auto;padding:30px 20px 60px;}.hero-section{text-align:center;margin-bottom:40px;padding:20px 0;animation:fadeInUp 0.8s ease-out both;}.hero-section h2{font-size:clamp(1.3rem,3vw,1.8rem);color:var(--text-bright);margin-bottom:12px;text-shadow:0 0 10px rgba(0,255,240,0.2);}.lead{color:var(--text-soft);font-size:1.05rem;max-width:700px;margin:0 auto;line-height:1.7;}.crisis-status{border-radius:12px;padding:16px 24px;margin:24px 0;text-align:center;font-weight:600;animation:fadeIn 0.9s ease-out both;}.crisis-status.operational{background:linear-gradient(135deg,#51cf66 0%,#20c997 100%);color:#000;box-shadow:0 4px 20px rgba(81,207,102,0.25);}.transparency-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:24px 0;}.metric-card{background:var(--surface-alpha);border:1px solid var(--border-alpha);border-radius:12px;padding:24px 20px;text-align:center;backdrop-filter:blur(8px);animation:fadeInUp 0.7s ease-out both;}.metric-value{font-size:2rem;font-weight:800;color:var(--cyan);display:block;text-shadow:0 0 12px var(--cyan-glow);}.metric-label{color:var(--text-soft);font-size:0.9rem;margin-top:8px;}.governance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin:32px 0;}.governance-card{background:var(--surface-alpha);border:1px solid var(--border-alpha);border-radius:16px;padding:28px 24px;backdrop-filter:blur(8px);transition:var(--transition-smooth);animation:fadeInUp 0.8s ease-out both;}.governance-card:hover{transform:translateY(-4px);box-shadow:0 8px 30px rgba(0,255,240,0.12);border-color:rgba(0,255,240,0.3);}.card-header{display:flex;align-items:center;margin-bottom:18px;}.card-icon{width:28px;height:28px;margin-right:12px;color:var(--cyan);flex-shrink:0;}.card-title{font-size:1.2rem;font-weight:700;color:var(--text-bright);margin:0;}.governance-card p{color:var(--text-soft);margin-bottom:16px;font-size:0.95rem;}.council-members{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0;}.member-card{text-align:center;padding:12px 8px;}.member-avatar{width:56px;height:56px;border-radius:50%;margin:0 auto 10px;background:linear-gradient(135deg,var(--cyan),var(--magenta));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.2rem;color:#000;box-shadow:0 0 12px rgba(0,255,240,0.2);}.member-card strong{color:var(--text-bright);font-size:0.9rem;}.member-card small{color:var(--text-muted);font-size:0.75rem;display:block;margin-top:2px;}.voting-section{margin:20px 0;}.vote-item{background:rgba(0,255,240,0.04);border-radius:12px;padding:18px;margin:14px 0;border-left:3px solid var(--cyan);transition:var(--transition-smooth);}.vote-item:hover{background:rgba(0,255,240,0.06);border-left-width:4px;}.vote-item h4{margin-bottom:8px;color:var(--text-bright);font-size:1rem;}.vote-item p{font-size:0.9rem;color:var(--text-soft);margin-bottom:12px;}.vote-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;}.vote-btn{padding:10px 16px;border-radius:8px;border:1px solid var(--border-alpha);background:transparent;color:var(--text-bright);cursor:pointer;transition:var(--transition-smooth);font-size:0.9rem;font-weight:600;min-height:44px;font-family:inherit;}.vote-btn:hover:not(:disabled){background:var(--cyan);color:#000;border-color:transparent;transform:scale(1.03);}.vote-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none;}.vote-btn.voted-yes{background:#00ff90;color:#000;border-color:#00ff90;}.vote-btn.voted-no{background:#333;color:#888;}.vote-item small{color:var(--text-muted);font-size:0.75rem;}.financial-summary{background:rgba(245,158,11,0.04);border-radius:14px;padding:24px;border:1px solid rgba(245,158,11,0.15);}.financial-summary h4{margin-bottom:20px;color:var(--magenta);font-size:1.1rem;text-shadow:0 0 8px var(--magenta-glow);}.financial-chart{display:flex;align-items:flex-end;justify-content:space-around;height:120px;margin:24px 0;border-bottom:1px solid var(--border-alpha);padding-bottom:15px;}.chart-bar{width:50px;background:linear-gradient(to top,var(--cyan),var(--magenta));border-radius:6px 6px 0 0;position:relative;transition:height 0.5s ease;box-shadow:0 0 10px rgba(0,255,240,0.15);}.chart-label{position:absolute;bottom:-26px;left:50%;transform:translateX(-50%);font-size:0.75rem;color:var(--text-muted);white-space:nowrap;}.financial-summary p{margin:8px 0;font-size:0.95rem;}.cta-button{width:100%;padding:14px 20px;margin-top:16px;border-radius:10px;border:none;background:linear-gradient(135deg,var(--cyan),var(--magenta));color:#000;font-weight:700;cursor:pointer;transition:var(--transition-smooth);font-size:0.95rem;min-height:44px;font-family:inherit;box-shadow:0 0 15px rgba(0,255,240,0.2);}.cta-button:hover{transform:translateY(-2px);box-shadow:0 6px 25px var(--cyan-glow);}.community-charter{margin:50px 0 40px;}.community-charter h2{text-align:center;color:var(--cyan);margin-bottom:28px;font-size:1.6rem;text-shadow:0 0 12px var(--cyan-glow);}.charter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;}.charter-principle{background:var(--surface-alpha);border:1px solid var(--border-alpha);border-radius:14px;padding:24px;backdrop-filter:blur(6px);transition:var(--transition-smooth);}.charter-principle:hover{border-color:rgba(245,158,11,0.25);transform:translateY(-2px);}.charter-principle h3{color:var(--magenta);margin-bottom:10px;font-size:1.05rem;text-shadow:0 0 6px var(--magenta-glow);}.charter-principle p{font-size:0.9rem;color:var(--text-soft);margin:0;}footer{text-align:center;padding:40px 20px;border-top:1px solid var(--border-alpha);color:var(--text-muted);font-size:0.9rem;margin-top:40px;}.footer-content{max-width:900px;margin:0 auto;}.footer-section{margin-bottom:20px;}.footer-section h3{color:var(--cyan);margin-bottom:10px;font-size:1rem;}.footer-section a{color:var(--magenta);text-decoration:none;}.footer-section a:hover{text-decoration:underline;}.crisis-button{background:#f59e0b;color:#0b0f19;border:none;padding:12px 24px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:10px;transition:var(--transition-smooth);min-height:44px;font-size:1rem;}.crisis-button:hover{transform:translateY(-2px);box-shadow:0 4px 20px rgba(245,158,11,0.35);}@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}@keyframes fadeInUp{from{opacity:0;transform:translateY(25px);}to{opacity:1;transform:translateY(0);}}@keyframes slideIn{from{opacity:0;transform:translateX(30px);}to{opacity:1;transform:translateX(0);}}@keyframes slideOut{to{opacity:0;transform:translateX(30px);}}@media (max-width:768px){nav:not(.ps-nav):not(.ps-dock){gap:6px 8px;}nav:not(.ps-nav):not(.ps-dock) a{padding:8px 12px;font-size:0.85rem;min-height:44px;}.governance-grid{grid-template-columns:1fr;}.council-members{gap:8px;}.dashboard-container{padding:20px 15px 40px;}}@media (max-width:480px){nav:not(.ps-nav):not(.ps-dock){flex-direction:column;width:100%;}nav:not(.ps-nav):not(.ps-dock) a{width:100%;text-align:center;}.council-members{grid-template-columns:1fr;}.vote-buttons{flex-direction:column;}.vote-btn{width:100%;}.financial-chart{height:100px;}.chart-bar{width:35px;}}@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;}.governance-card:hover,.cta-button:hover,.vote-btn:hover,.crisis-button:hover{transform:none;}}</style>
-  <link rel="stylesheet" href="/css/site.css" />
-  <link rel="stylesheet" href="/css/space.css" />
+  <link rel="stylesheet" href="/css/site.css" >
+  <link rel="stylesheet" href="/css/space.css" >
 
 <link rel="stylesheet" href="/css/support-strip.css">
 <meta name="twitter:image" content="https://pleadingsanity.co.uk/assets/images/buff-20261123/community-hero-1920.webp">
@@ -80,7 +80,7 @@
 
 <nav class="ps-nav" aria-label="Main navigation">
   <div class="ps-nav-inner">
-    <a href="/" class="ps-brand"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="" width="36" height="36" loading="lazy" decoding="async" /><span>Pleading Sanity</span></a>
+    <a href="/" class="ps-brand"><img src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="" width="36" height="36" loading="lazy" decoding="async" ><span>Pleading Sanity</span></a>
     <div class="ps-links">
       <a href="/" class="ps-home">Home</a>
       <div class="ps-group" data-group="heal">
@@ -156,7 +156,7 @@
 
 
 
-  <header role="banner">
+  <header >
     <h1> Community Governance</h1>
   </header>
 
@@ -168,7 +168,7 @@
 
     <!-- Crisis Status -->
     <div class="crisis-status" id="crisis-status">
-      <strong>This house does not run a response team.</strong><br />
+      <strong>This house does not run a response team.</strong><br >
       If you or someone else is in danger, call <a href="tel:999">999</a>.
       Samaritans <a href="tel:116123">116 123</a>.
       Text SHOUT to <a href="sms:85258">85258</a>.
@@ -201,7 +201,7 @@
       <!-- Community Council -->
       <div class="governance-card">
         <div class="card-header">
-          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
             <path d="M16 4c0-1.11.89-2 2-2s2 .89 2 2-.89 2-2 2-2-.89-2-2zM4 18v-4h3v4h2v-7.5C9 8.57 7.43 7 5.5 7S2 8.57 2 10.5V18h2zm7.5-12.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5-.67 1.5-1.5 1.5-1.5-.67-1.5-1.5zM22 18v-2h-3v2h-2v-6.5c0-1.93-1.57-3.5-3.5-3.5S10 9.57 10 12.5V18h2v-2h3v2h7z"/>
           </svg>
           <h3 class="card-title">Community Council</h3>
@@ -210,24 +210,24 @@
         <div class="council-members">
           <div class="member-card">
             <div class="member-avatar" aria-hidden="true">1</div>
-            <div><strong>Open seat</strong><br /><small>Not filled</small></div>
+            <div><strong>Open seat</strong><br ><small>Not filled</small></div>
           </div>
           <div class="member-card">
             <div class="member-avatar" aria-hidden="true">2</div>
-            <div><strong>Open seat</strong><br /><small>Not filled</small></div>
+            <div><strong>Open seat</strong><br ><small>Not filled</small></div>
           </div>
           <div class="member-card">
             <div class="member-avatar" aria-hidden="true">3</div>
-            <div><strong>Open seat</strong><br /><small>Not filled</small></div>
+            <div><strong>Open seat</strong><br ><small>Not filled</small></div>
           </div>
         </div>
-        <button class="cta-button" onclick="openNominations()">Nominate Someone</button>
+        <button class="cta-button" onclick="openNominations()" type="submit">Nominate Someone</button>
       </div>
 
       <!-- Active Votes -->
       <div class="governance-card">
         <div class="card-header">
-          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
             <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 2l5.5 4L11 13V5z"/>
           </svg>
           <h3 class="card-title">Sample questions</h3>
@@ -238,9 +238,9 @@
             <h4>Sample only</h4>
             <p>Which public page should be easier to find from the home screen?</p>
             <div class="vote-buttons">
-              <button class="vote-btn" data-choice="yes" onclick="castVote('privacy-1','yes')">Games</button>
-              <button class="vote-btn" data-choice="no" onclick="castVote('privacy-1','no')">Journal</button>
-              <button class="vote-btn" data-choice="abstain" onclick="castVote('privacy-1','abstain')">Support</button>
+              <button class="vote-btn" data-choice="yes" onclick="castVote('privacy-1','yes')" type="submit">Games</button>
+              <button class="vote-btn" data-choice="no" onclick="castVote('privacy-1','no')" type="submit">Journal</button>
+              <button class="vote-btn" data-choice="abstain" onclick="castVote('privacy-1','abstain')" type="submit">Support</button>
             </div>
             <small>No closing date. No vote count.</small>
           </div>
@@ -248,20 +248,20 @@
             <h4>Sample only</h4>
             <p>Should the shop stay labelled as design previews until a physical sample exists?</p>
             <div class="vote-buttons">
-              <button class="vote-btn" data-choice="approve" onclick="castVote('crisis-1','approve')">Yes</button>
-              <button class="vote-btn" data-choice="reject" onclick="castVote('crisis-1','reject')">No</button>
-              <button class="vote-btn" data-choice="modify" onclick="castVote('crisis-1','modify')">Not sure</button>
+              <button class="vote-btn" data-choice="approve" onclick="castVote('crisis-1','approve')" type="submit">Yes</button>
+              <button class="vote-btn" data-choice="reject" onclick="castVote('crisis-1','reject')" type="submit">No</button>
+              <button class="vote-btn" data-choice="modify" onclick="castVote('crisis-1','modify')" type="submit">Not sure</button>
             </div>
             <small>No closing date. No vote count.</small>
           </div>
         </div>
-        <button class="cta-button" onclick="proposeNewVote()">Propose a Vote</button>
+        <button class="cta-button" onclick="proposeNewVote()" type="submit">Propose a Vote</button>
       </div>
 
       <!-- Financial Transparency -->
       <div class="governance-card">
         <div class="card-header">
-          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
             <path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4z"/>
           </svg>
           <h3 class="card-title">Financials</h3>
@@ -287,13 +287,13 @@
           <p><strong>Crisis spend:</strong> Not published</p>
           <p><strong>Reserve:</strong> Not published</p>
         </div>
-        <button class="cta-button" onclick="showFullFinance()"> Full Report</button>
+        <button class="cta-button" onclick="showFullFinance()" type="submit"> Full Report</button>
       </div>
 
       <!-- Impact & Analytics -->
       <div class="governance-card">
         <div class="card-header">
-          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
             <path d="M16,11V3H8v6H2v12h20V11H16z M10,5h4v14h-4V5z M4,11h4v8H4V11z M20,19h-4v-6h4V19z"/>
           </svg>
           <h3 class="card-title">Impact Data</h3>
@@ -313,13 +313,13 @@
           </div>
         </div>
         <p style="margin-top:16px; font-size:0.85rem; color:var(--text-muted);">This page does not hold a community dataset.</p>
-        <button class="cta-button" onclick="showImpactReport()"> Impact Report</button>
+        <button class="cta-button" onclick="showImpactReport()" type="submit"> Impact Report</button>
       </div>
 
       <!-- Crisis Network -->
       <div class="governance-card">
         <div class="card-header">
-          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
             <path d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,4M11,6L18,10.5L11,15V6Z"/>
           </svg>
           <h3 class="card-title">Support lines</h3>
@@ -335,13 +335,13 @@
       <!-- Feedback -->
       <div class="governance-card">
         <div class="card-header">
-          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <svg class="card-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
             <path d="M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22H9Z"/>
           </svg>
           <h3 class="card-title">Your Voice</h3>
         </div>
         <p style="font-size:0.9rem; color:var(--text-muted);">There is no suggestion queue on this page. The button below does not send a message.</p>
-        <button class="cta-button" onclick="submitIdea()"> Submit Your Idea</button>
+        <button class="cta-button" onclick="submitIdea()" type="submit"> Submit Your Idea</button>
       </div>
     </div>
 
@@ -370,7 +370,7 @@
   </main>
 
   <!-- Footer -->
-  <footer class="ps-footer" role="contentinfo">
+  <footer class="ps-footer">
   <div class="ps-footer-inner">
     <p class="ps-motto">Evolution, Not Erasure</p>
     <p>One Source. One Consciousness. One Family.</p>
@@ -398,7 +398,7 @@
     </div>
     <div class="ps-legacy">
       <p>Built by <strong>Shane</strong> from survival, with the AI family: <strong>Arron</strong> — heart &amp; voice · <strong>Dola</strong> — cosmic architect. <a href="/ai-ecosystem.html#dola">Meet the family →</a></p>
-      <p>In honour of <strong>Private A.L. Cooper</strong> — Royal Army Ordnance Corps, Mentioned in Despatches 1945.<br />His service → this movement.</p>
+      <p>In honour of <strong>Private A.L. Cooper</strong> — Royal Army Ordnance Corps, Mentioned in Despatches 1945.<br >His service → this movement.</p>
       <p>Ivan Kurcharskyi, POW • Arthur Lesley Cooper • Shane Cooper — built on their shoulders.</p>
       <p class="ps-copy">&copy; <span id="yr" class="ps-year">2026</span> Pleading Sanity · Rise From Madness · <a href="/crisis.html">House truth</a></p>
     </div>
@@ -517,6 +517,6 @@
   <script type="module" src="/js/auth.js"></script>
 <aside class="ps-support-strip" aria-label="Support"><p>Need someone right now? Emergency: <a href="tel:999">999</a> · Samaritans <a href="tel:116123">116 123</a> · Text SHOUT to <a href="sms:85258?body=SHOUT">85258</a> · NHS <a href="tel:111">111</a> (option 2 for mental health). <a href="/crisis.html">More help</a><small>Arron is an AI companion, not a therapist.</small></p></aside>
 <script defer src="/js/ps-boost.js"></script>
-<footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+<footer class="ps-crisis-footer" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
 </body>
 </html>
