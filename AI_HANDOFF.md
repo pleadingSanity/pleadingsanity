@@ -4,11 +4,11 @@
 
 ## What changed
 
-- Created branch `feat/cloudflare-pleading-sanity-ai-gateway` from the canonical `main` branch.
+- Created branch `feat/cloudflare-pleading-sanity-ai-gateway` from canonical `main` at base SHA `fd67cbfc115f0d2b7118b4272f557f0a6f9d1a47`. Opened draft PR #501: https://github.com/pleadingSanity/pleadingsanity/pull/501.
 - Added a source implementation for the existing Cloudflare Worker `pleadingsanity` under `cloudflare/pleadingsanity/`.
 - Added the Workers AI binding `AI` and configured inference through the already-existing dedicated AI Gateway `pleading-sanity-ai`.
 - Account read-back on 11 Dec 2026 confirmed that gateway exists with authentication enabled, 60 requests per 60 seconds, `collect_logs=false`, cache TTL 0, and standard Workers AI billing. No gateway settings were changed.
-- Default model is `@cf/openai/gpt-oss-20b` for a conservative initial cost profile. `@cf/openai/gpt-oss-120b` is allowlisted but requires a complete response smoke test before becoming the default. The sample model id `openai/gpt-6.3-astra` was not verified in the Cloudflare model catalogue.
+- Only `@cf/openai/gpt-oss-20b` is enabled, for a conservative initial cost profile. `@cf/openai/gpt-oss-120b` is catalogue-listed but deliberately not allowlisted until a separately approved, cost-aware response smoke test is complete. The sample model id `openai/gpt-6.3-astra` was not verified in the Cloudflare model catalogue.
 - Chat endpoint requires a server-side bearer secret named `PS_AI_API_TOKEN`; no secret was created, read or committed. It is intended for trusted server-to-server callers only. No browser-side token or wildcard CORS is added.
 - Requests bypass cache and set `collectLog:false`. Prompt, completion, token, and provider error details are not logged or returned. Worker Logs and traces remain disabled; Workers Issues detection is enabled.
 - Added body/message/output limits, model allowlisting, request IDs, generic upstream errors, a minimal health endpoint, deployment notes, and automated tests.
@@ -16,7 +16,7 @@
 
 ## Validation
 
-- Local Node test run: `node --test tests/cloudflare-ai-worker.test.mjs` — **8 passed, 0 failed**.
+- Local Node test run after final model-allowlist revision: `node --test tests/cloudflare-ai-worker.test.mjs` — **8 passed, 0 failed**; `node --check` passed.
 - Wrangler TOML parsed successfully with Python `tomllib`.
 - Source syntax is exercised by the Node test runner.
 - Tests use a mocked AI binding and make no paid model calls.
@@ -40,7 +40,7 @@
 
 ---
 
-# Current AI Family Handoff — 2026-12-11 — HTML validity fix: deploy unblocked (read this first)
+ Current AI Family Handoff — 2026-12-11 — HTML validity fix: deploy unblocked (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for PR #499 (Arron picture-words follow-up, rolled into this PR); the entry below that stays authoritative for PR #497 (Lighthouse fix + Forge bridge + stand, merged 11 Dec as `76793953`); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
 
