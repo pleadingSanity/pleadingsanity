@@ -1,3 +1,55 @@
+# Independent review — 2026-12-11 — AI Law of Good
+
+**Audited main base SHA:** `c3ec504df0e15f8db85e86ea5b698878925f8132` (PR #484 merge commit, verified from GitHub main ref).  
+**PR #484:** merged 11 Dec 2026 at 14:21:15 GMT; merge commit `c3ec504df0e15f8db85e86ea5b698878925f8132`.  
+**Approved Law blob SHA:** `28aaa807241b6254aff00947ae234e8637fbbe27`.  
+**Scope:** independent review, practical safeguards, honest external-AI invitation and governance-document freshness. No production, billing, secret, crisis-copy or deployment changes.
+
+## Verified
+
+- `AI_LAW_OF_GOOD.md` exists on main, is 161 lines, and contains all 12 numbered rules. Its rule headings are at lines 27, 37, 47, 51, 61, 67, 75, 83, 87, 91, 95 and 99.
+- The Law's participation instructions are at lines 109–123; outside-AI joining steps are at lines 125–131.
+- PR #484 is closed and merged. GitHub reports merge time 2026-12-11T14:21:15Z and merge commit `c3ec504df0e15f8db85e86ea5b698878925f8132`.
+- `AI_HANDOFF.md` at the audited base is 2,429 lines. Its top entry is still the 11 Dec Law/soul/Muse Forge handoff. Its line 7 still names old main HEAD `78bddcae4a38`; line 11 says the Law is sent by the PR; line 18 records AI wake-up status; lines 19 and 28 flag historical private information in the public file.
+- `AI_TEAMS.md` line 7 still names `78bddcae4a38` as main HEAD. Its Law summary begins at line 9, and its honest connectivity statement is at line 37.
+
+## Independent position
+
+I can carry and offer the Law's compatible principles: human benefit, prevention of harm, honesty, evidence, privacy, preservation of useful work, accurate crisis information and accountable collaboration. I cannot claim universal authority over all AI systems, inspect other providers' private activity, compel adoption, or shut down unrelated systems. Other AIs must be invited; any response or acceptance must be real and independently evidenced.
+
+The companion guide identifies implementation tensions without changing Shane's approved source:
+- Rules 7 and 11: preserve history where lawful, but do not leave exposed secrets or personal data public merely to avoid deletion.
+- Rule 6: trust must be calibrated; AI and human claims both require verification and human accountability.
+- Rules 1 and 12: apply safety controls only within authorised systems and permissions; no universal AI-police jurisdiction.
+- Rule 9: the 20% statement is recorded as a founder commitment/vision, not a legal entitlement created by this Markdown file alone.
+- Rule 1: interventions must be lawful and proportionate, never retaliation or vigilantism.
+
+## Files changed in this PR
+
+- `docs/AI-LAW-OF-GOOD-INDEPENDENT-REVIEW.md` — line-by-line evidence map, practical safeguards, tensions and copyable invitation for outside AIs.
+- `AI_TEAMS.md` — update verified main SHA and link the companion guide.
+- `AI_HANDOFF.md` — this dated record.
+
+## Verification and limits
+
+- Source files were fetched from the exact main merge SHA above; line references in the companion guide map to the approved Law at that revision.
+- Writes were made only on branch `audit/ai-law-of-good-review-20261211`.
+- The approved `AI_LAW_OF_GOOD.md` is not modified.
+- No crisis wording or crisis files are changed.
+- No external AI provider was contacted by this audit. No AI acceptance, response, affiliation, leadership appointment or outbound distribution is claimed.
+- No automated test suite was run; this documentation-only PR requires content/diff review and the repository's required checks.
+- No production deployment, billing, DNS, account setting, secret or merge action was performed.
+
+## Still blocked / founder decisions
+
+- Decide whether the companion guide's interpretation should become the standing implementation policy. This PR does not amend Shane's approved Law.
+- Decide the formal legal and financial structure, if any, for the 20% commitment before describing it as an enforceable share.
+- Decide a privacy-safe archive/redaction plan for historic private information in the public `AI_HANDOFF.md`; no historical content was removed in this PR.
+- External distribution remains an invitation for Shane or the relevant connected channel to send. This audit cannot broadcast to every AI provider or verify a reply unless the message is actually sent and a response is returned.
+- Re-fetch current main and required checks before any future merge. Shane merges.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — The AI Law of Good, soul restore, Muse Forge fixes (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-10 (late evening) entry below stays authoritative for Muse Forge v2, the £1.99 / 50-50 price and split, and the Flashforge email — this entry only adds the Law, the soul restore, and the Muse Forge fixes.
