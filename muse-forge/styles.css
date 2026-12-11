@@ -153,3 +153,8 @@ input[type="range"] { width: 100%; accent-color: var(--pink); }
 }
 .price-note strong { color: var(--pink); }
 .foot a { color: var(--pink); }
+
+/* Crisis footer — small, at the bottom, tappable (wording matches the rest of the site). */
+.ps-crisis-footer { max-width: 560px; margin: 0 auto; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; border-top: 1px solid var(--line); }
+.ps-crisis-footer a { color: var(--pink); }
+a.link-btn { display: inline-block; margin-top: 10px; }

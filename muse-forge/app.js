@@ -48,6 +48,26 @@
     try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
   }
 
+  /* ---------------- input checks ------------------------------------------ */
+  // Printer address: a bare IP or host name only — no scheme, path, port or
+  // query — so the app can never be pointed at an unintended URL.
+  function validHost(h) { return /^[A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?$/.test(h); }
+  // Cloud worker address: https only (photos and messages are sent there).
+  function validCloudUrl(u) {
+    try { var x = new URL(u); return x.protocol === 'https:' && !x.username && !x.password; } catch (e) { return false; }
+  }
+  function cloudBase() { return cfg.cloudUrl && validCloudUrl(cfg.cloudUrl) ? cfg.cloudUrl.replace(/\/$/, '') : ''; }
+  // A browser on https:// blocks plain-http calls to a printer on the LAN
+  // (mixed content), and the printer sends no CORS headers. Say so plainly
+  // instead of showing a bare "Failed to fetch".
+  function explainNetError(err) {
+    var m = (err && err.message) || 'network error';
+    if (location.protocol === 'https:' && /failed to fetch|networkerror|load failed/i.test(m)) {
+      return 'the browser blocked the direct connection — this page is on https and the printer is plain http on your own Wi-Fi. That is a browser rule, not a fault with your printer';
+    }
+    return m;
+  }
+
   /* ---------------- tiny DOM helpers -------------------------------------- */
   function $(id) { return document.getElementById(id); }
   function show(el) { el.hidden = false; }
@@ -89,7 +109,7 @@
     var on = navigator.onLine;
     $('netDot').classList.toggle('off', !on);
     setText('netLabel', on ? 'online' : 'offline');
-    setText('cloudState', on ? 'Ready' : 'Offline — will queue');
+    setText('cloudState', !on ? 'Offline — will queue' : (cfg.cloudUrl ? 'Address set' : 'Not set up yet'));
     if (on) Queue.sync();
   }
   window.addEventListener('online', refreshNet);
@@ -103,8 +123,11 @@
         if (db) return res(db);
         var req = indexedDB.open(DB, 1);
         req.onupgradeneeded = function () {
-          req.result.createIndex('byStatus', 'status', { unique: false });
-          req.result.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+          // The index belongs to the object store (IDBDatabase has no createIndex).
+          var store = req.result.objectStoreNames.contains(STORE)
+            ? req.transaction.objectStore(STORE)
+            : req.result.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+          if (!store.indexNames.contains('byStatus')) store.createIndex('byStatus', 'status', { unique: false });
         };
         req.onsuccess = function () { db = req.result; res(db); };
         req.onerror = function () { rej(req.error); };
@@ -143,11 +166,18 @@
       });
     }
     /* Pick up queued work when live again, then recheck it. */
+    var inflight = {};
     function sync() {
       if (!navigator.onLine) return;
       all().then(function (items) {
-        var pending = items.filter(function (i) { return i.status === 'queued' || i.status === 'failed'; });
+        // 'sending' left over from a closed page is retried; ones running now are skipped.
+        var pending = items.filter(function (i) {
+          if (i.kind !== 'message' && i.kind !== 'print') return false;
+          if (inflight[i.id]) return false;
+          return i.status === 'queued' || i.status === 'failed' || i.status === 'sending';
+        });
         pending.forEach(function (item) {
+          inflight[item.id] = true;
           item.attempts += 1;
           item.status = 'sending';
           put(item);
@@ -155,15 +185,19 @@
           // cloud, a message goes to the AI inbox. Both recheck on success.
           if (item.kind === 'message') {
             deliverMessage(item).then(function () {
+              delete inflight[item.id];
               item.status = 'done'; item.doneAt = new Date().toISOString(); put(item);
             }).catch(function () {
+              delete inflight[item.id];
               item.status = 'queued'; put(item);
             });
           } else if (item.kind === 'print') {
             Cloud.makePrintFile(item).then(function (out) {
+              delete inflight[item.id];
               item.status = 'ready'; item.result = out; put(item);
               refreshQueueCount();
             }).catch(function () {
+              delete inflight[item.id];
               item.status = 'queued'; put(item);
             });
           }
@@ -179,8 +213,8 @@
     // The cloud worker / AI inbox endpoint. Until the owner sets one, the
     // message stays queued and is shown as "waiting for the AIs" — never
     // silently dropped, never faked as delivered.
-    if (!cfg.cloudUrl) return Promise.reject(new Error('no cloud endpoint set'));
-    return fetch(cfg.cloudUrl + '/inbox', {
+    if (!cloudBase()) return Promise.reject(new Error('no cloud endpoint set'));
+    return fetch(cloudBase() + '/inbox', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ kind: 'message', text: item.text, at: item.createdAt })
@@ -249,7 +283,8 @@
       if (cfg.demo) { state.printer = { found: true, ip: 'demo', model: 'AD5X (demo)', demo: true }; return Promise.resolve(state.printer); }
       var target = ip || cfg.printerIp;
       if (!target) return Promise.reject(new Error('Enter the printer IP from its screen, or use demo mode.'));
-      state.printer.ip = target;
+      if (!validHost(target)) return Promise.reject(new Error('That does not look like an IP address or name — enter only the address, for example 192.168.43.10.'));
+      state.printer = { found: false, ip: target, model: '', demo: false };
       return post('/detail', body()).then(function (j) {
         state.printer = { found: true, ip: target, model: 'AD5X', demo: false };
         return state.printer;
@@ -307,9 +342,9 @@
 
   var Cloud = (function () {
     function makePrintFile(job) {
-      if (!cfg.cloudUrl) return Promise.reject(new Error('No cloud worker set yet — job queued.'));
+      if (!cloudBase()) return Promise.reject(new Error('No cloud worker set yet — job queued.'));
       return photoToGrid(job.photoDataUrl, 120).then(function (grid) {
-        return fetch(cfg.cloudUrl.replace(/\/$/, '') + '/make', {
+        return fetch(cloudBase() + '/make', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ grid: grid, size: job.size || 'medium', material: job.material || 'pla', profile: cfg.profile, baseMm: job.baseMm || 0.8, depthMm: job.depthMm || 2.2 })
@@ -419,10 +454,12 @@
       out.className = 'result'; out.textContent = 'Creating your image… (free image service, this can take a few seconds.)';
       btn.disabled = true;
       var seed = Math.floor(Math.random() * 100000);
-      var url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt + ', clean simple subject, plain background, high contrast, suitable for a 3D lithophane print') + '?width=512&height=512&seed=' + seed + '&nologo=true&model=flux';
+      var url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt + ', clean simple subject, plain background, high contrast, suitable for a 3D lithophane print') + '?width=512&height=512&seed=' + seed + '&nologo=true&safe=true&model=flux';
       var img = new Image();
+      var timer = setTimeout(function () { img.onload = null; img.onerror(); }, 45000);
       img.crossOrigin = 'anonymous';
       img.onload = function () {
+        clearTimeout(timer);
         var canvas = document.createElement('canvas');
         canvas.width = 512; canvas.height = 512;
         canvas.getContext('2d').drawImage(img, 0, 0, 512, 512);
@@ -438,6 +475,7 @@
         $('toStep3').disabled = false;
       };
       img.onerror = function () {
+        clearTimeout(timer);
         out.className = 'result bad';
         out.textContent = 'The free image service did not answer. It has limits and can be busy — wait a moment and try again, or pick a photo instead (step 2, "From an image").';
         btn.disabled = false;
@@ -465,13 +503,19 @@
     goScreen('owner');
   });
   $('saveCfgBtn').addEventListener('click', function () {
-    cfg.cloudUrl = $('cfgCloud').value.trim();
-    cfg.printerIp = $('cfgPrinter').value.trim();
+    var cloud = $('cfgCloud').value.trim();
+    var pip = $('cfgPrinter').value.trim();
+    var res = $('cfgResult');
+    if (cloud && !validCloudUrl(cloud)) { res.className = 'result bad'; res.textContent = 'Not saved: the cloud worker address must start with https:// (photos and messages are sent there).'; return; }
+    if (pip && !validHost(pip)) { res.className = 'result bad'; res.textContent = 'Not saved: the printer address must be just an IP or name, for example 192.168.43.10.'; return; }
+    cfg.cloudUrl = cloud;
+    cfg.printerIp = pip;
     cfg.profile = $('cfgProfile').value;
     cfg.demo = $('cfgDemo').checked;
     saveCfg();
-    setText('cfgResult', 'Saved. The app will use these on next load.');
-    $('cfgResult').className = 'result ok';
+    res.textContent = 'Saved. The app will use these on next load.';
+    res.className = 'result ok';
+    refreshNet();
     refreshQueueCount();
   });
 
@@ -479,6 +523,10 @@
   $('findPrinterBtn').addEventListener('click', function () {
     var ip = $('printerIp').value.trim();
     var out = $('findResult');
+    // Serial number and check code stay on this phone only (never sent anywhere but the printer).
+    if ($('printerSerial')) cfg.serialNumber = $('printerSerial').value.trim();
+    if ($('printerCode')) cfg.checkCode = $('printerCode').value.trim();
+    saveCfg();
     out.className = 'result'; out.textContent = 'Looking for your printer…';
     Printer.find(ip).then(function (p) {
       out.className = 'result ok';
@@ -490,12 +538,12 @@
       $('toStep2').disabled = false;
     }).catch(function (err) {
       out.className = 'result bad';
-      out.textContent = 'Could not reach the printer. Check: hotspot is 2.4 GHz, the printer joined it, the IP matches its screen, and LAN Only mode is on. (' + err.message + ')';
+      out.textContent = 'Could not reach the printer. Check: hotspot is 2.4 GHz, the printer joined it, the IP matches its screen, the serial number and check code are right, and LAN Only mode is on. (' + explainNetError(err) + ')';
       $('toStep2').disabled = true;
     });
   });
   $('demoPrinterBtn').addEventListener('click', function () {
-    cfg.demo = true; saveCfg();
+    state.printer = { found: true, ip: 'demo', model: 'AD5X (demo)', demo: true };
     $('findResult').className = 'result ok';
     $('findResult').textContent = 'Demo mode on. The flow will be simulated with no real printer.';
     setText('printerState', 'Demo printer');
@@ -537,7 +585,7 @@
       baseMm: state.create.baseMm, depthMm: state.create.depthMm,
       source: state.create.imageSource || state.create.mode
     };
-    if (!navigator.onLine || !cfg.cloudUrl) {
+    if (!navigator.onLine || !cloudBase()) {
       // Offline or no cloud yet: queue it durably. It runs when live.
       Queue.add(Object.assign({}, job, { photoBlob: null, photoDataUrl: state.photo.dataUrl })).then(function () {
         setJob('upload', 'failed');
@@ -553,13 +601,14 @@
     Cloud.makePrintFile(job).then(function (res) {
       progress(100);
       ['upload', 'convert', 'slice', 'ready'].forEach(function (j) { setJob(j, 'done'); });
-      state.job = { fileName: res.fileName || 'muse-forge-print.gcode', size: res.size || '', estTime: res.estTime || '', gcodeUrl: res.gcodeUrl ? cfg.cloudUrl.replace(/\/$/, '') + res.gcodeUrl : '', status: 'ready' };
+      state.job = { fileName: res.fileName || 'muse-forge-print.gcode', size: res.size || '', estTime: res.estTime || '', gcodeUrl: (res.gcodeUrl && cloudBase() && String(res.gcodeUrl).charAt(0) === '/' && String(res.gcodeUrl).charAt(1) !== '/') ? cloudBase() + res.gcodeUrl : '', status: 'ready' };
       out.className = 'result ok';
       out.textContent = 'Print file ready: ' + state.job.fileName + (state.job.estTime ? ' · about ' + state.job.estTime : '') + '.';
       $('fileName').textContent = state.job.fileName;
       $('fileSize').textContent = state.job.size || '—';
       $('fileTime').textContent = state.job.estTime || '—';
       show($('fileCard'));
+      if (state.job.gcodeUrl && $('downloadGcode')) { $('downloadGcode').href = state.job.gcodeUrl; $('downloadGcode').hidden = false; }
       $('sendBtn').disabled = false;
       $('toStep4').disabled = false;
     }).catch(function (err) {
@@ -578,12 +627,18 @@
   /* Step 4 — send to printer */
   $('sendBtn').addEventListener('click', function () {
     var out = $('sendResult');
+    var isDemo = !!(state.printer.demo || cfg.demo);
+    if (!isDemo && $('safetyCheck') && !$('safetyCheck').checked) {
+      out.className = 'result bad';
+      out.textContent = 'Please tick the box first: the bed is clear, the right filament is loaded, and you will stay near the printer.';
+      return;
+    }
     show($('sendProgress'));
     $('sendBar').style.width = '20%';
     out.className = 'result'; out.textContent = 'Sending to your printer…';
     var file = null;
     if (state.job.gcodeUrl) {
-      fetch(state.job.gcodeUrl).then(function (r) { return r.blob(); }).then(function (b) {
+      fetch(state.job.gcodeUrl).then(function (r) { if (!r.ok) throw new Error('print file download ' + r.status); return r.blob(); }).then(function (b) {
         file = new File([b], state.job.fileName, { type: 'text/plain' });
         return Printer.uploadGcode(file);
       }).then(function () {
@@ -592,13 +647,15 @@
       }).then(function () {
         $('sendBar').style.width = '100%';
         out.className = 'result ok';
-        out.textContent = 'Sent. Your printer has started printing.';
-        setText('printerState', 'Printing — ' + state.job.fileName);
+        out.textContent = isDemo
+          ? 'Demo send complete — no real printer, so nothing actually printed.'
+          : 'The printer accepted the print command. Check the printer screen to confirm it has started.';
+        setText('printerState', (isDemo ? 'Demo — ' : 'Print command accepted — ') + state.job.fileName);
         show($('doneBtn'));
       }).catch(function (err) {
+        $('sendBar').style.width = '0%';
         out.className = 'result bad';
-        out.textContent = 'Could not send it (' + err.message + '). The job is saved in your queue — it will be retried when the printer is reachable.';
-        Queue.add({ kind: 'print', fileName: state.job.fileName, name: state.job.fileName });
+        out.textContent = 'Could not send it (' + explainNetError(err) + '). Your print file is still ready — you can tap Send again, or download it below.';
       });
     } else {
       // No G-code URL (demo / no cloud yet): simulate the send so the flow
@@ -606,13 +663,13 @@
       Printer.printGcode(state.job.fileName || 'muse-forge-print.gcode', true).then(function () {
         $('sendBar').style.width = '100%';
         out.className = 'result ok';
-        out.textContent = (state.printer.demo || cfg.demo)
+        out.textContent = isDemo
           ? 'Demo send complete — no real printer, so nothing actually printed. With a real printer on your hotspot, this is the step that starts the print.'
-          : 'Sent. Your printer has started printing.';
+          : 'The printer accepted the print command. Check the printer screen to confirm it has started.';
         show($('doneBtn'));
       }).catch(function (err) {
         out.className = 'result bad';
-        out.textContent = 'Could not send it (' + err.message + ').';
+        out.textContent = 'Could not send it (' + explainNetError(err) + ').';
       });
     }
   });
