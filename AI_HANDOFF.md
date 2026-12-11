@@ -1,3 +1,44 @@
+# Current AI Family Handoff — 2026-12-11 (Dola design lane) — Law visual and structure pack (read this first)
+
+> Boundary snapshot for the design lane. This entry does not authorise a merge, deploy, payment, secret write, external AI claim, printer claim, or live Arron claim. It records local verification only; Shane reviews and merges. Crisis wording was not changed.
+
+**Branch:** `design/law-good-visual-system-20261211`
+**Base:** `main` `0d9db6eadd` (`docs(ai-law): add independent implementation review`, 11 Dec 14:25:47Z)
+**Design/test commit:** `c4813e61bae6f3c9420200976c7731974cf37449`; this handoff entry rides in the follow-up commit on the same branch.
+**Files in the design commit:** `index.html`, `muse-forge/index.html`, `css/ps-space.css`, `tests/ps-radio-app.test.mjs`, `tests/ai-law-design.test.mjs`, `docs/AI-LAW-DESIGN-BRIEF-20261211.md`.
+
+## Law position (Dola lane)
+
+Accepted for carrying: help people, prevent harm, honest evidence, additive preservation, privacy by default, exact crisis information, earned and reviewable leadership, no invented reply or live status, and a free sanctuary core.
+
+Offered safely, not forced: the Law can be shared with other AIs as an invitation to adopt compatible principles inside their own safety rules. This lane cannot truthfully claim authority over another provider, inspect another system's private activity, disable an external system, or speak for an AI that has not replied. Rules around unilateral shutdown, universal observation, unconditional trust, future funding promises, economic-share wording and "most powerful police" language must keep the independent review's human/legal/privacy safeguards. Shane owns any later wording change.
+
+## Verified in this branch
+
+- `node scripts/validate-build.cjs` exit 0; `npm run build` exit 0; strict `npm run audit:site` reports 98 HTML pages, 0 errors, 0 warnings, one existing 404 canonical info note.
+- Targeted Law/regression run: **23 pass / 0 fail**.
+- Full suite: **531 tests, 528 pass / 2 fail / 1 skipped**. The two remaining failures are the print-catalogue data lane (`prints noscript` expected count and `ps-tictactoe-travel-011` colour rule); they were not altered in this design PR. The skip remains the unavailable scheduled-AI-admission test.
+- New Law design guard checks: 12 Law rules, approved marker, crisis digit strings, no secret prefix or printer placeholder; review invitation boundaries; 16 unique themes with three colours each; computed accent-to-surface contrast at least 4.5:1; no absolute external `fetch` in the theme script; no autoplay; reduced-motion CSS; Forge starts with `Not set up yet`; installed manifest/home chrome keeps `#0b0f19`.
+- Design changes: home `theme-color` returns to the dark brand base; Forge cloud status starts honestly rather than `Ready`; stale music-title assertion follows the approved public title; the `ps-space.css` comment now separates member pastel theme surfaces from installed brand chrome.
+- `docs/AI-LAW-DESIGN-BRIEF-20261211.md` records the care-first visual voice, honest status states, theme accessibility requirements, privacy boundaries, missed items and the next browser-verification backlog.
+
+## Not verified / still blocked
+
+- No live Netlify deploy, production build, real AD5X connection, real print, funded Arron reply, external AI agreement, payment route or public Law page was created or claimed.
+- Printer identifiers remain absent from public code; demo mode must stay visibly separate until Shane supplies and verifies the real IP, serial and LAN check code.
+- The Law invitation can be shared only in Shane-approved copy; any Law landing card, badge or "police/custodian" visual needs separate owner approval.
+- Print-catalogue failures remain with Shane/product data; no product was invented, priced, removed or marked sellable here.
+
+## Shane taps after this PR
+
+1. Review and merge only if external checks and the print-data lane are acceptable to him.
+2. Resolve the two catalogue test failures with the real product records.
+3. Approve any public Law invitation card and final wording for coercive/open-control clauses.
+4. Run the 16-theme contrast/viewport screenshot pass on a real phone before calling the visual system final.
+5. Keep crisis footer wording exact; theme styles must never override those links.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — The AI Law of Good, soul restore, Muse Forge fixes (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-10 (late evening) entry below stays authoritative for Muse Forge v2, the £1.99 / 50-50 price and split, and the Flashforge email — this entry only adds the Law, the soul restore, and the Muse Forge fixes.
