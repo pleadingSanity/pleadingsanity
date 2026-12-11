@@ -65,6 +65,7 @@ test("provider errors are sanitized", async () => {
 
 test("payload validation enforces model, role, length and reasoning bounds", () => {
   assert.equal(validatePayload({ model: "openai/gpt-6.3-astra", messages: [{ role: "user", content: "hi" }] }).error, "unsupported_model");
+  assert.equal(validatePayload({ model: "@cf/openai/gpt-oss-120b", messages: [{ role: "user", content: "hi" }] }).error, "unsupported_model");
   assert.equal(validatePayload({ messages: [{ role: "tool", content: "hi" }] }).error, "invalid_messages");
   assert.equal(validatePayload({ messages: [{ role: "user", content: "hi" }], max_tokens: 99999 }).error, "invalid_max_tokens");
   assert.equal(validatePayload({ messages: [{ role: "user", content: "hi" }], reasoning_effort: "extreme" }).error, "invalid_reasoning_effort");
