@@ -391,6 +391,18 @@
     Permissions-Policy = "camera=(self), microphone=(self), geolocation=(), payment=()"
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 
+# Muse Forge: "speak to create" uses the browser's speech input, which needs the microphone
+# for this page only. Camera stays off (the photo picker is the normal file chooser).
+[[headers]]
+  for = "/muse-forge/"
+  [headers.values]
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=()"
+
+[[headers]]
+  for = "/muse-forge/*"
+  [headers.values]
+    Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=()"
+
 # Creator Music Studio (private, creator role only): microphone for same-origin recording, never indexed.
 [[headers]]
   for = "/creator-studio-music.html"

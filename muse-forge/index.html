@@ -147,7 +147,7 @@
     <!-- STEP 1 — CONNECT -->
     <div id="step-1" class="step active">
       <h2>Step 1 — Connect your printer</h2>
-      <p>Your Flashforge joins your phone hotspot, then this app talks to it over your own Wi-Fi. Nothing goes through the internet to print.</p>
+      <p>Your Flashforge joins your phone hotspot, then this app talks to it over your own Wi-Fi. The print file is made in the cloud, but the print itself is sent over your own Wi-Fi.</p>
       <ol class="how-list">
         <li>Turn on your phone hotspot (use 2.4&nbsp;GHz — 5&nbsp;GHz drops on this printer).</li>
         <li>On the printer screen: <strong>Settings → Wi-Fi</strong>, pick your hotspot name, enter the password.</li>
@@ -157,7 +157,16 @@
       <div class="field">
         <label for="printerIp">Printer address (IP or name)</label>
         <input id="printerIp" type="text" inputmode="url" placeholder="e.g. 192.168.43.10" autocomplete="off">
-        <p class="hint">Find it on the printer screen under Wi-Fi / Network. Leave blank to auto-find it.</p>
+        <p class="hint">Find it on the printer screen under Wi-Fi / Network. Enter the address only, with no http:// and no port.</p>
+      </div>
+      <div class="field">
+        <label for="printerSerial">Printer serial number</label>
+        <input id="printerSerial" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="from the printer screen">
+      </div>
+      <div class="field">
+        <label for="printerCode">8-character check code</label>
+        <input id="printerCode" type="password" autocomplete="off" spellcheck="false" maxlength="16" placeholder="from the printer screen (LAN Only mode)">
+        <p class="hint">The serial number and check code are kept on this phone only. They are only ever sent to your own printer.</p>
       </div>
       <button id="findPrinterBtn" class="big-btn" type="button">Find my printer</button>
       <button id="demoPrinterBtn" class="link-btn" type="button">No printer here — try demo mode</button>
@@ -190,7 +199,7 @@
       <!-- FROM AN IMAGE -->
       <div id="photoBox" class="field">
         <label for="photoInput">Choose a photo</label>
-        <input id="photoInput" type="file" accept="image/*" capture="environment">
+        <input id="photoInput" type="file" accept="image/*">
         <div id="photoPreviewWrap" class="preview" hidden>
           <img id="photoPreview" alt="Your chosen photo preview">
         </div>
@@ -275,7 +284,11 @@
         <div class="status-row"><span class="status-label">Size</span><span id="fileSize" class="status-value">—</span></div>
         <div class="status-row"><span class="status-label">Time</span><span id="fileTime" class="status-value">—</span></div>
       </div>
+      <div class="field">
+        <label class="check"><input id="safetyCheck" type="checkbox"> The bed is clear, the right filament is loaded, and I will stay near the printer.</label>
+      </div>
       <button id="sendBtn" class="big-btn" type="button" disabled>Send to printer &amp; start print</button>
+      <a id="downloadGcode" class="link-btn" href="#" download hidden>Download the print file instead</a>
       <div class="progress" id="sendProgress" hidden>
         <div class="progress-bar" id="sendBar" style="width:0%"></div>
       </div>
@@ -374,6 +387,7 @@
   <p><a href="https://pleadingsanity.co.uk">pleadingsanity.co.uk</a> · <a href="https://legallyinsane.co.uk">legallyinsane.co.uk — the shop</a></p>
 </footer>
 
+<footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
 <script src="app.js"></script>
 </body>
 </html>
