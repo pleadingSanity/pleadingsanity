@@ -1,3 +1,61 @@
+# Independent audit — 2026-12-11 — Muse Forge reliability and release evidence
+
+> This entry records an independent source audit against the exact main revision below. It does not authorise production changes, a deployment, a merge, billing changes, or printer operation. Historical entries remain below unchanged.
+
+**Verified main base:** `78bddcae4a389224b70ae10ff29b78dab3b88109` (11 Dec audit; latest commit is PR #482).  
+**Audit branch:** `audit/muse-forge-reliability-20261211`.  
+**Implementation checkpoint:** `ca4f5c43928d80e124f7ef03d0cb53d3f881f1eb` (test file commit; app and service-worker fixes precede it in this branch).  
+**Scope:** independent code reliability, offline persistence, cache isolation, evidence and release readiness. No crisis files or crisis wording changed.
+
+## What was verified on main
+
+- Main HEAD was fetched from GitHub's `refs/heads/main` and resolves to the exact SHA above. PR #477 is merged as `1c0bea188e18fef2d86c53da7fcf841a48dfd5ee`; PR #482 is merged as the current HEAD.
+- PR #476, #471 and #465 were still **open** when checked. #476's vision changes were folded into merged PR #477. The two-path backend-health implementation described by #471 is present in main: `netlify/functions/supabase-health.mts` reports Drizzle and legacy pg separately (lines 24-27, 37-39, 54-63); `netlify/lib/supabase.ts` has a 5-second connection timeout (lines 21-23); `.env.example` labels the direct-pg URL as legacy (lines 186-190). #465's tracker-marker regression guard is represented in `tests/privacy-contract.test.js` (lines 63-65). These old PRs are stale/superseded candidates for Shane to close with a pointer to #477; this audit did not close them.
+- Ten GitHub Actions runs associated with the main push were returned as completed failures, including the deploy workflow. The combined commit status also showed successful Vercel checks. The cause of the failed Actions runs was not established from these status records; do not describe checks as green or attribute every failure to billing without logs.
+- The recursive main tree contains the `muse-forge/` app files but no in-repository cloud worker implementation. The cloud worker may exist externally; that was not verified.
+
+## Muse Forge findings and branch repairs
+
+1. **Service-worker cache isolation — repaired in this branch.** On the audited base, `muse-forge/sw.js` lines 15-22 deleted every origin CacheStorage entry except the Muse Forge cache; CacheStorage is shared across PWAs on the same origin. Lines 24-33 also used global `caches.match()`, which can match another app's cache. The branch now deletes only old keys with the `muse-forge-` prefix, caches only the app shell inside the registered `/muse-forge/` scope, and uses the opened Muse Forge cache for reads/fallbacks.
+2. **IndexedDB queue creation — repaired in this branch.** On the audited base, `muse-forge/app.js` lines 104-108 called `createIndex()` on `IDBDatabase` before creating the object store. `createIndex()` belongs to `IDBObjectStore`; that upgrade handler can abort and leave the queue unavailable. The branch bumps the DB schema to version 2, creates or opens the queue store first, then creates the missing index on that store.
+3. **Printer credential persistence — hardened in this branch.** On the audited base, `muse-forge/app.js` lines 47-49 serialized the entire config object. If serial/check-code values were ever populated, they would be written to localStorage. The branch now persists only cloud URL, printer IP, profile and demo mode; printer serial and LAN check code remain memory-only.
+4. **Ready-model/store picker is not active in the audited UI.** `muse-forge/index.html` lines 183-187 show the Ready model radio disabled and label it “Coming soon”. The photo picker exists at lines 190-195. The claimed store-model picker and its 35 photos were not verified as a working in-app selection flow from this revision.
+5. **A physical AD5X test is not yet reproducible from the public UI alone.** `muse-forge/app.js` lines 30-35 default the cloud URL, printer serial and LAN check code to empty strings. The owner settings in `muse-forge/index.html` lines 321-335 expose only cloud URL, printer IP, profile and demo mode; they do not expose serial/check-code entry. The printer request code uses those two values at `muse-forge/app.js` lines 222-223 and 260-265. Do not put them in source control or localStorage. A safe, owner-controlled, memory-only configuration route is still needed before a real printer connection can be considered ready.
+6. **Cloud and printer execution remain externally gated.** `muse-forge/app.js` lines 308-316 rejects print-file creation when `cfg.cloudUrl` is empty and sends the derived brightness grid to the configured worker. No cloud worker code was found in the main repository tree. The app's own header comment at lines 17-19 says the API has not been proven against Shane's exact AD5X firmware. No live worker, phone, hotspot or printer session was exercised by this audit.
+7. **Privacy copy needs a separate owner-approved review.** The audited home copy says “Your photos stay yours” (`muse-forge/index.html` line 132). The implementation sends a derived brightness grid to the configured cloud worker (`muse-forge/app.js` lines 311-316); browser speech recognition uses the browser's speech service (`app.js` lines 359-363); and typed/spoken image prompts are sent to Pollinations in the image URL (`app.js` lines 408-423). The service-worker comment saying no data leaves the phone except through the cloud worker (`muse-forge/sw.js` lines 1-4) is therefore incomplete. No privacy wording was changed in this audit.
+8. **Owner-mode label is not an access control.** `muse-forge/index.html` lines 317-320 says “Shane & Muse only”, but the public page exposes the Owner button and `muse-forge/app.js` lines 460-476 opens/saves those settings without authentication. Current settings are client-side only; do not treat this as a protected admin boundary.
+9. **Print-start confirmation needs physical acceptance evidence.** The app reports that the printer has started after the `/printGcode` request resolves; it does not independently poll printer state after the command. Shane's real print session must confirm the machine actually begins and completes the job.
+
+## Files changed in this PR
+
+- `muse-forge/app.js` — repair IndexedDB schema upgrade; stop persisting LAN credentials.
+- `muse-forge/sw.js` — namespace cache cleanup and limit interception/cache reads to the Muse Forge app shell and scope.
+- `tests/muse-forge-reliability.test.mjs` — add regression checks for IndexedDB upgrade ordering, credential persistence, service-worker cache cleanup and app-scope isolation.
+- `AI_TEAMS.md` — refresh the verified main SHA and date in the standing header and wake-up briefs.
+- `AI_HANDOFF.md` — this dated audit record.
+
+## Verification performed and limits
+
+- Source was fetched from the exact main SHA and the branch after each write was read back for review.
+- The test file includes a Node test that executes the service-worker activation handler with a mocked CacheStorage and checks that only the old Muse Forge cache is deleted.
+- **The new Node test file was not executed in this session.** No local clone/runtime access to the repository was available, and the GitHub Actions runs for main are failing. Do not claim this PR's tests pass until a real run reports green.
+- No browser/mobile visual test, Lighthouse test, live-site request, cloud-worker test, printer LAN request, G-code upload, print start or completed print was performed.
+- No secrets, serial numbers, LAN codes, printer IPs, payment credentials or private owner values were added.
+- No production deploy, DNS, billing, branch-protection or account-setting change was made. No merge was performed.
+
+## High-priority items still blocked
+
+- Shane's real AD5X test: safe memory-only serial/check-code entry and confirmed cloud worker endpoint are prerequisites; never commit the credentials.
+- Store-model picker: currently disabled in the audited UI; confirm the intended 35-photo catalogue and implement/verify its actual selection path in a separate focused change.
+- Privacy disclosure: explain browser speech processing, Pollinations prompt processing and cloud brightness-grid processing accurately before inviting personal photos or voice prompts.
+- Owner controls: either rename the public settings as local-device settings or add a genuinely protected owner boundary; do not imply the current button is authenticated.
+- Release: GitHub Actions are not green; Netlify production status and the actual live Muse Forge deployment were not independently verified.
+- Public-repository privacy: `AI_HANDOFF.md` is in a public repository and historical lines include owner-specific financial, health/benefits, family and account-support context (examples: lines 14, 16, 30, 57, 68, 99, 156, 197 and 2160 on the audited base). This conflicts with the standing no-private-data rule at line 77. No values are repeated here. Shane must decide on a safe redaction/archive approach; this audit does not rewrite historic entries.
+
+**Owner authority:** Shane reviews the diff, decides any follow-up product/privacy changes, and merges only after required checks are green. This branch is a proposal, not a production release.
+
+---
+
 # Current AI Family Handoff — 2026-12-10 (evening) — All AIs linked (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-10 (morning) entry below stays authoritative for PR #468, the fetch-feeds plugin fix, and the Netlify Database branch-limit blocker — this entry only adds what changed on 10 Dec evening and corrects the stale points listed under "Corrections to the morning entry".
