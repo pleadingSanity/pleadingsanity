@@ -26,6 +26,7 @@ import { arronMemories, arronMessages, siteContent } from "../../db/schema.js";
 import { ARRON_PHASE2_TOOLS_BRIEF, buildSystemPrompt, MOODS } from "../lib/arron-knowledge.js";
 import { getGrowth, growthBrief } from "../lib/arron-growth.js";
 import { ALL_QUIET_REPLY, askCouncil, askGrokDirect, personalSparesAllowed, runChain, workAsOne, lastChainFailure, chainDiagnostics, keyNameFor, GEMINI_FALLBACK_MODEL, type Turn as AITurn } from "../lib/ai-chain.js";
+import { IMAGE_ASK, generateImage, imageLineFor, imagePromptOf } from "../lib/arron-image.js";
 import { allow, allowToday, slowDown } from "../lib/rate-limit.js";
 import { getSettings, isCreator as hasCreatorRole, logActivity, moderate, optionalUser, profileFor, type AuthedUser } from "../lib/social.js";
 import { publishPost, saveJournalEntry } from "../lib/publish.js";
@@ -232,7 +233,6 @@ function siblingMap(message: string) {
 // Text after ":" or "-" is what gets saved/shared; otherwise their previous message (or, for "publish this", Arron's last draft).
 const JOURNAL_ASK = /\b(?:write|save|put|add|keep|log)\s+(?:this|that|it|these words)?\s*(?:in|into|to)\s+my\s+journal\b(?:\s*[:\-–—\n]\s*([\s\S]+))?/i;
 const STATUS_ASK = /\b(?:share|post)\s+(?:this|that|my|an?)?\s*(?:update|status|check-?in)\b(?:\s*[:\-–—\n]\s*([\s\S]+))?/i;
-const IMAGE_ASK = /\b(?:make|create|draw|paint|generate)\s+(?:me\s+)?(?:an?\s+)?(?:image|picture|painting|artwork|art)\s*(?:of|about|showing|for)?\s*([\s\S]{3,})/i;
 const PUBLISH_ASK = /^\s*(?:publish|push)\s+(?:this|that|it)\b(?:\s*[:\-–—\n]\s*([\s\S]+))?/i;
 const OVERVIEW_ASK = /\b(show me everything|system overview|status report|what'?s happening on the site)\b/i;
 const REVIEW_ASK = /\b(review (?:the )?posts|pending posts|review queue)\b/i;
@@ -534,6 +534,23 @@ async function chat(req: Request, context: Context, rid: string, started = Date.
     return { notes: ["Something you tried to do for them didn't work just now — say so honestly and suggest trying again."], actions: [] as Action[], ownerFacts: "", liveKind: null as LiveKind | null, target: "" };
   });
 
+  // Picture power mode (11 Dec 2026): one free picture per ask, via
+  // Pollinations Classic — no key, no spend. For everyone, guests
+  // included (unlike the member-only Creations button in runActions).
+  // Never in a crisis: care first, nothing distracts from it. The
+  // kindness check runs first, same as Image Creations; it is read-only
+  // and fails open, and Pollinations' own safety filter is the backstop.
+  // The fetch starts now and runs beside the text reply, so it never
+  // slows the answer down — and a picture failure never breaks the chat.
+  let imagePromise: Promise<Awaited<ReturnType<typeof generateImage>>> | null = null;
+  let imageResult: Awaited<ReturnType<typeof generateImage>> | null = null;
+  const imageIdea = !crisis ? imagePromptOf(message) : "";
+  if (imageIdea) {
+    const verdict = await moderate(imageIdea, "post").catch(() => ({ allowed: true as const, reason: "" }));
+    if (verdict.allowed) imagePromise = generateImage(imageIdea);
+    else imageResult = { ok: false as const, status: "refused" as const, reason: verdict.reason || "the kindness check stopped it" };
+  }
+
   const owner = Boolean(user?.isOwner);
   const creator = owner || hasCreatorRole(user?.roles);
   const [{ arronVoice: ownerVoice }, growth] = await Promise.all([getSettings(), getGrowth()]);
@@ -603,12 +620,19 @@ async function chat(req: Request, context: Context, rid: string, started = Date.
   } catch {
     // Every mind is quiet: a gentle reply with the real help lines — no error, no stack trace, nothing saved.
     console.error(`Arron [${rid}] every AI provider failed`);
+    // The picture does not need the text minds: if one was asked for and
+    // it is ready, it still goes out with the quiet reply.
+    if (imagePromise) imageResult = await imagePromise.catch(() => ({ ok: false as const, status: "unavailable" as const, reason: "The picture service didn't answer just now." }));
     const quiet = crisis ? `${QUIET_REPLY}\n\n${CRISIS_SIGNPOST}` : QUIET_REPLY;
-    return json({ reply: quiet, provider: "none", remembered: false, crisis, signpost: crisis ? CRISIS_SIGNPOST : SIGNPOST, actions: [] });
+    return json({ reply: imageResult ? quiet + imageLineFor(imageResult) : quiet, provider: "none", remembered: false, crisis, signpost: crisis ? CRISIS_SIGNPOST : SIGNPOST, actions: [], image: imageResult ?? null });
   }
 
   // Whoever answered, a person in crisis always gets the real numbers.
   let replyText = crisis && !alreadySignposted && !hasLifelines(answer.text) ? `${answer.text}\n\n${CRISIS_SIGNPOST}` : crisis && alreadySignposted && hasLifelines(answer.text) ? "I'm still here with you. I won't repeat the numbers. The full options are at https://pleadingsanity.co.uk/crisis.html, and ongoing support is at https://pleadingsanity.co.uk/support.html. Are you in immediate danger right now?" : answer.text;
+  // The picture fetch ran beside the text reply — collect it now, never
+  // before the answer is ready, so the picture never slows the chat.
+  if (imagePromise) imageResult = await imagePromise.catch(() => ({ ok: false as const, status: "unavailable" as const, reason: "The picture service didn't answer just now." }));
+  if (imageResult) replyText += imageLineFor(imageResult);
   const actions = done.actions;
   if (done.liveKind === "proposal" && user?.isOwner && !localOnly) {
     try {
@@ -676,6 +700,7 @@ async function chat(req: Request, context: Context, rid: string, started = Date.
     signpost: crisis ? SIGNPOST : undefined,
     actions: actions,
     provider: answer.provider,
+    image: imageResult ?? null,
   });
 }
 

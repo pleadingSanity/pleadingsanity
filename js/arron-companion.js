@@ -373,6 +373,37 @@
  scrollToLatest(true);
  }
 
+ // ─── PICTURES — Arron can make one free picture per ask (Pollinations) ───
+ // The server returns the picture only on the Pollinations origin. Never
+ // render a picture URL from anywhere else, whatever the server says.
+ const PICTURE_ORIGIN = 'https://image.pollinations.ai/prompt/';
+ function addImageMessage(image) {
+  const url = String(image && image.url || '');
+  if (url.indexOf(PICTURE_ORIGIN) !== 0) return;
+  const figure = document.createElement('figure');
+  figure.className = 'arron-picture';
+  const img = document.createElement('img');
+  img.src = url;
+  img.alt = image.prompt ? `Picture Arron made: ${image.prompt}` : 'Picture Arron made for you';
+  img.loading = 'lazy';
+  img.style.maxWidth = '100%';
+  img.style.height = 'auto';
+  img.style.display = 'block';
+  img.style.borderRadius = '12px';
+  figure.appendChild(img);
+  const cap = document.createElement('figcaption');
+  cap.textContent = 'Picture made by Pollinations — a free picture service. ';
+  const full = document.createElement('a');
+  full.href = url;
+  full.target = '_blank';
+  full.rel = 'noopener';
+  full.textContent = 'Open full size';
+  cap.appendChild(full);
+  figure.appendChild(cap);
+  conversationBox.appendChild(figure);
+  scrollToLatest(true);
+ }
+
  function addSuggestion(mood) {
  const box = document.createElement('div');
  if (mood === 'crisis') {
@@ -632,6 +663,7 @@
 
  let reply = null;
  let fallback = false;
+ let image = null;
  try {
  if (navigator.onLine === false) throw new Error('offline');
  const res = await request(CHAT_API, {
@@ -648,6 +680,7 @@
  ownerMode = Boolean(data.owner);
  member = data.member || null;
  replyActions = Array.isArray(data.actions) ? data.actions : [];
+ image = data.image || null;
  setConn('online');
  const via = answeredVia(data.provider);
  setStatus(data.provider === 'none'
@@ -668,6 +701,7 @@
  hideTyping(typing);
  addMessage(reply, 'assistant', { fallback });
  if (!fallback) addReplyActions(reply, replyActions, text);
+ if (!fallback && image && image.status === 'ready') addImageMessage(image);
  replyActions = [];
  if (detected === 'crisis' || (detected && detected !== 'calm')) addSuggestion(detected);
  chime();
