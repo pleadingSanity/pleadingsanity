@@ -48,6 +48,17 @@ function thumb(video) {
   img.height = 360;
   img.loading = "lazy";
   img.decoding = "async";
+  // A dead/removed YouTube video 404s its thumbnail (seen 11 Dec 2026:
+  // the CDN answer flaps between the real thumb and a 404 placeholder).
+  // Fall back once to the shelf's own verified in-repo cover art so the
+  // card never shows a broken image; the player itself is untouched.
+  img.addEventListener("error", () => {
+    const art = artForShelf(video.shelf || "hip-hop");
+    if (art && art.src && img.getAttribute("src") !== art.src) {
+      img.setAttribute("src", art.src);
+      img.alt = art.alt || "";
+    }
+  }, { once: true });
   return img;
 }
 

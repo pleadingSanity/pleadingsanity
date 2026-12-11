@@ -424,6 +424,36 @@
 
  function setStatus(text) { statusEl.textContent = text; }
 
+// Picture cooldown countdown (Gemini, 11 Dec 2026): when the picture maker
+// is cooling down, the server answers retryAfterSeconds (arron-image.js).
+// Show a live countdown in the status line, ticking every 5 seconds so
+// screen readers are not spammed every second. Uses the plain-language
+// message from /js/plain-messages.js when it is loaded, plain words otherwise.
+let imageCooldownTimer = null;
+function imageCooldownText(seconds) {
+  var base = (typeof window !== 'undefined' && window.PSPlainMessages)
+    ? window.PSPlainMessages.toPlainMessage('image_cooldown')
+    : 'Picture creation needs a short breather between images so it stays free for everyone.';
+  return base + ' Try again in ' + seconds + 's.';
+}
+function startImageCooldown(seconds) {
+  stopImageCooldown();
+  var left = Math.max(1, Math.round(seconds || 45));
+  setStatus(imageCooldownText(left));
+  imageCooldownTimer = setInterval(function () {
+    left -= 5;
+    if (left <= 0) {
+      stopImageCooldown();
+      setStatus('The picture maker is ready again — ask Arron for your picture.');
+      return;
+    }
+    setStatus(imageCooldownText(left));
+  }, 5000);
+}
+function stopImageCooldown() {
+  if (imageCooldownTimer) { clearInterval(imageCooldownTimer); imageCooldownTimer = null; }
+}
+
  function showTyping() {
  const el = document.createElement('div');
  el.className = 'message arron-message typing';
@@ -649,6 +679,7 @@
  async function handleInput(raw) {
  const text = (raw || '').trim();
  if (!text || busy) return;
+ stopImageCooldown();
  busy = true;
  sendButton.disabled = true;
  inputField.value = '';
@@ -702,6 +733,7 @@
  addMessage(reply, 'assistant', { fallback });
  if (!fallback) addReplyActions(reply, replyActions, text);
  if (!fallback && image && image.status === 'ready') addImageMessage(image);
+ if (!fallback && image && image.status === 'cooling-down' && image.retryAfterSeconds) startImageCooldown(image.retryAfterSeconds);
  replyActions = [];
  if (detected === 'crisis' || (detected && detected !== 'calm')) addSuggestion(detected);
  chime();

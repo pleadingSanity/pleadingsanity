@@ -12,9 +12,10 @@
 <meta name="googlebot" content="index, follow">
 <link rel="canonical" href="https://pleadingsanity.co.uk/muse-forge/">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/webp" sizes="192x192" href="/assets/images/brand/crying-brain-logo-clear-256.webp">
+<link rel="icon" type="image/webp" sizes="256x256" href="/assets/images/brand/crying-brain-logo-clear-256.webp">
 <link rel="apple-touch-icon" href="/assets/images/brand/crying-brain-logo-clear-256.webp">
 <link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://image.pollinations.ai">
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content="website">
@@ -23,8 +24,8 @@
 <meta property="og:description" content="A free 3D print wizard. Turn a photo into a 3D print, or speak a description and create an image to print. Send it straight to your Flashforge printer over your phone hotspot. No PC, no cables.">
 <meta property="og:url" content="https://pleadingsanity.co.uk/muse-forge/">
 <meta property="og:image" content="https://pleadingsanity.co.uk/assets/crying-brain-og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
 <meta property="og:image:alt" content="Muse Forge — the crying-brain logo on a dark purple background">
 <meta property="og:locale" content="en_GB">
 
@@ -59,6 +60,13 @@
         "Speak a description to create an image to print",
         "Send a print file straight to a Flashforge AD5X over a phone hotspot",
         "Cloud slicing for Flashforge AD5X",
+        "Print library — printer files, saved prints and the P.S catalogue in one searchable place",
+        "Print multiple copies on one plate — duplicate a print and arrange the copies side by side, so one job makes them all",
+        "Pick your printer from 33 models — Flashforge, Prusa, Bambu Lab, Creality and more, with honest connection notes",
+        "Free model store — 35 best-rated free prints, linked to their source pages, never hosted here",
+        "Saved prints, settings and profiles kept durably on the phone, with backup download",
+        "Master print settings and filament colours, including rainbow silk",
+        "Raised P.S logo on prints",
         "Offline queue — jobs and messages are saved and picked up when live again"
       ]
     },
@@ -73,6 +81,15 @@
       "isAccessibleForFree": true
     },
     {
+      "@type": "ItemList",
+      "name": "P.S print catalogue — live prints",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "@type": "Product", "name": "BruceyBonus Bargain Toys Round Badge Keyring", "offers": { "@type": "Offer", "price": "6.50", "priceCurrency": "GBP", "availability": "https://schema.org/InStock" } },
+        { "@type": "ListItem", "position": 2, "@type": "Product", "name": "Cooper Sitting Pug Figurine — Black with White Chest Patch", "offers": { "@type": "Offer", "price": "12.50", "priceCurrency": "GBP", "availability": "https://schema.org/InStock" } },
+        { "@type": "ListItem", "position": 3, "@type": "Product", "name": "P.S Tracksuit Balaclava Figure — Black with White Accent Option", "offers": { "@type": "Offer", "price": "14.99", "priceCurrency": "GBP", "availability": "https://schema.org/InStock" } }
+      ]
+    },
+    {
       "@type": "Organization",
       "name": "Pleading Sanity",
       "url": "https://pleadingsanity.co.uk",
@@ -85,7 +102,7 @@
 <body>
 <header class="topbar">
   <div class="brand">
-    <img class="logo-img" src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="Pleading Sanity crying-brain logo — the Muse Forge logo" width="36" height="36">
+    <img class="logo-img" src="/assets/images/brand/crying-brain-logo-clear-256.webp" alt="Pleading Sanity crying-brain logo — the Muse Forge logo" width="36" height="36" loading="lazy" decoding="async" fetchpriority="low">
     <span class="brand-name">Muse Forge</span>
     <span class="brand-tag">3D print wizard</span>
   </div>
@@ -101,6 +118,10 @@
   <section id="screen-home" class="screen active" aria-label="Home">
     <h1>Print anything.<br>From your pocket.</h1>
     <p class="lede">Create your own 3D print — from a photo, or just by speaking. Muse Forge turns it into a print file in the cloud, and sends it straight to your Flashforge printer over your phone hotspot. No PC. No faff.</p>
+
+    <figure class="hero">
+      <figcaption>Phone to printer. A couple of taps, and it prints.</figcaption>
+    </figure>
 
     <div class="status-card" id="printerStatusCard">
       <div class="status-row">
@@ -122,7 +143,20 @@
     </div>
 
     <button id="startWizardBtn" class="big-btn" type="button">Create your own →</button>
+    <button id="libraryBtn" class="big-btn secondary" type="button">Print library — all my prints</button>
+    <button id="storeBtn" class="big-btn secondary" type="button">Free model store — 35 best-rated free prints</button>
     <button id="resumeBtn" class="big-btn secondary" type="button" hidden>Resume where I left off</button>
+
+    <div class="feature-strip">
+      <figure>
+        <figcaption>From a photo — a lithophane you hold up to the light.</figcaption>
+      </figure>
+      <figure>
+        <figcaption>From the free store — 35 best-rated free prints.</figcaption>
+      </figure>
+    </div>
+
+    <p class="hint" id="homeSavedCount" style="cursor:pointer">Tap “Print library” to see everything — on the printer, saved in this app, and the P.S catalogue. <span id="savedCountHome"></span></p>
 
     <div class="mini-links">
       <button id="queueLink" class="link-btn" type="button">My queue &amp; messages</button>
@@ -147,13 +181,47 @@
     <!-- STEP 1 — CONNECT -->
     <div id="step-1" class="step active">
       <h2>Step 1 — Connect your printer</h2>
-      <p>Your Flashforge joins your phone hotspot, then this app talks to it over your own Wi-Fi. The print file is made in the cloud, but the print itself is sent over your own Wi-Fi.</p>
-      <ol class="how-list">
+      <p id="connectIntro">Your Flashforge joins the same Wi-Fi as your phone and your PC, then this app talks to it through the bridge on your PC. Nothing goes through the internet to print.</p>
+      <div class="field">
+        <label for="printerBrand">Printer brand</label>
+        <select id="printerBrand"></select>
+      </div>
+      <div class="field">
+        <label for="printerModel">Printer model</label>
+        <select id="printerModel"></select>
+        <p class="hint">Shane's printer — the Flashforge AD5X — is picked by default. 33 printers listed, from ones that link straight to your phone to USB/SD-only ones that need an OctoPrint host. Pick yours and the app tells you exactly what it needs — no guessing, no faking.</p>
+      </div>
+      <div id="printerDetail" class="printer-card" hidden>
+        <div class="status-row"><span class="status-label">Printer</span><span id="pdName" class="status-value">—</span></div>
+        <div class="status-row"><span class="status-label">Link</span><span id="pdTier" class="tier-badge tier-1">—</span></div>
+        <div class="status-row"><span class="status-label">How it connects</span><span id="pdProtocol" class="status-value">—</span></div>
+        <div class="status-row"><span class="status-label">Send a file</span><span id="pdUpload" class="status-value">—</span></div>
+        <p class="lib-note" id="pdNeeds"></p>
+        <p class="lib-note" id="pdNotes"></p>
+        <p class="lib-note" id="pdDirect"></p>
+        <p class="hint"><a id="pdSource" href="#" target="_blank" rel="noopener">Where this was checked ↗</a></p>
+      </div>
+      <ol class="how-list" id="connectSteps">
         <li>Turn on your phone hotspot (use 2.4&nbsp;GHz — 5&nbsp;GHz drops on this printer).</li>
         <li>On the printer screen: <strong>Settings → Wi-Fi</strong>, pick your hotspot name, enter the password.</li>
         <li>Switch the printer to <strong>LAN Only</strong> mode, and note the IP address and the 8-character check code from its screen.</li>
         <li>Wait for the printer to show a Wi-Fi / IP address, then tap below.</li>
       </ol>
+      <div class="bridge-box" id="bridgeBox">
+        <h3>Bridge — the link that makes send work</h3>
+        <p class="hint">Your phone browser cannot talk to the printer direct from the public site (https page, plain-http printer). The bridge is a small helper on your PC: it serves this app over plain http on your Wi-Fi and forwards the printer calls. Run it on your PC (see <code>muse-forge/bridge/README.md</code>), then open the app from it on your phone.</p>
+        <p id="bridgeStatus" class="result" aria-live="polite"></p>
+        <p id="bridgeNetwork" class="result" aria-live="polite"></p>
+        <div class="field">
+          <label for="bridgeHost">Bridge address (your PC)</label>
+          <input id="bridgeHost" type="text" inputmode="url" placeholder="e.g. 192.168.0.50:8787" autocomplete="off">
+          <p class="hint">The address the bridge prints when it starts. Just host:port — no http://, no path.</p>
+        </div>
+        <button id="saveBridgeBtn" class="big-btn secondary" type="button">Save bridge address</button>
+        <button id="checkBridgeBtn" class="big-btn secondary" type="button">Check the bridge is up</button>
+        <p><a id="bridgeLink" href="#" target="_blank" rel="noopener" hidden>Open the app through the bridge</a></p>
+        <p id="bridgeCheckResult" class="result" aria-live="polite"></p>
+      </div>
       <div class="field">
         <label for="printerIp">Printer address (IP or name)</label>
         <input id="printerIp" type="text" inputmode="url" placeholder="e.g. 192.168.43.10" autocomplete="off">
@@ -171,6 +239,13 @@
       <button id="findPrinterBtn" class="big-btn" type="button">Find my printer</button>
       <button id="demoPrinterBtn" class="link-btn" type="button">No printer here — try demo mode</button>
       <p id="findResult" class="result" aria-live="polite"></p>
+      <div class="bridge-box" id="testPrintBox">
+        <h3>Test print — P.S Phone &amp; iPad Stand</h3>
+        <p class="hint">Ready-sliced for the AD5X — one sturdy stand that holds a phone and an iPad, with the P.S logo on the front. About 3 h 45 m, about 100 g PLA. It sends the ready-sliced file to your printer and starts it (the printer levels first). Check the printer screen to confirm it has started.</p>
+        <button id="sendTestPrintBtn" class="big-btn" type="button">Send the test print to my printer</button>
+        <p id="testPrintResult" class="result" aria-live="polite"></p>
+      </div>
+      <button id="continueWithoutBtn" class="big-btn secondary" type="button" hidden>Continue to create — no direct send yet</button>
       <button id="toStep2" class="big-btn secondary" type="button" disabled>Next: create your own →</button>
     </div>
 
@@ -190,10 +265,16 @@
           <span class="pick-sub">Say what you want to print. The app creates the image, then turns it into a print.</span>
         </label>
         <label class="pick-card">
-          <input type="radio" name="pickKind" value="model" disabled>
+          <input type="radio" name="pickKind" value="model">
           <span class="pick-title">🧩 Ready model</span>
-          <span class="pick-sub">Coming soon — prints from the shop, straight to your printer.</span>
+          <span class="pick-sub">Pick a free model from the store — 35 best-rated free prints, ready to save to your library.</span>
         </label>
+      </div>
+
+      <!-- READY MODEL -->
+      <div id="modelBox" class="field" hidden>
+        <p class="hint">The free store has 35 best-rated free models — toys, organisers, phone stands, planters and more. Save one to your library, get the free file from its source page, and slice it for your printer.</p>
+        <button id="openStoreBtn" class="big-btn secondary" type="button">Browse the free store →</button>
       </div>
 
       <!-- FROM AN IMAGE -->
@@ -254,6 +335,14 @@
         </select>
         <p class="hint">Glow filament is parked until the hardened 0.6&nbsp;mm nozzle arrives. Don't pick glow yet.</p>
       </div>
+      <div class="field">
+        <label class="check"><input id="logoToggle" type="checkbox" checked> Add P.S logo — raised mark on the print</label>
+        <select id="logoStyle" aria-label="Logo style">
+          <option value="ps" selected>P.S logo — raised “P.S” on the bottom of the print</option>
+          <option value="muse-forge">Muse Forge logo — P.S mark, plus the full brand noted for the slicer</option>
+        </select>
+        <p class="hint" id="logoNote">On — the cloud adds a raised P.S mark to the bottom of the print (real geometry in the STL, made when the file is built). The full crying-brain picture needs its own logo file to emboss, so for “Muse Forge” the cloud notes it for the slicer step.</p>
+      </div>
       <button id="toStep3" class="big-btn" type="button" disabled>Next: make the print file →</button>
     </div>
 
@@ -271,6 +360,19 @@
         <li data-job="ready">Print file ready</li>
       </ul>
       <p id="makeResult" class="result" aria-live="polite"></p>
+      <div class="field">
+        <label>How many copies on one plate?</label>
+        <p class="hint">Print more than one at once — the cloud arranges them side by side on the build plate, so one print job makes them all. Saves time instead of printing one at a time.</p>
+        <div class="copies-row" id="copiesRow" role="group" aria-label="How many copies on one plate">
+          <button type="button" class="copies-btn picked" data-copies="1">1</button>
+          <button type="button" class="copies-btn" data-copies="2">2</button>
+          <button type="button" class="copies-btn" data-copies="3">3</button>
+          <button type="button" class="copies-btn" data-copies="4">4</button>
+          <button type="button" class="copies-btn" data-copies="6">6</button>
+          <button type="button" class="copies-btn dup" id="dupCopiesBtn">Duplicate ×2</button>
+        </div>
+        <p class="hint" id="copiesNote">1 copy — one plate, one print.</p>
+      </div>
       <button id="makeBtn" class="big-btn" type="button">Make the print file</button>
       <button id="toStep4" class="big-btn secondary" type="button" disabled>Next: send it to the printer →</button>
     </div>
@@ -278,12 +380,15 @@
     <!-- STEP 4 — SEND & PRINT -->
     <div id="step-4" class="step">
       <h2>Step 4 — Send it &amp; print</h2>
-      <p>The file goes straight to your printer over your hotspot. The printer starts on its own.</p>
+      <p>The file goes straight to your printer over your hotspot. Check the printer screen to confirm the print has started.</p>
       <div class="file-card" id="fileCard" hidden>
         <div class="status-row"><span class="status-label">File</span><span id="fileName" class="status-value">—</span></div>
+        <div class="status-row"><span class="status-label">Copies</span><span id="fileCopies" class="status-value">—</span></div>
         <div class="status-row"><span class="status-label">Size</span><span id="fileSize" class="status-value">—</span></div>
         <div class="status-row"><span class="status-label">Time</span><span id="fileTime" class="status-value">—</span></div>
+        <div class="status-row"><span class="status-label">Logo</span><span id="fileLogo" class="status-value">—</span></div>
       </div>
+      <p id="saveState" class="result" aria-live="polite"></p>
       <div class="field">
         <label class="check"><input id="safetyCheck" type="checkbox"> The bed is clear, the right filament is loaded, and I will stay near the printer.</label>
       </div>
@@ -295,6 +400,133 @@
       <p id="sendResult" class="result" aria-live="polite"></p>
       <button id="doneBtn" class="big-btn secondary" type="button" hidden>Done — back to home</button>
     </div>
+  </section>
+
+  <!-- ============ PRINT LIBRARY ============ -->
+  <section id="screen-library" class="screen" aria-label="Print library">
+    <h2>Print library</h2>
+    <p>Every print in one place — on your printer, saved in this app, and the P.S catalogue from the shop. Works offline: saved prints and the catalogue stay on your phone, and the printer list refreshes when the printer is reachable again.</p>
+    <div class="field">
+      <label for="libSearch">Search all prints</label>
+      <input id="libSearch" type="text" inputmode="search" placeholder="e.g. pug, badge, lithophane…" autocomplete="off">
+    </div>
+    <p id="libResult" class="result" aria-live="polite"></p>
+    <h3>On the printer <span class="count" id="printerCount">not connected</span></h3>
+    <button id="refreshPrinterBtn" class="ghost-btn" type="button">Refresh printer files</button>
+    <div id="printerFiles" class="lib-list"></div>
+    <h3>Saved in this app <span class="count" id="savedCount">0 saved</span></h3>
+    <p class="hint">Saved in IndexedDB on this phone — they stay even if you close the app or restart the phone. Tap “Edit” to change a saved print's name, notes or settings.</p>
+    <div id="savedFiles" class="lib-list"></div>
+    <button id="exportBtn2" class="big-btn secondary" type="button">Download a backup of my saved stuff</button>
+    <h3>P.S catalogue — from the shop <span class="count" id="catalogueCount">not loaded</span></h3>
+    <p class="hint" id="catalogueNote">Real names and prices from the Pleading Sanity print catalogue (data/prints.json). Most items are drafts with mockup photos — the app says so on each one, and only the live ones are for sale. The 4 live items are the badge keyring £6.50, the sitting pug £12.50, the tracksuit balaclava figure £14.99, and the Noughts &amp; Crosses travel game £9.50.</p>
+    <div id="catalogueFiles" class="lib-list"></div>
+    <button id="storeBtn2" class="big-btn secondary" type="button">Free model store — 35 best-rated free prints</button>
+    <button id="libraryBackBtn" class="ghost-btn" type="button">← Back home</button>
+  </section>
+
+  <!-- ============ FREE MODEL STORE ============ -->
+  <section id="screen-store" class="screen" aria-label="Free model store">
+    <h2>Free model store</h2>
+    <p>35 of the best-rated free models on the internet — toys, organisers, phone stands, planters, tools and gifts. Best-rated first, straight from the makers' own pages.</p>
+    <p class="licence-note">Free to download and print for personal use. Most are not for resale — check the licence on the source page. We link to the source, we never host the files.</p>
+    <div class="field">
+      <label for="storeFilter">Category</label>
+      <select id="storeFilter">
+        <option value="all">All categories</option>
+      </select>
+    </div>
+    <p id="storeResult" class="result" aria-live="polite"></p>
+    <p class="hint" id="storeCount"></p>
+    <div id="storeList" class="lib-list"></div>
+    <button id="storeBackBtn" class="ghost-btn" type="button">← Back</button>
+  </section>
+
+  <!-- ============ EDIT A SAVED PRINT ============ -->
+  <section id="screen-edit" class="screen" aria-label="Edit a saved print">
+    <h2>Edit a saved print</h2>
+    <p id="editFile" class="hint"></p>
+    <div class="field">
+      <label for="editName">Name</label>
+      <input id="editName" type="text" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="editNotes">Notes / details</label>
+      <textarea id="editNotes" rows="3" placeholder="e.g. For the shop, black with white chest. Second try — first one warped."></textarea>
+    </div>
+    <h3>Print settings</h3>
+    <div class="field">
+      <label for="editLayer">Layer height: <span id="editLayerVal">0.2 mm</span></label>
+      <input id="editLayer" type="range" min="0.12" max="0.3" step="0.02" value="0.2">
+    </div>
+    <div class="field">
+      <label for="editInfill">Infill: <span id="editInfillVal">15%</span></label>
+      <input id="editInfill" type="range" min="0" max="100" step="5" value="15">
+    </div>
+    <div class="field">
+      <label for="editInfillPattern">Infill pattern</label>
+      <select id="editInfillPattern">
+        <option value="gyroid">Gyroid — strong, prints fast</option>
+        <option value="grid">Grid — simple and strong</option>
+        <option value="honeycomb">Honeycomb — light and strong</option>
+        <option value="lines">Lines — fastest, weakest</option>
+        <option value="cubic">Cubic — even strength</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="editSpeed">Print speed: <span id="editSpeedVal">50 mm/s</span></label>
+      <input id="editSpeed" type="range" min="20" max="120" step="5" value="50">
+    </div>
+    <div class="field">
+      <label for="editNozzle">Nozzle temperature (°C)</label>
+      <input id="editNozzle" type="text" inputmode="numeric" value="210">
+    </div>
+    <div class="field">
+      <label for="editBed">Bed temperature (°C)</label>
+      <input id="editBed" type="text" inputmode="numeric" value="60">
+    </div>
+    <div class="field">
+      <label class="check"><input id="editSupports" type="checkbox"> Supports on</label>
+    </div>
+    <div class="field">
+      <label for="editAdhesion">Sticks to the bed (adhesion)</label>
+      <select id="editAdhesion">
+        <option value="skirt">Skirt — just an outline, nothing extra</option>
+        <option value="brim">Brim — flat rim round the base, stops warping</option>
+        <option value="raft">Raft — full base layer, for tricky prints</option>
+        <option value="none">None</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="editColour">Filament colour</label>
+      <select id="editColour">
+        <option value="pla-black">Black PLA+ (SUNLU)</option>
+        <option value="pla-white">White Rapid PLA (Flashforge)</option>
+        <option value="rainbow-silk">Rainbow silk PLA</option>
+        <option value="red">Red PLA</option>
+        <option value="blue">Blue PLA</option>
+        <option value="green">Green PLA</option>
+        <option value="yellow">Yellow PLA</option>
+        <option value="orange">Orange PLA</option>
+        <option value="purple">Purple PLA</option>
+        <option value="pink">Pink PLA</option>
+        <option value="grey">Grey PLA</option>
+        <option value="petg-black">Black PETG</option>
+        <option value="petg-white">White PETG</option>
+      </select>
+      <p class="hint">Glow is parked until the hardened 0.6 mm nozzle arrives.</p>
+    </div>
+    <div class="field">
+      <label class="check"><input id="editLogo" type="checkbox" checked> Add P.S logo — raised mark on the print</label>
+      <select id="editLogoStyle" aria-label="Logo style">
+        <option value="ps" selected>P.S logo</option>
+        <option value="muse-forge">Muse Forge logo</option>
+      </select>
+    </div>
+    <button id="saveEditBtn" class="big-btn" type="button">Save changes</button>
+    <p id="editResult" class="result" aria-live="polite"></p>
+    <button id="editDeleteBtn" class="link-btn" type="button">Delete this saved print</button>
+    <button id="editBackBtn" class="ghost-btn" type="button">← Back to library</button>
   </section>
 
   <!-- ============ QUEUE / MESSAGES ============ -->
@@ -319,7 +551,7 @@
       <li><strong>Hotspot.</strong> Your phone makes the Wi-Fi. The printer joins it. No home broadband needed.</li>
       <li><strong>Create.</strong> Pick a photo, or speak a description and the app creates an image for you. It becomes a lithophane — a 3D picture you hold up to the light.</li>
       <li><strong>Cloud.</strong> The cloud turns it into a 3D file and slices it for your Flashforge AD5X, so your phone doesn't have to.</li>
-      <li><strong>Send.</strong> The file goes straight to the printer over your hotspot. Print starts.</li>
+      <li><strong>Send.</strong> The file goes straight to the printer over your hotspot. The printer should start on its own — check its screen to confirm.</li>
       <li><strong>Offline?</strong> If the signal drops or the AI runs out of data, your job is saved in the queue. It carries on in the background when you're live again, and everything is rechecked.</li>
     </ol>
     <p>Owners: Shane Cooper &amp; Muse. The owners update anything in this app by prompting the AI — no app-store update needed for most changes.</p>
@@ -340,6 +572,10 @@
       <input id="cfgPrinter" type="text" inputmode="url" placeholder="e.g. 192.168.43.10">
     </div>
     <div class="field">
+      <label for="cfgBridge">Bridge address (your PC, for phone → printer sends)</label>
+      <input id="cfgBridge" type="text" inputmode="url" placeholder="e.g. 192.168.0.50:8787">
+    </div>
+    <div class="field">
       <label for="cfgProfile">Default print profile</label>
       <select id="cfgProfile">
         <option value="ad5x-pla">Flashforge AD5X — PLA</option>
@@ -352,6 +588,79 @@
     </div>
     <button id="saveCfgBtn" class="big-btn" type="button">Save owner settings</button>
     <p id="cfgResult" class="result" aria-live="polite"></p>
+
+    <h3>Master print settings — any setting, any colour</h3>
+    <p>Shane's master controls. Every change saves straight away and is used for the next print. Normal users never see this — it lives in Owner mode only.</p>
+    <div class="field">
+      <label for="msLayer">Layer height: <span id="msLayerVal">0.2 mm</span></label>
+      <input id="msLayer" type="range" min="0.12" max="0.3" step="0.02" value="0.2">
+      <p class="hint">Thinner = smoother, slower. 0.2 mm is the everyday pick.</p>
+    </div>
+    <div class="field">
+      <label for="msInfill">Infill: <span id="msInfillVal">15%</span></label>
+      <input id="msInfill" type="range" min="0" max="100" step="5" value="15">
+      <p class="hint">How solid inside. 15% is fine for most prints; 100% is solid.</p>
+    </div>
+    <div class="field">
+      <label for="msInfillPattern">Infill pattern</label>
+      <select id="msInfillPattern">
+        <option value="gyroid">Gyroid — strong, prints fast</option>
+        <option value="grid">Grid — simple and strong</option>
+        <option value="honeycomb">Honeycomb — light and strong</option>
+        <option value="lines">Lines — fastest, weakest</option>
+        <option value="cubic">Cubic — even strength</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="msSpeed">Print speed: <span id="msSpeedVal">50 mm/s</span></label>
+      <input id="msSpeed" type="range" min="20" max="120" step="5" value="50">
+    </div>
+    <div class="field">
+      <label for="msNozzle">Nozzle temperature (°C)</label>
+      <input id="msNozzle" type="text" inputmode="numeric" value="210">
+      <p class="hint">PLA: about 200–220°C. PETG: about 230–250°C.</p>
+    </div>
+    <div class="field">
+      <label for="msBed">Bed temperature (°C)</label>
+      <input id="msBed" type="text" inputmode="numeric" value="60">
+      <p class="hint">PLA: about 50–60°C. PETG: about 70–80°C.</p>
+    </div>
+    <div class="field">
+      <label class="check"><input id="msSupports" type="checkbox"> Supports on</label>
+      <p class="hint">On for overhangs and bridges; off for flat prints and lithophanes.</p>
+    </div>
+    <div class="field">
+      <label for="msAdhesion">Sticks to the bed (adhesion)</label>
+      <select id="msAdhesion">
+        <option value="skirt">Skirt — just an outline, nothing extra</option>
+        <option value="brim">Brim — flat rim round the base, stops warping</option>
+        <option value="raft">Raft — full base layer, for tricky prints</option>
+        <option value="none">None</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Filament colour — tap one</label>
+      <div id="colourSwatches" class="swatches"></div>
+      <p class="hint" id="colourName"></p>
+      <label for="msCustomColour">Or pick any custom colour</label>
+      <input id="msCustomColour" type="color" value="#ff4fd8">
+      <p class="hint">The colour is a note for you and the slicer — the print comes out the colour of the filament actually loaded in the printer. Rainbow silk and glow are Shane's real filaments; glow stays parked until the hardened 0.6 mm nozzle arrives.</p>
+    </div>
+    <div class="field">
+      <label class="check"><input id="msLogo" type="checkbox" checked> Add P.S logo to new prints</label>
+      <select id="msLogoStyle" aria-label="Logo style">
+        <option value="ps" selected>P.S logo — raised “P.S”</option>
+        <option value="muse-forge">Muse Forge logo</option>
+      </select>
+    </div>
+    <p id="masterResult" class="result" aria-live="polite"></p>
+    <div class="field">
+      <label for="profileName">Save these settings as a named profile</label>
+      <input id="profileName" type="text" placeholder="e.g. Fast draft, Best quality, PETG tough" autocomplete="off">
+      <button id="saveProfileBtn" class="big-btn secondary" type="button">Save this as a profile</button>
+    </div>
+    <div id="profileList"></div>
+    <button id="exportBtn" class="big-btn secondary" type="button">Download a backup of my saved stuff</button>
     <button id="ownerBackBtn" class="ghost-btn" type="button">← Back home</button>
   </section>
 
@@ -364,19 +673,16 @@
     <h3>Speak to create an image to print</h3>
     <p>Tap the microphone and describe what you want — a pug sitting down, a mountain at sunset, a name in fancy letters. Muse Forge writes down what you said, creates the image, and turns it into a print file for your Flashforge printer.</p>
     <h3>Print straight from your phone hotspot</h3>
-    <p>Your Flashforge printer joins your phone's hotspot, and Muse Forge talks to it over your own Wi-Fi. The print file is made in the cloud and sent straight to the printer, so your phone never has to do the heavy slicing. Built for the Flashforge AD5X.</p>
+    <p>Your Flashforge printer joins your phone's hotspot, and Muse Forge talks to it over your own Wi-Fi. The print file is made in the cloud and sent straight to the printer, so your phone never has to do the heavy slicing. Built for the Flashforge AD5X — and the printer picker lists 33 printers, with honest notes on what each one needs to connect.</p>
+    <h3>Free models, from the makers themselves</h3>
+    <p>The free model store lists 35 of the best-rated free prints on the internet — toys, organisers, phone stands, planters and more. Every model links out to its source page, where you download the free file yourself. Muse Forge never hosts the files, and most models are for personal use only — check the licence on the source page before selling a print.</p>
     <h3>Free, and always free for our 3D projects</h3>
     <p>Muse Forge is by Shane Cooper and Muse, for Pleading Sanity — a free mental health sanctuary, free forever. It is always free for our 3D projects and for the community prints that support the sanctuary. The P.S logo goes on every print.</p>
     <div class="price-note">
       <strong>Muse Forge costs £1.99.</strong> That is the price for other users. It is always free for our 3D projects and for the community prints that support Pleading Sanity — that never changes. Of the £1.99, half goes to Meta and half goes to the Pleading Sanity AI fund, to keep the AIs alive. No payment is taken in this app yet — the price and the split are the deal, and the payment step comes only when Shane approves the exact mechanism.
     </div>
-
-    <h3>Your prints, saved</h3>
-    <p>Your print jobs and your messages are saved in a queue on your phone, so nothing is lost if the signal drops. A full print library is on the way — every print you have made, every file you have saved, and the P.S catalogue, all in one place, so you can find a print, edit it, and print it again.</p>
-    <h3>For printer makers — monthly subscriptions</h3>
-    <p>If you make 3D printers, Muse Forge can be the app your buyers use. Offer them a monthly subscription through the mobile app — new prints, new designs, filament, and the simple way to print from a phone. It makes your printers easier to use, and it gives your buyers a reason to keep coming back. Flashforge, this is for you too.</p>
-    <h3>Helping someone in mental health, giving back to real people</h3>
-    <p>Muse Forge is built by Shane Cooper, who lives with mental health problems and built Pleading Sanity as a free sanctuary for people like him. One day it will be a proper charity, so it can give back to the real people who need it. When a printer maker supports Muse Forge, they are helping someone in mental health get there, and helping real people in the end.</p>
+    <h3>Your print library, saved properly</h3>
+    <p>Every print lives in one library: the files on your printer, the prints saved in this app, and the P.S catalogue from the shop. Saved prints, settings and profiles are kept on your phone, even if you close the app or restart it, and you can download a backup any time. Shane can edit a saved print's name, notes and settings, pick any filament colour — including rainbow silk — and add the raised P.S logo.</p>
     <h3>Works even when the signal drops</h3>
     <p>If you run out of data or the signal drops, your print jobs and your messages for the AIs are saved in a queue on your phone. When you are live again, they carry on in the background, and everything is rechecked before it is marked done. Nothing is lost.</p>
   </section>
@@ -388,6 +694,7 @@
 </footer>
 
 <footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+
 <script src="app.js"></script>
 </body>
 </html>

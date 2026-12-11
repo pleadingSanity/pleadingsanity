@@ -114,6 +114,26 @@ function boot(data) {
     link.target = "_blank";
     link.rel = "noopener noreferrer";
     link.textContent = "On YouTube";
+    // Like (this device only) + Save (your own My Playlists). The
+    // share button is added by js/radio-share.js from the data-ps-*
+    // attributes below. Liked songs never enter the P.S AI Playlist.
+    window.PSExternalTracks = window.PSExternalTracks || {};
+    const extId = "yt-" + track.id;
+    window.PSExternalTracks[extId] = {
+      title: track.title || "", artist: track.artist || "",
+      youtube: track.youtube || ("https://www.youtube.com/watch?v=" + track.id),
+      genre: ""
+    };
+    if (window.PSReactions && window.PSReactions.reactionButtons) {
+      wrap.appendChild(window.PSReactions.reactionButtons("track", extId, track.title + " by " + track.artist));
+    }
+    const saveBtn = document.createElement("button");
+    saveBtn.type = "button";
+    saveBtn.className = "ps-track-addpl";
+    saveBtn.textContent = "Add to playlist";
+    saveBtn.setAttribute("aria-label", "Add " + track.title + " to one of your playlists");
+    saveBtn.setAttribute("data-ps-add-playlist", extId);
+    wrap.appendChild(saveBtn);
     btn.setAttribute("data-ps-share", "song");
     btn.setAttribute("data-ps-title", track.title);
     btn.setAttribute("data-ps-artist", track.artist);

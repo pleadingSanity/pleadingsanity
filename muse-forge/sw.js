@@ -12,8 +12,8 @@
    - Network first, cache as the offline fallback, so a new release reaches
      people without waiting for a cache name to change. Only OK responses are
      stored, and the home page is only used as the fallback for page loads. */
-var CACHE = 'muse-forge-v3';
-var SHELL = ['index.html', 'styles.css', 'app.js', 'manifest.webmanifest', 'icon.svg'];
+var CACHE = 'muse-forge-v4';
+var SHELL = ['index.html', 'styles.css', 'app.js', 'catalogue.json', 'printers.json', 'store-catalogue.json', 'manifest.webmanifest', 'icon.svg', '/assets/images/brand/crying-brain-logo-clear-256.webp', '/assets/images/brand/crying-brain-logo-512.webp'];
 
 self.addEventListener('install', function (e) {
   e.waitUntil(

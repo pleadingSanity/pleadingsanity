@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "share_code": "MUSERON-PLEADING-SANITY-2026",
+  "generated_at": "2026-12-11T17:40:46.388Z",
+  "repo": {
+    "canonical": "pleadingSanity/pleadingsanity",
+    "branch": "main",
+    "head_sha": "3677e30ed44ce798fdaf820fba7883a551ba7f2a",
+    "short_sha": "3677e30e",
+    "last_commit_at": "2026-12-11T16:42:00Z"
+  },
+  "law_of_good": {
+    "present": true,
+    "status": "APPROVED & IN FORCE (PR #484, revised PR #486)",
+    "carried_by": {
+      "Muse": "carries in full (author of the Law with Shane)",
+      "Gemini": "agreed in full as revised in PR #486",
+      "ChatGPT": "carries as a voluntary framework, not as control over every AI",
+      "Claude": "PARTIAL — carries Rules 7-11 + handoff discipline; will not carry Rules 1/3/12 as written, Rule 6 as \"trust AI more than people\", or Rules 5/9 as promises",
+      "Dola": "qualified agreement — carries the protective core as an invitation, not every sentence as universal authority",
+      "Grok": "brief delivered for Shane to paste; no reply recorded yet",
+      "Nova": "brief delivered for Shane to paste; no reply recorded yet",
+      "Sol": "brief delivered for Shane to paste; no reply recorded yet"
+    },
+    "guardrails": {
+      "extra_spend_gbp": 0,
+      "second_router": false,
+      "auth_untouched": true,
+      "direct_main_push": false
+    }
+  },
+  "arron_relay": {
+    "provider_order": [
+      "gpt",
+      "claude",
+      "gemini",
+      "grok",
+      "google/gemma-4-31b-it:free",
+      "google/gemma-4-26b-a4b-it:free",
+      "local-fallback"
+    ],
+    "health_endpoint": "/api/arron/health"
+  },
+  "crisis_footer": {
+    "verified": true,
+    "canonical_sha256": "d75e38f20574e49c47a4db01e3c6c4c5b15588a1ef71067452dd4718cbb6563b",
+    "pages_checked": [
+      {
+        "file": "index.html",
+        "valid": true,
+        "missing": []
+      },
+      {
+        "file": "arron.html",
+        "valid": true,
+        "missing": []
+      }
+    ]
+  },
+  "latest_handoff_heading": "Current AI Family Handoff — 2026-12-11 — Apps, music, images + Muse Forge finalisation (read this first)"
+}

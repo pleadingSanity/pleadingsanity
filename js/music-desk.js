@@ -163,7 +163,7 @@ function paintViz() {
   if (!viz) return;
   const playing = audios().some((audio) => !audio.paused && !audio.ended);
   viz.classList.toggle("is-live", !!(settings.visualiser && playing && !reduceMotion && !nodes.length));
-  const live = nodes.find((node) => settings.eqOn && settings.visualiser && !reduceMotion);
+  const live = nodes.find((node) => settings.eqOn && settings.visualiser && !reduceMotion && !document.hidden);
   if (!live) return;
   const data = new Uint8Array(live.analyser.frequencyBinCount);
   live.analyser.getByteFrequencyData(data);
@@ -174,6 +174,12 @@ function paintViz() {
   });
   if (settings.visualiser && settings.eqOn) requestAnimationFrame(paintViz);
 }
+
+// Pause the visualiser when the tab is hidden (battery + Calmer View);
+// resume it when the tab comes back, if the equaliser is still on.
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && settings.visualiser && settings.eqOn) requestAnimationFrame(paintViz);
+});
 
 function boot() {
   const preset = root.querySelector("[data-desk='preset']");

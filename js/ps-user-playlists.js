@@ -13,7 +13,13 @@
    song, top8 and links are never clobbered. If sign-in or the API
    is unavailable, everything still works on this device only.
    Shane's Voice tracks and AI tracks are never mixed by us — a
-   playlist holds exactly the tracks its owner puts in it. */
+   playlist holds exactly the tracks its owner puts in it.
+   Other music on the site (liked songs, Sanity's Songs, radio) can
+   be saved here too: those tracks are YouTube links, not P.S audio,
+   so they are stored with their title/artist/link (pl.meta, and the
+   page-level window.PSExternalTracks registry) and open on YouTube
+   instead of playing in the P.S player. They never enter the
+   P.S AI Playlist — that list is data/ps-playlists.json only. */
 (function () {
   'use strict';
   var KEY = 'ps-user-playlists-v1';
@@ -66,6 +72,7 @@
       doc.playlists.forEach(function (p) {
         p.trackIds = cleanIds(p.trackIds);
         if (typeof p.repeat !== 'boolean') p.repeat = false;
+        if (!p.meta || typeof p.meta !== 'object') p.meta = {};
       });
       if (!doc.profilePlaylistId && doc.playlists.length) doc.profilePlaylistId = doc.playlists[0].id;
       return;
@@ -88,10 +95,25 @@
     cat.forEach(function (t) { if (t && t.id) map[t.id] = t; });
     return map;
   }
-  function trackLabel(map, id) {
-    var t = map[id];
-    return t ? t : { id: id, title: id, artist: '', genre: '', kind: '' };
+  // Tracks that are not P.S audio (liked songs, Sanity's Songs,
+  // radio): pages register them here as { title, artist, youtube }
+  // under their save id, and playlists keep a copy in pl.meta so the
+  // title survives a reload. The P.S catalog map always wins.
+  function externalMeta(id) {
+    try {
+      var reg = window.PSExternalTracks || {};
+      if (reg[id]) return reg[id];
+    } catch (e) {}
+    return null;
   }
+  function trackLabel(map, id, pl) {
+    var t = map[id];
+    if (t) return t;
+    var meta = (pl && pl.meta && pl.meta[id]) || externalMeta(id) || null;
+    if (meta) return { id: id, title: meta.title || id, artist: meta.artist || '', genre: meta.genre || '', kind: 'youtube', youtube: meta.youtube || '' };
+    return { id: id, title: id, artist: '', genre: '', kind: '' };
+  }
+  function isExternal(t) { return !!t && (t.kind === 'youtube' || (typeof t.youtube === 'string' && !!t.youtube)); }
 
   // ---------- playback: play a whole playlist through the radio queue ----------
   function shuffled(arr) {
@@ -106,8 +128,15 @@
     var r = radio();
     if (!r || !r.ready || !r.ready()) { setNote('The playlist is still loading. Try again in a moment.'); return; }
     var map = catalogMap();
-    var ids = cleanIds(pl.trackIds).filter(function (id) { return !!map[id]; });
-    if (!ids.length) { setNote('“' + pl.name + '” has no playable tracks right now.'); return; }
+    var all = cleanIds(pl.trackIds);
+    var ids = all.filter(function (id) { return !!map[id]; });
+    var skipped = all.length - ids.length;
+    if (!ids.length) {
+      setNote(skipped
+        ? '“' + pl.name + '” holds YouTube tracks only — open them from the list below, they play on YouTube.'
+        : '“' + pl.name + '” has no playable tracks right now.');
+      return;
+    }
     var order = opts && opts.shuffle ? shuffled(ids) : ids.slice();
     if (r.setRadio) r.setRadio(false); // queue is only consumed with radio off
     if (r.clearQueue) r.clearQueue();
@@ -117,7 +146,7 @@
     lastDuration = 0;
     r.play(order[0]);
     for (var i = 1; i < order.length; i++) if (r.enqueue) r.enqueue(order[i]);
-    setNote('Playing “' + pl.name + '”' + (opts && opts.shuffle ? ' (shuffled)' : '') + ' — ' + order.length + ' track' + (order.length === 1 ? '' : 's') + '.');
+    setNote('Playing “' + pl.name + '”' + (opts && opts.shuffle ? ' (shuffled)' : '') + ' — ' + order.length + ' track' + (order.length === 1 ? '' : 's') + '.' + (skipped ? ' ' + skipped + ' YouTube track' + (skipped === 1 ? '' : 's') + ' in this list open on YouTube instead.' : ''));
   }
   function stopActive() { active = null; }
 
@@ -184,6 +213,9 @@
       if (pl.id === doc.profilePlaylistId) head.appendChild(el('span', 'ps-user-pl-profile', 'Profile playlist'));
       card.appendChild(head);
       var actions = el('div', 'ps-user-pl-actions');
+      if (window.PSReactions && window.PSReactions.reactionButtons) {
+        actions.appendChild(window.PSReactions.reactionButtons('playlist', 'userpl:' + pl.id, pl.name));
+      }
       function btn(cls, label, aria, fn) {
         var b = document.createElement('button');
         b.type = 'button';
@@ -227,7 +259,7 @@
       } else {
         var ol = el('ol', 'ps-user-pl-tracks');
         pl.trackIds.forEach(function (id, idx) {
-          var t = trackLabel(map, id);
+          var t = trackLabel(map, id, pl);
           var li = el('li', 'ps-user-pl-track');
           var playBtn = document.createElement('button');
           playBtn.type = 'button';
@@ -238,12 +270,26 @@
           meta.appendChild(el('span', 'ps-user-pl-track-title', t.title || id));
           var sub = (t.artist || 'Pleading Socially') + (t.genre ? ' · ' + t.genre : '');
           meta.appendChild(el('span', 'ps-user-pl-track-sub', sub));
-          playBtn.appendChild(meta);
-          playBtn.addEventListener('click', function () {
-            active = null;
-            var r = radio();
-            if (r && r.ready && r.ready()) r.play(id);
-          });
+          if (isExternal(t)) {
+            // YouTube track: no in-page audio — link out honestly.
+            var yt = document.createElement('a');
+            yt.href = t.youtube;
+            yt.target = '_blank';
+            yt.rel = 'noopener noreferrer';
+            yt.className = 'ps-user-pl-track-yt';
+            yt.textContent = 'Open on YouTube ↗';
+            yt.setAttribute('aria-label', 'Open ' + (t.title || id) + ' on YouTube');
+            meta.appendChild(yt);
+            playBtn.appendChild(meta);
+            playBtn.addEventListener('click', function () { window.open(t.youtube, '_blank', 'noopener'); });
+          } else {
+            playBtn.appendChild(meta);
+            playBtn.addEventListener('click', function () {
+              active = null;
+              var r = radio();
+              if (r && r.ready && r.ready()) r.play(id);
+            });
+          }
           li.appendChild(playBtn);
           var rowBtns = el('span', 'ps-user-pl-track-btns');
           function small(cls, label, aria, fn, disabled) {
@@ -323,6 +369,7 @@
     closePicker();
     var map = catalogMap();
     var t = trackLabel(map, trackId);
+    var ext = externalMeta(trackId);
     var menu = el('div', 'ps-pl-picker');
     menu.setAttribute('role', 'menu');
     menu.appendChild(el('p', 'ps-pl-picker-title', 'Add “' + (t.title || trackId) + '” to…'));
@@ -335,6 +382,10 @@
       b.addEventListener('click', function () {
         if (pl.trackIds.indexOf(trackId) === -1) {
           pl.trackIds.push(trackId);
+          if (ext) {
+            if (!pl.meta || typeof pl.meta !== 'object') pl.meta = {};
+            pl.meta[trackId] = { title: ext.title || '', artist: ext.artist || '', youtube: ext.youtube || '', genre: ext.genre || '' };
+          }
           save(); render(); scheduleSync();
           flashAdded(anchor, 'Added to ' + pl.name);
         } else {
@@ -351,7 +402,8 @@
     nb.textContent = 'New playlist…';
     nb.addEventListener('click', function () {
       if (doc.playlists.length >= MAX_PLAYLISTS) { setNote('You have ' + MAX_PLAYLISTS + ' playlists already — delete one to make a new one.'); closePicker(); return; }
-      var pl = { id: newId(), name: 'Playlist ' + (doc.playlists.length + 1), createdAt: Date.now(), repeat: false, trackIds: [trackId] };
+      var pl = { id: newId(), name: 'Playlist ' + (doc.playlists.length + 1), createdAt: Date.now(), repeat: false, trackIds: [trackId], meta: {} };
+      if (ext) pl.meta[trackId] = { title: ext.title || '', artist: ext.artist || '', youtube: ext.youtube || '', genre: ext.genre || '' };
       doc.playlists.push(pl);
       save(); render(); scheduleSync();
       flashAdded(anchor, 'Added to ' + pl.name);
@@ -459,18 +511,18 @@
   }
 
   function mount() {
-    if (!$('ps-my-playlists')) return;
     load();
-    bindCreate();
-    whenReady(function () {
-      render();
-      if (hasSession()) scheduleSync();
-    });
     if (!wired) {
       wired = true;
       watchRadio();
       bindAddButtons();
     }
+    if (!$('ps-my-playlists')) return;
+    bindCreate();
+    whenReady(function () {
+      render();
+      if (hasSession()) scheduleSync();
+    });
   }
 
   document.addEventListener('ps:navigate', function () {
@@ -483,6 +535,24 @@
   // Small read-only handle for other page scripts and debugging.
   window.PSUserPlaylists = {
     list: function () { load(); return doc.playlists.map(function (p) { return { id: p.id, name: p.name, trackIds: p.trackIds.slice() }; }); },
-    profilePlaylist: function () { load(); var p = profilePlaylist(); return p ? { id: p.id, name: p.name, trackIds: p.trackIds.slice() } : null; }
+    profilePlaylist: function () { load(); var p = profilePlaylist(); return p ? { id: p.id, name: p.name, trackIds: p.trackIds.slice() } : null; },
+    // Save someone else's playlist into your own mixes. Members only
+    // in the caller (guests are sent to sign in first). Returns the
+    // new playlist's name, or '' when the 20-playlist cap is hit.
+    savePlaylist: function (name, trackIds, meta) {
+      load();
+      if (doc.playlists.length >= MAX_PLAYLISTS) return '';
+      var clean = cleanIds(trackIds || []);
+      if (!clean.length) return '';
+      var pl = { id: newId(), name: (name || 'Saved playlist').slice(0, MAX_NAME), createdAt: Date.now(), repeat: false, trackIds: clean, meta: {} };
+      (clean).forEach(function (id) {
+        var m = (meta && meta[id]) || externalMeta(id);
+        if (m) pl.meta[id] = { title: m.title || '', artist: m.artist || '', youtube: m.youtube || '', genre: m.genre || '' };
+      });
+      doc.playlists.push(pl);
+      save();
+      if (hasSession()) scheduleSync();
+      return pl.name;
+    }
   };
 })();

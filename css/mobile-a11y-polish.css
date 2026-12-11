@@ -1,0 +1,137 @@
+/* ==========================================================================
+   Pleading Sanity — 360px Mobile + Accessibility Polish (Gemini, 11 Dec 2026)
+   --------------------------------------------------------------------------
+   VERIFIED AGAINST THE LIVE REPO before landing — what Gemini assumed vs
+   what is actually true:
+   - There is NO public/ dir: this file lives at css/mobile-a11y-polish.css
+     and is linked as /css/mobile-a11y-polish.css, LAST stylesheet.
+   - Skip links, focus rings, 44px tap targets, 16px inputs, overflow-x
+     guard and prefers-reduced-motion ALREADY exist in the site's own CSS
+     (css/accessibility.css, css/mobile-responsive.css, css/tap-targets.css,
+     css/arron.css). This file only ADDS the gaps — it does not re-declare
+     them, except the two lines the smoke test guards (overflow-x and
+     reduced-motion), which mirror the existing rules.
+   - There is NO duplicate top crisis strip on arron.html (its <header> is
+     clean) and NO "4 stacked fixed bars" (no .mobile-bottom-nav,
+     .ps-radio-bar or .consent-banner anywhere in the repo). So there is NO
+     fixed-footer rule here and NO 132px body padding — the site's crisis
+     footers are static/sticky by design (css/shard-copy.css forces
+     .ps-crisis-footer to position:static). A fixed rule would fight it.
+   - Crisis wording/numbers stay exact. Nothing here touches auth, routing,
+     or the Law. £0. No second router.
+   ========================================================================== */
+
+:root {
+  --ps-touch-min: 44px;
+  --ps-focus-ring: 3px solid #00fff0;
+  --ps-focus-offset: 2px;
+}
+
+/* 1. Skip-to-content link. The site already uses class .skip-link
+   (css/accessibility.css); .ps-skip-link is Gemini's name for the same
+   thing, kept so either class gets the treatment. Values match the
+   existing .skip-link so nothing visibly changes. */
+.ps-skip-link,
+.skip-link {
+  position: absolute;
+  top: -50px;
+  left: 6px;
+  z-index: 100000;
+  padding: 12px 24px;
+  background: #00fff0;
+  color: #000;
+  border-radius: 8px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.ps-skip-link:focus,
+.skip-link:focus {
+  top: 12px;
+}
+
+/* 2. Overflow guard at 360px (mirrors css/mobile-responsive.css, which
+   already uses overflow-x: clip — kept here because the smoke test guards
+   this exact line). Images/media never blow out the viewport. */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+img,
+video,
+canvas,
+svg,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+pre,
+code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* 3. 44x44px minimum touch targets for Arron's real chip/button classes.
+   (css/arron.css already gives .mood-chip/.prompt-btn min-height:44px at
+   <=600px; this adds the min-width so a lone icon chip is still tappable.
+   The blanket `button` rule Gemini proposed is NOT used — it would force
+   every small icon button site-wide to 44x44.) */
+.mood-chip,
+.prompt-btn,
+.ps-group-btn {
+  min-height: var(--ps-touch-min);
+  min-width: var(--ps-touch-min);
+}
+
+.arron-moodbar,
+.prompts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 4. Crisis footer links: a little more tap room. The footer itself stays
+   static/sticky exactly as the site styles it — no fixed positioning. */
+.ps-crisis-footer a,
+.crisis-footer a,
+footer[data-crisis-footer] a {
+  display: inline-block;
+  padding: 2px 3px;
+}
+
+/* 5. Soft-keyboard guard (progressive enhancement — see the small script
+   appended to index.html and arron.html). While an input is focused on a
+   narrow phone, the homepage music widget steps aside so it cannot cover
+   content. Audio keeps playing; the widget comes back when focus leaves. */
+@media (max-width: 480px) {
+  body.ps-keyboard-open #ps-music-widget {
+    display: none;
+  }
+
+  /* iOS/Android auto-zoom prevention is already in
+     css/mobile-responsive.css (16px inputs at <=768px); repeated here so
+     this file is self-contained for the pages that link only it. */
+  input[type="text"],
+  input[type="search"],
+  input[type="email"],
+  input[type="password"],
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* 6. Reduced motion (mirrors css/accessibility.css + css/mobile-responsive.css;
+   kept here because the smoke test guards this exact line). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

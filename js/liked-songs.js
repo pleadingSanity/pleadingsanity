@@ -8,7 +8,11 @@
    is sent anywhere. No counts, durations or play figures are shown that
    the source data does not have — chip counts are counted live from the
    file. With 392 tracks the list renders in full; the genre chips are
-   how you narrow it down. */
+   how you narrow it down. Every row is likeable (heart, this device
+   only), shareable (shares the row's YouTube link — a working link)
+   and saveable (Add to playlist — saved into your own My Playlists
+   with its title and link; liked songs never enter the P.S AI
+   Playlist, which is data/ps-playlists.json only). */
 (function () {
   "use strict";
   var root = document.getElementById("liked-songs-list");
@@ -25,6 +29,37 @@
   }
   function writeHearts(list) {
     try { localStorage.setItem(HEARTS_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  // Shared registry so My Playlists can save these rows with their
+  // real title/artist/link (see js/ps-user-playlists.js).
+  window.PSExternalTracks = window.PSExternalTracks || {};
+  function registerExternal(t) {
+    var id = 'liked-' + t.id;
+    window.PSExternalTracks[id] = {
+      title: t.title || '', artist: t.artist || '',
+      youtube: t.youtube || '', genre: t.genre || ''
+    };
+    return id;
+  }
+  function shareRow(t, btn) {
+    var text = (t.title || 'A song') + (t.artist ? ' — ' + t.artist : '') + ' · Pleading Sanity';
+    var url = t.youtube || 'https://pleadingsanity.co.uk/music/';
+    var done = function (msg) {
+      if (!btn) return;
+      var old = btn.textContent;
+      btn.textContent = msg;
+      setTimeout(function () { btn.textContent = old; }, 1800);
+    };
+    var payload = text + ' ' + url;
+    if (navigator.share) {
+      navigator.share({ title: 'Pleading Sanity Music', text: text, url: url })
+        .then(function () { done('Shared'); })
+        .catch(function () { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(payload).then(function () { done('Link copied'); }, function () { done('Share'); }); else done('Share'); });
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(payload).then(function () { done('Link copied'); }, function () { done('Share'); });
+    } else done('Share');
   }
 
   var NOTE_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M9 18V6l10-2v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="15" r="2.5" fill="currentColor"/></svg>';
@@ -105,6 +140,21 @@
         writeHearts(now);
       });
       row.appendChild(heart);
+      var extId = registerExternal(t);
+      var shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "ps-track-share";
+      shareBtn.textContent = "Share";
+      shareBtn.setAttribute("aria-label", "Share " + t.title + " by " + t.artist);
+      shareBtn.addEventListener("click", function () { shareRow(t, shareBtn); });
+      row.appendChild(shareBtn);
+      var saveBtn = document.createElement("button");
+      saveBtn.type = "button";
+      saveBtn.className = "ps-track-addpl";
+      saveBtn.textContent = "Add to playlist";
+      saveBtn.setAttribute("aria-label", "Add " + t.title + " to one of your playlists");
+      saveBtn.setAttribute("data-ps-add-playlist", extId);
+      row.appendChild(saveBtn);
       list.appendChild(row);
     });
     root.innerHTML = "";

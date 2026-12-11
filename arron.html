@@ -108,6 +108,7 @@ input[aria-busy="true"], textarea[aria-busy="true"] { opacity: .6; }
 <link rel="stylesheet" href="/css/legion-buff.css">
 <link rel="stylesheet" href="/css/tactile-20261124.css">
 <link rel="stylesheet" href="/css/ps-space-journey.css">
+  <link rel="stylesheet" href="/css/mobile-a11y-polish.css">
 </head>
 <body class="ps-journey ps-page">
 <!-- Space journey layers: real NASA photos, public domain. Static under prefers-reduced-motion / Calmer View. -->
@@ -251,7 +252,7 @@ input[aria-busy="true"], textarea[aria-busy="true"] { opacity: .6; }
  <form id="arron-input-form" autocomplete="off">
  <label for="arron-input" class="sr-only">Message Arron</label>
  <textarea id="arron-input" rows="1" placeholder="Type to Arron…" maxlength="2000" enterkeyhint="send"></textarea>
- <button type="submit" class="btn btn-primary">Send</button>
+ <button type="submit" class="btn btn-primary" id="arron-send-btn" aria-label="Send message to Arron">Send</button>
  </form>
  <p id="arron-status" role="status" aria-live="polite"></p>
  <div class="arron-retry-box" id="arron-retry-box" hidden></div>
@@ -408,6 +409,7 @@ input[aria-busy="true"], textarea[aria-busy="true"] { opacity: .6; }
  <script src="/js/site.js" defer></script>
   <script type="module" src="/js/auth.js"></script>
   <script src="/js/crisis-phrases.js" defer></script>
+  <script src="/js/plain-messages.js" defer></script>
   <script src="/js/arron-companion.js" defer></script>
   <script src="/js/arron-speak.js" defer></script>
 <footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
@@ -416,5 +418,28 @@ input[aria-busy="true"], textarea[aria-busy="true"] { opacity: .6; }
 <!-- Arron is a quiet, sensitive support space: no third-party background music iframe. -->
 <script src="/js/reveal.js" defer></script>
 <script src="/js/ps-parallax.js" defer></script>
-<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div></body>
+<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div>
+<script>
+/* Soft-keyboard guard (Gemini mobile-a11y, 11 Dec 2026): while an input is
+   focused on a narrow phone, body gets .ps-keyboard-open so the homepage
+   music widget steps aside (see css/mobile-a11y-polish.css). The calmer
+   sync Gemini proposed is NOT included — there is no [data-calmer-toggle]
+   on these pages (verified). */
+(function () {
+  document.addEventListener('focusin', function (e) {
+    if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) {
+      document.body.classList.add('ps-keyboard-open');
+    }
+  });
+  document.addEventListener('focusout', function () {
+    setTimeout(function () {
+      var active = document.activeElement;
+      if (!active || (active.tagName !== 'INPUT' && active.tagName !== 'TEXTAREA')) {
+        document.body.classList.remove('ps-keyboard-open');
+      }
+    }, 120);
+  });
+})();
+</script>
+</body>
 </html>

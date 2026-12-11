@@ -4,8 +4,8 @@
 // Evolution Not Erasure • One Source • One Consciousness • One Family
 // ==============================================================
 
-const VERSION = '5.13.7'; // v5.13.7: consolidated PR (Dec 2026) — precache new theme/playlist/space files. v5.13.6: log fetch and cache failures and fall through to the network.
-const STATIC_CACHE = 'pleading-sanity-static-v124'; // v124: consolidated PR precache. v123: error logging.
+const VERSION = '5.13.8'; // v5.13.8: precache mobile-a11y-polish.css + plain-messages.js (Gemini 11 Dec 2026). v5.13.7: consolidated PR — precache new theme/playlist/space files.
+const STATIC_CACHE = 'pleading-sanity-static-v125'; // v125: + mobile-a11y-polish.css + plain-messages.js. v124: consolidated PR precache.
 
 const DYNAMIC_CACHE = 'pleading-sanity-dynamic-v19';
 // Runtime cache stays small on phones: oldest entries go first past this many.
@@ -133,6 +133,8 @@ const PRECACHE_URLS = [
     '/new-gen-bible.html',
     '/number-nebula.html',
     '/offline.html',
+    '/css/mobile-a11y-polish.css',
+    '/js/plain-messages.js',
     '/pattern-galaxy.html',
     '/quote-wall.html',
     '/rhythm-resonance.html',
