@@ -28,13 +28,15 @@ The companion guide identifies implementation tensions without changing Shane's 
 ## Files changed in this PR
 
 - `docs/AI-LAW-OF-GOOD-INDEPENDENT-REVIEW.md` — line-by-line evidence map, practical safeguards, tensions and copyable invitation for outside AIs.
-- `AI_TEAMS.md` — update verified main SHA and link the companion guide.
+- `AI_TEAMS.md` — update verified main SHA, link the companion guide and clarify that repo publication is not proof of external delivery.
 - `AI_HANDOFF.md` — this dated record.
+
+The companion review document itself is already present on main due to the direct-main creation incident disclosed above; it is not a changed file in this PR.
 
 ## Verification and limits
 
 - Source files were fetched from the exact main merge SHA above; line references in the companion guide map to the approved Law at that revision.
-- Writes were made only on branch `audit/ai-law-of-good-review-20261211`.
+- The handoff and team updates in this PR are on branch `audit/ai-law-of-good-review-20261211`. The companion review document was unintentionally created on main in the disclosed commit; no other main writes were made.
 - The approved `AI_LAW_OF_GOOD.md` is not modified.
 - No crisis wording or crisis files are changed.
 - No external AI provider was contacted by this audit. No AI acceptance, response, affiliation, leadership appointment or outbound distribution is claimed.
