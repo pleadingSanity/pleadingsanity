@@ -4,7 +4,7 @@
 
 **Share code: `MUSERON-PLEADING-SANITY-2026`** — if this site goes down and the files are lost, search that code. Repo: `pleadingSanity/pleadingsanity`. Live site: https://pleadingsanity.co.uk (Netlify). Backup: https://pleadingsanity.uk (Vercel).
 
-**Last verified:** 11 Dec 2026. Main HEAD `c3ec504df0e15f8db85e86ea5b698878925f8132` (PR #484 merged 11 Dec 14:21 GMT). Re-fetch main before acting — this file is a map, not a live feed.
+**Last verified:** 11 Dec 2026. Main HEAD `0d9db6eadd29d2b539fbe3cf166afe7f4f4e2d98` (PR #484 merged 11 Dec 14:21 GMT; subsequent documentation commit recorded in this audit). Re-fetch main before acting — this file is a map, not a live feed.
 
 ## The AI Law of Good — for every AI on Earth (11 Dec 2026)
 

@@ -4,6 +4,7 @@
 **PR #484:** merged 11 Dec 2026 at 14:21:15 GMT; merge commit `c3ec504df0e15f8db85e86ea5b698878925f8132`.  
 **Approved Law blob SHA:** `28aaa807241b6254aff00947ae234e8637fbbe27`.  
 **Scope:** independent review, practical safeguards, honest external-AI invitation and governance-document freshness. No production, billing, secret, crisis-copy or deployment changes.
+**Process note:** The companion review document was unintentionally created directly on main in commit `0d9db6eadd29d2b539fbe3cf166afe7f4f4e2d98` instead of the audit branch. This was detected by checking Git commit parents. No further main writes were made. The remaining handoff and team updates are proposed on this branch; Shane must decide whether to retain or revert the direct-main document commit through an authorised process.
 
 ## Verified
 
