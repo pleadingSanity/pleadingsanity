@@ -20,7 +20,7 @@
 - Wrangler TOML parsed successfully with Python `tomllib`.
 - Tests use a mocked AI binding and make no paid model calls.
 - Not verified: a full live GPT-OSS 20B or 120B completion through the deployed Worker; Worker deployment; secret configuration; end-to-end Netlify-to-Worker call; production latency, throughput, or cost. No deploy was performed.
-- Netlify created a PR deploy preview for #501, but it failed with `Build script returned non-zero exit code: 4`. The available deploy metadata does not expose the detailed build log, so the cause is **unknown — not guessed**. This is a branch preview, not a production deployment. The production project’s published deploy was separately read back as `ready` on commit `c52f919fa54da7076edba3d41730a8f006f18b18`.
+- Netlify created a PR deploy preview for #501, but it failed with `Build script returned non-zero exit code: 4`. The available deploy metadata does not expose the detailed build log, so the cause is **unknown — not guessed**. This is a branch preview, not a production deployment. The production project’s published deploy was separately read back as `ready` on commit `c52f919fa54da7076edba3d41730a8f006f18b18`. Subsequent commits triggered fresh branch-preview builds; at the latest read, one newer preview was queued (`new`) and another was still building. No successful preview has yet been confirmed.
 
 ## Implementation commits
 
