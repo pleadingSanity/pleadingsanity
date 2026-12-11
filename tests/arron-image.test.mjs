@@ -158,6 +158,21 @@ test("arron.mts wires the picture route into the chat answer", () => {
   assert.match(src, /0808 2000 247/);
 });
 
+test("arron.mts tells Arron the picture is made in chat, not via the button", () => {
+  const src = readFileSync(`${root}netlify/functions/arron.mts`, "utf8");
+  // The picture is made right here in chat — Arron must point to it, not steer
+  // the user to the Image Creations button to create it.
+  assert.match(src, /Make the picture for them right here in chat/);
+  assert.match(src, /where they can keep a copy/);
+  // The old wording (button is how to create the picture) must be gone.
+  assert.doesNotMatch(src, /A button to create it in Image Creations is shown/);
+  // The Image Creations button itself is still there (no deletion) — it is the
+  // secondary path to keep the picture, and the server still returns the
+  // in-chat picture field.
+  assert.match(src, /label: "🎨 Create this image"/);
+  assert.match(src, /image: imageResult \?\? null/);
+});
+
 test("privacy.html discloses Pollinations and the spares switch is corrected", () => {
   const src = readFileSync(`${root}privacy.html`, "utf8");
   assert.match(src, /Pollinations/);

@@ -317,7 +317,7 @@ async function runActions(message: string, history: { role: string; content: str
   if (image) {
     const idea = image[1].trim().slice(0, 300);
     actions.push({ type: "image", label: "🎨 Create this image", href: `/creations.html?prompt=${encodeURIComponent(idea)}#create`, ok: true });
-    notes.push(`They want an image of: "${idea}". A button to create it in Image Creations is shown under your reply — say so warmly; it saves to their creations.`);
+    notes.push(`They want an image of: "${idea}". Make the picture for them right here in chat — say so warmly and point to it. The button under your reply takes them to Image Creations, where they can keep a copy.`);
   }
 
   if (!user.isOwner) return { notes, actions, ownerFacts, liveKind: null as LiveKind | null, target: "" };

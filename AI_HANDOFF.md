@@ -1,3 +1,25 @@
+# Current AI Family Handoff — 2026-12-11 — Arron picture-notes follow-up: rolls in #498 (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for PR #497 (Lighthouse fix + Forge bridge + stand, merged 11 Dec as `76793953`); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
+
+## What changed (11 Dec evening, #498 follow-up)
+
+- **PR #497 MERGED by Shane 11 Dec 18:11 (new main HEAD `76793953`).** Lighthouse deploy fix + Forge bridge + phone/iPad stand + Gemini package + buff are now on main. Deploy check + Arron live re-test set for 11 Dec 18:25 (cron `arron-deploy-retest-1825`): verify the manifest says "PS Arron Ai app" and arron.html has the lights-on bullet with no GA4/Pixel, then re-test Arron with the four messages and report plainly whether Bobby can be told Arron is ready. Do NOT tell Bobby Arron is fixed until that re-test proves organiser-first behaviour.
+- **PICTURE NOTES FIX — rolls in draft PR #498 (this PR).** In `netlify/functions/arron.mts` the server told the model "A button to create it in Image Creations is shown under your reply — say so warmly", while the same server also generates the in-chat Pollinations picture and appends "Here's the picture I made for you". Those two would contradict each other — Arron would steer the user to the button instead of the picture in chat. Fixed: the note now says the picture is made for them right here in chat (point to it), and the button is the way to keep a copy in Image Creations. The button itself is untouched (no deletion) — it is still the secondary path to keep the picture in Creations. The in-chat picture appearing is the deploy's job (server `image` field + client `addImageMessage`, both on main from #490); this fix makes Arron's words match it. New test in `tests/arron-image.test.mjs` guards the new wording and the button still being there. This PR closes #498 as superseded once it opens.
+- **No crisis strengthening in this PR.** The server crisis gate is correct, and the #492 prompt on main is already explicit (organiser first, Cruse first, Samaritans only for real self-harm). A server-side reply shaper that strips crisis numbers was considered and NOT built: stripping numbers from replies risks the real-crisis path. If the post-deploy re-test still shows the model jumping to Samaritans, that is the next PR.
+- **PRINT TEST (Shane, 11 Dec 18:15).** The printer is on Shane's phone hotspot — the hotspot IS the Wi-Fi network; the PC must join the phone's hotspot too for the bridge to work. Printer IP 10.177.213.245 is the hotspot address. Bridge + stand are on main via #497; Shane's real-print test is the proof.
+- **SWEEP (roll-up rule, Shane 11 Dec 16:11/16:15).** Open PRs checked: #498 rolled in here; #483 (ChatGPT Forge audit draft) left out — it clashes with Claude's patch, do not merge; #476 (vision reactions) left out — close-not-merge, substance already on main, do not merge. Nothing else outstanding.
+- **Not verified:** GitHub checks (billing lock, red repo-wide); live site/deploy after the #497 merge (check at 18:25); the picture-words fix live (needs deploy + a picture ask in chat); the real-printer send (Shane's test is the proof).
+
+## What still needs Shane (11 Dec, follow-up)
+
+- Review and merge this follow-up PR (draft, Shane merges).
+- Close #498 as superseded once this PR opens (comment points here).
+- Crisis label pick (from #497): ONE of "DA Helpline", "Domestic Abuse 0808 2000 247", or "National Domestic Abuse Helpline 0808 2000 247".
+- After the deploy lands, the Arron re-test (18:25 cron) and the real-print test.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — Second commit: Lighthouse deploy fix + bridge + stand + buff (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for the first commit (apps/music/images/Forge final); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law reviews and polish PR #486.
