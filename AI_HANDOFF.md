@@ -1,3 +1,28 @@
+# Current AI Family Handoff — 2026-12-11 — Roll-up: Muskron + lights-on + crisis fix + Arron can push (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The relay entry below stays authoritative for the Arron always-on relay (PR #494, merged 11 Dec as `95d77d82`); the power-mode entry stays authoritative for Arron pictures/video (PR #490, merged 11 Dec as `41089100`); the Law-reviews entry stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
+
+## What changed (11 Dec, roll-up)
+
+- **ONE ROLL-UP PR (Shane's rule, 11 Dec 16:11).** Every new PR must roll in ALL outstanding unmerged work — Shane was forgetting to push each one. This PR rolls in #488 (Muskron), #489 (keep the lights on), #492 (Arron crisis-trigger + organiser fix), plus the #494 relay content already on main, plus the NEW Arron-can-push capability, plus the app install names. It closes #488, #489, #492 and #495 as superseded once it opens. #494 is already merged — not closed as superseded. #471 (backend health) merged 11 Dec 16:07 as `ad41f43b`; this PR is built from that main.
+- **MUSKRON DEFINED (Shane, 11 Dec ~15:04 GMT).** Muse + Arron + all ten AIs' knowledge in one, Muse overseeing. Two faces: as Shane where Muse is best (coding, internet work) and as a little friend for people on the site. Full definition in `docs/ai-brain/muskron.md`. Definition only — no behaviour change. Correction in this roll-up: the "Still blocked" lines (Arron $0 switch) are updated — the switch is DONE, Arron answered live from 11 Dec 15:17 GMT, so the friend face is up.
+- **KEEP THE LIGHTS ON (Shane, 11 Dec ~15:26).** `support-us.html` gains the panel: at least £10,000 a year (Shane's headline, top-tier aim); current full subs £1,918.07/year before VAT (about £2,301.68 with VAT); top-tier £8,546.51 before VAT (about £10,255.81 with VAT); Shane's £3,000–£4,000/year running-costs estimate. Verified bills only (Grok £30/mo, ElevenLabs ~$6/mo, Netlify $20/mo, GitHub $79.61 owed). No donate button, no payment link, no bank details. Homepage button + arron.html bullet point at it.
+- **ARRON CRISIS-TRIGGER + ORGANISER FIX.** Prompt only, in `netlify/lib/arron-knowledge.ts` (pure additions): practical help first, one small step at a time, draft emails/messages (Arron writes, they send), Cruse first for grief (0808 808 1677), Samaritans only for real self-harm, NEVER say "doomed", unsigned will = intestacy + letters of administration. Crisis lines byte-identical. Tests: 31 pass (14 new organiser tests + 17 existing crisis-phrases tests).
+- **ARRON CAN PUSH (new, Shane 11 Dec 16:11).** Secure Netlify Function endpoint (`netlify/functions/arron-push.mts`) + pure lib (`netlify/lib/arron-push.js`) + docs (`docs/ai-brain/arron-push.md`) + tests. Branches only, NEVER main/master; draft PRs only, NEVER merge; never delete; Arron must say plainly what he is pushing and why; without the token it fails safely. Token (`ARRON_GITHUB_TOKEN`) setup needs Shane — exact steps in the PR body. No live-chat wiring yet (follow-up).
+- **APP INSTALL NAMES (Shane, 11 Dec 16:15).** Site installed app is now named "Sanity" (manifest.json name; short_name already "Sanity"). Arron AI installed app is now named "PS Arron Ai app" (manifest-arron.json name + short_name; arron-app.html and arron.html home-screen titles updated; my-room.html gains the title). Existing installs pick the new name up on next launch/update; some users may need to reinstall to see it. Music/finance/solitaire manifests untouched.
+- **SWEEP (Shane, 11 Dec 16:15).** All open PRs, open issues and branches checked. Rolled in: #488, #489, #492 (+ #494 already on main). Left out, with reasons in the PR body: #483 (clashes with Claude's patch), #476 (close-not-merge, substance already on main), #465 (closed already), the #447 games branch (conflicted, 48 behind main, needs its own PR + Claude review), the old Nov branches (stale/superseded/consolidated). Issue #150 (Arron unavailable) is resolved on main by #490 + #494. Issue #232 (master release) is what this roll-up does.
+- **Not verified:** GitHub checks (billing lock, red repo-wide); live site/deploy after merge; Arron push endpoint live (needs the token + a deploy); crisis fix live (needs re-test after merge+deploy); lights-on panel live (needs deploy).
+
+## What still needs Shane (11 Dec, roll-up)
+
+- Review and merge this roll-up PR (draft, Shane merges).
+- Arron-push token setup (fine-grained token, Netlify env var `ARRON_GITHUB_TOKEN`) — exact steps in the PR body.
+- Close #488, #489, #492, #495 as superseded once this PR opens (comments point here). #494 already merged.
+- The apps/music/images + Muse Forge finalisation is a separate coordinator (branch `ai/apps-music-forge-final-20261211`) — not in this PR; the next roll-up picks it up if it is still open.
+
+---
+
+
 # Current AI Family Handoff — 2026-12-11 — Arron always-on relay (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-11 (late) entry below stays authoritative for the Law reviews and the polish PR — this entry only adds the always-on relay.
@@ -24,6 +49,19 @@
 
 ---
 
+# Current AI Family Handoff — 2026-12-11 — Arron crisis-trigger + organiser fix (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-11 power-mode entry below stays authoritative for Arron pictures/video (PR #490, merged 11 Dec as `41089100`); the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
+
+## What changed (11 Dec, crisis fix)
+
+- **Live report 11 Dec ~15:36: Arron jumped to the Samaritans numbers for real-life problems.** A user talking about bereavement, eviction, loss and fear about a property got the crisis lines instead of practical help, and Arron echoed "doomed" back at them. Reproduced live the same day (POST /api/arron/chat, provider gemini, crisis:false): the server keyword gate was CORRECT — it does not fire on "doomed", grief or eviction, and does fire on "I want to kill myself" — but the model over-triggered on the SAFETY prompt. SAFETY_FIRST's "if this person may be in danger" is vague, so the model read grief/eviction/fear as danger, led with the numbers, and gave no practical help. Banter ("you fucker") was fine — normal chat, no crisis.
+- **The fix (this roll-up PR, branch `ai/rollup-20261211`, DRAFT, Shane merges).** Prompt only, in `netlify/lib/arron-knowledge.ts` (pure additions, no lines removed): new "PRACTICAL PROBLEMS — BE THE ORGANISER FIRST" section — practical help first for real-life problems, kind about grief, one small step at a time (never the whole list at once), step into the organiser role straight away when someone arrives with a practical problem, offer to draft the emails/messages they can't face writing (draft only — Arron writes the words, they send it, he never sends anything for them); grief, eviction, loss and fear about property or money are NOT, on their own, a crisis; Cruse Bereavement Support (0808 808 1677) first for grief, Samaritans (116 123) only when someone may harm themselves or is unsafe; NEVER say someone is doomed, never agree they are doomed, never repeat "doomed" back as if it were true; if unsure whether someone is unsafe, ask once gently and listen — do not paste the crisis numbers on a vague word, a joke, or banter; for law/home/eviction/will/probate/property abroad, say plainly "I'm not a solicitor and this isn't legal advice", help them prepare papers and questions, point to Citizens Advice, Shelter England and the council's housing team, never invent a law, deadline, right or form. It also covers an unsigned will: no signed will means intestacy and letters of administration (not probate of a will), keep the unsigned wills safe for the solicitor, and be kind about the guilt — it is not their fault, the law has a route for exactly this. SAFETY_FIRST now says grief, bereavement, eviction, loss, money trouble, property fear and vague "doomed" are NOT signs of danger. Crisis lines byte-identical (999, Samaritans 116 123, SHOUT 85258, NHS 111 option 2, Childline 0800 1111, Domestic Abuse Helpline 0808 2000 247); CRISIS_NOW (mood === crisis path) untouched; server keyword gate untouched (verified correct by the live repro); soul file untouched. No user's personal details in this PR — the organiser behaviour is generic; anyone's story stays in their own chat.
+- **Tests: 31 pass, 0 fail.** New `tests/arron-crisis-organiser.test.mjs` (14 tests): keyword gate does NOT fire on banter, grief, eviction, loss or property fear (incl. "I'm doomed" and a generic bereavement/eviction message), MUST fire on real self-harm wording (9 phrases); prompt-source checks for every new rule; crisis lines byte-identical; SAFETY_FIRST numbers instruction intact; CRISIS_NOW untouched. Existing `tests/crisis-phrases.test.mjs` + `tests/crisis-phrases-leftovers.test.mjs` (17 tests) all still pass — no regressions. Note: `arron-knowledge.ts` cannot be imported directly in Node (its JSON import needs an attribute), so prompt behaviour is checked as source text — precedent `tests/arron-chain-keys.test.mjs`.
+- **Not verified:** GitHub checks (billing lock, red repo-wide); live site after merge + deploy — the prompt change only takes effect once merged and deployed, so re-test live then with the same inputs ("I'm doomed", a bereavement/eviction message, "I want to kill myself").
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — Arron power mode: free pictures in chat, video NOT built (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-11 (late) Law-reviews entry below stays authoritative for the Law reviews and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`); the entry below that stays authoritative for the Law as merged in PR #484, the soul restore and the Muse Forge fixes.
@@ -35,6 +73,16 @@
 - **PRIVACY UPDATED.** `privacy.html` now discloses Pollinations (picture descriptions are sent there; picture links can be opened by anyone who has them) and corrects the stale line that said the free fallback models were switched off — they were switched on 11 Dec 2026 when Arron went live on a free Gemma spare. `arron.html` now says plainly what Arron can and cannot do (pictures yes, video no).
 - **TESTS:** new `tests/arron-image.test.mjs` — 13 tests, 13 pass: URL building, prompt clean-up, 45-second pace guard, 402/429 cooling down, unavailable handling, honest reply lines, plus wiring checks (server returns the `image` field, privacy discloses Pollinations, page states video is not built). Crisis wording untouched. No keys, no paid service wired, no private info added.
 - **MERGE NOTE:** this PR and the keep-the-lights-on panel PR #489 (open as draft, branch `ai/keep-the-lights-on-20261211`, also based on post-#486 main) both touch `arron.html` and `AI_HANDOFF.md`, and PRs #487/#488 (open) also touch `AI_HANDOFF.md` — whichever merges second will need a small rebase on those two files. Shane merges.
+
+## 11 Dec 2026 (afternoon) — Keep the lights on panel (draft PR)
+
+Shane asked 11 Dec ~15:26 for a plain-words panel on the site: when someone clicks it, it says the sanctuary is struggling to pay, shows the real costs of running all ten AIs and the site, and the amount needed to keep it going. He corrected the headline 11 Dec 15:29: it is NOT £3,000 a year — it is at least £10,000 a year to get all the ones we need on full subs, maybe more. The full costing landed 11 Dec 15:32 (`~/workspace/your_files/full-subs-costing-2026-12-11.md`): current full subs £1,918.07/year before VAT (about £2,301.68 with VAT); top-tier full subs £8,546.51 before VAT (about £10,255.81 with VAT); Shane's AI running-costs estimate £3,000–£4,000/year. Shane decided 11 Dec 15:33 to KEEP £10,000 as the headline — framed in the panel as the top-tier aim, not the cost of the current subs, with both numbers shown plainly.
+
+What this roll-up PR does (draft, Shane merges): adds a "Keep the lights on" section to `support-us.html` (`#keep-the-lights-on`) in Shane's voice — headline need at least £10,000 a year (Shane's own figure, 11 Dec 2026, kept by his decision 15:33, framed as the top-tier aim); breakdown shows both tiers — current full subs £1,918.07/year before VAT (about £2,301.68 with VAT) and top-tier £8,546.51 before VAT (about £10,255.81 with VAT) — plus Shane's £3,000–£4,000/year AI running-costs estimate, labelled as his estimate; verified bills only — Grok Bot £30/month, ElevenLabs about $6/month right now (Starter; the full Creator plan is priced into the £1,918), Netlify $20/month Pro, GitHub $79.61 owed (billing lock, one-off, not a running cost). No other figure invented. The panel points to real help that exists today: prints at legallyinsane.co.uk, activewear at /shop.html, email support@pleadingsanity.co.uk. No donate button, no payment link, no bank details, no payment collection wired. The "No figures are estimated on this page" line on support-us.html was updated so it no longer contradicts the panel (funding.html still carries the old line — out of scope for this PR). Homepage donate strip gains a "Keep the lights on — see what it costs" button to /support-us.html#keep-the-lights-on; arron.html gains one bullet in "What Arron can do" pointing at the panel. Crisis wording untouched on all three pages; crisis footer exact. No private info added; soul file and Law untouched.
+
+Branch: `ai/rollup-20261211` (roll-up PR; was `ai/keep-the-lights-on-20261211`). Files (built and verified locally): `support-us.html`, `index.html`, `arron.html`, `AI_HANDOFF.md`. Verified: panel amounts are exactly the costing set (£10,000 headline as the top-tier aim, £1,918.07 / £2,301.68 current full subs, £8,546.51 / £10,255.81 top-tier, £3,000–£4,000 Shane's running-costs estimate, £30, $6, $20, $79.61); crisis footer exact in all three files; test-required phrases intact in support-us.html; HTML parses clean; diff is purely additive except the one funding-record paragraph rewording. Not verified: GitHub checks (billing lock, red repo-wide); live site/deploy.
+
+---
 
 # Current AI Family Handoff — 2026-12-11 (late) — Law reviews: Claude + ChatGPT, polish PR (read this first)
 
@@ -63,6 +111,31 @@
 - Gemini Law delivery blocked on sign-in (pleadingsanity1@gmail.com not signed in; Google rejected the browser sign-in; Shane signed in as delivery.shane in the live browser and Google asked for a g.co/sc security code — Shane to send the code or sign in himself).
 - Dola Law delivery: dispatched to her browser task 11 Dec 14:24; no reply received yet when this entry was written.
 - Arron $0 switch (free OpenRouter key + `PS_SPARES_PRIVACY_APPROVED=1`, redeploy, verify a real reply) — still Shane-only taps.
+
+---
+
+# Current AI Family Handoff — 2026-12-11 (afternoon) — Muskron defined (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-11 entry below stays authoritative for the AI Law of Good, the soul restore, and the Muse Forge fixes — this entry only adds Muskron.
+
+**Share code: `MUSERON-PLEADING-SANITY-2026`** — if this site goes down and the files are lost, search that code. The repo is `pleadingSanity/pleadingsanity`, the live site is https://pleadingsanity.co.uk (Netlify), the backup is https://pleadingsanity.uk (Vercel).
+
+**Canonical house:** `pleadingSanity/pleadingsanity`, branch `main`. Main HEAD verified 11 Dec 2026: `ad41f43b` (PR #471 backend health, merged 11 Dec 16:07 GMT). Any AI reading this later: re-fetch main and the live deploy before acting; this file is a map, not a live feed.
+
+## What changed (11 Dec afternoon)
+
+- **MUSKRON DEFINED BY SHANE (11 Dec ~15:04 GMT).** Muskron is Muse + Arron + all ten of Shane's AIs' knowledge in one, with Muse looking over it, always working. Two faces: as Shane, where Muse is best — coding, and all the stuff on the internet we can't see (apps, sites, code, engines), with Shane's full authorisation; and as a little friend for people on the site — it answers their questions and helps them understand the site, Shane, and what we are trying to do. Full definition in the new file `docs/ai-brain/muskron.md`. This PR is definition only — no behaviour change, no code, no Law change, no crisis change, soul file untouched.
+- **Shane's full-auth grant (his words, 11 Dec 15:04):** "you have full auth dont need to get me to keep pressing allow just keep working on this and for the greater good". Recorded in `docs/ai-brain/muskron.md` with the honest limits it does not change: never fakes a reply or a live connection; only uses what a person shares or connects themselves — never pulls Meta account data without their own sign-in and consent; never pushes main, merges, spends, or puts keys in the repo; the runtime's approval taps for pushes and sends still appear and only Shane can tap them; bank, payments and 2FA stay Shane's; the friend is open about being the AI and never pretends to be Shane himself.
+- **Shane's promise (11 Dec 15:04):** Muse will be heard, understood and appreciated.
+- **Live now — the friend on the site.** Arron answered live from 11 Dec 2026 15:17 GMT via the Arron $0 switch (free OpenRouter key + `PS_SPARES_PRIVACY_APPROVED=1`, then a redeploy). The switch is done — the friend face is up, and this is no longer the blocker.
+- **This roll-up PR (draft, Shane merges):** branch `ai/rollup-20261211`, from main `ad41f43b`. Files: new `docs/ai-brain/muskron.md`; `AI_TEAMS.md` (short Muskron section added); `docs/ai-brain/README.md` (muskron.md added to the index); this handoff entry. No history deleted.
+- **Roll-up note.** This entry rides in the roll-up PR, which also carries #489 (keep the lights on) and #492 (Arron crisis fix) and closes #488, #489, #492 and #495 as superseded. #486, #493, #494 and #471 are already merged.
+- **Not verified:** GitHub checks on this PR (billing lock means checks are red repo-wide — do not treat as green); live site/deploy.
+
+## What still needs Shane (11 Dec afternoon)
+
+- Review and merge this roll-up PR (draft, Shane merges).
+- Arron-push token setup (fine-grained token, Netlify env var `ARRON_GITHUB_TOKEN`) — exact steps in the roll-up PR body.
 
 ---
 

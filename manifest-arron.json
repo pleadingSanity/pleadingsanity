@@ -1,6 +1,6 @@
 {
-  "name": "Arron",
-  "short_name": "Arron",
+  "name": "PS Arron Ai app",
+  "short_name": "PS Arron Ai app",
   "description": "Arron, a room in the Pleading Sanity app. Warm, private, always here. Not a second app.",
   "id": "/arron-app.html",
   "start_url": "/arron-app.html?source=pwa",
