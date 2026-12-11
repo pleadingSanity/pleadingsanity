@@ -191,6 +191,29 @@ test("prompt tells Arron to check before signposting, and to banter back", () =>
   );
 });
 
+test("prompt explains an unsigned will plainly and kindly", () => {
+  assert.ok(
+    promptSrc.includes("an unsigned will is not a valid will"),
+    "missing unsigned-will-is-not-valid rule",
+  );
+  assert.ok(
+    promptSrc.includes("letters of administration"),
+    "missing letters of administration route",
+  );
+  assert.ok(
+    promptSrc.includes("keep the unsigned wills safe"),
+    "missing keep-unsigned-wills-safe rule",
+  );
+  assert.ok(
+    promptSrc.includes("it is not their fault"),
+    "missing kind-about-guilt line",
+  );
+  assert.ok(
+    promptSrc.includes("The law has a route for exactly this situation"),
+    "missing law-has-a-route reassurance",
+  );
+});
+
 test("prompt tells Arron he is not a solicitor and where free help is", () => {
   assert.ok(
     promptSrc.includes("I'm not a solicitor and this isn't legal advice."),
