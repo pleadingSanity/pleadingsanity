@@ -45,7 +45,15 @@
     return Object.assign({}, DEFAULT_CFG);
   }
   function saveCfg() {
-    try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    // Printer serial/check code stay memory-only; never persist LAN credentials.
+    try {
+      localStorage.setItem(CFG_KEY, JSON.stringify({
+        cloudUrl: cfg.cloudUrl,
+        printerIp: cfg.printerIp,
+        profile: cfg.profile,
+        demo: !!cfg.demo
+      }));
+    } catch (e) {}
   }
 
   /* ---------------- tiny DOM helpers -------------------------------------- */
@@ -101,10 +109,15 @@
     function open() {
       return new Promise(function (res, rej) {
         if (db) return res(db);
-        var req = indexedDB.open(DB, 1);
+        var req = indexedDB.open(DB, 2);
         req.onupgradeneeded = function () {
-          req.result.createIndex('byStatus', 'status', { unique: false });
-          req.result.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+          var database = req.result;
+          var store = database.objectStoreNames.contains(STORE)
+            ? req.transaction.objectStore(STORE)
+            : database.createObjectStore(STORE, { keyPath: 'id', autoIncrement: true });
+          if (!store.indexNames.contains('byStatus')) {
+            store.createIndex('byStatus', 'status', { unique: false });
+          }
         };
         req.onsuccess = function () { db = req.result; res(db); };
         req.onerror = function () { rej(req.error); };
