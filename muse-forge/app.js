@@ -4,19 +4,40 @@
    Offline queue: every job and every message is stored durably (IndexedDB)
    and picked up when the AI / connection is live again, then rechecked.
 
-   PRINTER TRANSPORT (verified research, Flashforge AD5X, stock firmware):
-   - The printer joins the phone hotspot as a Wi-Fi client (2.4 GHz is the
-     reliable band). Same LAN as the phone.
+   PRINTER TRANSPORT (Flashforge AD5X, stock firmware, community-documented
+   in Parallel-7/flashforge-api-docs — HTTP REST API + Authentication):
    - LAN Only mode on the printer. Stock firmware exposes a plain HTTP JSON
      API on port 8898. Every request carries serialNumber + checkCode
-     (8-char LAN code shown on the printer screen). Success = code: 0.
-       POST /detail       -> status
-       POST /uploadGcode  -> multipart upload of a G-code file
+     (8-char LAN code shown on the printer screen, on the LAN/Wi-Fi
+     settings screen — NOT the Basic Info screen). Success = code: 0.
+     HTTP is always 200, even on failure — read the code field, not the
+     status. Code 1 = serial or check code wrong. Code -1 = bad params.
+     Code -2 = LAN mode off. Code 2 = printer busy. Code 3 = file missing.
+       POST /detail       -> status {serialNumber, checkCode} in JSON body
+       POST /uploadGcode  -> multipart, file part named "gcodeFile",
+                              auth as HEADERS (serialNumber, checkCode,
+                              fileSize, printNow, levelingBeforePrint)
        POST /printGcode   -> start a stored file {fileName, levelingBeforePrint}
-       POST /control      -> pause/resume/cancel, temps, fans, light
-   - This is community-documented (5M family + AD5X listed as supported by
-     printlog-bridge / ff-5mp-api-ts / Print Handy). NOT yet proven against
-     Shane's exact AD5X firmware — test with the real printer first.
+       POST /control      -> {payload: {cmd, args}} in the JSON body
+   - THE PHONE CANNOT TALK TO THE PRINTER DIRECT FROM THE PUBLIC SITE.
+     The public site is https; the printer is plain http on the LAN, and
+     the browser blocks that (mixed content) and the printer sends no CORS
+     headers. The ONLY working path is the local bridge
+     (muse-forge/bridge/forge-bridge.js or .py): it serves this app over
+     plain http on your Wi-Fi AND forwards the printer calls on the same
+     origin. When this page was loaded through the bridge, printer calls
+     go to /printer/<ip>/... (same origin). When it was loaded from the
+     public https site, direct calls are blocked and the app says so.
+   - SAME NETWORK RULE: the phone, the PC running the bridge, and the
+     printer must all be on the SAME Wi-Fi. If the printer is on one
+     network and the phone on another, the phone cannot reach it — no app
+     can fix that. The bridge reports its own LAN addresses
+     (/bridge-status) and the app warns when the printer looks like it is
+     on a different network. Read the IP fresh from the printer screen
+     each time — it changes when the printer joins a different Wi-Fi.
+   - Firmware: Shane's AD5X runs 3.1.8-1.1.1 (Dec 2026) — newer than the
+     3.1.6 in the old slicing checklist. Do not downgrade. On 3.1.5+ the
+     API is closed in cloud mode after power-on, so LAN Only must be on.
    - No mDNS, no web UI, no Moonraker/OctoPrint on stock firmware.
    - Demo mode simulates the printer so the whole flow can be tried
      with no printer at all.
@@ -28,7 +49,8 @@
   /* ---------------- config (owners update this via prompt to the AI) -------- */
   var DEFAULT_CFG = {
     cloudUrl: '',            // free cloud worker address, e.g. https://muse-forge-xxx.hf.space
-    printerIp: '',           // e.g. 192.168.43.10
+    printerIp: '',           // e.g. 192.168.43.10 — read it fresh from the printer screen each time
+    bridgeHost: '',          // e.g. 192.168.0.50:8787 — the PC running muse-forge/bridge (see bridge/README.md)
     printerId: 'flashforge-ad5x', // picked printer from printers.json — AD5X is Shane's, the default
     serialNumber: '',        // from the printer screen (LAN mode) — owners only
     checkCode: '',           // 8-char LAN code from the printer screen — owners only
@@ -70,13 +92,56 @@
   }
   // A browser on https:// blocks plain-http calls to a printer on the LAN
   // (mixed content), and the printer sends no CORS headers. Say so plainly
-  // instead of showing a bare "Failed to fetch".
+  // instead of showing a bare "Failed to fetch" — and point at the bridge,
+  // which is the only working path.
   function explainNetError(err) {
     var m = (err && err.message) || 'network error';
     if (location.protocol === 'https:' && /failed to fetch|networkerror|load failed/i.test(m)) {
-      return 'the browser blocked the direct connection — this page is on https and the printer is plain http on your own Wi-Fi. That is a browser rule, not a fault with your printer';
+      return 'the browser blocked the direct connection — this page is on https and the printer is plain http on your own Wi-Fi. That is a browser rule, not a fault with your printer. Open the app through the bridge on your PC instead — see the Bridge box on the Printer tab';
     }
     return m;
+  }
+
+  /* ---------------- bridge (local, makes Tier 1 actually work) ------------- */
+  // A private LAN address? 10.x, 172.16-31.x, 192.168.x, localhost.
+  function isPrivateHost(h) {
+    if (h === 'localhost' || h === '127.0.0.1' || h === '[::1]') return true;
+    var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(h || '');
+    if (!m) return false;
+    var a = +m[1], b = +m[2];
+    if ([+m[1], +m[2], +m[3], +m[4]].some(function (n) { return n < 0 || n > 255; })) return false;
+    return a === 10 || (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168);
+  }
+  // Bridge mode: this page was loaded over plain http from a private-LAN
+  // address — i.e. from the bridge itself (muse-forge/bridge). Same origin
+  // as the bridge, so printer calls go to /printer/<ip>/... and the bridge
+  // forwards them. This is the ONLY mode in which a phone can send.
+  function bridgeMode() {
+    return location.protocol === 'http:' && isPrivateHost(location.hostname);
+  }
+  // Same-network check (a /24): do two IPs share the first three octets?
+  // Home and hotspot networks are normally /24. Returns true/false, or
+  // null when either side is not a plain IPv4 address.
+  function sameSubnet(ipA, ipB) {
+    function o(ip) {
+      var m = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(ip || '');
+      return m ? [m[1], m[2], m[3]] : null;
+    }
+    var a = o(ipA), b = o(ipB);
+    if (!a || !b) return null;
+    return a[0] === b[0] && a[1] === b[1] && a[2] === b[2];
+  }
+  // Bridge address: a host, or host:port. No scheme, no path — the app
+  // adds http:// itself, and only ever points at a private LAN address.
+  function validBridgeHost(h) {
+    var m = /^([A-Za-z0-9]([A-Za-z0-9.-]{0,251}[A-Za-z0-9])?)(:(\d{1,5}))?$/.exec(h || '');
+    if (!m) return false;
+    if (m[4] && (+m[4] < 1 || +m[4] > 65535)) return false;
+    return true;
+  }
+  function bridgeUrl() {
+    if (!cfg.bridgeHost || !validBridgeHost(cfg.bridgeHost)) return '';
+    return 'http://' + cfg.bridgeHost.replace(/\/$/, '');
   }
 
   /* ---------------- tiny DOM helpers -------------------------------------- */
@@ -123,6 +188,47 @@
     setText('netLabel', on ? 'online' : 'offline');
     setText('cloudState', !on ? 'Offline — will queue' : (cloudBase() ? 'Address set' : 'Not set up yet'));
     if (on) Queue.sync();
+  }
+
+  /* Bridge box (Printer tab): what the app can see, in plain words. */
+  function refreshBridge() {
+    var status = $('bridgeStatus'); if (!status) return;
+    var link = $('bridgeLink');
+    var hostInput = $('bridgeHost');
+    if (hostInput && !hostInput.value) hostInput.value = cfg.bridgeHost || '';
+    if (bridgeMode()) {
+      status.textContent = 'Bridge: ON — this app was opened through the bridge on your PC (' + location.host + '). "Find my printer" and "Send" go through the bridge to the printer. Check the printer is on the same Wi-Fi as this PC and the phone.';
+      status.className = 'result ok';
+      if (link) { link.hidden = true; }
+      checkBridgeNetwork();
+    } else if (bridgeUrl()) {
+      status.textContent = 'Bridge: saved as ' + bridgeUrl() + '/ — but this page is on the public site (https), so the browser blocks the link. Open the bridge address on your phone instead (tap the link below).';
+      status.className = 'result';
+      if (link) { link.hidden = false; link.href = bridgeUrl() + '/'; link.textContent = 'Open the app through the bridge: ' + bridgeUrl() + '/'; }
+    } else {
+      status.textContent = 'Bridge: not set up yet. This page is on the public site (https) — your browser blocks the direct link to the printer. Run the bridge on your PC (muse-forge/bridge/README.md), then enter its address below.';
+      status.className = 'result';
+      if (link) { link.hidden = true; }
+    }
+  }
+  /* Same-network check, through the bridge: is the printer on the same
+     Wi-Fi as the bridge (and so as the phone)? Warns, never blocks — a
+     routed network can still work — but a mismatch here is the usual
+     reason "Find my printer" cannot see the printer at all. */
+  function checkBridgeNetwork() {
+    var ip = ($('printerIp') && $('printerIp').value.trim()) || cfg.printerIp || '';
+    var note = $('bridgeNetwork');
+    if (!note) return;
+    if (!ip || !bridgeMode()) { note.textContent = ''; return; }
+    fetch('/bridge-network-check?printerIp=' + encodeURIComponent(ip)).then(function (r) { return r.json(); }).then(function (j) {
+      if (j && j.sameNetwork === false) {
+        note.textContent = 'Different network: the printer (' + ip + ') is not on the same Wi-Fi as this bridge (' + (j.bridgeIps || []).join(', ') + '). Put the printer on the same Wi-Fi as the phone and this PC, then read its IP from the printer screen again.';
+        note.className = 'result bad';
+      } else if (j && j.sameNetwork === true) {
+        note.textContent = 'Same network — the bridge should be able to reach the printer.';
+        note.className = 'result ok';
+      } else { note.textContent = ''; }
+    }).catch(function () { note.textContent = ''; });
   }
   window.addEventListener('online', refreshNet);
   window.addEventListener('offline', refreshNet);
@@ -274,21 +380,40 @@
 
   /* ---------------- printer transport (Flashforge AD5X, port 8898) ---------- */
   var Printer = (function () {
-    function base() { return 'http://' + (state.printer.ip || cfg.printerIp) + ':8898'; }
+    /* Where printer calls go. Bridge mode (page loaded from the bridge
+       over plain http on the LAN): same-origin /printer/<ip>/... and the
+       bridge forwards to the printer — no mixed content, no CORS. Any
+       other page (public https site): direct http://<ip>:8898, which the
+       browser blocks — the app says so instead of pretending it works. */
+    function base() {
+      var ip = state.printer.ip || cfg.printerIp;
+      if (bridgeMode()) return '/printer/' + ip;
+      return 'http://' + ip + ':8898';
+    }
     function body(extra) {
       return Object.assign({ serialNumber: cfg.serialNumber, checkCode: cfg.checkCode }, extra || {});
     }
-    function post(path, data, isForm) {
+    function post(path, data, isForm, extraHeaders) {
       if (state.printer.demo || cfg.demo) return demoPost(path, data);
       var url = base() + path;
       var opts = { method: 'POST' };
-      if (isForm) { opts.body = data; }
-      else { opts.headers = { 'Content-Type': 'application/json' }; opts.body = JSON.stringify(data); }
+      if (isForm) {
+        opts.body = data;
+        /* FormData sets its own Content-Type (with the boundary) — never
+           set it by hand. The auth headers go on the request itself. */
+        if (extraHeaders) opts.headers = extraHeaders;
+      } else { opts.headers = { 'Content-Type': 'application/json' }; opts.body = JSON.stringify(data); }
       return fetch(url, opts).then(function (r) {
         if (!r.ok) throw new Error('printer HTTP ' + r.status);
         return r.json();
       }).then(function (j) {
-        if (j && typeof j.code !== 'undefined' && j.code !== 0) throw new Error('printer code ' + j.code + (j.message ? ': ' + j.message : ''));
+        if (j && typeof j.code !== 'undefined' && j.code !== 0) {
+          /* Code 1 is the one Shane will hit if the serial or check code
+             is wrong — say so in plain words, not just "code 1". */
+          if (j.code === 1) throw new Error('printer code 1: the printer said the serial number or check code is wrong — re-check both on the printer screen (LAN/Wi-Fi settings screen, not Basic Info) and try again');
+          if (j.code === -2) throw new Error('printer code -2: LAN Only mode is off on the printer — turn it on (Settings, Network) and try again');
+          throw new Error('printer code ' + j.code + (j.message ? ': ' + j.message : ''));
+        }
         return j;
       });
     }
@@ -315,19 +440,37 @@
         return state.printer;
       });
     }
+    /* /uploadGcode (community docs): auth goes in HEADERS, not the form
+       body — serialNumber, checkCode, fileSize, printNow, levelingBeforePrint
+       (lowercase "true"/"false"). The file is the only form part, named
+       "gcodeFile". printNow is "false" here because this app uploads first
+       and then starts the print with /printGcode (which does the levelling).
+       The old code sent the auth as form fields and the file as "file" —
+       the printer does not read auth from the form body, so that upload
+       could not have worked on a real printer. */
     function uploadGcode(file) {
       if (state.printer.demo || cfg.demo) return demoPost('/uploadGcode');
       var fd = new FormData();
-      fd.append('serialNumber', cfg.serialNumber);
-      fd.append('checkCode', cfg.checkCode);
-      fd.append('fileSize', String(file.size));
-      fd.append('file', file, file.name);
-      return post('/uploadGcode', fd, true);
+      fd.append('gcodeFile', file, file.name);
+      return post('/uploadGcode', fd, true, {
+        serialNumber: cfg.serialNumber,
+        checkCode: cfg.checkCode,
+        fileSize: String(file.size),
+        printNow: 'false',
+        levelingBeforePrint: 'false'
+      });
     }
     function printGcode(fileName, leveling) {
       return post('/printGcode', body({ fileName: fileName, levelingBeforePrint: !!leveling }));
     }
-    function control(cmd) { return post('/control', body({ cmd: cmd })); }
+    /* /control (community docs): the command goes in payload {cmd, args},
+       not as a top-level "cmd" — a top-level cmd is ignored and the printer
+       still answers Success, so the old shape silently did nothing. This
+       function is not wired to any button yet; the shape is fixed now so
+       it works when it is. */
+    function control(cmd, args) {
+      return post('/control', body({ payload: { cmd: cmd, args: args || {} } }));
+    }
     /* File list on the printer (POST /gcodeList, community-documented).
        The exact response shape is NOT yet proven on the AD5X — the code
        accepts files / gcodeList / list / detail.files, and says plainly
@@ -350,6 +493,15 @@
     }
     return { find: find, uploadGcode: uploadGcode, printGcode: printGcode, control: control, listFiles: listFiles };
   })();
+
+  /* Test hook (opt-in, invisible in normal use): when the page sets
+     window.__MUSE_FORGE_TEST__ before this script runs, expose the
+     Printer transport so the bridge test can drive the real code. */
+  if (typeof window !== 'undefined' && window.__MUSE_FORGE_TEST__) {
+    window.__MUSE_FORGE_TEST__.Printer = Printer;
+    window.__MUSE_FORGE_TEST__.bridgeMode = bridgeMode;
+    window.__MUSE_FORGE_TEST__.sameSubnet = sameSubnet;
+  }
 
   /* ---------------- printer picker (33 printers, printers.json) --------- */
   /* The picker is honest: it shows exactly what each printer needs and
@@ -444,8 +596,10 @@
       direct.textContent = 'Honest answer: your phone cannot send to this printer direct — it only works through the maker\u2019s cloud, with an account and internet. This app does not send through vendor clouds yet, so it will not pretend it can.';
     } else if (FF_FAMILY.indexOf(p.id) === -1) {
       direct.textContent = 'Honest answer: this printer can link to a phone on the same Wi-Fi, but direct send for it is not wired into this app yet — only the Flashforge AD5X family sends from here today. You can still make the print file here (sliced for the AD5X) and send it from the printer\u2019s own app, or save it from your library.';
+    } else if (bridgeMode()) {
+      direct.textContent = 'You are opening the app through the bridge on your PC — this sends straight from your phone to the printer over your own Wi-Fi, no account, no PC app needed. That is the flow below.';
     } else {
-      direct.textContent = 'This printer sends straight from your phone over your hotspot — no account, no PC. That is the flow below.';
+      direct.textContent = 'This page is on the public site (https) — your browser blocks the direct link to the printer, so "Find my printer" cannot work from here. To send from your phone, open the app through the bridge on your PC (see the Bridge box below) — that is the flow that works.';
     }
     var src = $('pdSource');
     if (src) { src.href = p.source || '#'; }
@@ -456,8 +610,8 @@
     var ol = $('connectSteps'); if (!ol) return;
     var intro = $('connectIntro');
     if (FF_FAMILY.indexOf(p.id) !== -1) {
-      if (intro) intro.textContent = 'Your Flashforge joins your phone hotspot, then this app talks to it over your own Wi-Fi. Nothing goes through the internet to print.';
-      ol.innerHTML = '<li>Turn on your phone hotspot (use 2.4 GHz — 5 GHz drops on this printer).</li><li>On the printer screen: <strong>Settings → Wi-Fi</strong>, pick your hotspot name, enter the password.</li><li>Switch the printer to <strong>LAN Only</strong> mode, and note the IP address and the 8-character check code from its screen.</li><li>Wait for the printer to show a Wi-Fi / IP address, then tap below.</li>';
+      if (intro) intro.textContent = 'Your Flashforge joins the same Wi-Fi as your phone and your PC (hotspot or home Wi-Fi), then this app talks to it through the bridge on your PC. Nothing goes through the internet to print.';
+      ol.innerHTML = '<li>Run the bridge on your PC (muse-forge/bridge/README.md) and open the app from it on your phone — the Bridge box below says when it is live.</li><li>Put the printer on the SAME Wi-Fi as the phone and the PC (phone hotspot at 2.4 GHz, or home Wi-Fi — 5 GHz hotspots drop on this printer).</li><li>On the printer screen: <strong>Settings → Wi-Fi</strong>, pick that network, enter the password.</li><li>Switch the printer to <strong>LAN Only</strong> mode, and note the IP address, the serial number and the 8-character check code from its screen — the check code is on the LAN/Wi-Fi settings screen, not Basic Info.</li><li>Wait for the printer to show a Wi-Fi / IP address, then tap below.</li>';
       return;
     }
     if (intro) intro.textContent = 'How the ' + p.brand + ' ' + p.model + ' connects — straight from the printer list, nothing guessed.';
@@ -700,7 +854,7 @@
   }
 
   /* ---------------- wizard wiring ----------------------------------------- */
-  $('startWizardBtn').addEventListener('click', function () { goScreen('wizard'); goStep(1); });
+  $('startWizardBtn').addEventListener('click', function () { goScreen('wizard'); goStep(1); refreshBridge(); });
   $('resumeBtn').addEventListener('click', function () { goScreen('queue'); });
   $('queueLink').addEventListener('click', function () { goScreen('queue'); renderQueue(); });
   $('howLink').addEventListener('click', function () { goScreen('how'); });
@@ -713,6 +867,7 @@
   $('ownerBtn').addEventListener('click', function () {
     $('cfgCloud').value = cfg.cloudUrl || '';
     $('cfgPrinter').value = cfg.printerIp || '';
+    $('cfgBridge').value = cfg.bridgeHost || '';
     $('cfgProfile').value = cfg.profile;
     $('cfgDemo').checked = !!cfg.demo;
     goScreen('owner');
@@ -720,18 +875,49 @@
   $('saveCfgBtn').addEventListener('click', function () {
     var cloud = $('cfgCloud').value.trim();
     var pip = $('cfgPrinter').value.trim();
+    var bridge = $('cfgBridge').value.trim();
     var res = $('cfgResult');
     if (cloud && !validCloudUrl(cloud)) { res.className = 'result bad'; res.textContent = 'Not saved: the cloud worker address must start with https:// (photos and messages are sent there).'; return; }
     if (pip && !validHost(pip)) { res.className = 'result bad'; res.textContent = 'Not saved: the printer address must be just an IP or name, for example 192.168.43.10.'; return; }
+    if (bridge && !validBridgeHost(bridge)) { res.className = 'result bad'; res.textContent = 'Not saved: the bridge address must be just a host, or host:port — for example 192.168.0.50:8787. No http://, no path.'; return; }
     cfg.cloudUrl = cloud;
     cfg.printerIp = pip;
+    cfg.bridgeHost = bridge;
     cfg.profile = $('cfgProfile').value;
     cfg.demo = $('cfgDemo').checked;
     saveCfg();
     res.textContent = 'Saved. The app will use these on next load.';
     res.className = 'result ok';
     refreshNet();
+    refreshBridge();
     refreshQueueCount();
+  });
+
+  /* Bridge box wiring (Printer tab). */
+  $('saveBridgeBtn').addEventListener('click', function () {
+    var v = ($('bridgeHost').value || '').trim();
+    var out = $('bridgeCheckResult');
+    if (v && !validBridgeHost(v)) { out.className = 'result bad'; out.textContent = 'That bridge address does not look right — just a host, or host:port, for example 192.168.0.50:8787. No http://, no path.'; return; }
+    cfg.bridgeHost = v; saveCfg(); refreshBridge();
+    out.className = 'result ok'; out.textContent = v ? 'Bridge address saved: ' + bridgeUrl() + '/ — open that on your phone.' : 'Bridge address cleared.';
+  });
+  $('checkBridgeBtn').addEventListener('click', function () {
+    var out = $('bridgeCheckResult');
+    var url = bridgeMode() ? '/bridge-status' : (bridgeUrl() ? bridgeUrl() + '/bridge-status' : '');
+    if (!url) { out.className = 'result bad'; out.textContent = 'No bridge address saved yet — run the bridge on your PC, then enter its address above and save it.'; return; }
+    out.className = 'result'; out.textContent = 'Checking the bridge…';
+    fetch(url).then(function (r) { if (!r.ok) throw new Error('bridge HTTP ' + r.status); return r.json(); }).then(function (j) {
+      if (j && j.ok) {
+        out.className = 'result ok';
+        out.textContent = bridgeMode()
+          ? 'Bridge is up (version ' + (j.version || '?') + '). You are already opening the app through it — this bridge is on: ' + (j.lanIps || []).join(', ') + '.'
+          : 'Bridge is up (version ' + (j.version || '?') + '). Open ' + bridgeUrl() + '/ on your phone — that is the app through the bridge.';
+        refreshBridge();
+      } else { throw new Error('bridge did not answer properly'); }
+    }).catch(function (err) {
+      out.className = 'result bad';
+      out.textContent = 'Could not reach the bridge (' + explainNetError(err) + '). If this page is on the public site, the browser blocks it — open the bridge address on your phone instead.';
+    });
   });
 
   /* Step 1 — find printer.
@@ -778,7 +964,7 @@
       $('toStep2').disabled = false;
     }).catch(function (err) {
       out.className = 'result bad';
-      out.textContent = 'Could not reach the printer. Check: hotspot is 2.4 GHz, the printer joined it, the IP matches its screen, the serial number and check code are right, and LAN Only mode is on. (' + explainNetError(err) + ')';
+      out.textContent = 'Could not reach the printer. Check: the printer and the phone are on the SAME Wi-Fi (if they are on different networks the phone cannot reach it at all), the hotspot is 2.4 GHz, the printer joined it, the IP matches its screen, the serial number and check code are right, and LAN Only mode is on. (' + explainNetError(err) + ')';
       $('toStep2').disabled = true;
     });
   });
@@ -792,6 +978,44 @@
     setText('printerState', 'Demo printer');
     setText('hotspotState', 'Demo');
     $('toStep2').disabled = false;
+  });
+  /* Test print — the ready-sliced P.S Phone & iPad Stand
+     (muse-forge/ps-phone-ipad-stand.gcode, sliced for the AD5X: 0.32 mm
+     layers, lightning infill, PLA 220/60 C, about 3 h 45 m, about 100 g).
+     Fetches the file from the same origin (works through the bridge and
+     on the live site), uploads it with uploadGcode() and starts it with
+     printGcode(..., true) so the printer levels first. Honest wording:
+     the printer accepting the command is not proof the print started —
+     the user must check the printer screen. */
+  $('sendTestPrintBtn').addEventListener('click', function () {
+    var out = $('testPrintResult');
+    if (!state.printer.found) {
+      out.className = 'result bad';
+      out.textContent = 'Find your printer first (above) — the test print needs the printer connected, with the serial number and check code entered.';
+      return;
+    }
+    if (state.printer.demo) {
+      out.className = 'result ok';
+      out.textContent = 'Demo mode: the test print would send here on a real printer. (No real printer — nothing was sent.)';
+      return;
+    }
+    out.className = 'result'; out.textContent = 'Getting the ready-sliced stand file…';
+    fetch('ps-phone-ipad-stand.gcode').then(function (res) {
+      if (!res.ok) throw new Error('the stand file could not be loaded (' + res.status + ') — the app files may not have deployed yet');
+      return res.blob();
+    }).then(function (blob) {
+      var file = new File([blob], 'ps-phone-ipad-stand.gcode', { type: 'application/octet-stream' });
+      out.textContent = 'Sending the stand to your printer… (about 2.6 MB — this takes a moment on Wi-Fi)';
+      return Printer.uploadGcode(file);
+    }).then(function () {
+      return Printer.printGcode('ps-phone-ipad-stand.gcode', true);
+    }).then(function () {
+      out.className = 'result ok';
+      out.textContent = 'The printer accepted the print command. Check the printer screen to confirm it has started — if it has not started within a minute, the printer screen will say why.';
+    }).catch(function (err) {
+      out.className = 'result bad';
+      out.textContent = 'The test print did not send: ' + explainNetError(err);
+    });
   });
   $('continueWithoutBtn').addEventListener('click', function () {
     var p = selectedPrinter;
@@ -901,7 +1125,7 @@
     var file = null;
     if (state.job.gcodeUrl) {
       fetch(state.job.gcodeUrl).then(function (r) { if (!r.ok) throw new Error('print file download ' + r.status); return r.blob(); }).then(function (b) {
-        file = new File([b], state.job.fileName, { type: 'text/plain' });
+        file = new File([b], state.job.fileName, { type: 'application/octet-stream' });
         return Printer.uploadGcode(file);
       }).then(function () {
         $('sendBar').style.width = '80%';
@@ -1758,6 +1982,7 @@
 
   /* ---------------- boot --------------------------------------------------- */
   refreshNet();
+  refreshBridge();
   refreshQueueCount();
   renderQueue();
   bindThickness();

@@ -27,6 +27,7 @@ import { ARRON_PHASE2_TOOLS_BRIEF, buildSystemPrompt, MOODS } from "../lib/arron
 import { getGrowth, growthBrief } from "../lib/arron-growth.js";
 import { ALL_QUIET_REPLY, askCouncil, askGrokDirect, personalSparesAllowed, runChain, workAsOne, lastChainFailure, chainDiagnostics, keyNameFor, GEMINI_FALLBACK_MODEL, type Turn as AITurn } from "../lib/ai-chain.js";
 import { IMAGE_ASK, generateImage, imageLineFor, imagePromptOf } from "../lib/arron-image.js";
+import { buildTierHeaders } from "../lib/ai-relay.js";
 import { allow, allowToday, slowDown } from "../lib/rate-limit.js";
 import { getSettings, isCreator as hasCreatorRole, logActivity, moderate, optionalUser, profileFor, type AuthedUser } from "../lib/social.js";
 import { publishPost, saveJournalEntry } from "../lib/publish.js";
@@ -124,8 +125,10 @@ function clientMessages(raw: unknown): { role: "user" | "assistant"; content: st
 const reason = (error: unknown) => (error instanceof Error ? error.name : "error");
 const newRequestId = () => crypto.randomUUID().slice(0, 8);
 
-const json = (body: unknown, status = 200) =>
-  Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
+// Extra headers are opt-in per call — currently only X-PS-Model-Tier (see
+// classifyModelTier in ../lib/ai-relay.js). Never content, identifiers or keys.
+const json = (body: unknown, status = 200, extraHeaders: Record<string, string> = {}) =>
+  Response.json(body, { status, headers: { "Cache-Control": "no-store", ...extraHeaders } });
 
 async function readBody(req: Request): Promise<Record<string, unknown>> {
   try {
@@ -467,12 +470,12 @@ async function chat(req: Request, context: Context, rid: string, started = Date.
   // Shane's verified Owner account is not rate-limited. Everyone else gets the normal gentle brake.
   if (!user?.isOwner && !(await allow("chat", context, user?.id))) {
     // Never slow down someone who may be in crisis: give the real lines straight away.
-    if (crisis) return json({ reply: crisisReply, provider: "none", remembered: false, crisis: true, signpost: alreadySignposted ? undefined : CRISIS_SIGNPOST, actions: [] });
+    if (crisis) return json({ reply: crisisReply, provider: "none", remembered: false, crisis: true, signpost: alreadySignposted ? undefined : CRISIS_SIGNPOST, actions: [] }, 200, buildTierHeaders("none"));
     return slowDown("Give me a minute to catch my breath, then try again.");
   }
   // A daily brake per person on top of the per-minute one. Crisis words still get the real lines, never a refusal.
   if (!user?.isOwner && !(await allowToday("person", { context, userId: user?.id, crisis }))) {
-    if (crisis) return json({ reply: crisisReply, provider: "none", remembered: false, crisis: true, signpost: alreadySignposted ? undefined : CRISIS_SIGNPOST, actions: [] });
+    if (crisis) return json({ reply: crisisReply, provider: "none", remembered: false, crisis: true, signpost: alreadySignposted ? undefined : CRISIS_SIGNPOST, actions: [] }, 200, buildTierHeaders("none"));
     return slowDown("We've talked a lot today. I need to rest until tomorrow. The tools, journal and games still work: https://pleadingsanity.co.uk/tools.html");
   }
   // A memory id is optional. The app sends a device id; a first visit, a blank
@@ -624,7 +627,7 @@ async function chat(req: Request, context: Context, rid: string, started = Date.
     // it is ready, it still goes out with the quiet reply.
     if (imagePromise) imageResult = await imagePromise.catch(() => ({ ok: false as const, status: "unavailable" as const, reason: "The picture service didn't answer just now." }));
     const quiet = crisis ? `${QUIET_REPLY}\n\n${CRISIS_SIGNPOST}` : QUIET_REPLY;
-    return json({ reply: imageResult ? quiet + imageLineFor(imageResult) : quiet, provider: "none", remembered: false, crisis, signpost: crisis ? CRISIS_SIGNPOST : SIGNPOST, actions: [], image: imageResult ?? null });
+    return json({ reply: imageResult ? quiet + imageLineFor(imageResult) : quiet, provider: "none", remembered: false, crisis, signpost: crisis ? CRISIS_SIGNPOST : SIGNPOST, actions: [], image: imageResult ?? null }, 200, buildTierHeaders("none"));
   }
 
   // Whoever answered, a person in crisis always gets the real numbers.
@@ -701,7 +704,7 @@ async function chat(req: Request, context: Context, rid: string, started = Date.
     actions: actions,
     provider: answer.provider,
     image: imageResult ?? null,
-  });
+    }, 200, buildTierHeaders(answer.provider));
 }
 
 // ─── MEMORY: read / save story / forget ───

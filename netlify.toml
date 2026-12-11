@@ -6,7 +6,7 @@
 
 [build]
   publish = "."
-  command = "node scripts/validate-build.cjs && echo 'Static site — no build needed'"
+  command = "node scripts/validate-build.cjs && (node scripts/build-ai-status.mjs || true) && echo 'Static site — no build needed'"
   functions = "netlify/functions"
 
 # ─── LONG-LIVED STATIC RASTER MEDIA (WebP + legacy fallbacks; never user data).
@@ -431,3 +431,23 @@
   [plugins.inputs]
     dataDir = "_data"
     feeds = []
+
+# @netlify/plugin-lighthouse — DEPLOY BLOCKER FIX, 11 Dec 2026.
+# The UI-installed copy was an old release that failed EVERY build at its
+# audit-server step ("Failed to find server port after waiting for 10
+# seconds", exit code 2) — main @3677e30 failed 11 Dec 16:42 and 17:13,
+# preview/branch deploys failed too, and the published deploy stayed on
+# old main @c52f919. The plugin is NOT in this repo (no netlify.toml entry,
+# no package.json entry, no local dir) — it was installed in the Netlify UI.
+# Declaring it here forces a fresh install of the current release (6.0.4,
+# fixed-port server, Node 22 compatible) and merges over the UI entry —
+# netlify.toml wins over the UI on conflict. Scores are advisory only:
+# fail_deploy_on_score_thresholds is false, so a low Lighthouse score can
+# never fail a deploy again. If the plugin still fails after this, remove
+# it in the Netlify UI (Site settings → Plugins → @netlify/plugin-lighthouse
+# → Remove) — that is a 30-second UI step, not a repo change, and the site
+# deploys fine without it. Do NOT re-add an old version.
+[[plugins]]
+  package = "@netlify/plugin-lighthouse"
+  [plugins.inputs]
+    fail_deploy_on_score_thresholds = false

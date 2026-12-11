@@ -138,7 +138,7 @@
       </div>
       <div class="status-row">
         <span class="status-label">Cloud</span>
-        <span id="cloudState" class="status-value">Ready</span>
+        <span id="cloudState" class="status-value">Not set up yet</span>
       </div>
     </div>
 
@@ -181,7 +181,7 @@
     <!-- STEP 1 — CONNECT -->
     <div id="step-1" class="step active">
       <h2>Step 1 — Connect your printer</h2>
-      <p id="connectIntro">Your Flashforge joins your phone hotspot, then this app talks to it over your own Wi-Fi. Nothing goes through the internet to print.</p>
+      <p id="connectIntro">Your Flashforge joins the same Wi-Fi as your phone and your PC, then this app talks to it through the bridge on your PC. Nothing goes through the internet to print.</p>
       <div class="field">
         <label for="printerBrand">Printer brand</label>
         <select id="printerBrand"></select>
@@ -207,6 +207,21 @@
         <li>Switch the printer to <strong>LAN Only</strong> mode, and note the IP address and the 8-character check code from its screen.</li>
         <li>Wait for the printer to show a Wi-Fi / IP address, then tap below.</li>
       </ol>
+      <div class="bridge-box" id="bridgeBox">
+        <h3>Bridge — the link that makes send work</h3>
+        <p class="hint">Your phone browser cannot talk to the printer direct from the public site (https page, plain-http printer). The bridge is a small helper on your PC: it serves this app over plain http on your Wi-Fi and forwards the printer calls. Run it on your PC (see <code>muse-forge/bridge/README.md</code>), then open the app from it on your phone.</p>
+        <p id="bridgeStatus" class="result" aria-live="polite"></p>
+        <p id="bridgeNetwork" class="result" aria-live="polite"></p>
+        <div class="field">
+          <label for="bridgeHost">Bridge address (your PC)</label>
+          <input id="bridgeHost" type="text" inputmode="url" placeholder="e.g. 192.168.0.50:8787" autocomplete="off">
+          <p class="hint">The address the bridge prints when it starts. Just host:port — no http://, no path.</p>
+        </div>
+        <button id="saveBridgeBtn" class="big-btn secondary" type="button">Save bridge address</button>
+        <button id="checkBridgeBtn" class="big-btn secondary" type="button">Check the bridge is up</button>
+        <p><a id="bridgeLink" href="#" target="_blank" rel="noopener" hidden>Open the app through the bridge</a></p>
+        <p id="bridgeCheckResult" class="result" aria-live="polite"></p>
+      </div>
       <div class="field">
         <label for="printerIp">Printer address (IP or name)</label>
         <input id="printerIp" type="text" inputmode="url" placeholder="e.g. 192.168.43.10" autocomplete="off">
@@ -224,6 +239,12 @@
       <button id="findPrinterBtn" class="big-btn" type="button">Find my printer</button>
       <button id="demoPrinterBtn" class="link-btn" type="button">No printer here — try demo mode</button>
       <p id="findResult" class="result" aria-live="polite"></p>
+      <div class="bridge-box" id="testPrintBox">
+        <h3>Test print — P.S Phone &amp; iPad Stand</h3>
+        <p class="hint">Ready-sliced for the AD5X — one sturdy stand that holds a phone and an iPad, with the P.S logo on the front. About 3 h 45 m, about 100 g PLA. It sends the ready-sliced file to your printer and starts it (the printer levels first). Check the printer screen to confirm it has started.</p>
+        <button id="sendTestPrintBtn" class="big-btn" type="button">Send the test print to my printer</button>
+        <p id="testPrintResult" class="result" aria-live="polite"></p>
+      </div>
       <button id="continueWithoutBtn" class="big-btn secondary" type="button" hidden>Continue to create — no direct send yet</button>
       <button id="toStep2" class="big-btn secondary" type="button" disabled>Next: create your own →</button>
     </div>
@@ -549,6 +570,10 @@
     <div class="field">
       <label for="cfgPrinter">Default printer address</label>
       <input id="cfgPrinter" type="text" inputmode="url" placeholder="e.g. 192.168.43.10">
+    </div>
+    <div class="field">
+      <label for="cfgBridge">Bridge address (your PC, for phone → printer sends)</label>
+      <input id="cfgBridge" type="text" inputmode="url" placeholder="e.g. 192.168.0.50:8787">
     </div>
     <div class="field">
       <label for="cfgProfile">Default print profile</label>

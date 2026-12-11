@@ -196,3 +196,37 @@ export async function relayStatus(store) {
     return relaySummary();
   }
 }
+
+// ============================================================================
+// Model-tier classification + X-PS-Model-Tier header (Gemini, 11 Dec 2026)
+// The front end already tells the user the tier in plain words via
+// answeredVia() in js/arron-companion.js ("Answered via a free backup
+// model" for spares) — this header is the machine-readable form of the
+// same fact, for diagnostics and future clients. It costs nothing and
+// carries no content, identifiers or keys — just the tier name.
+// ----------------------------------------------------------------------------
+// NOT included: Gemini's in-memory cooldown helpers (isProviderCoolingDown /
+// tripProviderCooldown). netlify/lib/ai-chain.ts ALREADY has a circuit
+// breaker (3 consecutive failures -> 60s cooldown, recordHop/isCircuitOpen)
+// and adding a second one that trips on the FIRST failure would change
+// live failover behaviour and disagree with chainDiagnostics(). If a
+// faster trip is ever wanted, change the one breaker in ai-chain.ts.
+// ============================================================================
+
+/**
+ * Which tier answered: 'primary' (GPT/Claude/Gemini/Grok/council),
+ * 'spare' (OpenRouter free spares), or 'local' (no AI answered — the
+ * built-in local fallback / crisis reply). Provider 'none' means every
+ * mind was quiet, so it is 'local', not 'primary'.
+ */
+export function classifyModelTier(providerOrModel = '') {
+  const id = String(providerOrModel || '').toLowerCase().trim();
+  if (!id || id === 'none' || id.includes('local') || id.includes('fallback')) return 'local';
+  if (id.startsWith('spare:') || id.includes(':free') || id.includes('gemma') || id.includes('openrouter')) return 'spare';
+  return 'primary';
+}
+
+/** Builds the non-sensitive tier header for /api/arron responses. */
+export function buildTierHeaders(providerOrModel = '') {
+  return { 'X-PS-Model-Tier': classifyModelTier(providerOrModel) };
+}

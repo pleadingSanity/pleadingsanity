@@ -548,6 +548,8 @@
  const img = document.createElement('img');
  img.src = data.imageUrl;
  img.alt = prompt;
+ img.loading = 'lazy';
+ img.decoding = 'async';
  const cap = document.createElement('figcaption');
  cap.textContent = 'Drawn from your words.';
  fig.append(img, cap);
