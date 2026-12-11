@@ -1,3 +1,47 @@
+# Current AI Family Handoff — 2026-12-11 — HTML validity fix: deploy unblocked (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for PR #499 (Arron picture-words follow-up, rolled into this PR); the entry below that stays authoritative for PR #497 (Lighthouse fix + Forge bridge + stand, merged 11 Dec as `76793953`); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
+
+## What changed (11 Dec evening, HTML validity fix — this PR)
+
+- **NETLIFY DEPLOY BLOCKER FIXED — html-validate now exits 0.** The 18:44 deploy (main @7679395) failed on `netlify-plugin-html-validate` in onPostBuild. Reproduced locally with html-validate 5.5.0 (the plugin's version): **4,370 errors across all 98 HTML files**. Fixed in the HTML itself, file by file: self-closing void elements (1,969), DOCTYPE case (9), redundant roles (177), missing `type` on buttons/inputs (139), `scope="col"` on `<th>` (6), 1×1 transparent-GIF data-URI `src` on 6 JS-populated `<img>` (lightbox + photo previews), hidden submit buttons on 4 Netlify honeypot forms, raw `&` → `&amp;` (31), trailing whitespace (57), aria-label fixes (45), native-element conversions (22), title lengths (5), and more. **Nothing deleted, no crisis wording or numbers touched** (999, Samaritans 116 123, SHOUT 85258, NHS 111, Childline 0800 1111, DA Helpline 0808 2000 247 all intact and re-verified by the repo's own crisis-footer tests).
+- **ONE rule turned off, openly, in `.htmlvalidate.cjs`: `no-inline-style`.** 1,636 inline `style="..."` attributes are a deliberate site pattern (theme CSS variables), the CSP in netlify.toml explicitly allows `style-src 'unsafe-inline'`, and moving them all to CSS would be wildly invasive. Documented in the config file itself and in the PR body — not hidden. A handful of valid-HTML spots the validator v5 does not know (`<dialog>`, `form method="dialog"`, radio/progressbar/list ARIA patterns, one image-preload link) are marked with exact-syntax inline disable comments at the line, with the reason in the PR body.
+- **`.htmlvalidateignore` added (`node_modules/**`).** The validator scans whatever is on disk; the Netlify build installs node_modules at the root, and its third-party `.html` docs (bignumber.js, terser, @netlify/dev-utils) would fail the deploy even with the site clean. The ignore file keeps the plugin to the site's own pages. Verified locally: with it, `html-validate --ext html .` exits 0.
+- **ROLL-UP (Shane's rule, 11 Dec 16:11/16:15).** This PR rolls in **PR #499** (Arron picture-words follow-up, draft): `netlify/functions/arron.mts` line 320 new picture wording ("Make the picture for them right here in chat"), `tests/arron-image.test.mjs` +15 (new test), and #499's handoff entry below this one. **#499 is closed as superseded once this PR opens.** #483 (ChatGPT Forge audit draft) and #476 (vision reactions) left out — both do-not-merge. #447 games branch untouched (needs its own PR + Claude review).
+- **TESTS: 1213 total / 1199 pass / 13 fail — exactly the pre-existing baseline on main.** Ran the full suite (`npm test`) on this code and on pristine main (76793953) side by side: the same 13 failures both times (8 arron-memory-id, 3 scheduled-ai-controls, 1 markup-safety, 1 prints noscript — all env/config, none touched by this PR). Mid-way the fix briefly broke 4 crisis-footer tests (a double space left by the role removal broke the tests' exact string match on `<footer class="ps-crisis-footer"`); caught by the comparison, fixed, and all 4 pass again.
+- **Not verified:** the deploy going green — only proven when Netlify builds this after Shane merges. GitHub checks are red repo-wide (billing lock, $79.61 owed) — Shane merges through that as before. The real-printer send (Shane's test is the proof) and the Arron live re-test are still held on the deploy.
+
+## What still needs Shane (11 Dec, HTML fix)
+
+- Review and merge this PR (draft, Shane merges). After it lands, watch the Netlify deploy — html-validate should pass and the site should publish past main @c52f919.
+- Close #499 as superseded once this PR opens (comment points here).
+- Crisis label pick (from #497): ONE of "DA Helpline", "Domestic Abuse 0808 2000 247", or "National Domestic Abuse Helpline 0808 2000 247".
+- After the deploy lands, the Arron re-test (18:25 cron, held) and the real-print test. Do NOT tell Bobby Arron is fixed until that re-test proves organiser-first behaviour.
+
+---
+
+# Current AI Family Handoff — 2026-12-11 — Arron picture-notes follow-up: rolls in #498 (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for PR #497 (Lighthouse fix + Forge bridge + stand, merged 11 Dec as `76793953`); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
+
+## What changed (11 Dec evening, #498 follow-up)
+
+- **PR #497 MERGED by Shane 11 Dec 18:11 (new main HEAD `76793953`).** Lighthouse deploy fix + Forge bridge + phone/iPad stand + Gemini package + buff are now on main. Deploy check + Arron live re-test set for 11 Dec 18:25 (cron `arron-deploy-retest-1825`): verify the manifest says "PS Arron Ai app" and arron.html has the lights-on bullet with no GA4/Pixel, then re-test Arron with the four messages and report plainly whether Bobby can be told Arron is ready. Do NOT tell Bobby Arron is fixed until that re-test proves organiser-first behaviour.
+- **PICTURE NOTES FIX — rolls in draft PR #498 (this PR).** In `netlify/functions/arron.mts` the server told the model "A button to create it in Image Creations is shown under your reply — say so warmly", while the same server also generates the in-chat Pollinations picture and appends "Here's the picture I made for you". Those two would contradict each other — Arron would steer the user to the button instead of the picture in chat. Fixed: the note now says the picture is made for them right here in chat (point to it), and the button is the way to keep a copy in Image Creations. The button itself is untouched (no deletion) — it is still the secondary path to keep the picture in Creations. The in-chat picture appearing is the deploy's job (server `image` field + client `addImageMessage`, both on main from #490); this fix makes Arron's words match it. New test in `tests/arron-image.test.mjs` guards the new wording and the button still being there. This PR closes #498 as superseded once it opens.
+- **No crisis strengthening in this PR.** The server crisis gate is correct, and the #492 prompt on main is already explicit (organiser first, Cruse first, Samaritans only for real self-harm). A server-side reply shaper that strips crisis numbers was considered and NOT built: stripping numbers from replies risks the real-crisis path. If the post-deploy re-test still shows the model jumping to Samaritans, that is the next PR.
+- **PRINT TEST (Shane, 11 Dec 18:15).** The printer is on Shane's phone hotspot — the hotspot IS the Wi-Fi network; the PC must join the phone's hotspot too for the bridge to work. Printer IP 10.177.213.245 is the hotspot address. Bridge + stand are on main via #497; Shane's real-print test is the proof.
+- **SWEEP (roll-up rule, Shane 11 Dec 16:11/16:15).** Open PRs checked: #498 rolled in here; #483 (ChatGPT Forge audit draft) left out — it clashes with Claude's patch, do not merge; #476 (vision reactions) left out — close-not-merge, substance already on main, do not merge. Nothing else outstanding.
+- **Not verified:** GitHub checks (billing lock, red repo-wide); live site/deploy after the #497 merge (check at 18:25); the picture-words fix live (needs deploy + a picture ask in chat); the real-printer send (Shane's test is the proof).
+
+## What still needs Shane (11 Dec, follow-up)
+
+- Review and merge this follow-up PR (draft, Shane merges).
+- Close #498 as superseded once this PR opens (comment points here).
+- Crisis label pick (from #497): ONE of "DA Helpline", "Domestic Abuse 0808 2000 247", or "National Domestic Abuse Helpline 0808 2000 247".
+- After the deploy lands, the Arron re-test (18:25 cron) and the real-print test.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — Second commit: Lighthouse deploy fix + bridge + stand + buff (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for the first commit (apps/music/images/Forge final); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law reviews and polish PR #486.

@@ -93,7 +93,7 @@
   <h1>Sanity's Songs - picks from Shane's playlists</h1>
   <p class="note">These are other artists' music videos from Shane's public playlists on @shanecooper1872. They play in the YouTube player on this page, with a link back to YouTube. Nothing is downloaded or copied. The player stays on screen. It will not keep playing on a locked phone, in another app, or in a car. Audio Shane actually owns is separate, on <a href="/music/index.html">Pleading Sanity Music</a>.</p>
 </header>
-<section class="player ps-reveal" aria-label="YouTube player" role="main">
+<main class="player ps-reveal" aria-label="YouTube player">
   <p class="ps-space-credit">Player backdrop: the Orion Nebula in infrared. Credit: ESA/NASA/JPL-Caltech. <a href="https://images.nasa.gov/details/PIA25434">NASA</a>, public domain.</p>
   <div id="yt-slot"></div>
   <p id="song-status" role="status">Press play when you are ready.</p>
@@ -101,8 +101,8 @@
     <button type="button" id="play-music-list">Play the Music playlist</button>
     <a class="file-link" href="/music/index.html">Own audio files</a>
   </div>
-  <div id="song-list" aria-label="Songs"></div>
-</section>
+  <div id="song-list" aria-label="Songs" role="group"></div>
+</main>
 <section id="ps-channel-music" class="ps-shelves" aria-labelledby="ps-channel-title">
   <h2 id="ps-channel-title">Every public music playlist</h2>
   <div id="ps-yt-shelves"></div>
@@ -115,6 +115,6 @@
 <script type="module" src="/js/yt-shelves.js"></script>
 <script src="/js/site.js" defer></script>
 <script defer src="/js/ps-boost.js"></script>
-<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
 </body>
 </html>

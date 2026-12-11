@@ -29,7 +29,7 @@
 <main id="main" class="csm-wrap">
 <header class="csm-hero ps-buff-hero">
 <div class="csm-hero-art" aria-hidden="true"></div>
-<p class="csm-eyebrow"><svg class="csm-icon"><use href="#i-lock"/></svg> PRIVATE / CREATOR ONLY</p>
+<p class="csm-eyebrow"><svg class="csm-icon" focusable="false"><use href="#i-lock"/></svg> PRIVATE / CREATOR ONLY</p>
 <h1>Shaney C<br>Studio.</h1>
 <p class="csm-lead">Lyrics vault, the seven studio beats, your voice recorded over them, polished in the browser and saved privately.</p>
 </header>
@@ -41,10 +41,10 @@
 
 <div id="studio" class="csm-grid" hidden>
 <section id="quick" class="csm-card csm-wide csm-quick" aria-labelledby="quickTitle">
-<p class="csm-step"><svg class="csm-icon"><use href="#i-mic"/></svg> QUICK CAPTURE</p>
+<p class="csm-step"><svg class="csm-icon" focusable="false"><use href="#i-mic"/></svg> QUICK CAPTURE</p>
 <h2 id="quickTitle">Tap. Sing. It saves itself.</h2>
 <div class="csm-quick-main">
-<button id="quickBtn" class="csm-quick-btn" type="button" aria-pressed="false" aria-describedby="quickStatus"><svg class="csm-quick-icon" aria-hidden="true"><use href="#i-mic"/></svg><span id="quickLabel">Tap to record</span></button>
+<button id="quickBtn" class="csm-quick-btn" type="button" aria-pressed="false" aria-describedby="quickStatus"><svg class="csm-quick-icon" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><span id="quickLabel">Tap to record</span></button>
 <div class="csm-quick-side">
 <p class="csm-quick-clock"><span id="quickClock">0:00</span><span id="quickDot" class="csm-quick-dot" hidden></span></p>
 <canvas id="quickMeter" class="csm-quick-meter" width="600" height="96" aria-hidden="true"></canvas>
@@ -57,7 +57,7 @@
 </section>
 
 <section id="vault" class="csm-card csm-wide">
-<p class="csm-step"><svg class="csm-icon"><use href="#i-pen"/></svg> 01 / LYRICS VAULT</p>
+<p class="csm-step"><svg class="csm-icon" focusable="false"><use href="#i-pen"/></svg> 01 / LYRICS VAULT</p>
 <h2>Your words.</h2>
 <div class="csm-row">
 <label for="draftPick">Draft</label>
@@ -73,7 +73,7 @@
 </section>
 
 <section id="beats" class="csm-card">
-<p class="csm-step"><svg class="csm-icon"><use href="#i-wave"/></svg> 02 / BEAT</p>
+<p class="csm-step"><svg class="csm-icon" focusable="false"><use href="#i-wave"/></svg> 02 / BEAT</p>
 <h2>Pick the beat.</h2>
 <label for="beatPick">Studio beat (original, synthesised on your device)</label>
 <select id="beatPick"></select>
@@ -85,16 +85,16 @@
 </section>
 
 <section id="record" class="csm-card">
-<p class="csm-step"><svg class="csm-icon"><use href="#i-mic"/></svg> 03 / VOICE</p>
+<p class="csm-step"><svg class="csm-icon" focusable="false"><use href="#i-mic"/></svg> 03 / VOICE</p>
 <h2>Record over it.</h2>
 <p>The beat starts when you press record. Wear headphones so the beat stays out of the mic.</p>
 <div class="csm-row"><button id="recStart" type="button">Record take</button><button id="recStop" class="csm-secondary" type="button" disabled>Stop</button></div>
 <p id="recStatus" class="csm-status" role="status"></p>
-<pre id="prompter" class="csm-prompter" aria-label="Lyrics to read while recording"></pre>
+<pre id="prompter" class="csm-prompter" aria-label="Lyrics to read while recording" role="group"></pre>
 </section>
 
 <section id="polish" class="csm-card csm-wide">
-<p class="csm-step"><svg class="csm-icon"><use href="#i-spark"/></svg> 04 / VOCAL POLISH</p>
+<p class="csm-step"><svg class="csm-icon" focusable="false"><use href="#i-spark"/></svg> 04 / VOCAL POLISH</p>
 <h2>Make it sit right.</h2>
 <p>All done in your browser with the Web Audio API. No paid service, nothing leaves the page until you save.</p>
 <fieldset class="csm-toggles"><legend>Polish steps</legend>
@@ -135,6 +135,6 @@
 </section>
 </div>
 </main>
-<footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+<footer class="ps-crisis-footer" aria-label="Crisis and emergency help"><p><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
 </body>
 </html>

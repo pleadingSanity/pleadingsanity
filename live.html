@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en-GB">
 <head>
  <meta charset="utf-8">
@@ -6,7 +6,7 @@
  <meta name="theme-color" content="#9a3412">
  <title>LIVE — Pleading Sanity</title>
  <meta name="description" content="Watch and share creator livestreams with the Pleading Sanity community. Connect your live from a supported streaming platform.">
- <meta name="robots" content="index, follow" />
+ <meta name="robots" content="index, follow" >
  <link rel="canonical" href="https://pleadingsanity.co.uk/live.html">
  <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin>
  <meta property="og:type" content="website">
@@ -210,7 +210,7 @@
  <div id="tab-scheduled" class="live-tab-panel" role="tabpanel" hidden>
  <form id="schedule-form">
  <div class="live-grid">
- <label class="live-field"><span>Upcoming live title</span><input id="schedule-title" maxlength="120" required placeholder="Friday night live"></label>
+ <label class="live-field"><span>Upcoming live title</span><input id="schedule-title" maxlength="120" required placeholder="Friday night live" type="text"></label>
  <label class="live-field"><span>Date &amp; time</span><input id="schedule-when" type="datetime-local" required></label>
  </div>
  <button class="live-btn secondary" type="submit">Save scheduled live</button>
@@ -222,7 +222,7 @@
  <div id="tab-past" class="live-tab-panel" role="tabpanel" hidden>
  <form id="past-form">
  <div class="live-grid">
- <label class="live-field"><span>Replay title</span><input id="past-title" maxlength="120" required placeholder="My latest live"></label>
+ <label class="live-field"><span>Replay title</span><input id="past-title" maxlength="120" required placeholder="My latest live" type="text"></label>
  <label class="live-field"><span>Replay URL</span><input id="past-url" type="url" required placeholder="https://…"></label>
  </div>
  <button class="live-btn secondary" type="submit">Save replay link</button>
@@ -237,7 +237,7 @@
  <h2>Bring your live to the house</h2>
  <p>Already live on YouTube or Twitch? Paste your public stream link below. You can do this before going live (if your platform has scheduled the stream) or while broadcasting. We'll show an embeddable preview when the link supports it, and you can share the stream to the Pleading Sanity feed.</p>
  <form id="live-form">
- <label class="live-field"><span>Stream title</span><input id="live-title" maxlength="120" required placeholder="What are you bringing to the live?"></label>
+ <label class="live-field"><span>Stream title</span><input id="live-title" maxlength="120" required placeholder="What are you bringing to the live?" type="text"></label>
  <label class="live-field"><span>Your public YouTube Live or Twitch URL</span><input id="live-url" type="url" required inputmode="url" placeholder="https://www.youtube.com/live/… or https://www.twitch.tv/…"></label>
  <label class="live-field"><span>Message to the community (optional)</span><textarea id="live-message" maxlength="1000" placeholder="Tell people what you're doing and when to join…"></textarea></label>
  <label class="live-field"><span>Who can see this feed post?</span><select id="share-visibility" required>
@@ -252,7 +252,7 @@
  </div>
  <p class="live-status" id="live-status" role="status" aria-live="polite"></p>
  </form>
- <div class="live-player" id="live-player" aria-label="Stream preview">Your stream preview will appear here when you paste a supported public link.</div>
+ <div class="live-player" id="live-player" aria-label="Stream preview" role="group">Your stream preview will appear here when you paste a supported public link.</div>
  <p class="live-note">This connects supported external streams to the community; it does not start a camera broadcast from this page yet. Native camera-to-live, one-button multistreaming, and guaranteed playback across every platform require a live-video provider and server-side streaming setup that are not currently verified as active.</p>
  </section>
 
@@ -290,7 +290,7 @@
  <p class="live-note">Messages written here stay in this browser and are NOT delivered to the streamer or other viewers. Real-time shared chat is not connected yet.</p>
  <div id="chat-log" class="chat-log" aria-live="polite"></div>
  <form id="chat-form" class="live-chat-form">
- <input id="chat-message" maxlength="280" placeholder="Say something kind…" aria-label="Chat message" required>
+ <input id="chat-message" maxlength="280" placeholder="Say something kind…" aria-label="Chat message" required type="text">
  <button class="live-btn" type="submit">Save note</button>
  </form>
  </section>
@@ -315,7 +315,7 @@
  </section>
  <p class="live-note">Pleading Sanity is built on contribution over clout, love over money, and Evolution, Not Erasure. Keep it real, respect consent, and never share someone else's private moment without permission.</p>
 </main>
-<footer class="ps-footer" role="contentinfo"><div class="ps-footer-inner"><p class="ps-motto">Evolution, Not Erasure</p><div class="ps-footer-links"><a href="/">Home</a><a href="/about.html#support">Support</a><a href="/crisis.html">Crisis</a><a href="/privacy.html">Privacy</a><a href="/community.html">Friends</a></div></div></footer>
+<footer class="ps-footer"><div class="ps-footer-inner"><p class="ps-motto">Evolution, Not Erasure</p><div class="ps-footer-links"><a href="/">Home</a><a href="/about.html#support">Support</a><a href="/crisis.html">Crisis</a><a href="/privacy.html">Privacy</a><a href="/community.html">Friends</a></div></div></footer>
 <script src="/js/site.js" defer></script>
 <script type="module" src="/js/auth.js"></script>
 <script type="module">
@@ -452,5 +452,5 @@ form.addEventListener('submit',async(e)=>{
 <!-- Site music: Man on the Moon (Kid Cudi) — autoplay muted, unmutes on first gesture -->
 <script src="/js/music-player.js" defer></script>
 <script src="/js/reveal.js" defer></script>
-<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer></body>
+<div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><footer class="ps-crisis-footer" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer></body>
 </html>

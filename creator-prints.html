@@ -57,18 +57,18 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid rgba(192,200,208,.15);
 <form id="cpForm" class="cp-form">
 <label class="full">Pick an existing print to edit
 <select id="cpPick"><option value="">New print</option></select></label>
-<label>Name<input name="name" required maxlength="80"></label>
-<label>Short id (letters, numbers, dashes)<input name="id" required maxlength="60" pattern="[a-z0-9][a-z0-9-]{1,59}"></label>
+<label>Name<input name="name" required maxlength="80" type="text"></label>
+<label>Short id (letters, numbers, dashes)<input name="id" required maxlength="60" pattern="[a-z0-9][a-z0-9-]{1,59}" type="text"></label>
 <label class="full">Description (honest: size, material, what it is for)<textarea name="description" rows="3" required maxlength="600"></textarea></label>
 <label>Category<select name="category"><option value="keyring">Keyring</option><option value="desk">Desk</option><option value="organiser">Organiser</option><option value="merch">Brand merch</option><option value="home">Home</option><option value="toy">Toy (needs compliance)</option></select></label>
 <label>Colour<select name="colour"><option value="black">Black</option><option value="white">White</option><option value="black-white">Black and white</option></select></label>
 <label>Material (exact brand)<select name="material"><option>SUNLU PLA+ 1.75 mm, black</option><option>FLASHFORGE Rapid PLA 1.75 mm, white</option><option>SUNLU PLA+ 1.75 mm, black with FLASHFORGE Rapid PLA 1.75 mm, white</option><option>FLASHFORGE Rapid PLA 1.75 mm, white with SUNLU PLA+ 1.75 mm, black</option></select></label>
 <label>Shape<select name="form"><option value="flat">Flat 2D tag (not a toy)</option><option value="3d">3D or articulated figure (keyrings count as toys)</option></select></label>
 <label>Clothing range<select name="range"><option value="">None</option><option value="signature">Signature black set</option><option value="graphic">Graphic capsule</option><option value="womens">Women's set</option></select></label>
-<label>Matches clothing item (e.g. "PS-H01 Crying Brain hoodie")<input name="matches" maxlength="120"></label>
-<label>Batch code (on the parcel insert too)<input name="batch" maxlength="40" value="B001"></label>
+<label>Matches clothing item (e.g. "PS-H01 Crying Brain hoodie")<input name="matches" maxlength="120" type="text"></label>
+<label>Batch code (on the parcel insert too)<input name="batch" maxlength="40" value="B001" type="text"></label>
 <label class="tick"><input name="first_batch" type="checkbox" value="true" checked> First batch (early handmade, reduced price)</label>
-<label class="full">Print file licence (e.g. "Original design, Pleading Sanity" or "MakerWorld commercial licence, link, checked date")<input name="licence" maxlength="300"></label>
+<label class="full">Print file licence (e.g. "Original design, Pleading Sanity" or "MakerWorld commercial licence, link, checked date")<input name="licence" maxlength="300" type="text"></label>
 <label class="full">Material note (blank = standard PLA note)<textarea name="material_note" rows="2" maxlength="400"></textarea></label>
 <label class="full">Warnings (blank = standard keyring warning)<textarea name="warnings" rows="2" maxlength="600"></textarea></label>
 <label>Price (GBP)<input name="price_gbp" type="number" min="0.5" max="500" step="0.01" value="2" required></label>
@@ -79,7 +79,7 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid rgba(192,200,208,.15);
 <label class="full">Photo (WebP, JPEG or PNG, under 3 MB, square is best)<input name="photo_file" type="file" accept="image/webp,image/jpeg,image/png"></label>
 <label class="tick full"><input name="mockup" type="checkbox" value="true"> This photo is a mockup, not the real print (mockups cannot go live)</label>
 <label class="tick full"><input name="compliance" type="checkbox" value="true"> Toy only: technical file complete and the toy is UKCA or CE marked</label>
-<label class="full">Toy technical file reference (e.g. TF-ROCKET-001, batch B001)<input name="compliance_ref" maxlength="120"></label>
+<label class="full">Toy technical file reference (e.g. TF-ROCKET-001, batch B001)<input name="compliance_ref" maxlength="120" type="text"></label>
 <input type="hidden" name="photo"><input type="hidden" name="photo_alt"><input type="hidden" name="weight_g"><input type="hidden" name="print_hours">
 <p class="full" style="display:flex;gap:10px;flex-wrap:wrap"><button class="cp-btn" type="submit">Save</button><button class="cp-btn alt" type="reset" id="cpReset">Clear</button></p>
 <p id="cpStatus" class="full" role="status" aria-live="polite"></p>
@@ -113,6 +113,6 @@ th,td{text-align:left;padding:8px;border-bottom:1px solid rgba(192,200,208,.15);
 </section>
 </div>
 </main>
-<footer class="ps-crisis-footer" role="contentinfo" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
+<footer class="ps-crisis-footer" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
 </body>
 </html>
