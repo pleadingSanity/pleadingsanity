@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-07",
-  "note": "Public music playlists from @shanecooper1872 and @thecreatormma5440, checked with oEmbed on 7 Dec 2026. Other artists play only in the official YouTube player. Gameplay, food, training, photography, documentaries and how-to playlists were skipped.",
+  "updated": "2026-12-11",
+  "note": "Public music playlists from @shanecooper1872 and @thecreatormma5440, checked with oEmbed on 7 Dec 2026. Other artists play only in the official YouTube player. Gameplay, food, training, photography, documentaries and how-to playlists were skipped. Re-checked 11 Dec 2026: 2 videos from the Music playlist were unavailable on YouTube (oEmbed 404) and were moved to skippedVideos.",
   "channels": [
     {
       "id": "UC3q3UpppLMXrq45czZT4_HQ",
@@ -580,16 +580,6 @@
           "watch": "https://www.youtube.com/watch?v=wTnuE3JAmaA"
         },
         {
-          "id": "sioT0DxjfT0",
-          "title": "50 Cent - Mama I'm a Criminal (2026)",
-          "artist": "D2T US and Compton Bred Music",
-          "genre": "hip-hop",
-          "shelf": "hip-hop",
-          "embed": true,
-          "thumbnail": "https://i.ytimg.com/vi/sioT0DxjfT0/hqdefault.jpg",
-          "watch": "https://www.youtube.com/watch?v=sioT0DxjfT0"
-        },
-        {
           "id": "h1kZA_DXExI",
           "title": "Roddy Ricch - Conversations with Myself ( 2026 Official Music Video)",
           "artist": "Worldwide Music",
@@ -718,16 +708,6 @@
           "embed": true,
           "thumbnail": "https://i.ytimg.com/vi/GGlktsJC1VQ/hqdefault.jpg",
           "watch": "https://www.youtube.com/watch?v=GGlktsJC1VQ"
-        },
-        {
-          "id": "fCPMcSg_XDw",
-          "title": "50 Cent - I'm Back (2026)",
-          "artist": "D2T US",
-          "genre": "hip-hop",
-          "shelf": "hip-hop",
-          "embed": true,
-          "thumbnail": "https://i.ytimg.com/vi/fCPMcSg_XDw/hqdefault.jpg",
-          "watch": "https://www.youtube.com/watch?v=fCPMcSg_XDw"
         },
         {
           "id": "i2VrxrGcWl8",
@@ -3349,6 +3329,18 @@
       "title": "Celebrities talk, \"The Law Of Attraction\" (So Inspiring!)",
       "playlist": "Favorites",
       "reason": "Not a music title."
+    },
+    {
+      "id": "sioT0DxjfT0",
+      "title": "50 Cent - Mama I'm a Criminal (2026)",
+      "playlist": "Music",
+      "reason": "Video unavailable on YouTube — oEmbed 404 on 11 Dec 2026; its thumbnail 404s intermittently, so it cannot stay on the shelves."
+    },
+    {
+      "id": "fCPMcSg_XDw",
+      "title": "50 Cent - I'm Back (2026)",
+      "playlist": "Music",
+      "reason": "Video unavailable on YouTube — oEmbed 404 on 11 Dec 2026 and the watch page shows 'Video unavailable'; its thumbnail 404s intermittently, so it cannot stay on the shelves."
     }
   ],
   "uploadsSkipped": [

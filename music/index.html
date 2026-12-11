@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0a0614">
 <title>Free Mental Health Music &amp; Playlists | Pleading Sanity</title>
-<meta name="description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 16 themes—free forever, zero ads.">
+<meta name="description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 17 genres—free forever, zero ads.">
 <link rel="canonical" href="https://pleadingsanity.co.uk/music/index.html">
 <link rel="manifest" href="/music/manifest.json">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
@@ -18,11 +18,11 @@
 <meta property="og:image:alt" content="Silver headphones on the night desk by a teal ring light">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Free Mental Health Music &amp; Playlists | Pleading Sanity">
-<meta name="twitter:description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 16 themes—free forever, zero ads.">
+<meta name="twitter:description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 17 genres—free forever, zero ads.">
 <meta name="twitter:image" content="https://pleadingsanity.co.uk/images/heroes/music-hero.webp">
 
 <meta property="og:title" content="Free Mental Health Music &amp; Playlists | Pleading Sanity">
-<meta property="og:description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 16 themes—free forever, zero ads.">
+<meta property="og:description" content="Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 17 genres—free forever, zero ads.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://pleadingsanity.co.uk/music/index.html">
 <meta property="og:site_name" content="Pleading Sanity">
@@ -69,7 +69,7 @@
       "@id": "https://pleadingsanity.co.uk/music#webpage",
       "url": "https://pleadingsanity.co.uk/music/",
       "name": "Free Mental Health Music & Playlists | Pleading Sanity",
-      "description": "Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 16 themes—free forever, zero ads.",
+      "description": "Listen to 8 original mental health tracks with the story behind why each song matters. Build custom playlists across 17 genres—free forever, zero ads.",
       "isPartOf": {
         "@id": "https://pleadingsanity.co.uk/#website"
       },
@@ -348,6 +348,10 @@
     </div>
     <p id="ps-app-radio-hint" class="note">Radio mode shuffles the P.S AI Playlist continuously. Repeat plays the current track again. Both still wait for you to press play.</p>
     <p id="ps-app-notice" class="note" role="status"></p>
+    <details id="ps-lyrics" class="ps-lyrics" aria-label="Lyrics for the track now playing">
+      <summary>Lyrics <span id="ps-lyrics-track" class="note"></span></summary>
+      <div id="ps-lyrics-body" class="ps-lyrics-body"><p class="note">Lyrics coming soon.</p></div>
+    </details>
     <div id="ps-app-queue-panel" class="ps-queue-panel" hidden>
       <p class="note">This queue stays in the tab. Adding a track does not press play.</p>
       <ol id="ps-app-queue-list"></ol>
@@ -562,6 +566,7 @@
 <script src="/js/music-discover.js" defer></script>
 <script src="/js/ps-reactions.js" defer></script>
 <script src="/js/ps-playlists.js" defer></script>
+<script src="/js/ps-lyrics.js" defer></script>
 <script src="/js/ps-user-playlists.js" defer></script>
 <script src="/js/ps-scroll-polish.js" defer></script>
 <script src="/js/ps-parallax.js" defer></script>

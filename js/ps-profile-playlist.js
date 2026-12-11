@@ -152,11 +152,11 @@
         status.textContent = name + ' has not picked a profile playlist yet.';
         return;
       }
-      render(container, name, tracks, status);
+      render(container, name, tracks, status, username);
     });
   }
 
-  function render(container, name, tracks, status) {
+  function render(container, name, tracks, status, username) {
     var index = -1;
     var audio = document.createElement('audio');
     audio.setAttribute('preload', 'metadata');
@@ -273,11 +273,71 @@
     playIndex(0, false);
     playBtn.textContent = 'Play playlist';
     nowEl.textContent = 'Ready — press Play. Nothing starts by itself.';
+    // Like / Share / Save — this is a public playlist on a member's
+    // own page, so anyone can like it, share its working link, or
+    // (signed-in members) save a copy into their own mixes. Guests
+    // are sent to sign in to save. Likes stay on this device only.
+    var shareRow = el('div', 'ps-profile-playlist-controls');
+    if (window.PSReactions && window.PSReactions.reactionButtons) {
+      shareRow.appendChild(window.PSReactions.reactionButtons('playlist', 'profile:' + (username || 'me'), name + '’s playlist'));
+    }
+    var pageUrl = username
+      ? 'https://pleadingsanity.co.uk/@' + encodeURIComponent(username)
+      : 'https://pleadingsanity.co.uk/profile.html';
+    var shareBtn = document.createElement('button');
+    shareBtn.type = 'button';
+    shareBtn.className = 'ps-profile-playlist-step';
+    shareBtn.textContent = 'Share playlist';
+    shareBtn.setAttribute('aria-label', 'Share ' + name + '’s playlist');
+    shareBtn.addEventListener('click', function () {
+      var text = name + '’s playlist · Pleading Sanity';
+      var done = function (msg) { var old = shareBtn.textContent; shareBtn.textContent = msg; setTimeout(function () { shareBtn.textContent = old; }, 1800); };
+      if (navigator.share) {
+        navigator.share({ title: 'Pleading Sanity Music', text: text, url: pageUrl })
+          .then(function () { done('Shared'); })
+          .catch(function () { if (navigator.clipboard) navigator.clipboard.writeText(text + ' ' + pageUrl).then(function () { done('Link copied'); }, function () { done('Share'); }); });
+      } else if (navigator.clipboard) {
+        navigator.clipboard.writeText(text + ' ' + pageUrl).then(function () { done('Link copied'); }, function () { done('Share'); });
+      }
+    });
+    shareRow.appendChild(shareBtn);
+    var hasSession = false;
+    try { hasSession = !!localStorage.getItem('gotrue.user'); } catch (e) {}
+    if (hasSession) {
+      var saveBtn = document.createElement('button');
+      saveBtn.type = 'button';
+      saveBtn.className = 'ps-profile-playlist-step';
+      saveBtn.textContent = 'Save a copy';
+      saveBtn.setAttribute('aria-label', 'Save a copy of ' + name + '’s playlist to your own mixes');
+      saveBtn.addEventListener('click', function () {
+        function doSave() {
+          if (!window.PSUserPlaylists || !window.PSUserPlaylists.savePlaylist) { saveBtn.textContent = 'Could not save just now'; return; }
+          var ids = tracks.map(function (t) { return t.id; });
+          var saved = window.PSUserPlaylists.savePlaylist(name + '’s playlist', ids);
+          saveBtn.textContent = saved ? 'Saved to your mixes' : 'Playlist cap reached';
+          setTimeout(function () { saveBtn.textContent = 'Save a copy'; }, 2500);
+        }
+        if (window.PSUserPlaylists) { doSave(); return; }
+        var s = document.createElement('script');
+        s.src = '/js/ps-user-playlists.js';
+        s.onload = doSave;
+        s.onerror = function () { saveBtn.textContent = 'Could not save just now'; };
+        document.head.appendChild(s);
+      });
+      shareRow.appendChild(saveBtn);
+    } else {
+      var signin = document.createElement('a');
+      signin.className = 'ps-profile-playlist-step';
+      signin.href = '/login.html?next=' + encodeURIComponent(location.pathname + location.search);
+      signin.textContent = 'Sign in to save a copy';
+      shareRow.appendChild(signin);
+    }
     container.appendChild(head);
     container.appendChild(nowEl);
     container.appendChild(controls);
     container.appendChild(audio);
     container.appendChild(list);
+    container.appendChild(shareRow);
     if (status && status.parentNode === container) container.removeChild(status);
   }
 

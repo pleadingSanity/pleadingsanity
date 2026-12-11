@@ -21,7 +21,7 @@ export const ITEM_ID = /^[a-z0-9][a-z0-9-]{1,59}$/;
 export const PHOTO = /^(\/images\/3d-prints\/[a-z0-9._-]+\.(webp|jpe?g|png|svg)|\/api\/prints\/photo\/[a-z0-9._-]+\.(webp|jpe?g|png))$/i;
 
 export const CATEGORIES = ["toy", "desk", "keyring", "organiser", "merch", "home"] as const;
-export const COLOURS = ["black", "white", "black-white"] as const;
+export const COLOURS = ["black", "white", "black-white", "light-blue"] as const;
 export const STATUSES = ["draft", "live", "retired"] as const;
 export const AGE_RATINGS = ["adult", "14+", "8+", "3+", "0+"] as const;
 export const FORMS = ["flat", "3d"] as const;

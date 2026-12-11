@@ -127,6 +127,104 @@ h3 { font-size: 16px; margin: 18px 0 6px; }
 .foot { max-width: 560px; margin: 0 auto; padding: 0 16px 28px; color: var(--muted); font-size: 12px; text-align: center; }
 @media (max-width: 380px) { h1 { font-size: 28px; } }
 
+/* ---- Muse Forge v3: library, edit, master settings, swatches ---------- */
+.lib-list { display: grid; gap: 10px; margin: 10px 0 18px; }
+.lib-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  padding: 12px; font-size: 14px; line-height: 1.5;
+}
+.lib-card strong { display: block; font-size: 15px; }
+.lib-meta { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.lib-status { display: inline-block; margin-top: 6px; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: var(--bg2); border: 1px solid var(--line); }
+.lib-status.good { color: var(--ok); border-color: var(--ok); }
+.lib-status.warn { color: var(--warn); border-color: var(--warn); }
+.lib-status.bad { color: var(--bad); border-color: var(--bad); }
+.lib-note { display: block; color: var(--muted); font-size: 12px; margin-top: 6px; }
+.lib-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.ghost-btn.small { padding: 6px 12px; font-size: 13px; }
+.count { color: var(--muted); font-size: 13px; font-weight: 400; }
+.swatches { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0; }
+.swatch {
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line);
+  cursor: pointer; padding: 0;
+}
+.swatch.picked { border-color: var(--pink); box-shadow: 0 0 0 3px rgba(255, 79, 216, .4); }
+.swatch.parked { opacity: .45; }
+input[type="color"] { width: 64px; height: 44px; padding: 2px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); cursor: pointer; }
+
+/* ---- Muse Forge v4: printer picker + free model store ------------------ */
+.printer-card {
+  background: linear-gradient(160deg, var(--card), var(--bg2));
+  border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; margin: 14px 0;
+}
+.printer-card .lib-note { margin-top: 8px; }
+.tier-badge {
+  display: inline-block; font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--bg2); text-align: right;
+}
+.tier-badge.tier-1 { color: var(--ok); border-color: var(--ok); }
+.tier-badge.tier-2 { color: var(--warn); border-color: var(--warn); }
+.tier-badge.tier-3 { color: var(--bad); border-color: var(--bad); }
+.printer-card a { color: var(--pink); }
+.licence-note {
+  background: linear-gradient(160deg, var(--card), var(--bg2));
+  border: 1px solid var(--warn); border-radius: var(--radius);
+  padding: 14px 16px; margin: 16px 0; font-size: 14px; line-height: 1.6;
+}
+.store-head { display: flex; gap: 8px; align-items: baseline; }
+.store-head strong { flex: 1; }
+.store-rank {
+  color: var(--pink); font-weight: 800; font-size: 13px; white-space: nowrap;
+}
+.store-link { text-decoration: none; display: inline-block; }
+.store-card .lib-status { margin-top: 8px; }
+
+/* ---- Muse Forge v6: home page images (hero + feature strip) + store thumbnails */
+.hero { margin: 16px 0 4px; }
+.hero-img {
+  width: 100%; height: auto; display: block;
+  border-radius: var(--radius); border: 1px solid var(--line);
+}
+.hero figcaption, .feature-strip figcaption {
+  color: var(--muted); font-size: 13px; text-align: center;
+  margin-top: 8px; line-height: 1.45;
+}
+.feature-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 18px 0 4px; }
+.feature-strip figure { margin: 0; }
+.feature-strip img {
+  width: 100%; height: auto; display: block; aspect-ratio: 1 / 1; object-fit: cover;
+  border-radius: 14px; border: 1px solid var(--line);
+}
+.store-thumb {
+  width: 100%; height: auto; display: block; aspect-ratio: 4 / 3; object-fit: cover;
+  border-radius: 10px; border: 1px solid var(--line); margin-bottom: 10px;
+  background: var(--bg2);
+}
+.store-thumb-missing {
+  width: 100%; aspect-ratio: 4 / 3; display: grid; place-items: center;
+  border-radius: 10px; border: 1px dashed var(--line); margin-bottom: 10px;
+  color: var(--muted); font-size: 13px; text-align: center; padding: 12px;
+  background: var(--bg2);
+}
+@media (max-width: 380px) { .feature-strip { grid-template-columns: 1fr; } }
+
+/* ---- Muse Forge v5: print multiple copies on one plate ------------------ */
+.copies-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.copies-btn {
+  min-width: 44px; padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg2); color: var(--text);
+  font-size: 15px; font-weight: 800;
+}
+.copies-btn.picked { border-color: var(--pink); background: linear-gradient(135deg, var(--violet), var(--pink)); color: #fff; box-shadow: 0 0 0 2px rgba(255, 79, 216, .35); }
+.copies-btn.dup { min-width: 0; border-color: var(--pink); color: var(--pink); }
+.copies-select {
+  padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--bg2); color: var(--text); font-size: 13px; font-weight: 700;
+  cursor: pointer;
+}
+
 /* ---- Muse Forge v2: brain logo, create-your-own, voice, pricing -------- */
 .logo-img { width: 36px; height: 36px; border-radius: 50%; display: block; }
 .brand { align-items: center; }
@@ -153,8 +251,3 @@ input[type="range"] { width: 100%; accent-color: var(--pink); }
 }
 .price-note strong { color: var(--pink); }
 .foot a { color: var(--pink); }
-
-/* Crisis footer — small, at the bottom, tappable (wording matches the rest of the site). */
-.ps-crisis-footer { max-width: 560px; margin: 0 auto; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); color: var(--muted); font-size: 12px; line-height: 1.6; text-align: center; border-top: 1px solid var(--line); }
-.ps-crisis-footer a { color: var(--pink); }
-a.link-btn { display: inline-block; margin-top: 10px; }

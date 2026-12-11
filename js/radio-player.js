@@ -166,6 +166,25 @@
             else { render(); label('radio-status', hasVid ? 'Selected — press Play' : 'No in-page video for this track — use the official link'); }
           });
           li2.appendChild(btn);
+          // Save: this device's own My Playlists (like/share already
+          // exist on this row — vote buttons on the card, share via
+          // data-ps-share). The save id is namespaced so a radio
+          // track can never collide with a P.S AI track id, and
+          // liked songs never enter the P.S AI Playlist.
+          var save = document.createElement('button');
+          save.type = 'button';
+          save.className = 'ps-track-addpl';
+          save.textContent = 'Save';
+          var extId = 'yt-' + (tj.youtubeId || ('radio-' + targetIdx));
+          window.PSExternalTracks = window.PSExternalTracks || {};
+          window.PSExternalTracks[extId] = {
+            title: tj.title || '', artist: tj.artist || '',
+            youtube: (tj.youtubeId ? 'https://www.youtube.com/watch?v=' + tj.youtubeId : official(tj)) || '',
+            genre: tj.genre || ''
+          };
+          save.setAttribute('data-ps-add-playlist', extId);
+          save.setAttribute('aria-label', 'Save ' + tj.title + ' by ' + tj.artist + ' to one of your playlists');
+          li2.appendChild(save);
           full.appendChild(li2);
         })(tracks[visible[v]], visible[v]);
       }

@@ -80,7 +80,13 @@
   // otherwise copy the track link to the clipboard. Never navigates
   // away, never autoplays. The button briefly confirms what happened.
   var MUSIC_PAGE_URL = 'https://pleadingsanity.co.uk/music/index.html';
+  // A shared link must open the track, not just the page: the hash
+  // names the track id, and this page scrolls to it on load (below).
+  function trackUrl(track) {
+    return MUSIC_PAGE_URL + (track && track.id ? '#track-' + encodeURIComponent(track.id) : '');
+  }
   function shareTrack(track, btn) {
+    var url = trackUrl(track);
     var text = (track.title || 'A track') + ' — Pleading Socially · Pleading Sanity';
     var done = function (msg) {
       if (!btn) return;
@@ -89,12 +95,12 @@
       setTimeout(function () { btn.textContent = old; }, 1800);
     };
     if (navigator.share) {
-      navigator.share({ title: 'Pleading Sanity Music', text: text, url: MUSIC_PAGE_URL })
+      navigator.share({ title: 'Pleading Sanity Music', text: text, url: url })
         .then(function () { done('Shared'); })
         .catch(function () { /* user closed the sheet — nothing to say */ });
       return;
     }
-    var payload = text + ' ' + MUSIC_PAGE_URL;
+    var payload = text + ' ' + url;
     function legacyCopy() {
       try {
         var ta = document.createElement('textarea');
@@ -171,6 +177,17 @@
     addpl.setAttribute('aria-label', 'Add ' + track.title + ' to one of your playlists');
     addpl.setAttribute('data-ps-add-playlist', track.id);
     actions.appendChild(addpl);
+    var lyricsBtn = document.createElement('button');
+    lyricsBtn.type = 'button';
+    lyricsBtn.className = 'ps-track-lyrics';
+    lyricsBtn.textContent = 'Lyrics';
+    lyricsBtn.setAttribute('aria-label', 'Show lyrics for ' + track.title);
+    lyricsBtn.addEventListener('click', function () {
+      if (window.PSLyrics && window.PSLyrics.show) window.PSLyrics.show(track.id, track.title);
+      var panel = document.getElementById('ps-lyrics');
+      if (panel) panel.scrollIntoView({ block: 'nearest' });
+    });
+    actions.appendChild(lyricsBtn);
     // Like / Dislike (positive + negative). Front-end only, on this
     // device — see js/ps-reactions.js. Guarded so the card still
     // renders if the reactions script did not load.
@@ -557,9 +574,30 @@
   }
 
   var bound = false;
+  // A shared link ends in #track-<id>: find that track's Play button,
+  // scroll to it and mark it so the person opening the link lands on it.
+  // No autoplay — the link never starts sound by itself.
+  function handleDeepLink() {
+    var m = (location.hash || '').match(/^#track-([A-Za-z0-9_-]+)$/);
+    if (!m) return;
+    var btn = document.querySelector('[data-track-id="' + m[1] + '"]');
+    if (!btn) return;
+    var card = btn.closest ? btn.closest('li') : null;
+    if (card) {
+      card.style.outline = '3px solid #e879f9';
+      card.style.outlineOffset = '3px';
+      card.scrollIntoView({ block: 'center' });
+    } else if (btn.scrollIntoView) {
+      btn.scrollIntoView({ block: 'center' });
+    }
+    var note = $('ps-app-notice');
+    if (note) note.textContent = 'Shared track: press Play to hear it.';
+  }
+
   function mount() {
     if (!$('ps-app')) return;
     renderPlaylists();
+    handleDeepLink();
     renderYourRecent();
     renderCreator();
     bindChips();

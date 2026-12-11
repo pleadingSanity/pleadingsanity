@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pleadingsanity.co.uk/muse-forge/sitemap.xml
