@@ -1,3 +1,44 @@
+# Current AI Family Handoff — 2026-12-11 — Cloudflare AI Worker implementation (review-only PR)
+
+> This entry records a review-only source implementation. It does not authorise merge, deployment, secret creation, production routing, billing changes, or changes to the existing gateway. Shane's approval remains required for deployment and production connection.
+
+## What changed
+
+- Created branch `feat/cloudflare-pleading-sanity-ai-gateway` from canonical `main` at base SHA `fd67cbfc115f0d2b7118b4272f557f0a6f9d1a47`. Opened draft PR #501: https://github.com/pleadingSanity/pleadingsanity/pull/501.
+- Added a source implementation for the existing Cloudflare Worker `pleadingsanity` under `cloudflare/pleadingsanity/`.
+- Added the Workers AI binding `AI` and configured inference through the already-existing dedicated AI Gateway `pleading-sanity-ai`.
+- The dedicated AI Gateway `pleading-sanity-ai` was provisioned separately in Cloudflare on 11 Dec 2026 at 21:49 UTC during this session. Account read-back confirms authentication enabled, 60 requests per 60 seconds (sliding), `collect_logs=false`, cache TTL 0, and Workers AI postpaid billing. This PR references the gateway; it does not change its settings.
+- Only `@cf/openai/gpt-oss-20b` is enabled, for a conservative initial cost profile. `@cf/openai/gpt-oss-120b` is catalogue-listed but deliberately not allowlisted until a separately approved, cost-aware response smoke test is complete. The sample model id `openai/gpt-6.3-astra` was not verified in the Cloudflare model catalogue.
+- Chat endpoint requires a server-side bearer secret named `PS_AI_API_TOKEN`; no secret was created, read or committed. It is intended for trusted server-to-server callers only. No browser-side token or wildcard CORS is added.
+- Requests bypass cache and set `collectLog:false`. Prompt, completion, token, and provider error details are not logged or returned. Worker Logs and traces remain disabled; Workers Issues detection is enabled.
+- Added body/message/output limits, model allowlisting, request IDs, generic upstream errors, a minimal health endpoint, deployment notes, and automated tests.
+- No existing Netlify AI relay, Arron chain, Firebase data, routes, DNS, Worker deployment, production binding, gateway settings after provisioning, secrets, or main-branch files were changed.
+
+## Validation
+
+- Local Node test run after final model-allowlist revision: `node --test tests/cloudflare-ai-worker.test.mjs` — **8 passed, 0 failed**; `node --check` passed.
+- Wrangler TOML parsed successfully with Python `tomllib`.
+- Tests use a mocked AI binding and make no paid model calls.
+- Not verified: a full live GPT-OSS 20B or 120B completion through the deployed Worker; Worker deployment; secret configuration; end-to-end Netlify-to-Worker call; production latency, throughput, or cost. No deploy was performed.
+- Netlify created a PR deploy preview for #501, but it failed with `Build script returned non-zero exit code: 4`. The available deploy metadata does not expose the detailed build log, so the cause is **unknown — not guessed**. This is a branch preview, not a production deployment. The production project’s published deploy was separately read back as `ready` on commit `c52f919fa54da7076edba3d41730a8f006f18b18`. Subsequent commits triggered fresh branch-preview builds; at the latest read, one newer preview was queued (`new`) and another was still building. No successful preview has yet been confirmed.
+
+## Implementation commits
+
+- `cloudflare/pleadingsanity/src/index.js` — `d1805be9dd748c79190a2101e9cc60e3d8170f14`
+- `cloudflare/pleadingsanity/wrangler.toml` — `1554f13e56aef0e2048b999f5a2f6cbaa38709a4`
+- `cloudflare/pleadingsanity/README.md` — `230faa6d44569c1568d847d62be16d750dffb443`
+- `tests/cloudflare-ai-worker.test.mjs` — `65a9197a7e74139e9cef95d7391ff2aed40f6ae4`
+
+## What still needs Shane
+
+1. Review the draft PR and approve or request changes.
+2. After approval, arrange the Worker secret `PS_AI_API_TOKEN` through the secure Cloudflare secret workflow; never place it in GitHub.
+3. Approve a controlled deployment of the existing `pleadingsanity` Worker.
+4. Approve and review a server-side caller integration before any production traffic is routed.
+5. Decide whether to run a paid GPT-OSS 120B smoke test and whether to change the enabled model after reviewing cost and response quality.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — HTML validity fix: deploy unblocked (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for PR #499 (Arron picture-words follow-up, rolled into this PR); the entry below that stays authoritative for PR #497 (Lighthouse fix + Forge bridge + stand, merged 11 Dec as `76793953`); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
