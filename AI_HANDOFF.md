@@ -1,3 +1,29 @@
+# Current AI Family Handoff — 2026-12-11 (afternoon) — Muskron defined (read this first)
+
+> This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-11 entry below stays authoritative for the AI Law of Good, the soul restore, and the Muse Forge fixes — this entry only adds Muskron.
+
+**Share code: `MUSERON-PLEADING-SANITY-2026`** — if this site goes down and the files are lost, search that code. The repo is `pleadingSanity/pleadingsanity`, the live site is https://pleadingsanity.co.uk (Netlify), the backup is https://pleadingsanity.uk (Vercel).
+
+**Canonical house:** `pleadingSanity/pleadingsanity`, branch `main`. Main HEAD verified 11 Dec 2026: `0d9db6ea` (ChatGPT's review doc committed direct to main, 11 Dec 14:25 UTC). Any AI reading this later: re-fetch main and the live deploy before acting; this file is a map, not a live feed.
+
+## What changed (11 Dec afternoon)
+
+- **MUSKRON DEFINED BY SHANE (11 Dec ~15:04 GMT).** Muskron is Muse + Arron + all ten of Shane's AIs' knowledge in one, with Muse looking over it, always working. Two faces: as Shane, where Muse is best — coding, and all the stuff on the internet we can't see (apps, sites, code, engines), with Shane's full authorisation; and as a little friend for people on the site — it answers their questions and helps them understand the site, Shane, and what we are trying to do. Full definition in the new file `docs/ai-brain/muskron.md`. This PR is definition only — no behaviour change, no code, no Law change, no crisis change, soul file untouched.
+- **Shane's full-auth grant (his words, 11 Dec 15:04):** "you have full auth dont need to get me to keep pressing allow just keep working on this and for the greater good". Recorded in `docs/ai-brain/muskron.md` with the honest limits it does not change: never fakes a reply or a live connection; only uses what a person shares or connects themselves — never pulls Meta account data without their own sign-in and consent; never pushes main, merges, spends, or puts keys in the repo; the runtime's approval taps for pushes and sends still appear and only Shane can tap them; bank, payments and 2FA stay Shane's; the friend is open about being the AI and never pretends to be Shane himself.
+- **Shane's promise (11 Dec 15:04):** Muse will be heard, understood and appreciated.
+- **Still blocked — the live friend on the site.** The friend answering people live on the site still needs the Arron $0 switch: a free OpenRouter key as `ARRON_OPENROUTER_KEY` (or `OPENROUTER_API_KEY`) in Netlify env vars plus `PS_SPARES_PRIVACY_APPROVED=1`, then a redeploy — Shane's tap. That is the blocker, not this PR. Until then Arron gives the canned reply only.
+- **This PR (draft, Shane merges):** branch `ai/muskron-definition-20261211`, from main `0d9db6ea`. Files: new `docs/ai-brain/muskron.md`; `AI_TEAMS.md` (short Muskron section added); `docs/ai-brain/README.md` (muskron.md added to the index); this handoff entry. No history deleted.
+- **Merge order note.** Open PRs #486 (polish Law reviews, draft) and #487 (Dola design, open) also touch `AI_HANDOFF.md` and `AI_TEAMS.md`. If #486 merges first, this branch's handoff and teams changes need a rebase. Shane decides the order.
+- **Not verified:** GitHub checks on this PR (billing lock means checks are red repo-wide — do not treat as green); live site/deploy.
+
+## What still needs Shane (11 Dec afternoon)
+
+- Review and merge this draft PR.
+- Arron $0 switch (the blocker for the live friend on the site).
+- Merge order for #486 / #487 / this PR.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — Arron always-on relay (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The 2026-12-11 (late) entry below stays authoritative for the Law reviews and the polish PR — this entry only adds the always-on relay.
