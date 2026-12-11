@@ -1,3 +1,45 @@
+# Current AI Family Handoff — 2026-12-11 — Cloudflare AI Worker implementation (review-only PR)
+
+> This entry records a review-only source implementation. It does not authorise merge, deployment, secret creation, production routing, billing changes, or changes to the existing gateway. Shane's approval remains required for deployment and production connection.
+
+## What changed
+
+- Created branch `feat/cloudflare-pleading-sanity-ai-gateway` from the canonical `main` branch.
+- Added a source implementation for the existing Cloudflare Worker `pleadingsanity` under `cloudflare/pleadingsanity/`.
+- Added the Workers AI binding `AI` and configured inference through the already-existing dedicated AI Gateway `pleading-sanity-ai`.
+- Account read-back on 11 Dec 2026 confirmed that gateway exists with authentication enabled, 60 requests per 60 seconds, `collect_logs=false`, cache TTL 0, and standard Workers AI billing. No gateway settings were changed.
+- Default model is `@cf/openai/gpt-oss-20b` for a conservative initial cost profile. `@cf/openai/gpt-oss-120b` is allowlisted but requires a complete response smoke test before becoming the default. The sample model id `openai/gpt-6.3-astra` was not verified in the Cloudflare model catalogue.
+- Chat endpoint requires a server-side bearer secret named `PS_AI_API_TOKEN`; no secret was created, read or committed. It is intended for trusted server-to-server callers only. No browser-side token or wildcard CORS is added.
+- Requests bypass cache and set `collectLog:false`. Prompt, completion, token, and provider error details are not logged or returned. Worker Logs and traces remain disabled; Workers Issues detection is enabled.
+- Added body/message/output limits, model allowlisting, request IDs, generic upstream errors, a minimal health endpoint, deployment notes, and automated tests.
+- No existing Netlify AI relay, Arron chain, Firebase data, routes, DNS, Worker deployment, production binding, gateway settings, secrets, or main-branch files were changed.
+
+## Validation
+
+- Local Node test run: `node --test tests/cloudflare-ai-worker.test.mjs` — **8 passed, 0 failed**.
+- Wrangler TOML parsed successfully with Python `tomllib`.
+- Source syntax is exercised by the Node test runner.
+- Tests use a mocked AI binding and make no paid model calls.
+- Not verified: a full live GPT-OSS 120B response; live Worker deployment; secret configuration; end-to-end Netlify-to-Worker call; production latency, throughput, or cost. No deploy was performed.
+
+## Implementation commits
+
+- `cloudflare/pleadingsanity/src/index.js` — `c7a063a548bb5dea1f6950038b0be6f329ace5b3`
+- `cloudflare/pleadingsanity/wrangler.toml` — `1554f13e56aef0e2048b999f5a2f6cbaa38709a4`
+- `cloudflare/pleadingsanity/README.md` — `5582ab6be6d6c793327d9e255aca88082dea4a62`
+- `tests/cloudflare-ai-worker.test.mjs` — `cda7c00cf660df65337d8381153587fbf1690df0`
+
+## What still needs Shane
+
+1. Review the draft PR and approve or request changes.
+2. After approval, arrange the Worker secret `PS_AI_API_TOKEN` through the secure Cloudflare secret workflow; never place it in GitHub.
+3. Approve a controlled deployment of the existing `pleadingsanity` Worker.
+4. Approve and review a server-side caller integration before any production traffic is routed.
+5. Decide whether to run a paid GPT-OSS 120B smoke test and whether to change the default model after reviewing cost and response quality.
+
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — HTML validity fix: deploy unblocked (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for PR #499 (Arron picture-words follow-up, rolled into this PR); the entry below that stays authoritative for PR #497 (Lighthouse fix + Forge bridge + stand, merged 11 Dec as `76793953`); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
