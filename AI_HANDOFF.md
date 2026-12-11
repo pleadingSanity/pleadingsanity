@@ -7,6 +7,12 @@
 **Implementation checkpoint:** `ca4f5c43928d80e124f7ef03d0cb53d3f881f1eb` (test file commit; app and service-worker fixes precede it in this branch).  
 **Scope:** independent code reliability, offline persistence, cache isolation, evidence and release readiness. No crisis files or crisis wording changed.
 
+## PR #483 and catalogue follow-up — 11 Dec 2026
+
+- Draft PR #483 was opened at initial head `c2d5e2ca61ec64cc13f362c263ad355f7017eaeb`; it remains unmerged and Shane retains approval. The subsequent handoff update is part of the same PR, so the live PR metadata is the source of truth for the final head SHA.
+- Three PR workflow runs were returned as failures: CodeQL Advanced run `48725328223`, Whole ecosystem static audit run `48725328442`, and APIsec run `48725328487`. Their jobs also returned failure. Sampled job-log retrieval returned BlobNotFound, so the failure causes are unknown. Do not claim the failures are caused by billing without evidence.
+- The main print catalogue `data/prints.json` contains 32 item rows, 31 photo references and 23 unique photo paths; all 31 referenced paths exist in the main tree. This is not proof of 35 photos, and it is separate from Muse Forge's Ready model control, which remains disabled in the app UI.
+
 ## What was verified on main
 
 - Main HEAD was fetched from GitHub's `refs/heads/main` and resolves to the exact SHA above. PR #477 is merged as `1c0bea188e18fef2d86c53da7fcf841a48dfd5ee`; PR #482 is merged as the current HEAD.
