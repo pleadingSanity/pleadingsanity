@@ -1,0 +1,13 @@
+name = "pleadingsanity"
+main = "src/index.js"
+compatibility_date = "2026-12-11"
+workers_dev = true
+
+[ai]
+binding = "AI"
+
+[observability]
+enabled = false
+
+[observability.issues]
+enabled = true
