@@ -1,3 +1,33 @@
+# Current AI Family Handoff — 2026-12-11 — Cloudflare AI Gateway groundwork (review only)
+
+> Source base: `main` at `fd67cbfc115f0d2b7118b4272f557f0a6f9d1a47`. Work is in `ai/cloudflare-ai-gateway-20261211`, created from the restored `dolas-duplicate` sandbox. The Cloudflare AI Gateway `pleading-sanity-ai` was created in the account. No Worker upload, deployment, route enablement, DNS change, secret creation, production edit, PR merge or live-site integration was performed.
+
+## What changed
+
+- Added `cloudflare/pleadingsanity/worker.mjs`: server-to-server-only `POST /v1/chat`, minimal `GET /health`, bearer-secret authentication, constant-time token comparison, strict body/message validation, 32 KiB request cap, 20-message cap, 4,000-character message cap, 64–2,048 output-token bounds, fixed model allow-list, generic provider errors and no prompt/completion logging.
+- Added `cloudflare/pleadingsanity/wrangler.toml`: targets the existing Worker name `pleadingsanity`, declares the Workers AI `AI` binding and gateway ID, and specifies an isolated workers.dev endpoint for a future approved deployment. No custom domain or DNS route is included.
+- Added `cloudflare/pleadingsanity/worker.test.mjs` and `README.md` with mocked-binding tests, secret setup instructions and the deployment boundary.
+- Gateway settings: authentication enabled; request collection disabled; cache TTL zero; sliding rate limit 60 requests per 60 seconds; Workers AI postpaid billing mode. Gateway has no configured provider API keys. Gateway is not yet called by the deployed Worker.
+- The existing deployed `pleadingsanity` Worker was read-only inspected: it still serves `Hello world`, has no bindings, and its workers.dev route is disabled. Its live configuration remains untouched.
+- Arron's existing Netlify AI chain and its GPT → Claude → Gemini → Grok → local order were not changed. A server-side Netlify adapter is a separate follow-up and is deliberately not claimed as complete.
+
+## Verification
+
+- Local `node --test worker.test.mjs`: **5 passed, 0 failed**, using a mocked AI binding; no paid inference calls.
+- The prior Cloudflare catalogue check confirmed the GPT-OSS 20B and 120B model IDs exist. A separate 20B account inference request returned `success: true`; the 120B end-to-end inference path is not yet proven.
+- No Wrangler deploy, live Worker request, live secret/auth test, Netlify adapter test, GitHub Actions run, production test or independent AI review was performed.
+- Implementation commit sequence: `9f264f04cb9d2d8e6b3ace797940ff4eca49d487`, `7a07fcd84c79a2589c70f79ae7d5e297528ff59c`, `adc19ea412f82c21493faae4a0511e95461ac3c0`, `9c9faee9e24e955bc010d61ef07487119334f55b`, `f39363f5bcec5612514f85cb57c16b6d13082b92`.
+
+## Remaining gates for Shane
+
+- Review the draft PR and decide whether the proposed server-to-server endpoint and workers.dev exposure are acceptable.
+- Before deployment, create a high-entropy `PS_AI_WORKER_TOKEN` in Cloudflare secret storage and configure the same secret only in the future Netlify server-side adapter. No secret value is stored here.
+- Build and test that adapter using existing auth/rate-limit conventions without changing Arron's locked provider order.
+- Run Wrangler validation and a live 20B + 120B inference test after the secret and binding are configured.
+- Deploy only after Shane's explicit approval. Rollback is to revert the PR and leave the currently deployed Worker unchanged; the unused gateway can remain inert unless Shane requests its removal.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — HTML validity fix: deploy unblocked (read this first)
 
 > This dated snapshot supersedes older status statements below only where it explicitly says so. It does not authorise production changes, merges, deployments, billing changes, DNS edits, or secret access. Verify live state again before acting. The entry below stays authoritative for PR #499 (Arron picture-words follow-up, rolled into this PR); the entry below that stays authoritative for PR #497 (Lighthouse fix + Forge bridge + stand, merged 11 Dec as `76793953`); the relay entry below that stays authoritative for the Arron always-on relay; the Law-reviews entry below that stays authoritative for the Law as merged in PR #484 and the polish PR #486 (merged 11 Dec 15:34 as `b1c29628`).
