@@ -13,6 +13,7 @@ import { optionalUser } from "../lib/social.js";
 // Same key names and model ids the live chain uses, so a probe tests exactly what Arron calls.
 // CURRENT_MODELS mirrors the soul chain (a test keeps them in step); a retired env id is ignored the same way.
 import { CURRENT_MODELS, GEMINI_DIRECT_MODEL, chooseModel, keySources, resolveKey } from "../lib/provider-config.js";
+import { relayStatus, relayStore } from "../lib/ai-relay.js";
 const json = (body: unknown, status = 200) =>
   Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
 const nonEmpty = (v: string | undefined) => Boolean(v && v.trim().length > 8);
@@ -90,7 +91,7 @@ export default async (req: Request, context: Context) => {
     }
   }
   if (probeLevel === "0") {
-    return json({ ok: true, chain: ["openai", "anthropic", "gemini", "grok"], keys, keySources: sources, budget, note: "Key presence + budget only. Active probes require verified owner login, rate limiting and any configured PS_PROBE_TOKEN." });
+    return json({ ok: true, chain: ["openai", "anthropic", "gemini", "grok"], keys, keySources: sources, budget, relay: await relayStatus(relayStore()), note: "Key presence + budget only. Active probes require verified owner login, rate limiting and any configured PS_PROBE_TOKEN." });
   }
   const openaiKey = resolveKey("openai", env).value;
   const anthropicKey = resolveKey("anthropic", env).value;
@@ -122,6 +123,6 @@ export default async (req: Request, context: Context) => {
     chatProbe("gemini-fallback", `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model.geminiFallback)}:generateContent`, { "x-goog-api-key": geminiKey }, { contents: [{ parts: [{ text: "hi" }] }], generationConfig: { maxOutputTokens: 1 } }),
     chatProbe("grok", "https://api.x.ai/v1/chat/completions", { Authorization: `Bearer ${grokKey}` }, { model: model.grok, max_tokens: 1, messages: [{ role: "user", content: "hi" }] }),
   ]);
-  return json({ ok: true, probed: 2, keys, keySources: sources, budget, model, chat, note: "Real 1-token chat per provider — status + error snippet. No keys or content returned." });
+  return json({ ok: true, probed: 2, keys, keySources: sources, budget, model, chat, relay: await relayStatus(relayStore()), note: "Real 1-token chat per provider — status + error snippet. No keys or content returned." });
 };
 export const config: Config = { path: "/api/ops/ai-probe" };

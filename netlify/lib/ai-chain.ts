@@ -51,6 +51,14 @@ import {
   recordProviderStatus,
   resolveKey,
 } from "./provider-config.js";
+import {
+  coverPendingTasks,
+  markProviderBack,
+  queuePendingTask,
+  recordRelayEvent,
+  relayStore,
+  relaySummary,
+} from "./ai-relay.js";
 
 // Every lab gets at most 15s (GEMINI_STEP_MS). A timeout steps down to the next mind.
 // The previous 4.5s cap aborted reasoning models before they wrote a reply.
@@ -89,16 +97,13 @@ const openaiDirect = openaiKey.value && !openaiKey.dropIn && !process.env.OPENAI
 // music models, and Space Bunny, which retires on 5 Oct 2026.
 // PRIVACY: messages sent to these spares go through OpenRouter. The privacy page must say so.
 // Personal chats (Arron, the finance helper) skip them unless PS_SPARES_PRIVACY_APPROVED is set.
+// Verified live 11 Dec 2026 (OpenRouter /api/v1/models, crawled 15:22 UTC):
+// only these 2 of the 9 were still listed. The other 7 (qwen, ling, laguna,
+// laguna-small, apodex, dots, north-code) are gone from OpenRouter's free list.
+// New labs need a privacy check on their data terms before being added.
 const FREE_SPARES: { name: string; model: string }[] = [
   { name: "gemma", model: "google/gemma-4-31b-it:free" },
-  { name: "qwen", model: "qwen/qwen3.8-27b:free" },
   { name: "gemma-small", model: "google/gemma-4-26b-a4b-it:free" },
-  { name: "ling", model: "inclusionai/ling-3.0-flash-sante:free" },
-  { name: "laguna", model: "poolside/laguna-s-2.1:free" },
-  { name: "laguna-small", model: "poolside/laguna-xs-2.1:free" },
-  { name: "apodex", model: "apodex/apodex-1.1-mini:free" },
-  { name: "dots", model: "dots-studio/dots-3-note-preview:free" },
-  { name: "north-code", model: "cohere/north-mini-code:free" },
 ];
 const PAID_SPARES: { name: string; model: string }[] = [
   { name: "ling-paid", model: "inclusionai/ling-3.1-flash" },
@@ -532,6 +537,16 @@ function recordHop(provider: string, success: boolean, status?: string | number,
   b.failures += 1;
   if (b.failures >= FAILURE_THRESHOLD) b.until = Date.now() + COOLDOWN_MS;
   rememberFailure(provider, status);
+  // Always-on relay: a quota failure means this hop ran out of data. Record
+  // the event and queue the work; another mind answering covers it (runChain).
+  // Auth/network/model failures are events only — the chain already hands on
+  // to the next mind. Best-effort: a relay failure never breaks a reply.
+  const failureClass = classifyFailure(status);
+  if (failureClass === "quota" || failureClass === "auth" || failureClass === "network" || failureClass === "model") {
+    const detail = typeof status === "number" ? `HTTP ${status}` : String(status ?? failureClass).slice(0, 140);
+    void recordRelayEvent(relayStore(), { provider, reason: failureClass, detail });
+    if (failureClass === "quota") void queuePendingTask(relayStore(), { provider, reason: "quota" });
+  }
   console.warn(`[AI-HOP-FAIL] hop=${provider} status=${status ?? "error"}`);
 }
 
@@ -540,7 +555,16 @@ function recordHop(provider: string, success: boolean, status?: string | number,
 export async function runChain(system: string, turns: Turn[], opts: ChainOptions = {}) {
   const { creator = false, maxTokens = 700, spares = true } = opts;
   const deadline = deadlineFor(opts);
-  await admit(opts);
+  try {
+    await admit(opts);
+  } catch (error) {
+    if (error instanceof OverBudget) {
+      // Site-wide daily budget spent: the relay records it; the local
+      // fallback still answers. Best-effort: never breaks the reply.
+      void recordRelayEvent(relayStore(), { provider: "site-budget", reason: "daily-budget", detail: "daily AI budget reached (PS_AI_DAILY_CAP)" });
+    }
+    throw error;
+  }
   const context = fitTurns(turns);
   const callers: Record<string, () => Promise<{ text: string; model: string } | string>> = {};
   for (const link of CHAIN) {
@@ -598,6 +622,13 @@ export async function runChain(system: string, turns: Turn[], opts: ChainOptions
   }
   try {
     const won = await walkProviders(CHAIN.map((link) => link.provider), callers);
+    // A mind answered: the winner's own queued work is back, and work handed
+    // on from down minds is covered by the winner. Sequential, so the cover
+    // never overwrites the provider-back mark. Best-effort, never blocks a reply.
+    void (async () => {
+      await markProviderBack(relayStore(), won.provider);
+      await coverPendingTasks(relayStore(), won.provider);
+    })();
     return { text: won.text, provider: won.provider as Provider, model: won.model };
   } catch (error) {
     if (error instanceof OutOfTime) throw new Error("Every AI provider failed (time budget spent)");
@@ -634,6 +665,7 @@ export function chainDiagnostics() {
     models: Object.fromEntries(CHAIN.map((link) => [link.provider, { model: link.model, source: choices[link.provider]?.source ?? "soul", ignoredEnv: choices[link.provider]?.ignored ?? null }])),
     keySources: keySources(),
     spares: { wired: true, personalChatsAllowed: personalSparesAllowed() },
+    relay: relaySummary(),
   };
 }
 
