@@ -1,10 +1,7 @@
 const SERVICE_NAME = "pleading-sanity-ai";
 const GATEWAY_ID = "pleading-sanity-ai";
 const DEFAULT_MODEL = "@cf/openai/gpt-oss-20b";
-const ALLOWED_MODELS = new Set([
-  "@cf/openai/gpt-oss-120b",
-  "@cf/openai/gpt-oss-20b",
-]);
+const ALLOWED_MODELS = new Set(["@cf/openai/gpt-oss-20b"]);
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_MESSAGES = 32;
 const MAX_MESSAGE_CHARS = 16 * 1024;
@@ -34,16 +31,13 @@ function validatePayload(payload) {
   if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
     return { error: "invalid_request", message: "The request body must be a JSON object." };
   }
-
   const model = payload.model === undefined ? DEFAULT_MODEL : payload.model;
   if (typeof model !== "string" || !ALLOWED_MODELS.has(model)) {
     return { error: "unsupported_model", message: "The requested model is not enabled for this service." };
   }
-
   if (!Array.isArray(payload.messages) || payload.messages.length < 1 || payload.messages.length > MAX_MESSAGES) {
     return { error: "invalid_messages", message: `messages must contain between 1 and ${MAX_MESSAGES} items.` };
   }
-
   let totalChars = 0;
   let hasUserMessage = false;
   for (const message of payload.messages) {
@@ -65,17 +59,14 @@ function validatePayload(payload) {
   if (!hasUserMessage) {
     return { error: "invalid_messages", message: "At least one user message is required." };
   }
-
   const maxTokens = payload.max_tokens === undefined ? 768 : payload.max_tokens;
   if (!Number.isInteger(maxTokens) || maxTokens < 1 || maxTokens > MAX_OUTPUT_TOKENS) {
     return { error: "invalid_max_tokens", message: `max_tokens must be an integer from 1 to ${MAX_OUTPUT_TOKENS}.` };
   }
-
   const reasoningEffort = payload.reasoning_effort === undefined ? "medium" : payload.reasoning_effort;
   if (!["low", "medium", "high"].includes(reasoningEffort)) {
     return { error: "invalid_reasoning_effort", message: "reasoning_effort must be low, medium or high." };
   }
-
   return {
     value: {
       model,
@@ -101,22 +92,18 @@ async function handleChat(request, env, requestId) {
   if (typeof configuredToken !== "string" || configuredToken.length < 32) {
     return json({ error: { code: "service_not_configured", message: "The AI service is not configured." }, request_id: requestId }, 503, requestId);
   }
-
   const authorization = request.headers.get("authorization") || "";
   const match = /^Bearer\s+(.+)$/i.exec(authorization);
   if (!match || !constantTimeEqual(match[1], configuredToken)) {
     return json({ error: { code: "unauthorized", message: "A valid bearer token is required." }, request_id: requestId }, 401, requestId);
   }
-
   if (!env.AI || typeof env.AI.run !== "function") {
     return json({ error: { code: "ai_binding_unavailable", message: "The AI service is temporarily unavailable." }, request_id: requestId }, 503, requestId);
   }
-
   const declaredLength = Number(request.headers.get("content-length") || 0);
   if (declaredLength > MAX_BODY_BYTES) {
     return json({ error: { code: "request_too_large", message: "The request body is too large." }, request_id: requestId }, 413, requestId);
   }
-
   let rawBody;
   try {
     rawBody = await request.text();
@@ -126,19 +113,16 @@ async function handleChat(request, env, requestId) {
   if (new TextEncoder().encode(rawBody).byteLength > MAX_BODY_BYTES) {
     return json({ error: { code: "request_too_large", message: "The request body is too large." }, request_id: requestId }, 413, requestId);
   }
-
   let payload;
   try {
     payload = JSON.parse(rawBody);
   } catch {
     return json({ error: { code: "invalid_json", message: "The request body must contain valid JSON." }, request_id: requestId }, 400, requestId);
   }
-
   const validated = validatePayload(payload);
   if (validated.error) {
     return json({ error: { code: validated.error, message: validated.message }, request_id: requestId }, 400, requestId);
   }
-
   try {
     const result = await env.AI.run(
       validated.value.model,
@@ -155,12 +139,10 @@ async function handleChat(request, env, requestId) {
         },
       },
     );
-
     const content = extractAssistantText(result);
     if (content === null) {
       return json({ error: { code: "invalid_model_response", message: "The AI provider returned an unsupported response." }, request_id: requestId }, 502, requestId);
     }
-
     return json({
       id: requestId,
       object: "chat.completion",
@@ -178,23 +160,18 @@ export default {
   async fetch(request, env) {
     const requestId = makeRequestId();
     const url = new URL(request.url);
-
     if (url.pathname === "/health" && request.method === "GET") {
       return json({ ok: true, service: SERVICE_NAME }, 200, requestId);
     }
-
     if (url.pathname !== "/v1/chat/completions") {
       return json({ error: { code: "not_found", message: "Route not found." }, request_id: requestId }, 404, requestId);
     }
-
     if (request.method !== "POST") {
       return json({ error: { code: "method_not_allowed", message: "Use POST for this route." }, request_id: requestId }, 405, requestId);
     }
-
     if (!(request.headers.get("content-type") || "").toLowerCase().includes("application/json")) {
       return json({ error: { code: "unsupported_media_type", message: "Content-Type must be application/json." }, request_id: requestId }, 415, requestId);
     }
-
     return handleChat(request, env, requestId);
   },
 };
