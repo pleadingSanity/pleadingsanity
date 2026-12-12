@@ -1,3 +1,37 @@
+# Current AI Family Handoff — 2026-12-12 — Cloudflare Worker preview-build blocker
+
+> Review-only, preview configuration repair. This change enables Cloudflare's non-production Worker Previews; it does not change the production Worker, gateway, secret bindings, runtime routes, DNS, or production deployment. Shane retains final merge and production authority.
+
+## Evidence and root cause
+
+- Canonical repository: `pleadingSanity/pleadingsanity`, base SHA `cc01bdcd8b2f4c419a6d6eab22cdc944c5a0d966`.
+- Cloudflare account read-back found Workers Builds connected to the canonical GitHub repository for both `pleadingsanity` and `pleadingsanity1`. Both automatically attempted preview builds for PR branches.
+- Retrieved the actual Cloudflare build logs for PR #503. Both builds completed dependency installation and the root `npm run build`, then failed at `npx wrangler preview` with: `Your Wrangler configuration is missing a previews block to run this command.`
+- The Cloudflare docs confirm that `wrangler preview` requires a `previews` block; an empty block is valid. Production settings remain top-level and separate from preview settings.
+- This is an infrastructure/configuration blocker, not a Muse Forge code failure.
+
+## Change
+
+- `cloudflare/pleadingsanity/wrangler.toml`: add an empty `[previews]` block, explicitly marked preview-only.
+- `tests/cloudflare-ai-worker.test.mjs`: add a regression assertion that the required block remains present.
+- No production deploy command, model allowlist, gateway ID, AI binding, token, runtime setting, route or secret was changed.
+
+## Verification
+
+- Actual Cloudflare logs establish the pre-change failure on both connected Worker builds.
+- The config change is additive and does not alter the top-level production configuration.
+- Targeted Node test is included but has not yet been executed in a local Node runtime in this session. Require GitHub CI and Cloudflare preview build results before considering the repair verified.
+- No paid inference request was made. No Worker production deployment occurred.
+
+## Review gates
+
+1. Review the exact one-block Wrangler change and test.
+2. Require the new config regression test to pass.
+3. Confirm both Worker previews complete without promoting either Worker to production.
+4. Keep production deployments and server-side caller integration behind Shane's explicit approval.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — Cloudflare AI Worker implementation (review-only PR)
 
 > This entry records a review-only source implementation. It does not authorise merge, deployment, secret creation, production routing, billing changes, or changes to the existing gateway. Shane's approval remains required for deployment and production connection.
