@@ -78,7 +78,7 @@
       var raw = localStorage.getItem(CFG_KEY);
       if (raw) {
         var safe = safeCfg(JSON.parse(raw));
-        localStorage.setItem(CFG_KEY, JSON.stringify(safe));
+        try { localStorage.setItem(CFG_KEY, JSON.stringify(safe)); } catch (e) {}
         return safe;
       }
     } catch (e) { /* fresh start */ }
