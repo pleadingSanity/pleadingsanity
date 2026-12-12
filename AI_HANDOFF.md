@@ -1,3 +1,50 @@
+# Current AI Family Handoff — 2026-12-12 — Cloudflare Worker preview-build blocker
+
+> Review-only, preview configuration repair. This change enables Cloudflare's non-production Worker Previews; it does not change the production Worker, gateway, secret bindings, runtime routes, DNS, or production deployment. Shane retains final merge and production authority.
+
+## Evidence and root cause
+
+- Canonical repository: `pleadingSanity/pleadingsanity`, base SHA `cc01bdcd8b2f4c419a6d6eab22cdc944c5a0d966`.
+- Cloudflare Workers Builds has two GitHub-linked Worker configurations for this repository: `pleadingsanity` and `pleadingsanity1`. Both had preview builds enabled.
+- The actual PR #503 Cloudflare logs showed that `npx wrangler preview` failed because the active Wrangler config did not contain a `previews` block.
+- A second inspection established why the nested config was not being read: both Workers' `previews_base_config.root_directory` values were `/`, while the actual Worker source and `wrangler.toml` are in `/cloudflare/pleadingsanity`.
+- The first source-only change adding `[previews]` was therefore insufficient until the preview build root was corrected. This was confirmed by a repeat build that still failed with the same missing-block error while running from `/`.
+- Cloudflare's actual build API read-back confirmed both preview configs were changed to `root_directory=/cloudflare/pleadingsanity` and `build_command=echo 'No build step required for this Worker'`. The preview deploy command remains `npx wrangler preview`.
+- Both Workers' production settings were read back unchanged: `root_directory=/`, `build_command=npm run build`, `deploy_command=npx wrangler deploy`. No production build setting was changed.
+- The duplicate placeholder Worker `pleadingsanity1` has no routes, custom domain, workers.dev access, or bindings. Its preview builds have now been disabled (`previews_enabled=false`) to stop duplicate builds. Its Worker script and production settings were not deleted or changed. The canonical `pleadingsanity` Worker remains the only one with preview builds enabled.
+
+## Change
+
+- `cloudflare/pleadingsanity/wrangler.toml`: add an empty `[previews]` block, explicitly preview-only.
+- `tests/cloudflare-ai-worker.test.mjs`: add a regression assertion that the required block remains present.
+- Cloudflare Workers Builds preview settings only: point both linked preview configurations at the actual Worker folder and use a no-op build command because the Worker has no separate package build step. Existing production settings are untouched.
+- No production deploy command, model allowlist, gateway ID, AI binding, token, runtime setting, route, DNS record or secret was changed.
+
+## Verification
+
+- Both connected Cloudflare Worker preview builds completed successfully on the code/config commit `394ad7cd0ae9cb7687bd89e73c9dffe117fda57a`:
+  - `pleadingsanity`: build `b0d582a3-4620-40c5-9699-787f22767e68`, outcome `success`.
+  - `pleadingsanity1`: build `d0265ba8-9376-48c9-a69b-a36e8b169276`, outcome `success`.
+- Both logs end with `Success: Deploy command completed`. Neither is a production deployment.
+- The later handoff-only commit `6720d9f9657cbbf00fab2aaec95e72d09b30a117` was not rebuilt; its Cloudflare preview builds were cancelled to avoid duplicate no-code-change runs.
+- Both previews have no active public URL because `preview_urls` remains disabled. No public preview endpoint is exposed without a separate security decision.
+- The preview build warns that the production `AI` binding is not configured for Previews. This is intentional: no Preview AI binding or token was added, so the preview cannot make paid inference calls.
+- The focused Node regression tests are registered in `.github/workflows/continuous-quality-audit.yml`. It runs `tests/cloudflare-ai-worker.test.mjs` and `tests/muse-forge-security.test.mjs` when present, so each is covered on its relevant PR branch without failing main before the file exists.
+- Main commit `cc01bdcd` has 13 failed workflow runs, including the `Deploy` workflow. Its `House check` job failed, so the `Sync • Build • Live` job was skipped. The actual GitHub job logs return BlobNotFound through the connected tool.
+- I independently rechecked all 51 manifest, file-existence, crisis/support, Arron contact, live-offer, OAuth, login/signup, API-route, navigation and sitemap assertions from `.github/workflows/deploy.yml`; all pass against current `main`. The binary `assets/theme/sky.jpg` also exists (confirmed through base64 retrieval). The House-check failure therefore remains unexplained without its actual runner log; do not bypass the guard.
+- Netlify production remains on commit `c52f919fa54da7076edba3d41730a8f006f18b18`, while main `cc01bdcd` is 25 commits and 281 files ahead. Main has the no-tracking privacy/crisis/Arron pages and `css/ps-themes.css`; production still has trackers on those pages and lacks that stylesheet. Deploying main would release all 281 file changes, not just the CSS/privacy fix. No production deploy was made.
+- Netlify PR preview `6b1cbb6fdd1b5ba61378e3bd` failed with exit code 4. A separate read-only Netlify Agent Runner diagnosis is running; no site files, environment variables, settings or production deploys were changed by that run.
+- No paid inference request was made.
+
+## Review gates
+
+1. Review the exact one-block Wrangler change and test.
+2. Require the new config regression test to pass.
+3. Confirm both Worker previews complete without promoting either Worker to production.
+4. Keep production deployments and server-side caller integration behind Shane's explicit approval.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — Cloudflare AI Worker implementation (review-only PR)
 
 > This entry records a review-only source implementation. It does not authorise merge, deployment, secret creation, production routing, billing changes, or changes to the existing gateway. Shane's approval remains required for deployment and production connection.
