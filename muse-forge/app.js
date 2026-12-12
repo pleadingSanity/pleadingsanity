@@ -60,15 +60,32 @@
   var CFG_KEY = 'museforge.cfg.v1';
   var cfg = loadCfg();
 
+  // Only non-credential preferences may survive a reload. Older releases
+  // stored the whole config, so loadCfg also rewrites any legacy record and
+  // drops printer serial/check code and session-only demo mode immediately.
+  function safeCfg(source) {
+    source = source && typeof source === 'object' ? source : {};
+    return Object.assign({}, DEFAULT_CFG, {
+      cloudUrl: typeof source.cloudUrl === 'string' ? source.cloudUrl : DEFAULT_CFG.cloudUrl,
+      printerIp: typeof source.printerIp === 'string' ? source.printerIp : DEFAULT_CFG.printerIp,
+      bridgeHost: typeof source.bridgeHost === 'string' ? source.bridgeHost : DEFAULT_CFG.bridgeHost,
+      printerId: typeof source.printerId === 'string' ? source.printerId : DEFAULT_CFG.printerId,
+      profile: typeof source.profile === 'string' ? source.profile : DEFAULT_CFG.profile
+    });
+  }
   function loadCfg() {
     try {
       var raw = localStorage.getItem(CFG_KEY);
-      if (raw) return Object.assign({}, DEFAULT_CFG, JSON.parse(raw));
+      if (raw) {
+        var safe = safeCfg(JSON.parse(raw));
+        localStorage.setItem(CFG_KEY, JSON.stringify(safe));
+        return safe;
+      }
     } catch (e) { /* fresh start */ }
     return Object.assign({}, DEFAULT_CFG);
   }
   function saveCfg() {
-    try { localStorage.setItem(CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+    try { localStorage.setItem(CFG_KEY, JSON.stringify(safeCfg(cfg))); } catch (e) {}
   }
 
   /* ---------------- input checks ------------------------------------------ */
