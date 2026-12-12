@@ -11,3 +11,7 @@ enabled = false
 
 [observability.issues]
 enabled = true
+
+# Cloudflare Workers Builds requires this block for `wrangler preview`.
+# It is preview-only; production settings above remain unchanged.
+[previews]
