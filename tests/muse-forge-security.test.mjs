@@ -71,6 +71,12 @@ test('service worker ignores paths outside its app scope and never uses global c
     respondWith: () => { responded = true; }
   });
   assert.equal(responded, false, 'other site routes are outside the Forge worker scope');
+  let logoResponded = false;
+  handlers.fetch({
+    request: { method: 'GET', url: 'https://example.test/assets/images/brand/crying-brain-logo-clear-256.webp', mode: 'no-cors' },
+    respondWith: () => { logoResponded = true; }
+  });
+  assert.equal(logoResponded, true, 'only the explicit existing logo shell asset is allowed outside the app path');
   assert.doesNotMatch(serviceWorker, /\bcaches\.match\s*\(/);
   assert.match(serviceWorker, /cache\.match\(req\)/);
   assert.match(serviceWorker, /requestUrl\.pathname\.indexOf\(scopeUrl\.pathname\) !== 0/);
