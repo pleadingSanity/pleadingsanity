@@ -21,16 +21,27 @@
 
 ## Verification
 
-- Both connected Cloudflare Worker preview builds now complete successfully using the corrected preview-only root directory:
+- Both connected Cloudflare Worker preview builds completed successfully after correcting the preview root:
   - `pleadingsanity`: build `b0d582a3-4620-40c5-9699-787f22767e68`, outcome `success`.
   - `pleadingsanity1`: build `d0265ba8-9376-48c9-a69b-a36e8b169276`, outcome `success`.
 - Both logs end with `Success: Deploy command completed`. Neither is a production deployment.
-- Both previews have no active public URL because `preview_urls` remains disabled. This is intentional; no public preview endpoint is exposed without a separate security decision.
+- Both previews have no active public URL because `preview_urls` remains disabled. No public preview endpoint is exposed without a separate security decision.
 - The preview build warns that the production `AI` binding is not configured for Previews. This is intentional: no Preview AI binding or token was added, so the preview cannot make paid inference calls.
-- The focused Node regression tests are now registered in `.github/workflows/continuous-quality-audit.yml`. The workflow runs `tests/cloudflare-ai-worker.test.mjs` and `tests/muse-forge-security.test.mjs` when present, so they run on their respective PR branches without failing main before those files exist.
-- GitHub Actions checks also fail on current main commit `cc01bdcd`; the connected GitHub tool cannot retrieve the job logs (GitHub API returns BlobNotFound). Do not attribute these failures to this PR without evidence.
+- The focused Node regression tests are registered in `.github/workflows/continuous-quality-audit.yml`. It runs `tests/cloudflare-ai-worker.test.mjs` and `tests/muse-forge-security.test.mjs` when present, so each is covered on its relevant PR branch without failing main before the file exists.
+- GitHub Actions checks also fail on current main commit `cc01bdcd`; the connected GitHub tool cannot retrieve job logs (GitHub API returns BlobNotFound). Do not attribute these failures to this PR without evidence.
 - Netlify PR preview `6b1cbb6fdd1b5ba61378e3bd` failed with exit code 4. A separate read-only Netlify Agent Runner diagnosis is running; no site files, environment variables, settings or production deploys were changed by that run.
-- No paid inference request was made. No Worker production deployment occurred.
+- No paid inference request was made.
+
+## Live Cloudflare account read-back
+
+- The dedicated gateway `pleading-sanity-ai` had **zero request logs**, no configured routes, and no provider configs at inspection time.
+- Gateway privacy settings have now been corrected and read-back verified: `collect_logs=false`, `cache_ttl=0`, `log_classification=false`, `logpush=false`. Authentication remains enabled; the existing 60 requests / 60 seconds sliding limit is unchanged.
+- Gateway billing mode currently reads `unified`, not the earlier handoff's `postpaid`. No inference traffic was recorded. This billing-mode discrepancy is left unchanged pending Shane's decision.
+- `zdr=false` is left unchanged. Cloudflare documentation states ZDR applies only to supported Unified Billing upstream providers and does not disable AI Gateway logging; it is not established as applicable to this Workers AI model. Do not claim ZDR coverage for Workers AI.
+- The deployed Cloudflare Worker `pleadingsanity` has a version at 100%, but its live source is a **Hello World placeholder**, not the 8,293-character Worker implementation in this repository. The live Worker has no bindings (including no `PS_AI_API_TOKEN`), no route/custom domain, and `workers.dev` is disabled. It is not receiving public traffic.
+- Worker observability was previously enabled. It is now read-back verified as disabled: logs/traces off, persistence off, query strings redacted, Logpush off; Issues detection remains enabled.
+- The production Worker Build settings remain unchanged (`root_directory=/`, `build_command=npm run build`, `deploy_command=npx wrangler deploy`). Only the preview settings were corrected to `/cloudflare/pleadingsanity` with a no-op build command.
+- The repository Worker source is **not deployed**. Activating it would require changing the production Worker Build root to `/cloudflare/pleadingsanity`, securely creating `PS_AI_API_TOKEN`, and deploying. None of those production steps has been performed; Shane's explicit approval is required.
 
 ## Review gates
 
