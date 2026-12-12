@@ -71,12 +71,7 @@
     "width": 1024,
     "height": 576
   },
-  "crisis.html": {
-    "image": "/images/heroes/crisis-hero.webp",
-    "alt": "A calm, steady horizon at first light",
-    "width": 1024,
-    "height": 576
-  },
+
   "ai-family.html#arron-intro": {
     "image": "/images/heroes/arron-intro-hero.webp",
     "alt": "Arron, half length, a calm figure of teal light on the night sky",
