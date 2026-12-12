@@ -1,4 +1,5 @@
 import test from "node:test";
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import worker, { validatePayload, extractAssistantText, constantTimeEqual } from "../cloudflare/pleadingsanity/src/index.js";
 
@@ -75,4 +76,9 @@ test("helper functions do not expose reasoning fields", () => {
   assert.equal(extractAssistantText({ choices: [{ message: { content: "answer", reasoning: "private" } }] }), "answer");
   assert.equal(constantTimeEqual("same-token", "same-token"), true);
   assert.equal(constantTimeEqual("same-token", "different"), false);
+});
+
+test("Wrangler configuration explicitly enables Cloudflare Worker Previews", () => {
+  const config = readFileSync(new URL("../cloudflare/pleadingsanity/wrangler.toml", import.meta.url), "utf8");
+  assert.match(config, /^\[previews\]\s*$/m);
 });
