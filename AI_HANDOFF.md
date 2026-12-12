@@ -5,22 +5,28 @@
 ## Evidence and root cause
 
 - Canonical repository: `pleadingSanity/pleadingsanity`, base SHA `cc01bdcd8b2f4c419a6d6eab22cdc944c5a0d966`.
-- Cloudflare account read-back found Workers Builds connected to the canonical GitHub repository for both `pleadingsanity` and `pleadingsanity1`. Both automatically attempted preview builds for PR branches.
-- Retrieved the actual Cloudflare build logs for PR #503. Both builds completed dependency installation and the root `npm run build`, then failed at `npx wrangler preview` with: `Your Wrangler configuration is missing a previews block to run this command.`
-- The Cloudflare docs confirm that `wrangler preview` requires a `previews` block; an empty block is valid. Production settings remain top-level and separate from preview settings.
-- This is an infrastructure/configuration blocker, not a Muse Forge code failure.
+- Cloudflare Workers Builds has two GitHub-linked Worker configurations for this repository: `pleadingsanity` and `pleadingsanity1`. Both had preview builds enabled.
+- The actual PR #503 Cloudflare logs showed that `npx wrangler preview` failed because the active Wrangler config did not contain a `previews` block.
+- A second inspection established why the nested config was not being read: both Workers' `previews_base_config.root_directory` values were `/`, while the actual Worker source and `wrangler.toml` are in `/cloudflare/pleadingsanity`.
+- The first source-only change adding `[previews]` was therefore insufficient until the preview build root was corrected. This was confirmed by a repeat build that still failed with the same missing-block error while running from `/`.
+- Cloudflare's actual build API read-back confirmed both preview configs were changed to `root_directory=/cloudflare/pleadingsanity` and `build_command=echo 'No build step required for this Worker'`. The preview deploy command remains `npx wrangler preview`.
+- Both Workers' production settings were read back unchanged: `root_directory=/`, `build_command=npm run build`, `deploy_command=npx wrangler deploy`. No production build setting was changed.
 
 ## Change
 
-- `cloudflare/pleadingsanity/wrangler.toml`: add an empty `[previews]` block, explicitly marked preview-only.
+- `cloudflare/pleadingsanity/wrangler.toml`: add an empty `[previews]` block, explicitly preview-only.
 - `tests/cloudflare-ai-worker.test.mjs`: add a regression assertion that the required block remains present.
-- No production deploy command, model allowlist, gateway ID, AI binding, token, runtime setting, route or secret was changed.
+- Cloudflare Workers Builds preview settings only: point both linked preview configurations at the actual Worker folder and use a no-op build command because the Worker has no separate package build step. Existing production settings are untouched.
+- No production deploy command, model allowlist, gateway ID, AI binding, token, runtime setting, route, DNS record or secret was changed.
 
 ## Verification
 
-- Actual Cloudflare logs establish the pre-change failure on both connected Worker builds.
-- The config change is additive and does not alter the top-level production configuration.
-- Targeted Node test is included but has not yet been executed in a local Node runtime in this session. Require GitHub CI and Cloudflare preview build results before considering the repair verified.
+- Primary Worker preview retry `b0d582a3-4620-40c5-9699-787f22767e68` completed with `build_outcome=success`; Wrangler reported `Success: Deploy command completed`.
+- That preview has no active URL because `preview_urls` remains disabled. This is intentional: no public preview endpoint is being exposed without a separate security decision.
+- The successful preview warns that the production `AI` binding is not configured for Previews. This is intentional: no Preview AI binding or token was added, so no paid inference can be made from this preview.
+- The second Worker preview retry `d0265ba8-9376-48c9-a69b-a36e8b169276` was still running at this handoff update; do not call it successful until its final build outcome is read back.
+- GitHub Actions failures also occur on current main commit `cc01bdcd`; job logs are unavailable through the connected GitHub log tool, so these failures are not attributed to this PR without evidence.
+- Netlify PR preview `6b1cbb6fdd1b5ba61378e3bd` failed with exit code 4. A separate read-only Netlify Agent Runner diagnosis is running; no site files, environment variables, settings or production deploys were changed by that run.
 - No paid inference request was made. No Worker production deployment occurred.
 
 ## Review gates
