@@ -11,6 +11,7 @@
 - The first source-only change adding `[previews]` was therefore insufficient until the preview build root was corrected. This was confirmed by a repeat build that still failed with the same missing-block error while running from `/`.
 - Cloudflare's actual build API read-back confirmed both preview configs were changed to `root_directory=/cloudflare/pleadingsanity` and `build_command=echo 'No build step required for this Worker'`. The preview deploy command remains `npx wrangler preview`.
 - Both Workers' production settings were read back unchanged: `root_directory=/`, `build_command=npm run build`, `deploy_command=npx wrangler deploy`. No production build setting was changed.
+- The duplicate placeholder Worker `pleadingsanity1` has no routes, custom domain, workers.dev access, or bindings. Its preview builds have now been disabled (`previews_enabled=false`) to stop duplicate builds. Its Worker script and production settings were not deleted or changed. The canonical `pleadingsanity` Worker remains the only one with preview builds enabled.
 
 ## Change
 
