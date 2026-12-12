@@ -21,11 +21,14 @@
 
 ## Verification
 
-- Primary Worker preview retry `b0d582a3-4620-40c5-9699-787f22767e68` completed with `build_outcome=success`; Wrangler reported `Success: Deploy command completed`.
-- That preview has no active URL because `preview_urls` remains disabled. This is intentional: no public preview endpoint is being exposed without a separate security decision.
-- The successful preview warns that the production `AI` binding is not configured for Previews. This is intentional: no Preview AI binding or token was added, so no paid inference can be made from this preview.
-- The second Worker preview retry `d0265ba8-9376-48c9-a69b-a36e8b169276` was still running at this handoff update; do not call it successful until its final build outcome is read back.
-- GitHub Actions failures also occur on current main commit `cc01bdcd`; job logs are unavailable through the connected GitHub log tool, so these failures are not attributed to this PR without evidence.
+- Both connected Cloudflare Worker preview builds now complete successfully using the corrected preview-only root directory:
+  - `pleadingsanity`: build `b0d582a3-4620-40c5-9699-787f22767e68`, outcome `success`.
+  - `pleadingsanity1`: build `d0265ba8-9376-48c9-a69b-a36e8b169276`, outcome `success`.
+- Both logs end with `Success: Deploy command completed`. Neither is a production deployment.
+- Both previews have no active public URL because `preview_urls` remains disabled. This is intentional; no public preview endpoint is exposed without a separate security decision.
+- The preview build warns that the production `AI` binding is not configured for Previews. This is intentional: no Preview AI binding or token was added, so the preview cannot make paid inference calls.
+- The focused Node regression tests are now registered in `.github/workflows/continuous-quality-audit.yml`. The workflow runs `tests/cloudflare-ai-worker.test.mjs` and `tests/muse-forge-security.test.mjs` when present, so they run on their respective PR branches without failing main before those files exist.
+- GitHub Actions checks also fail on current main commit `cc01bdcd`; the connected GitHub tool cannot retrieve the job logs (GitHub API returns BlobNotFound). Do not attribute these failures to this PR without evidence.
 - Netlify PR preview `6b1cbb6fdd1b5ba61378e3bd` failed with exit code 4. A separate read-only Netlify Agent Runner diagnosis is running; no site files, environment variables, settings or production deploys were changed by that run.
 - No paid inference request was made. No Worker production deployment occurred.
 
