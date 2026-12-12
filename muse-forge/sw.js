@@ -12,8 +12,10 @@
    - Network first, cache as the offline fallback, so a new release reaches
      people without waiting for a cache name to change. Only OK responses are
      stored, and the home page is only used as the fallback for page loads. */
-var CACHE = 'muse-forge-v4';
+var CACHE = 'muse-forge-v5';
+var CACHE_PREFIX = 'muse-forge-';
 var SHELL = ['index.html', 'styles.css', 'app.js', 'catalogue.json', 'printers.json', 'store-catalogue.json', 'manifest.webmanifest', 'icon.svg', '/assets/images/brand/crying-brain-logo-clear-256.webp', '/assets/images/brand/crying-brain-logo-512.webp'];
+var APP_HOME = new URL('index.html', self.registration.scope).href;
 
 self.addEventListener('install', function (e) {
   e.waitUntil(
@@ -25,7 +27,7 @@ self.addEventListener('install', function (e) {
 self.addEventListener('activate', function (e) {
   e.waitUntil(
     caches.keys().then(function (keys) {
-      return Promise.all(keys.filter(function (k) { return k.indexOf('muse-forge-') === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
+      return Promise.all(keys.filter(function (k) { return k.indexOf(CACHE_PREFIX) === 0 && k !== CACHE; }).map(function (k) { return caches.delete(k); }));
     })
   );
   self.clients.claim();
@@ -34,19 +36,31 @@ self.addEventListener('activate', function (e) {
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return;
-  var url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  var requestUrl = new URL(req.url);
+  var scopeUrl = new URL(self.registration.scope);
+  if (requestUrl.origin !== scopeUrl.origin) return;
+  var inAppScope = requestUrl.pathname.indexOf(scopeUrl.pathname) === 0;
+  var relativePath = inAppScope ? requestUrl.pathname.slice(scopeUrl.pathname.length) : requestUrl.pathname;
+  if (relativePath === '') relativePath = 'index.html';
+  // The two existing crying-brain logo files are explicit same-origin shell
+  // assets outside /muse-forge/; allow only those exact paths, not other pages.
+  if (!inAppScope && SHELL.indexOf(relativePath) === -1) return;
+  if (SHELL.indexOf(relativePath) === -1) return;
+
+  // Cache lookups stay inside Muse Forge's own named cache. CacheStorage is
+  // shared by every app on this origin; never use origin-wide cache matching.
   e.respondWith(
-    fetch(req).then(function (res) {
-      if (res && res.ok && res.type === 'basic') {
-        var copy = res.clone();
-        caches.open(CACHE).then(function (c) { c.put(req, copy); }).catch(function () {});
-      }
-      return res;
-    }).catch(function () {
-      return caches.match(req).then(function (hit) {
-        if (hit) return hit;
-        return req.mode === 'navigate' ? caches.match('index.html') : Response.error();
+    caches.open(CACHE).then(function (cache) {
+      return fetch(req).then(function (res) {
+        if (res && res.ok && res.type === 'basic') {
+          cache.put(req, res.clone()).catch(function () {});
+        }
+        return res;
+      }).catch(function () {
+        return cache.match(req).then(function (hit) {
+          if (hit) return hit;
+          return req.mode === 'navigate' ? cache.match(APP_HOME) : Response.error();
+        });
       });
     })
   );
