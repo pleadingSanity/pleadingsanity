@@ -42,6 +42,7 @@
 - Worker observability was previously enabled. It is now read-back verified as disabled: logs/traces off, persistence off, query strings redacted, Logpush off; Issues detection remains enabled.
 - The production Worker Build settings remain unchanged (`root_directory=/`, `build_command=npm run build`, `deploy_command=npx wrangler deploy`). Only the preview settings were corrected to `/cloudflare/pleadingsanity` with a no-op build command.
 - The repository Worker source is **not deployed**. Activating it would require changing the production Worker Build root to `/cloudflare/pleadingsanity`, securely creating `PS_AI_API_TOKEN`, and deploying. None of those production steps has been performed; Shane's explicit approval is required.
+- The repository `wrangler.toml` currently sets `workers_dev=true`, while the live placeholder has `workers.dev` disabled. A deployment with the repository config would expose a public `workers.dev` endpoint; chat is bearer-token protected, but `/health` is public and minimal. Confirm this access pattern before production deployment; no route or domain has been enabled.
 
 ## Review gates
 
