@@ -1,3 +1,36 @@
+# Current AI Family Handoff — 2026-12-12 — Muse Forge credential storage and cache-scope follow-up
+
+> Surgical follow-up to Muse's closed PR #483. This preserves only the verified gaps not already fixed by the later Forge implementation. It does not authorise merge, production deployment, printer operation, secret creation, or changes to the AI gateway. Shane retains approval.
+
+## Baseline and provenance
+
+- Canonical repository: `pleadingSanity/pleadingsanity`, branch `main`.
+- Exact base SHA: `cc01bdcd8b2f4c419a6d6eab22cdc944c5a0d966`.
+- Muse's PR #483 is closed and unmerged. Claude's later PR #497 is merged. The queue IndexedDB v1→v2 upgrade is already present in current main and is deliberately not repeated here.
+- Re-review found two residual issues in the current main files: `muse-forge/app.js` persisted the complete config object (including printer serial/check code and demo state), and `muse-forge/sw.js` used origin-wide `caches.match()` and did not restrict interception to the registered `/muse-forge/` scope.
+
+## Proposed changes
+
+- `muse-forge/app.js`: add a strict persistence allowlist for cloud URL, printer IP, bridge host, printer ID and print profile. Printer serial and LAN check code remain memory-only; demo mode remains session-only. On load, sanitize and rewrite legacy config records so credentials previously saved by older code are removed from localStorage.
+- `muse-forge/sw.js`: retain network-first behaviour, bump the cache to `muse-forge-v5`, delete only old `muse-forge-` caches, restrict interception to same-origin requests within the registered app scope and shell, and use the opened Muse Forge cache for all lookups/fallbacks. No global `caches.match()`.
+- `tests/muse-forge-security.test.mjs`: add regression tests for persistence allowlisting, legacy-record sanitization, cache namespace cleanup and app-scope isolation.
+
+## Verification
+
+- Source read-back on base `cc01bdcd8b2f4c419a6d6eab22cdc944c5a0d966` confirmed the two residual issues before editing.
+- Muse's IndexedDB fix is already present in current main; no duplicate queue changes are included.
+- The new tests are committed with the source changes. They have **not yet been executed locally** in this environment; GitHub Actions must report the actual result. Do not call this test-green until then.
+- No real browser/mobile session, physical printer, cloud worker, production URL, DNS, secret, billing or account setting was touched.
+
+## Review and release gates
+
+- Review the exact diff for compatibility with Claude's merged Forge implementation.
+- Require the new targeted Node test to pass and inspect all required CI checks. Existing repo-wide failures must be distinguished from failures introduced by this branch.
+- Verify that the service worker can still serve the Forge app offline from its own cache and that no other PWA cache is deleted or read.
+- Shane reviews and merges. No deployment or printer test is authorised by this PR.
+
+---
+
 # Current AI Family Handoff — 2026-12-11 — Cloudflare AI Worker implementation (review-only PR)
 
 > This entry records a review-only source implementation. It does not authorise merge, deployment, secret creation, production routing, billing changes, or changes to the existing gateway. Shane's approval remains required for deployment and production connection.
