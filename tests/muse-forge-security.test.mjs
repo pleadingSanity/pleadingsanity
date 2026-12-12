@@ -79,5 +79,5 @@ test('service worker ignores paths outside its app scope and never uses global c
   assert.equal(logoResponded, true, 'only the explicit existing logo shell asset is allowed outside the app path');
   assert.doesNotMatch(serviceWorker, /\bcaches\.match\s*\(/);
   assert.match(serviceWorker, /cache\.match\(req\)/);
-  assert.match(serviceWorker, /requestUrl\.pathname\.indexOf\(scopeUrl\.pathname\) !== 0/);
+  assert.match(serviceWorker, /var inAppScope = requestUrl\.pathname\.indexOf\(scopeUrl\.pathname\) === 0/);
 });
