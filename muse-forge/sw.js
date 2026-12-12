@@ -38,9 +38,13 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var requestUrl = new URL(req.url);
   var scopeUrl = new URL(self.registration.scope);
-  if (requestUrl.origin !== scopeUrl.origin || requestUrl.pathname.indexOf(scopeUrl.pathname) !== 0) return;
-  var relativePath = requestUrl.pathname.slice(scopeUrl.pathname.length);
+  if (requestUrl.origin !== scopeUrl.origin) return;
+  var inAppScope = requestUrl.pathname.indexOf(scopeUrl.pathname) === 0;
+  var relativePath = inAppScope ? requestUrl.pathname.slice(scopeUrl.pathname.length) : requestUrl.pathname;
   if (relativePath === '') relativePath = 'index.html';
+  // The two existing crying-brain logo files are explicit same-origin shell
+  // assets outside /muse-forge/; allow only those exact paths, not other pages.
+  if (!inAppScope && SHELL.indexOf(relativePath) === -1) return;
   if (SHELL.indexOf(relativePath) === -1) return;
 
   // Cache lookups stay inside Muse Forge's own named cache. CacheStorage is
