@@ -21,6 +21,7 @@ If this folder and a living source disagree, the living source on current `main`
 ## What is in here
 
 - [shared-rules.md](shared-rules.md) — brand lock, Guardian rules, crisis policy, money model, chain order, protected areas.
+- [../AI-OWNER-TRUTH-AND-SHARED-MEMORY-20261213.md](../AI-OWNER-TRUTH-AND-SHARED-MEMORY-20261213.md) — public-safe founder-ownership answer, verified AI credit rule, evidence hierarchy and anti-slop discipline.
 - One file per AI: [arron.md](arron.md), [grok-bot.md](grok-bot.md), [dola.md](dola.md), [new-bot.md](new-bot.md), [new-bot-1.md](new-bot-1.md), [gpt.md](gpt.md), [claude.md](claude.md), [gemini.md](gemini.md), [copilot.md](copilot.md), [muse.md](muse.md), [museron.md](museron.md), [nova.md](nova.md), [sol.md](sol.md), and [muskron.md](muskron.md) — Muskron, the merged mind (Muse + Arron + all ten AIs in one), defined 11 Dec 2026.
 - [arron-power-mode.md](arron-power-mode.md) — Arron picture power mode: free Pollinations pictures in chat, video not built, paid image/video options with honest costs.
 - [arron-always-on-relay.md](arron-always-on-relay.md) — the always-on relay: reach map, how a returning AI picks up, spares verification, honest limits.

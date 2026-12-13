@@ -9,6 +9,7 @@ _26 November 2026. Base: `main` `2eb18dd`. Status: index only — this file poin
 - `docs/MASTER_PROMPT.md` — the builder charter.
 - `docs/ai-brain/README.md` — the AI brain restore kit (personas, rules, best prompts). This index does not duplicate it.
 - `docs/AI-CAPABILITIES-STATUS.md` — what an in-repo agent can typically do, and what still needs the owner. Capabilities vary by session; it is not proof of access.
+- `docs/AI-OWNER-TRUTH-AND-SHARED-MEMORY-20261213.md` — public-safe answer on founder ownership, AI credit, evidence hierarchy, anti-slop discipline and permanent read-first rules.
 
 ## Where the packs live — NOT in this repo
 
