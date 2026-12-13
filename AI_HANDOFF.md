@@ -1,3 +1,58 @@
+# Current AI Family Handoff — 2026-12-13 — Owner truth, AI credit and shared memory record (read this first)
+
+> Additive documentation entry. It records the public-safe answer to founder ownership and AI credit. It does not authorise merge, deploy, spend, secret creation, printer/provider live claims, legal title, or private accounting disclosure. Shane remains the human decision owner.
+
+## Branch, base and commits
+
+- **Branch:** `docs/human-heart-readiness-map-20261213` (same documentation PR as the readiness map)
+- **Base:** `main` `b2b12a3b87be46c1aadc7be8a5439105a2c4dfc2`
+- **Truth-record commit:** `ae524713b5586968e2f139518db44b21cf406c9f`
+- **Handoff commit:** this entry's commit; use the PR head SHA in GitHub for the final value.
+
+## Files added or pointed to
+
+- Added: `docs/AI-OWNER-TRUTH-AND-SHARED-MEMORY-20261213.md`
+- Pointer added: `docs/ai-pack-index.md` under “Read first.”
+- Pointer added: `docs/ai-brain/README.md` beside `shared-rules.md`.
+- Modified: `AI_HANDOFF.md`.
+
+## Shared truth recorded
+
+1. Shane Cooper is the founder and human decision owner of Pleading Sanity; public AI files cannot certify legal title, private accounts, payments or ownership percentages.
+2. AIs are verified assistants for design, audit, code, tests, draft copy and organisation. They do not own the brand, replace the founder voice, have human feelings, or claim independent external agreement.
+3. Verified AI work may be credited as tool-assisted labour under Shane's direction, with branch, SHA, files, tests and unresolved gaps recorded.
+4. The evidence hierarchy is: current task approval → current main source/tests → captured command and read-only tool evidence → newest dated handoff entry → approved public documents → persona/history snapshots → AI drafts.
+5. Anti-slop rule: no invented features, prices, reviews, traction, live prints, live provider answers or generic filler; every public claim should trace to real files, tests, approved copy or owner evidence.
+6. Grok is documented in two separate lanes: Grok Bot for creative/editorial/social-draft/review coordination, and Grok as the fourth Arron provider hop only when the configured runtime key/path actually works. A consumer chat, prompt or shared commit does not prove a live Arron reply.
+7. Dola's current lane is calm design, structure, human-heart review and honest readiness documentation. PR #505 is open; earlier design PR #487 remains closed/unmerged and must not be assumed included.
+
+## Grok / repo state checked in this entry
+
+- Read-only house files consulted: `AGENTS.md`, `docs/ai-brain/grok-bot.md`, `docs/GROK_BUILD_HANDOFF.md`, `docs/GROK-ACTIVE-REVIEW-BRIEF.md`, `docs/ai-brain/shared-rules.md`, `docs/ai-brain/README.md` and `docs/ai-pack-index.md`.
+- Recent PR states: #504 open/dirty for Cloudflare preview configuration; #505 open for this documentation work; #503 and #501 merged; #487 closed unmerged; #477 and #471 merged earlier.
+- GitHub commits through the shared account do not by themselves identify which model produced a hunk; handoff entries, PR discussion and captured tool evidence are the provenance record.
+
+## Verification after the truth-record commit
+
+- `npm ci` exit 0.
+- `node scripts/validate-build.cjs` exit 0; Arron knowledge validated; binary assets current.
+- `npm run audit:site --strict` exit 0; 98 HTML pages, 1622 files, 0 errors; unchanged `my-room.html` double-H1 warning and informational `404.html` canonical note remain.
+- Selected crisis + Law design tests: 11 pass / 0 fail.
+- Documentation-only change; the prior base full-suite register remains **1227 tests, 1204 pass, 22 fail, 1 skipped**, with failures in the named engineering lanes rather than this Markdown addition.
+
+## Not verified and not claimed
+
+No live external AI reply, funded Arron answer, real printer connection/print, production deploy, payment result, legal ownership opinion, family/private accounting disclosure, or merge was performed. No token, hook URL, printer identifier, private message, private family detail or financial figure was added.
+
+## Shane taps
+
+1. Review whether this public-safe ownership wording is ready to sit in the permanent read-first set.
+2. Approve any external wording about AI assistance or brand ownership before it is posted outside the repo.
+3. Keep the 22-test engineering register moving through small lane PRs.
+4. Confirm any formal legal/accounting record outside this public Markdown; this file intentionally does not replace it.
+
+---
+
 # Current AI Family Handoff — 2026-12-13 — Dola human-heart readiness map and Grok audit prompt (read this first)
 
 > Documentation-only entry. It does not merge, deploy, pay, write a secret, claim a live printer/provider, or alter crisis wording. Shane retains merge, billing, production and public-copy decisions.
