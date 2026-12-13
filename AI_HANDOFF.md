@@ -1,3 +1,65 @@
+# Current AI Family Handoff — 2026-12-13 — Dola human-heart readiness map and Grok audit prompt (read this first)
+
+> Documentation-only entry. It does not merge, deploy, pay, write a secret, claim a live printer/provider, or alter crisis wording. Shane retains merge, billing, production and public-copy decisions.
+
+## Branch and provenance
+
+- **Branch:** `docs/human-heart-readiness-map-20261213`
+- **Base:** `main` `b2b12a3b87be46c1aadc7be8a5439105a2c4dfc2` (`Muse Forge: stop persisting printer credentials and isolate cache scope (#503)`)
+- **Documentation commit:** `44880c373fd630642d3269e5ab6f503f2706cee2`
+- **Handoff commit:** recorded by the commit that adds this entry; see PR head SHA in the PR UI.
+- **Files added:** `docs/HUMAN-HEART-READINESS-MAP-20261213.md`, `docs/GROK-HUMAN-HEART-AUDIT-PROMPT-20261213.md`
+- **File modified:** `AI_HANDOFF.md`
+
+## What the map covers
+
+Eight human-heart readiness domains: crisis integrity, accessibility, privacy boundary, free-versus-paid separation, calm copy, honest statuses, deploy evidence and visual consistency. Each entry separates local-safe evidence from external evidence that cannot yet be claimed.
+
+The Grok file is a paste-safe audit brief with the current base SHA, local evidence, 22-test failure register, external blockers, small-PR discipline and hard boundaries. It contains no token, hook URL, printer identifier, payment detail, private family detail or internal financial figure.
+
+## Local verification on this branch
+
+- `npm ci` — exit 0.
+- `node scripts/validate-build.cjs` — exit 0; Arron knowledge validated; binary assets current.
+- `npm run build` — exit 0.
+- `npm run audit:site --strict` — exit 0; 98 HTML pages, 1619 files, 0 errors. Remaining local notes: `my-room.html` reports two H1 elements; `404.html` has one informational canonical note.
+- Selected crisis/accessibility/theme/provider-honesty group: **643 pass / 0 fail**.
+- Selected supporter/payment/catalogue group: **62 pass / 0 fail**.
+- Full suite: **1227 tests, 1204 pass, 22 fail, 1 skipped**.
+
+## Full-suite failure register — owner for the next engineering lane
+
+| Lane | Count | Observed symptom |
+|---|---:|---|
+| `tests/arron-memory-id.test.mjs` | 8 | Unexpected dependency `../lib/arron-image.js` |
+| `tests/muse-forge-bridge.test.mjs` | 8 | Secret-safe mock shape missing after no-persisted-credentials change; real identifiers must remain absent |
+| Forge security/service-worker coverage | 2 | Cache-scope failure and undefined-fetch rejection in combined run |
+| `tests/polish-absolute-best.test.mjs` print noscript | 1 | Rendered print count differs from the static expectation |
+| `tests/scheduled-ai-controls.test.mjs` | 3 | Combined-run null/undefined object failure; individual file passes, suggesting isolation/state setup |
+
+The skipped test remains the unavailable scheduled-AI-admission check and must not be counted as a pass.
+
+## Read-only external evidence — not a live-ready claim
+
+- Production homepage returns HTTP 200, but its served HTML still carries legacy analytics/ad signatures absent from current main source; production therefore cannot be described as current until a successful deploy and live scrape prove otherwise.
+- Turso public health: configured/OK with `profile_songs`.
+- Supabase legacy health: connect failure; recheck after a successful deploy.
+- Firebase public configuration: `configured: false`; no migration was started.
+- Main commit checks include failures and skips; the latest open Worker-preview PR #504 remains open/dirty and must not be merged by an AI lane.
+- Recent Netlify branch builds failed in the build stage; account/billing and build-log resolution remain Shane-only. No build-hook POST, deploy POST, payment action, secret write or dashboard change was performed.
+- No real AD5X response, real print, funded Arron reply, external AI agreement, payment success or external check-green result was claimed.
+
+## Shane owner taps
+
+1. Review this documentation PR; merge only if the wording and evidence trail are acceptable.
+2. Clear the owner-controlled billing/build condition and inspect the first real build log after that action.
+3. Allow a current-source production deploy, then rescrape live HTML for tracker signatures and crisis routes.
+4. Decide product truth for the print-count test before changing catalogue expectations.
+5. Approve any public Law card, commercial boundary copy, visual screenshot pass or paid provider smoke test.
+6. Keep crisis wording exact; this entry did not paraphrase, move or restyle it.
+
+---
+
 # Current AI Family Handoff — 2026-12-12 — Muse Forge credential storage and cache-scope follow-up
 
 > Surgical follow-up to Muse's closed PR #483. This preserves only the verified gaps not already fixed by the later Forge implementation. It does not authorise merge, production deployment, printer operation, secret creation, or changes to the AI gateway. Shane retains approval.
