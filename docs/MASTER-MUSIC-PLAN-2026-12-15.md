@@ -1,6 +1,6 @@
-# Master Music Plan — 15 Dec 2026
+# Master Music Plan — 15 Dec 2026 (updated)
 
-Pulled from every music-related message and prompt so far.
+Pulled from every music-related message plus practical workflow notes.
 
 ## Who the music is for
 Shane Cooper — Midlands builder, lived experience, “Rise From Madness”, Evolution Not Erasure, One Source One Family. Music should feel like someone who has been through it and is still moving, not polished corporate or generic AI.
@@ -15,33 +15,33 @@ Shane Cooper — Midlands builder, lived experience, “Rise From Madness”, Ev
 - Beats: absolute bang — tight drums, heavy bass, space for the vocal.
 
 ### 2. Dance / girl-chorus lane
-- Elevated remixes of massive 90s–2015 club and pop songs (the ones that already live in people’s bones).
+- Elevated takes inspired by massive 90s–2015 club and pop energy (the ones that already live in people’s bones).
 - Style reference: Josh Fawaz — lush, driving deep house / UK garage, strong melodic choruses, club-ready.
-- Goal: feel bigger and cleaner than the originals while keeping the emotional hit.
+- Goal: feel bigger and cleaner while keeping the emotional hit.
 - Then 2–3 fully original tracks in the same energy with new lyrics about the sanctuary, rising, and moving.
 
-## Production rules for every track
-- Structure: intro → build → drop / chorus → breakdown → final chorus.
-- BPM: 120–130 for deep house / UKG, higher for pure techno if it fits.
-- Sidechain, saturation, wide chorus, tight low end.
-- No auto-tune artefacts, no generic “AI singer” tone.
-- Generate 3–5 versions, keep only the strongest, then refine.
+## Practical workflow (locked)
+1. **Start with rough audio** — record a simple vocal hook, melody, or beat sketch first. Feed it into the engine (audio-to-audio) instead of pure cold text.
+2. **Strong structured prompts** — always include Intro / Verse / Pre-Chorus / Drop-Hook / Bridge / Outro, plus BPM, key, drum style, bass weight, and vocal delivery.
+3. **Engine choice**
+   - Suno: best for full songs, vocal energy, and audio-to-audio rough takes (manual for flagship singles).
+   - ElevenLabs Music: better for direct API wiring and clearer commercial licensing on paid plans.
+   - BandLab or LANDR: final mix/master polish so the low end and vocals compete.
+4. **Iterate** — generate 3–5 versions, keep the strongest, then refine.
+5. **Mix outside the generator** — treat AI output as raw material. Pull into a DAW or AI mastering tool for final loudness and balance.
 
-## Copyright note
-Remixes of existing songs carry legal risk. Shane has said he will handle any copyright issues. Document ownership stance clearly on every track.
+## Copyright (clear stance)
+Unauthorized remixes of famous songs risk claims, takedowns, and demonetization. For anything intended to earn reach or income, generate original tracks inspired by the style rather than using copyrighted vocals or melodies. Shane handles any legal questions. Document the origin of every track.
 
 ## Quiet autoplay
 Music page only. Start at ~0.3 volume. Respect Calmer View. Never autoplay on shared links.
 
-## YouTube package (when tracks are ready)
-- Clear title
-- Description with story + link back to site
-- Proper tags
-- Captions or instrumental note
-- Strong thumbnail
+## YouTube + short-form
+- Clear title, description with story + link back to site, proper tags, captions.
+- Pair 15–30 second high-energy hooks with short videos that point back to the full track and the sanctuary.
 
 ## Existing 8 AI tracks
-Keep them labelled. Use the strongest as reference, then replace or sit alongside with the new banging versions.
+Keep them labelled. Use the strongest as reference, then sit the new banging versions alongside.
 
 ## Rules held
 - Free core forever
@@ -49,6 +49,6 @@ Keep them labelled. Use the strongest as reference, then replace or sit alongsid
 - Live main untouched until approval
 - Evolution Not Erasure
 
-Next: strong generation prompts for both lanes + quiet autoplay stub on this branch.
+Next: first batch of structured generation prompts for both lanes on this branch.
 
 One Source. One Family. Rise From Madness.
