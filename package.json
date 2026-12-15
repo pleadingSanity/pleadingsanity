@@ -17,7 +17,7 @@
     "@anthropic-ai/sdk": "^1.17.0",
     "@google/genai": "^3.7.0",
     "@libsql/client": "^0.15.15",
-    "@netlify/blobs": "^11.1.7",
+    "@netlify/blobs": "^11.1.13",
     "@netlify/database": "^1.1.0",
     "@netlify/functions": "^6.1.1",
     "@netlify/identity": "^2.0.1",
