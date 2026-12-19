@@ -259,6 +259,7 @@
 <link rel="stylesheet" href="/css/ps-buff.css">
 <link rel="stylesheet" href="/css/ps-space-journey.css">
 <link rel="stylesheet" href="/css/ps-reactions.css">
+<link rel="stylesheet" href="/css/ps-master-20261212.css">
 </head>
 <body class="music-room ps-journey">
 <!-- Space journey layers: real NASA photos, public domain. Static under prefers-reduced-motion / Calmer View. -->
@@ -278,7 +279,19 @@
 
 <main id="main">
   <header class="listening-hero-copy"><span class="radio-kicker">PLEADING SANITY · MUSIC</span><h1>Made from<br><em>real life.</em></h1><p>Shane’s original music, the songs we come back to, and the next sound to find you.</p><div class="listening-actions"><a class="listen-primary" href="/insane-radio.html#stations-title">Listen to Insane Radio ↗</a><a href="/sanity-songs.html">Sanity’s Songs</a></div></header>
-  <section id="ps-discover" class="ps-discover" aria-labelledby="ps-discover-title">
+  <nav class="ps-master-nav" aria-label="Find music by category">
+<a href="#liked-songs-section">Sanity's Songs · Liked Songs</a>
+<a href="#playlist">P.S AI Playlist (8)</a>
+<a href="#ps-my-playlists">My Playlists</a>
+<a href="/insane-radio.html#sanity-r-grime-hip">Sanity R Grime/Hip-Hop</a>
+<a href="/insane-radio.html#sanity-deep-dance">Sanity Deep Dance (growing)</a>
+<a href="/sanity-songs.html">All Shane's playlists</a>
+</nav>
+<section class="ps-channel-grid" aria-label="Sanity radio channels">
+<article class="ps-channel ps-channel--grime"><span class="ps-live">Internet radio · no autoplay</span><h3>Sanity R Grime/Hip-Hop</h3><p>Grime, UK hip-hop and the big-energy shelves, gathered in one place.</p><p><a href="/insane-radio.html#sanity-r-grime-hip">Open the channel</a></p></article>
+<article class="ps-channel ps-channel--deep"><span class="ps-live">Internet radio · no autoplay · growing</span><h3>Sanity Deep Dance</h3><p>Deep house, house, garage and late-night dance, gathered in one place, growing.</p><p><a href="/insane-radio.html#sanity-deep-dance">Open the channel</a></p></article>
+</section>
+<section id="ps-discover" class="ps-discover" aria-labelledby="ps-discover-title">
     <span class="radio-kicker">HAND-PICKED · NOT AN ALGORITHM</span>
     <h2 id="ps-discover-title">Find a sound</h2>
     <p class="note">Shelves are chosen by hand from tracks already in this library. Nothing is ranked by plays, and nothing starts until you press play.</p>
@@ -444,6 +457,19 @@
   </div>
   </section>
   <p><a href="/sanity-songs.html">Sanity's Songs (YouTube)</a> · <a href="/creator.html">Add a song (owner)</a></p>
+  <section id="ps-bangers-studio" aria-labelledby="ps-bangers-title">
+    <span class="radio-kicker">BANGERS ONLY · IN THE STUDIO</span>
+    <h2 id="ps-bangers-title">Next P.S tracks — not out until they pass</h2>
+    <p class="note">AI-assisted original tracks, lyrics by Shane Cooper. Each one only joins the P.S AI Playlist after Shane scores it 40/50 or more, picks one take, approves the cover and exact wording, and the official permitted download is in hand. No release dates are promised here.</p>
+    <ul>
+      <li>Lights On At Christmas — original and polished takes saved, awaiting Shane’s score</li>
+      <li>Christmas, Still Standing — original and polished takes saved, awaiting Shane’s score</li>
+      <li>Queens Cry Too — original and polished takes saved, awaiting Shane’s score</li>
+      <li>No One Eats Alone (This Christmas) — original and polished takes saved, awaiting Shane’s score</li>
+      <li>Queen of the Ring — original and polished takes saved, awaiting Shane’s score</li>
+      <li>Breaking Free — out now on YouTube, official Suno Pro WAV master, rights cleared · <a href="https://youtu.be/Pq3lMhSGsS4" rel="noopener">Watch on YouTube</a> · <a href="/music/breaking-free.html">Breaking Free release page</a></li>
+    </ul>
+  </section>
   <section id="ps-ai-section" class="ps-ai-section" aria-labelledby="ps-ai-title">
     <span class="radio-kicker">MADE WITH AI · CLEARLY LABELLED</span>
     <h2 id="ps-ai-title">P.S AI Playlist</h2>
@@ -483,7 +509,7 @@
       <label>Shuffle My Liked Mix <input data-desk="shuffle" type="checkbox" checked></label>
       <label>Repeat <select data-desk="repeat"><option value="off">Off</option><option value="all">All</option><option value="one">One</option></select></label>
       <label>Sleep timer <select data-desk="sleep"><option value="0">Off</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">60 minutes</option></select></label>
-      <label>Autoplay next <input data-desk="autoplay" type="checkbox" checked></label>
+      <label>Autoplay next <input data-desk="autoplay" type="checkbox"> <span class="note">Off by default — nothing plays next until you choose it.</span></label>
       <label>Visualiser <input data-desk="visualiser" type="checkbox"> <span class="note">Frequency bars need the equaliser. Otherwise this is only a playing light. Reduced motion keeps it still.</span></label>
       <label>Theme <select data-desk="theme"><option value="teal">Teal</option><option value="amber">Amber</option></select></label>
     </div>
@@ -500,8 +526,9 @@
     <p id="ps-desk-status" class="ps-desk-status" role="status"></p>
   </section>
   <section id="liked-songs-section" class="ps-liked-section" aria-labelledby="liked-songs-title">
-    <span class="radio-kicker">SHANE'S LIKED SONGS</span>
-    <h2 id="liked-songs-title">Liked Songs</h2>
+    <span class="radio-kicker">SHANE'S LIKED SONGS · OTHER ARTISTS, OFFICIAL PLAYERS ONLY</span>
+    <h2 id="liked-songs-title">Sanity’s Songs</h2>
+    <p class="note">This is Shane’s Liked Songs collection. It is kept separate and is never mixed into the P.S AI Playlist, its queue or radio shuffle.</p>
     <p class="note">The songs Shane keeps coming back to — 379 named songs from his YouTube Music Liked list, read 28 Nov 2026, plus 13 verified picks from his own playlists that are not in that list. The playlist itself says 382 songs, but 3 counted songs do not appear as named rows, so they cannot be listed. Each one opens on YouTube: the verified picks play in the official YouTube player, the rest open a YouTube search for the song. Tap a genre chip to narrow the list, or tap the heart to keep a song in your own liked list on this device.</p>
     <div id="liked-songs-genres" class="ps-genre-chips" role="group" aria-label="Filter liked songs by genre"></div>
     <p id="liked-songs-count" class="note" role="status"></p>

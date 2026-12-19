@@ -1,3 +1,5 @@
+> **CORRECTED 12 Dec 2026 (Shane):** dark purple-pink is only the site background theme. Images may use ANY colours that look amazing; prefer real NASA/free-licensed space photos, round images. Palette bans below are superseded — see `docs/AI-START-HERE.md`.
+
 # Cosmic Visual Prompts — brand locked
 
 Palette only: deep space #0b0f19, deep navy #0d1b2a, cosmic teal #00fff0, teal #38bdf8, amber #f59e0b. No purple, indigo, violet, lavender, pink, magenta or coral.

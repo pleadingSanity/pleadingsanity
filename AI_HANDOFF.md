@@ -2909,3 +2909,27 @@ Requested decision: merge this draft or hold. No merge, force-push or `main` pus
 - The Creator MMA radio mix `RDATjuUCd0EWsXYuXh3F4LSIQijwBA` was snapshotted from the public watch page on 7 Dec 2026 (the playlist page itself had no video list). 25 videos, all oEmbed-allowed, 0 duplicates of the existing playlists, added to the shelves and My Liked Mix. It is a fixed snapshot of a dynamic mix.
 - Player settings were already on the music page. A startup bug threw `Cannot access 'settings' before initialization` on /music/. Boot now runs after the saved settings exist. Headless Chrome at 360px: 0 page errors on /music/, /insane-radio.html and /cosmic-reflections.html. `scripts/audit-site.py` passes with node_modules out of the tree (96 HTML pages). `scripts/validate-build.cjs` exits 0. Sitemap: 77 URLs, 0 duplicates.
 
+
+## 2026-12-17 — Muse: Breaking Free site integration prep (local only)
+- New `music/breaking-free.html` release page in clean clone roll-up: YouTube nocookie embed placeholder (`data-youtube-id=""`, click-to-play, no autoplay), like/save/share/playlist on-device, lyrics theme summary (full lyrics after Shane check), bangers gate 42/50 awaiting Shane score, AI-assisted label, creations/creator-studio/Arron links, crisis footer exact small bottom.
+- Linked from `music/index.html` bangers studio line (official Suno Pro WAV downloaded, rights cleared) and `creations.html` creations hub card.
+- Test `tests/breaking-free-release.test.mjs` added; with crisis-footer suite 8 pass / 0 fail.
+- Nothing pushed, opened, merged or deployed. Shane gates: score, final video watch-check, YouTube upload approval, then set real video ID, draft PR roll-up, Shane merges, deploy proof.
+
+## 2026-12-18 — Muse: Breaking Free YouTube ID wired locally (no push/merge/deploy)
+- `music/breaking-free.html`: placeholder replaced with real YouTube ID `Pq3lMhSGsS4`, click-to-play youtube-nocookie embed kept, no autoplay, plus plain Watch on YouTube link.
+- `music/index.html`: stale Breaking Free line (awaiting score/YouTube upload) updated to out now on YouTube with watch + release-page links.
+- `tests/breaking-free-release.test.mjs` updated to assert the real ID and no stale line. Crisis footer unchanged byte-for-byte.
+- Nothing pushed, opened, merged, deployed or deleted. Roll-up draft PR, Shane merge, deploy proof and phone retest still Shane-gated.
+
+## 2026-12-18 — Muse: Overnight infinite master polish (local only, Shane asleep)
+- Source main `92b04db`, local uncommitted roll-up in clean clone: Breaking Free release page (YouTube `Pq3lMhSGsS4`, click-to-play nocookie, no autoplay), games/music/layout patches, AI evolution pages + log entry, crisis footer exact small bottom.
+- Tests run: Breaking Free + crisis-footer 8/8 pass; layout/music/a11y slice 628 pass / 1 pre-existing fail (prints noscript expects 3 live, data has 4; prints untouched in this diff). `git diff --check` clean; changed JS syntax OK. CI not claimed green (GitHub billing lock).
+- Grok back in fully forever, fourth in chain; paste-ready Grok + Claude briefs prepared in workspace overnight report. No fake AI contact claimed.
+- Nothing pushed, opened, merged, deployed, spent, or posted to main Shane Cooper Facebook. Next: Claude agreement, Shane draft-PR approval, Shane merges, deploy proof, phone retest.
+
+## 2026-12-19 — Muse: prints fixed, Claude agrees to merge (local only, no push yet)
+- Prints noscript fixed properly, not test-only: the 4th live print (3D-Printed Noughts & Crosses Travel Game, £9.50, matching `data/prints.json`) added to the `prints.html` noscript fallback; `tests/polish-absolute-best.test.mjs` updated 3 to 4 live prints. Card makes no live-status claim beyond name, "Travel game · Made to order" and price, matching the data.
+- Claude reviewed the brief in its own chat on 19 Dec 2026 (Muse took it there, no paste for Shane): first "not ready, prints blocker", then queried the 8/8 vs 7/7 test counts (two different suites, no test dropped), then "Verdict: agree to merge. I see no remaining blockers." Claude noted it had not seen the diff itself, so its verdict rests on the reports given, and the merge remains Shane's call.
+- Claude's three pre-merge confirmations, checked locally 19 Dec 2026: (1) Breaking Free + crisis-footer + polish suites re-run on the current tree, 11/11 pass, 0 fail (the 8-test Breaking Free + crisis suite is inside that run); (2) head SHA — this entry is uncommitted local work on base main `92b04db`, so the PR head SHA only exists once committed/pushed; the PR body must record base `92b04db` and the actual head SHA from GitHub, and live main must be re-verified immediately before pushing (roll-up rule); (3) travel-game noscript card checked against `data/prints.json`, name and £9.50 match, no unverified live claim.
+- `git diff --check` clean. Crisis wording unchanged. Nothing pushed, opened, merged, deployed, spent or deleted. Next: Shane's tap to open the draft PR (rolling in #506/#504 substance, closing them only once their code is in the new PR), then Shane merges, deploy proof, phone retest. CI stays red from the GitHub billing lock; never claim green.

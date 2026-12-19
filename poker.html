@@ -23,6 +23,7 @@
   <link rel="manifest" href="/manifest.json" >
   <link rel="stylesheet" href="/css/styles.css" >
   <link rel="stylesheet" href="/css/site.css" >
+  <link rel="stylesheet" href="/css/ps-card-game-guard.css" >
   <style>
     body { margin: 0; background: #0b0f19; color: #eef6ff; font-family: system-ui, -apple-system, sans-serif; }
     .levels { display:flex; gap:8px; flex-wrap:wrap; justify-content:center; margin:10px 0 14px; }
@@ -780,7 +781,7 @@ body{background:#0b0f19!important;background-image:radial-gradient(ellipse at 50
   launch.addEventListener("click",open);back.addEventListener("click",()=>{index=Math.max(0,index-1);render();});next.addEventListener("click",()=>{if(index===STEPS.length-1)close();else{index++;render();}});
   overlay.addEventListener("keydown",e=>{if(e.key==="Escape"){close();return;}if(e.key==="Tab"){const target=e.shiftKey?back:next;if((e.shiftKey&&document.activeElement===back)||(!e.shiftKey&&document.activeElement===next)){e.preventDefault();target===back?next.focus():back.focus();}}});
   overlay.addEventListener("click",e=>{if(e.target===overlay)close();});
-  try{if(!localStorage.getItem(KEY))open();}catch(e){open();}
+  /* Guide opens from launch button only. */
 })();
 </script>
 <!-- ===== Crisis footer banner (spec HARD RULE 4) ===== -->
