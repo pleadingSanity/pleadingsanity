@@ -180,7 +180,7 @@
   .crisis-strip a{ color:#fff; font-weight:700; }
   .footer-link{ color:var(--teal); text-decoration:underline; text-underline-offset:3px; }
   .footer-link:hover{ color:#fff; }
-  .overlay{ position:fixed; inset:0; background:rgba(3,5,12,.88); backdrop-filter:blur(8px); z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .overlay{ position:fixed; inset:0; background:rgba(3,5,12,.88); backdrop-filter:blur(8px); z-index:50; display:flex; align-items:center; justify-content:center; padding:20px; overflow-y:auto; }
   .hidden{ display:none !important; }
   .rules-body{ max-height:0; overflow:hidden; transition:max-height .3s ease; }
   .rules-body.open{ max-height:600px; }
@@ -232,7 +232,7 @@
   #ps-hud-stats b { color:#e879f9; }
   #ps-hud-stats .wins { color:#a855f7; font-weight:700; }
   /* Overlay a11y */
-  .overlay[role="dialog"] { padding:20px; }
+  .overlay[role="dialog"] { padding:20px; overflow-y:auto; }
   .overlay .panel button { min-height:48px; }
   @media (max-width:390px) {
     .card { width:54px; height:80px; }
@@ -359,8 +359,8 @@
   <div class="flex items-center gap-2 flex-wrap">
     <span class="ps-genre-pill">Card</span>
     <a href="games.html" class="btn btn-ghost text-xs sm:text-sm !py-2 !px-3" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none;" aria-label="Back to Brain Games hub">Brain Games</a>
-    <button id="rulesBtn" class="btn btn-ghost text-xs sm:text-sm !py-2 !px-3" type="submit">Rules</button>
-    <button id="newGameBtn" class="btn btn-amber text-xs sm:text-sm !py-2 !px-3" type="submit">New Game</button>
+    <button id="rulesBtn" class="btn btn-ghost text-xs sm:text-sm !py-2 !px-3" type="button">Rules</button>
+    <button id="newGameBtn" class="btn btn-amber text-xs sm:text-sm !py-2 !px-3" type="button">New Game</button>
     <button type="button" id="psThemeBtn" aria-label="Theme: cosmic — tap to change" title="Change theme"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12.5" r="2.5"/><path d="M12 2a10 10 0 1 0 0 20 4 4 0 0 0 0-8 2 2 0 0 1 0-4 4 4 0 0 0 0-8z"/></svg></button>
     <button type="button" id="psSoundToggle" data-sound-toggle aria-pressed="false" aria-label="Sound off — tap to turn on" title="Sound"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path class="ps-sound-wave" d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path class="ps-sound-wave" d="M19.07 4.93a10 10 0 0 1 0 14.14"/><line class="ps-sound-off" x1="22" y1="9" x2="16" y2="15" stroke="#ff8a80"/><line class="ps-sound-off" x1="16" y1="9" x2="22" y2="15" stroke="#ff8a80"/></svg></button>
   </div>
@@ -414,7 +414,7 @@
     <div class="mt-3 border-t border-[var(--border-soft)] pt-2">
       <div class="flex items-center justify-between mb-1">
         <span class="text-[10px] sm:text-xs text-muted font-display tracking-widest">GAME LOG</span>
-        <button id="clearLogBtn" class="text-[10px] text-muted hover:text-teal font-display" type="submit">clear</button>
+        <button id="clearLogBtn" class="text-[10px] text-muted hover:text-teal font-display" type="button">clear</button>
       </div>
       <div id="log" class="log-scroll text-[11px] sm:text-xs text-muted font-mono leading-relaxed"></div>
     </div>
@@ -437,8 +437,8 @@
   </section>
   <!-- Actions -->
   <section class="flex items-center justify-center gap-3 pb-1">
-    <button id="playBtn" class="btn btn-primary" disabled type="submit">PLAY SELECTED</button>
-    <button id="pickupBtn" class="btn btn-amber" disabled type="submit">PICK UP PILE</button>
+    <button id="playBtn" class="btn btn-primary" disabled type="button">PLAY SELECTED</button>
+    <button id="pickupBtn" class="btn btn-amber" disabled type="button">PICK UP PILE</button>
   </section>
 </main>
 <!-- ================= CRISIS STRIP ================= -->
@@ -479,7 +479,7 @@
     </p>
     <div id="psCampaign"></div>
     <label class="text-sm text-muted">Difficulty <select id="aiLevel" class="btn"><option value="easy">Easy</option><option value="fair" selected>Fair</option><option value="sharp">Sharp</option></select></label>
-    <button id="startBtn" class="btn btn-primary text-base !px-8 !py-3" type="submit">DEAL &amp; PLAY</button>
+    <button id="startBtn" class="btn btn-primary text-base !px-8 !py-3" type="button">DEAL &amp; PLAY</button>
     <div class="mt-5 text-[10px] text-muted font-display tracking-wide">Pleading Sanity · play responsibly · it's only cards</div>
   </div>
 </div>
@@ -489,7 +489,7 @@
     <div id="endTitle" class="font-display text-4xl sm:text-5xl font-bold tracking-widest mb-3"></div>
     <div id="endMsg" class="text-sm sm:text-base text-silver mb-2"></div>
     <div id="endDetail" class="text-xs text-muted mb-6"></div>
-    <button id="againBtn" class="btn btn-primary text-base !px-8 !py-3" type="submit">PLAY AGAIN</button>
+    <button id="againBtn" class="btn btn-primary text-base !px-8 !py-3" type="button">PLAY AGAIN</button>
   </div>
 </div>
 <script src="/js/games.js"></script>

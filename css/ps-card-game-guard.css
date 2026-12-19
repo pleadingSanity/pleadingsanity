@@ -1,0 +1,12 @@
+/* Guided card-game guard 17 Dec 2026: Solitaire/Night Table content can never collapse to a left strip. Additive only. Crisis untouched. */
+html,body{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+body>.ps-header,body>nav,body>.wrap,body>main,body>header{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+body>.wrap{width:min(860px,calc(100% - 16px));margin-inline:auto}
+.ps-header,.ps-header a,.ps-genre-pill,h1,h2,h3,.note,.safe{writing-mode:horizontal-tb;word-break:normal;overflow-wrap:break-word;min-width:0}
+.ps-header a[href="/games.html"],nav a[href="/games.html"]{white-space:nowrap;flex:0 1 auto}
+.wrap,.felt,.stage,.board,.row,.seats,.levels,.dock{min-width:0;max-width:100%;box-sizing:border-box}
+.wrap img,.felt img{max-width:100%;height:auto}
+.ps-help-overlay{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.ps-help-card{width:min(520px,100%);min-width:0;box-sizing:border-box;writing-mode:horizontal-tb}
+body{padding-bottom:calc(9rem + env(safe-area-inset-bottom,0px))}
+@media(max-width:540px){.ps-header{flex-wrap:wrap}.seat{min-width:0}}

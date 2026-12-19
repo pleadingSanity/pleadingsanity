@@ -17,14 +17,14 @@ test('games count: support-us matches the 15 games listed on the hub', () => {
   assert.doesNotMatch(support, /14 games/);
 });
 
-test('prints noscript: the 3 live prints are readable without JavaScript', () => {
+test('prints noscript: the 4 live prints are readable without JavaScript', () => {
   const prints = read('prints.html');
   const grid = prints.slice(prints.indexOf('<div id="pr-grid"'), prints.indexOf('</section>', prints.indexOf('<div id="pr-grid"')));
   assert.match(grid, /<noscript/);
   const noscript = grid.slice(grid.indexOf('<noscript'), grid.indexOf('</noscript>'));
   const data = JSON.parse(read('data/prints.json'));
   const live = data.items.filter(i => i.status === 'live');
-  assert.equal(live.length, 3);
+  assert.equal(live.length, 4);
   for (const item of live) {
     assert.ok(noscript.includes(item.name), item.name);
     assert.ok(noscript.includes(`£${item.price_gbp.toFixed(2)}`), item.name);

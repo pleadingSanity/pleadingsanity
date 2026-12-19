@@ -28,7 +28,7 @@ function defaults() {
     shuffle: true,
     repeat: "off",
     sleepMin: 0,
-    autoplayNext: true,
+    autoplayNext: false,
     visualiser: false,
     theme: "teal"
   };
@@ -206,7 +206,7 @@ function boot() {
     if (shuffleBox) shuffleBox.checked = settings.shuffle !== false;
     if (repeat) repeat.value = settings.repeat || "off";
     if (sleep) sleep.value = String(settings.sleepMin || 0);
-    if (autoplay) autoplay.checked = settings.autoplayNext !== false;
+    if (autoplay) autoplay.checked = settings.autoplayNext === true;
     if (viz) viz.checked = !!settings.visualiser;
     if (theme) theme.value = settings.theme === "amber" ? "amber" : "teal";
     bands.forEach((input) => {

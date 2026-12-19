@@ -219,7 +219,7 @@
         <div class="status" id="status" role="status" aria-live="polite">Press Start to begin your cosmic training.</div>
         <div class="question-display" id="question">—</div>
         <div id="answersArea"></div>
-        <button class="btn primary" id="startBtn" onclick="startGame()" aria-label="Launch Number Nebula game" type="submit">Launch Nebula</button>
+        <button class="btn primary" id="startBtn" onclick="startGame()" aria-label="Launch Number Nebula game" type="button">Launch Nebula</button>
       </div>
     </div>
   </main>
@@ -237,8 +237,8 @@
       <p id="psModalBody"></p>
       <p class="ps-modal-score" id="psModalScore"></p>
       <div class="ps-modal-actions">
-        <button class="btn primary" id="psModalAgain" aria-label="Play again" type="submit">Play again</button>
-        <button class="btn ghost" id="psModalClose" aria-label="Close dialog" type="submit">Close</button>
+        <button class="btn primary" id="psModalAgain" aria-label="Play again" type="button">Play again</button>
+        <button class="btn ghost" id="psModalClose" aria-label="Close dialog" type="button">Close</button>
       </div>
     </div>
   </div>
@@ -249,7 +249,7 @@
       <p>Find the pattern, calculate the answer, take your time. No rush — calm focus beats speed.</p>
       <p>Thirty levels in five worlds. Early worlds offer choices. Pattern Hunt and Rule Lights ask you to type the answer. No clock.</p>
       <p>Your progress and best score are saved on this device.</p>
-      <div class="ps-modal-actions"><button class="btn primary" id="helpModalClose" aria-label="Close help" type="submit">Got it</button></div>
+      <div class="ps-modal-actions"><button class="btn primary" id="helpModalClose" aria-label="Close help" type="button">Got it</button></div>
     </div>
   </div>
 
@@ -304,7 +304,7 @@
       var wrap=document.getElementById('fitWrap'), main=document.querySelector('.app-main');
       if(!wrap||!main)return;
       wrap.style.transform='none';
-      var s=Math.min(main.clientWidth/wrap.offsetWidth, main.clientHeight/wrap.offsetHeight, 1);
+      var s=Math.min(main.clientWidth/wrap.offsetWidth, 1);
       if(s>0&&isFinite(s))wrap.style.transform='scale('+s.toFixed(3)+')';
     }
     window.addEventListener('resize',function(){clearTimeout(fitT);fitT=setTimeout(fitBoard,120);});
