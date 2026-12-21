@@ -9,8 +9,8 @@ const read = (p) => readFileSync(resolve(root, p), 'utf8');
 
 test('Breaking Free release page exists with real YouTube embed, no autoplay', () => {
   const html = read('music/breaking-free.html');
-  assert.match(html, /data-youtube-id="Pq3lMhSGsS4"/);
-  assert.ok(html.includes('https://youtu.be/Pq3lMhSGsS4'));
+  assert.match(html, /data-youtube-id="3txZG1V9Ta4"/);
+  assert.ok(html.includes('https://youtu.be/3txZG1V9Ta4'));
   assert.doesNotMatch(html, /data-youtube-id=""/);
   assert.doesNotMatch(html, /autoplay=1/);
   assert.match(html, /youtube-nocookie\.com\/embed/);
@@ -35,7 +35,7 @@ test('Breaking Free page crisis footer exact numbers', () => {
 test('music and creations pages link the release page', () => {
   const music = read('music/index.html');
   assert.ok(music.includes('/music/breaking-free.html'));
-  assert.ok(music.includes('https://youtu.be/Pq3lMhSGsS4'));
+  assert.ok(music.includes('https://youtu.be/3txZG1V9Ta4'));
   assert.ok(!music.includes('awaiting Shane&rsquo;s score and YouTube upload'));
   assert.ok(read('creations.html').includes('/music/breaking-free.html'));
 });
