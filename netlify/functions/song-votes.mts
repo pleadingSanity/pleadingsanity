@@ -6,7 +6,7 @@ import { getStore } from "@netlify/blobs";
 import { allow } from "../lib/rate-limit.js";
 
 export const config: Config = { path: ["/api/song-votes"] };
-const SONGS = ["queens-cry-too-remix","power-for-the-people","its-our-time-to-shine","return-to-source-1","return-to-source-2"];
+const SONGS = ["queens-cry-too-remix","power-for-the-people","its-our-time-to-shine","return-to-source-1","return-to-source-2","so-many-voices-doubting-me"];
 const KEY = "song-votes.v1.json";
 type Song = { plays: number; likes: number; votes: number };
 type Stats = { songs: Record<string, Song>; seen: Record<string, true> };

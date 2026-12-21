@@ -64,8 +64,8 @@
       "title": "If I Go Tomorrow",
       "section": "songs",
       "status": "live-youtube",
-      "youtube": "7rMibToyoIc",
-      "url": "https://youtu.be/7rMibToyoIc"
+      "youtube": "K7jY29PNYRo",
+      "url": "https://youtu.be/K7jY29PNYRo"
     },
     {
       "n": 7,
@@ -251,6 +251,11 @@
         "id": "return-to-source-2",
         "title": "RETURN TO SOURCE (Take 2)",
         "suno": "https://suno.com/song/25671172-5af8-4b5e-bb92-35e678cb92df"
+      },
+      {
+        "id": "so-many-voices-doubting-me",
+        "title": "So many voices doubting me",
+        "suno": "https://suno.com/song/48bc8681-cb8a-4aca-882b-7b939becf619"
       }
     ]
   }
