@@ -422,6 +422,79 @@
       <p class="note">Pick a genre above, or type a song or artist into the search box. The P.S AI Playlist, Liked Songs and the radio library stay separate — results are grouped, never mixed into one list.</p>
     </div>
   </section>
+<section id="vote-next" aria-labelledby="vote-next-title">
+ <span class="radio-kicker">YOU DECIDE · BE PART OF IT</span>
+ <h2 id="vote-next-title">Vote what goes live on YouTube next</h2>
+ <p class="note">These songs are published on Suno and play right here — no download needed. Listen, like, and vote. Most votes gets the next awesome video on YouTube. Real counts for everyone, no fake numbers, no autoplay.</p>
+ <ol id="ps-vote-board" class="note" aria-live="polite"></ol>
+ <div class="ps-vote-grid"><article class="ps-vote-card" data-song="queens-cry-too-remix">
+ <h3>Queens Cry Too (Remix)</h3><p class="note">For the girls who were told don't cry either.</p>
+ <div class="ps-vote-player"><button type="button" class="ps-vote-play" data-embed="https://suno.com/embed/e113afa4-275f-49d2-b0b3-921dfba59ab1">▶ Listen here</button>
+ <a href="https://suno.com/song/e113afa4-275f-49d2-b0b3-921dfba59ab1" target="_blank" rel="noopener noreferrer">Open on Suno ↗</a></div>
+ <p class="ps-vote-counts"><span data-count="plays">0</span> plays · <span data-count="likes">0</span> likes · <span data-count="votes">0</span> votes</p>
+ <div class="ps-vote-actions"><button type="button" data-act="like">♥ Like</button>
+ <button type="button" data-act="vote">Vote next on YouTube</button>
+ <button type="button" data-act="share">Share</button></div></article>
+<article class="ps-vote-card" data-song="power-for-the-people">
+ <h3>Power for the People</h3><p class="note">Our Power for Our People anthem in waiting.</p>
+ <div class="ps-vote-player"><button type="button" class="ps-vote-play" data-embed="https://suno.com/embed/a64fe856-38bb-4834-94f4-78f096dc7441">▶ Listen here</button>
+ <a href="https://suno.com/song/a64fe856-38bb-4834-94f4-78f096dc7441" target="_blank" rel="noopener noreferrer">Open on Suno ↗</a></div>
+ <p class="ps-vote-counts"><span data-count="plays">0</span> plays · <span data-count="likes">0</span> likes · <span data-count="votes">0</span> votes</p>
+ <div class="ps-vote-actions"><button type="button" data-act="like">♥ Like</button>
+ <button type="button" data-act="vote">Vote next on YouTube</button>
+ <button type="button" data-act="share">Share</button></div></article>
+<article class="ps-vote-card" data-song="its-our-time-to-shine">
+ <h3>It's Our Time To Shine (Remastered)</h3><p class="note">The one Shane flagged himself.</p>
+ <div class="ps-vote-player"><button type="button" class="ps-vote-play" data-embed="https://suno.com/embed/d0d2c8d5-7dee-4308-b399-564e54ac6fcb">▶ Listen here</button>
+ <a href="https://suno.com/song/d0d2c8d5-7dee-4308-b399-564e54ac6fcb" target="_blank" rel="noopener noreferrer">Open on Suno ↗</a></div>
+ <p class="ps-vote-counts"><span data-count="plays">0</span> plays · <span data-count="likes">0</span> likes · <span data-count="votes">0</span> votes</p>
+ <div class="ps-vote-actions"><button type="button" data-act="like">♥ Like</button>
+ <button type="button" data-act="vote">Vote next on YouTube</button>
+ <button type="button" data-act="share">Share</button></div></article>
+<article class="ps-vote-card" data-song="return-to-source-1">
+ <h3>RETURN TO SOURCE (Take 1)</h3><p class="note">Aura Hz spiritual banger, take 1.</p>
+ <div class="ps-vote-player"><button type="button" class="ps-vote-play" data-embed="https://suno.com/embed/44d5da73-2115-45aa-8f70-c0fc7876333e">▶ Listen here</button>
+ <a href="https://suno.com/song/44d5da73-2115-45aa-8f70-c0fc7876333e" target="_blank" rel="noopener noreferrer">Open on Suno ↗</a></div>
+ <p class="ps-vote-counts"><span data-count="plays">0</span> plays · <span data-count="likes">0</span> likes · <span data-count="votes">0</span> votes</p>
+ <div class="ps-vote-actions"><button type="button" data-act="like">♥ Like</button>
+ <button type="button" data-act="vote">Vote next on YouTube</button>
+ <button type="button" data-act="share">Share</button></div></article>
+<article class="ps-vote-card" data-song="return-to-source-2">
+ <h3>RETURN TO SOURCE (Take 2)</h3><p class="note">Aura Hz spiritual banger, take 2.</p>
+ <div class="ps-vote-player"><button type="button" class="ps-vote-play" data-embed="https://suno.com/embed/25671172-5af8-4b5e-bb92-35e678cb92df">▶ Listen here</button>
+ <a href="https://suno.com/song/25671172-5af8-4b5e-bb92-35e678cb92df" target="_blank" rel="noopener noreferrer">Open on Suno ↗</a></div>
+ <p class="ps-vote-counts"><span data-count="plays">0</span> plays · <span data-count="likes">0</span> likes · <span data-count="votes">0</span> votes</p>
+ <div class="ps-vote-actions"><button type="button" data-act="like">♥ Like</button>
+ <button type="button" data-act="vote">Vote next on YouTube</button>
+ <button type="button" data-act="share">Share</button></div></article>
+</div>
+ <p class="note" id="ps-vote-status" role="status"></p>
+</section>
+<script>
+(function(){var KEY='ps-voter-id';var vid=localStorage.getItem(KEY);if(!vid){vid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem(KEY,vid);}
+var mine=JSON.parse(localStorage.getItem('ps-my-votes')||'{}');
+function render(t){document.querySelectorAll('.ps-vote-card').forEach(function(c){var s=t[c.dataset.song]||{plays:0,likes:0,votes:0};
+c.querySelectorAll('[data-count]').forEach(function(el){el.textContent=s[el.dataset.count]||0;});
+c.querySelector('[data-act=like]').disabled=!!mine[c.dataset.song+':like'];
+c.querySelector('[data-act=vote]').disabled=!!mine[c.dataset.song+':vote'];});
+var board=Object.keys(t).sort(function(a,b){return (t[b].votes-t[a].votes)||(t[b].likes-t[a].likes)||(t[b].plays-t[a].plays);});
+document.getElementById('ps-vote-board').innerHTML=board.map(function(id,i){var c=document.querySelector('[data-song="'+id+'"] h3');
+return '<li>'+(i+1)+'. '+(c?c.textContent:id)+' — '+t[id].votes+' votes · '+t[id].likes+' likes · '+t[id].plays+' plays</li>';}).join('');}
+function load(){fetch('/api/song-votes').then(function(r){return r.json();}).then(function(d){render(d.songs||{});}).catch(function(){});}
+function send(id,act){fetch('/api/song-votes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:id,action:act,v:vid})})
+.then(function(r){return r.json();}).then(function(d){if(d.songs)render(d.songs);
+document.getElementById('ps-vote-status').textContent=d.message||'';}).catch(function(){document.getElementById('ps-vote-status').textContent='Counts need the live site — your tap is saved on this device.';});}
+document.querySelectorAll('.ps-vote-card').forEach(function(c){var id=c.dataset.song;
+c.querySelector('.ps-vote-play').addEventListener('click',function(e){var f=document.createElement('iframe');
+f.src=e.target.dataset.embed;f.width='100%';f.height='240';f.loading='lazy';f.title='Suno player';
+f.setAttribute('allow','autoplay');e.target.replaceWith(f);send(id,'play');});
+c.querySelector('[data-act=like]').addEventListener('click',function(){mine[id+':like']=1;localStorage.setItem('ps-my-votes',JSON.stringify(mine));send(id,'like');});
+c.querySelector('[data-act=vote]').addEventListener('click',function(){mine[id+':vote']=1;localStorage.setItem('ps-my-votes',JSON.stringify(mine));send(id,'vote');});
+c.querySelector('[data-act=share]').addEventListener('click',function(){var u=location.origin+location.pathname+'#vote-next';
+if(navigator.share)navigator.share({title:'Vote what goes live on YouTube next',url:u});
+else if(navigator.clipboard)navigator.clipboard.writeText(u);});});
+load();})();
+</script>
   <section class="music-discovery" aria-labelledby="discovery-title">
   <span class="radio-kicker">FOLLOW THE SOUND</span><h2 id="discovery-title">New music radar</h2>
   <p class="radio-note">Go straight to the broadcasters’ rolling selections for new hip-hop, R&amp;B and dance. Their playlists change on their sites; these cards are not a live chart feed. The links are chosen by hand. This page does not follow you onto their sites.</p>

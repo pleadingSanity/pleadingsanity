@@ -119,9 +119,11 @@
       "n": 13,
       "title": "It's Our Time To Shine",
       "section": "songs",
-      "status": "suno-downloaded-pending-upload",
+      "status": "suno-published-vote-next",
       "youtube": null,
-      "url": null
+      "url": null,
+      "suno": "https://suno.com/song/d0d2c8d5-7dee-4308-b399-564e54ac6fcb",
+      "suno_embed": "https://suno.com/embed/d0d2c8d5-7dee-4308-b399-564e54ac6fcb"
     },
     {
       "n": 14,
@@ -143,17 +145,21 @@
       "n": 16,
       "title": "Power for the People",
       "section": "songs",
-      "status": "suno-downloaded-pending-upload",
+      "status": "suno-published-vote-next",
       "youtube": null,
-      "url": null
+      "url": null,
+      "suno": "https://suno.com/song/a64fe856-38bb-4834-94f4-78f096dc7441",
+      "suno_embed": "https://suno.com/embed/a64fe856-38bb-4834-94f4-78f096dc7441"
     },
     {
       "n": 17,
       "title": "Queens Cry Too (Remix)",
       "section": "songs",
-      "status": "suno-downloaded-pending-upload",
+      "status": "suno-published-vote-next",
       "youtube": null,
-      "url": null
+      "url": null,
+      "suno": "https://suno.com/song/e113afa4-275f-49d2-b0b3-921dfba59ab1",
+      "suno_embed": "https://suno.com/embed/e113afa4-275f-49d2-b0b3-921dfba59ab1"
     },
     {
       "title": "Yess, I Am Him",
@@ -216,5 +222,36 @@
     "No One Eats Alone (This Christmas) (Merged)",
     "Lights On At Christmas (Merged)",
     "Christmas, Still Standing (Merged)"
-  ]
+  ],
+  "vote_next": {
+    "section": "/music/#vote-next",
+    "api": "/api/song-votes",
+    "songs": [
+      {
+        "id": "queens-cry-too-remix",
+        "title": "Queens Cry Too (Remix)",
+        "suno": "https://suno.com/song/e113afa4-275f-49d2-b0b3-921dfba59ab1"
+      },
+      {
+        "id": "power-for-the-people",
+        "title": "Power for the People",
+        "suno": "https://suno.com/song/a64fe856-38bb-4834-94f4-78f096dc7441"
+      },
+      {
+        "id": "its-our-time-to-shine",
+        "title": "It's Our Time To Shine (Remastered)",
+        "suno": "https://suno.com/song/d0d2c8d5-7dee-4308-b399-564e54ac6fcb"
+      },
+      {
+        "id": "return-to-source-1",
+        "title": "RETURN TO SOURCE (Take 1)",
+        "suno": "https://suno.com/song/44d5da73-2115-45aa-8f70-c0fc7876333e"
+      },
+      {
+        "id": "return-to-source-2",
+        "title": "RETURN TO SOURCE (Take 2)",
+        "suno": "https://suno.com/song/25671172-5af8-4b5e-bb92-35e678cb92df"
+      }
+    ]
+  }
 }
