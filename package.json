@@ -16,7 +16,7 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.20.0",
     "@google/genai": "^3.7.0",
-    "@libsql/client": "^0.15.15",
+    "@libsql/client": "^0.18.0",
     "@netlify/blobs": "^11.1.13",
     "@netlify/database": "^1.1.0",
     "@netlify/functions": "^6.1.1",
