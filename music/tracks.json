@@ -1,69 +1,220 @@
 {
-  "station": "Sanity Radio \u2014 Pleading Socially",
+  "station": "Sanity AI Radio \u2014 Pleading Socially",
+  "as_of": "2026-12-21",
   "autoplay": false,
   "playlist": "PLTI8R-dR6unI",
   "playlist_url": "https://www.youtube.com/playlist?list=PLTI8R-dR6unI",
+  "rules": [
+    "all Suno downloaded unique songs, no dupes",
+    "Nick first",
+    "talking-with-beat explaining tracks at the bottom",
+    "click-to-play only, no autoplay",
+    "pending tracks have no invented YouTube link until uploaded",
+    "Christmas Merged songs not downloaded yet, queued seasonal, not in downloaded list",
+    "Muse/Grok/all-AI created songs included once, pending audio honest"
+  ],
+  "advert": {
+    "only_advert": true,
+    "text": "Our only advert: Muse, with Shane's referral code 7LJH7R. Shane's idea is free help for everyone \u2014 no billion-data claim, nothing promised beyond the code.",
+    "code": "7LJH7R"
+  },
   "tracks": [
     {
       "n": 1,
+      "title": "Big Nick B tribute",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "PCq1YpUJAvY",
+      "url": "https://youtu.be/PCq1YpUJAvY"
+    },
+    {
+      "n": 2,
       "title": "Pleading Sanity",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "wtza9X-0PxA",
       "url": "https://youtu.be/wtza9X-0PxA"
     },
     {
-      "n": 2,
+      "n": 3,
       "title": "WAR INSIDE MY HEAD",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "lKyK6gP_HKY",
       "url": "https://youtu.be/lKyK6gP_HKY"
     },
     {
-      "n": 3,
+      "n": 4,
       "title": "BUILT DIFFERENT",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "q0JStFsPCzI",
       "url": "https://youtu.be/q0JStFsPCzI"
     },
     {
-      "n": 4,
+      "n": 5,
       "title": "Breaking Free",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "3txZG1V9Ta4",
       "url": "https://youtu.be/3txZG1V9Ta4"
     },
     {
-      "n": 5,
+      "n": 6,
       "title": "If I Go Tomorrow",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "7rMibToyoIc",
       "url": "https://youtu.be/7rMibToyoIc"
     },
     {
-      "n": 6,
+      "n": 7,
       "title": "Big Men Can Cry (clean)",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "SgAYE0mNNU8",
       "url": "https://youtu.be/SgAYE0mNNU8"
     },
     {
-      "n": 7,
+      "n": 8,
       "title": "Still Standing",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "3tUvPcjQIow",
       "url": "https://youtu.be/3tUvPcjQIow"
     },
     {
-      "n": 8,
+      "n": 9,
       "title": "One Way For Good",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "sRkLZv69FTE",
       "url": "https://youtu.be/sRkLZv69FTE"
     },
     {
-      "n": 9,
+      "n": 10,
       "title": "Those Gloves",
+      "section": "songs",
+      "status": "live-youtube",
       "youtube": "INObgFBHlL0",
       "url": "https://youtu.be/INObgFBHlL0"
     },
     {
-      "n": 10,
-      "title": "Nick B tribute",
-      "youtube": "PCq1YpUJAvY",
-      "url": "https://youtu.be/PCq1YpUJAvY"
+      "n": 11,
+      "title": "COME ALIVE",
+      "section": "songs",
+      "status": "suno-downloaded-pending-upload",
+      "youtube": null,
+      "url": null
+    },
+    {
+      "n": 12,
+      "title": "Queen of the Ring (Polished)",
+      "section": "songs",
+      "status": "suno-downloaded-pending-upload",
+      "youtube": null,
+      "url": null
+    },
+    {
+      "n": 13,
+      "title": "It's Our Time To Shine",
+      "section": "songs",
+      "status": "suno-downloaded-pending-upload",
+      "youtube": null,
+      "url": null
+    },
+    {
+      "n": 14,
+      "title": "The Way",
+      "section": "songs",
+      "status": "suno-downloaded-pending-upload",
+      "youtube": null,
+      "url": null
+    },
+    {
+      "n": 15,
+      "title": "Time for us 2 unite",
+      "section": "songs",
+      "status": "suno-downloaded-pending-upload",
+      "youtube": null,
+      "url": null
+    },
+    {
+      "n": 16,
+      "title": "Power for the People",
+      "section": "songs",
+      "status": "suno-downloaded-pending-upload",
+      "youtube": null,
+      "url": null
+    },
+    {
+      "n": 17,
+      "title": "Queens Cry Too (Remix)",
+      "section": "songs",
+      "status": "suno-downloaded-pending-upload",
+      "youtube": null,
+      "url": null
+    },
+    {
+      "title": "Yess, I Am Him",
+      "section": "ai-created-songs",
+      "status": "ai-created-pending-audio-rights-unverified",
+      "youtube": null,
+      "url": null,
+      "n": 18
+    },
+    {
+      "title": "Lights Go Down (Her Version)",
+      "section": "ai-created-songs",
+      "status": "ai-created-pending-audio-rights-unverified",
+      "youtube": null,
+      "url": null,
+      "n": 19
+    },
+    {
+      "title": "Feel the Rush",
+      "section": "ai-created-songs",
+      "status": "ai-created-pending-audio-rights-unverified",
+      "youtube": null,
+      "url": null,
+      "n": 20
+    },
+    {
+      "title": "Keep It Moving",
+      "section": "ai-created-songs",
+      "status": "ai-created-pending-audio-rights-unverified",
+      "youtube": null,
+      "url": null,
+      "n": 21
+    },
+    {
+      "title": "Nah, It's Me",
+      "section": "ai-created-songs",
+      "status": "ai-created-pending-audio-rights-unverified",
+      "youtube": null,
+      "url": null,
+      "n": 22
+    },
+    {
+      "n": 23,
+      "title": "Check on your mates",
+      "section": "talking-with-beat",
+      "status": "talking-bottom-pending-link",
+      "youtube": null,
+      "url": null
+    },
+    {
+      "n": 24,
+      "title": "Check Your Mate (talking intro)",
+      "section": "talking-with-beat",
+      "status": "talking-bottom-in-playlist",
+      "youtube": null,
+      "url": null
     }
   ],
-  "note": "Canonical exact 10, click-to-play only, no autoplay. Nick B tribute untouched."
+  "queued_seasonal_not_downloaded": [
+    "No One Eats Alone (This Christmas) (Merged)",
+    "Lights On At Christmas (Merged)",
+    "Christmas, Still Standing (Merged)"
+  ]
 }

@@ -172,3 +172,44 @@ You are Sol, Gemini by Google, the creative optimist in the AI Studio at Pleadin
 10. After every push/PR/deploy, record it in `AI_HANDOFF.md` (exact SHA, files, tests, deploy ID, blockers).
 
 Rise From Madness. One Source. One Family. Free forever.
+
+## Lock-in registry update — 21 Dec 2026 evening
+
+Proven: Muse coordinator/verifier; Arron live, Gemini answering proven, other
+hops key-present/unproven until owner probe; Claude/Dola/Grok pack
+v2026-12-20.1 version-seen; Dola design lane; Grok Premium daily + Free
+fallback never merged away. Connectors checked connected 21 Dec: Gmail,
+Drive, Docs, Sheets, Notion, GitHub, Vercel, Cloudflare, Canva, Shopify,
+Stripe, Facebook, Instagram, Threads, vidIQ, WoopSocial, ElevenLabs, Replit.
+Netlify apex live; Vercel static mirrors fallback (no functions there).
+
+Brief-only/unproven, say so: GPT/Gemini v20.1 version-seen missing, v21.1/v21.2
+none yet; Copilot Free VS Code; Nova/Sol lanes unverified; Mnemoverse free
+account, MCP OAuth unproven; Stackmint prep; Godot MCP parked. No
+YouTube/X/TikTok/Calendar connector (browser routes); mma Gmail reconnect;
+Dropbox write not granted.
+
+New teams added as roles (not fake bots): Site & Deploy Guardians,
+Music Release & QC, Account Map Guardians — joining Core Council, Safety &
+Crisis Guardians, Money & Funding, Shop/Forge/Print, Games, Outreach.
+Full powers = fix/polish/apply/share with proof inside guardrails; Shane tap
+still for spend, passwords/2FA, unapproved public wording/destination,
+unauthorised merges, ID/KYC. Nothing locked in loses fallback. Crisis exact.
+# Pleading Sanity Spaces — upgraded 21 Dec 2026
+
+All 10 spaces upgraded and builder-verified (audit/probe, no delete, no spend):
+
+- **Everything Hub** — Spaces tab, AI Council, upgrade progress/controls, Needs Shane / Blocked / Next up triage.
+- **My AIs** — Spaces upgrade board, owner/helper/proof per space, durable upgrade jobs, Way into main.
+- **Muse Dash** — all 10 spaces + 10 AIs, filters, copyable all-AI briefs, crossword kept.
+- **Seven Worlds** — Legend Readiness optimiser, Muse War Council, gem-sell bug fixed.
+- **Pleading AI** — current truth, 10 AI lanes/briefs, Upgrade HQ/board.
+- **Leicester RP Server** — Lua-economy simulator, jobs + anti-exploit modules, AI brief pack.
+- **Muse Forge** — crew board/review, store search/sort/filter, filament tracker, queue order, Print Doctor.
+- **P.S Prints** — Humans+AIs team, flow controls, brief meter/download, FAQ.
+- **The Way** — Today tools, searchable faiths, full AI roster/brief, real links.
+- **Weekend Dashboard** — Christmas weekend, headline stats, All AIs panel, current links/status.
+
+Honest limit: other AIs are brief-only inside spaces, not live-connected — Muse is the live lane, Arron is Gemini-proven on the site. No fake AI replies. Excellence scores move only on real proof.
+
+Crisis help (small, bottom of every page, exact): 999 · Samaritans 116 123 · SHOUT 85258 · NHS 111 · Childline 0800 1111 · Domestic Abuse 0808 2000 247.
