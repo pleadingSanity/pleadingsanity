@@ -1,3 +1,7 @@
+# Roll-up next — 2026-12-21 — exact10 anthem brain logo
+
+Branch rollup-next-20261221 from main a61e0d8. Breaking Free v2, canonical exact10 radio data click-to-play no autoplay, anthem section home+music, brain logo wired old logo kept fallback, .htmlvalidate.json mirror for Netlify plugin. PR #506/#504 substance verified already on main (files + [previews]); not closed by this draft. Crisis exact untouched. Draft PR only, Shane merge tap, no spend/delete.
+
 # Current AI Family Handoff — 2026-12-13 — Owner truth, AI credit and shared memory record (read this first)
 
 > Additive documentation entry. It records the public-safe answer to founder ownership and AI credit. It does not authorise merge, deploy, spend, secret creation, printer/provider live claims, legal title, or private accounting disclosure. Shane remains the human decision owner.

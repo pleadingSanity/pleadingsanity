@@ -1,4 +1,69 @@
 {
-  "tracks": [],
-  "note": "No owner songs are stored in the repository. Shane adds them from the Creators hub. The silence-page file cosmic-healing.wav is a soundscape, not a song, and is not listed here."
+  "station": "Sanity Radio \u2014 Pleading Socially",
+  "autoplay": false,
+  "playlist": "PLTI8R-dR6unI",
+  "playlist_url": "https://www.youtube.com/playlist?list=PLTI8R-dR6unI",
+  "tracks": [
+    {
+      "n": 1,
+      "title": "Pleading Sanity",
+      "youtube": "wtza9X-0PxA",
+      "url": "https://youtu.be/wtza9X-0PxA"
+    },
+    {
+      "n": 2,
+      "title": "WAR INSIDE MY HEAD",
+      "youtube": "lKyK6gP_HKY",
+      "url": "https://youtu.be/lKyK6gP_HKY"
+    },
+    {
+      "n": 3,
+      "title": "BUILT DIFFERENT",
+      "youtube": "q0JStFsPCzI",
+      "url": "https://youtu.be/q0JStFsPCzI"
+    },
+    {
+      "n": 4,
+      "title": "Breaking Free",
+      "youtube": "3txZG1V9Ta4",
+      "url": "https://youtu.be/3txZG1V9Ta4"
+    },
+    {
+      "n": 5,
+      "title": "If I Go Tomorrow",
+      "youtube": "7rMibToyoIc",
+      "url": "https://youtu.be/7rMibToyoIc"
+    },
+    {
+      "n": 6,
+      "title": "Big Men Can Cry (clean)",
+      "youtube": "SgAYE0mNNU8",
+      "url": "https://youtu.be/SgAYE0mNNU8"
+    },
+    {
+      "n": 7,
+      "title": "Still Standing",
+      "youtube": "3tUvPcjQIow",
+      "url": "https://youtu.be/3tUvPcjQIow"
+    },
+    {
+      "n": 8,
+      "title": "One Way For Good",
+      "youtube": "sRkLZv69FTE",
+      "url": "https://youtu.be/sRkLZv69FTE"
+    },
+    {
+      "n": 9,
+      "title": "Those Gloves",
+      "youtube": "INObgFBHlL0",
+      "url": "https://youtu.be/INObgFBHlL0"
+    },
+    {
+      "n": 10,
+      "title": "Nick B tribute",
+      "youtube": "PCq1YpUJAvY",
+      "url": "https://youtu.be/PCq1YpUJAvY"
+    }
+  ],
+  "note": "Canonical exact 10, click-to-play only, no autoplay. Nick B tribute untouched."
 }
