@@ -19,3 +19,17 @@ test('anthem, brain logo, validator mirror, crisis exact',()=>{
  assert.equal(JSON.parse(read('.htmlvalidate.json')).rules['no-inline-style'],'off');
  assert.match(read('music/breaking-free.html'),/3txZG1V9Ta4/);
 });
+test('homepage playlist card Nick first, no stale eight/Fasthosts copy',()=>{
+ const h=read('index.html');
+ assert.match(h,/Nick first — exact 10 in order: Nick B tribute, Pleading Sanity/);
+ assert.ok(!h.includes('Those Gloves, Nick B tribute.'));
+ assert.ok(!/Eight original tracks|eight AI-assisted/.test(h));
+ assert.ok(!read('about.html').includes('Fasthosts'));
+});
+test('homepage image buff local, no remote NASA parallax, crisis exact',()=>{
+ const h=read('index.html');
+ for(const n of ['midlands-space.svg','cosmic-sanctuary.svg','aurora-cabin.svg','music-space.svg'])assert.ok(h.includes(n),n);
+ assert.ok(!h.includes('images-assets.nasa.gov'));
+ assert.match(h,/prefers-reduced-motion/);
+ for(const n of ['999','116 123','85258','0800 1111','0808 2000 247'])assert.ok(h.includes(n),n);
+});
