@@ -5,33 +5,85 @@
   "redirects": [
     {
       "source": "/:path*",
-      "has": [{ "type": "host", "value": "pleading-sanity.vercel.app" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "pleading-sanity.vercel.app"
+        }
+      ],
       "destination": "https://pleadingsanity.co.uk/:path*",
       "permanent": true
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "pleadingsanity.uk" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "pleadingsanity.uk"
+        }
+      ],
       "destination": "https://pleadingsanity.co.uk/",
       "permanent": true
     },
     {
       "source": "/:path+",
-      "has": [{ "type": "host", "value": "pleadingsanity.uk" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "pleadingsanity.uk"
+        }
+      ],
       "destination": "https://pleadingsanity.co.uk/:path+",
       "permanent": true
     },
     {
       "source": "/",
-      "has": [{ "type": "host", "value": "www.pleadingsanity.uk" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pleadingsanity.uk"
+        }
+      ],
       "destination": "https://pleadingsanity.co.uk/",
       "permanent": true
     },
     {
       "source": "/:path+",
-      "has": [{ "type": "host", "value": "www.pleadingsanity.uk" }],
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pleadingsanity.uk"
+        }
+      ],
       "destination": "https://pleadingsanity.co.uk/:path+",
       "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=63072000; includeSubDomains; preload"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        }
+      ]
     }
   ]
 }
