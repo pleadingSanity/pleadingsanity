@@ -43,8 +43,18 @@
   var repeat = false;
   var seekLock = false;
 
+  function youtubeUrl(t) {
+    if (!t) return '';
+    if (t.youtube && /^[A-Za-z0-9_-]{6,}$/.test(t.youtube)) return 'https://youtu.be/' + t.youtube;
+    var u = typeof t.url === 'string' ? t.url : '';
+    if (/youtu\.?be|youtube\.com/i.test(u)) return u;
+    return '';
+  }
   function trackSrc(t) {
-    return t && (t.src || t.url || t.file || t.audio || t.mp3 || '');
+    if (!t) return '';
+    var src = t.src || t.file || t.audio || t.mp3 || '';
+    if (!src && t.url && !youtubeUrl(t)) src = t.url;
+    return src || '';
   }
   function status(msg) { if (statusEl) statusEl.textContent = msg; }
 
@@ -80,7 +90,18 @@
           btn.addEventListener('click', function () { playIndex(i); });
         } else {
           btn.disabled = true;
-          btn.setAttribute('aria-label', (t.title || 'Untitled track') + ' has no audio file yet');
+          var yt = youtubeUrl(t);
+          btn.setAttribute('aria-label', yt ? ((t.title || 'Untitled track') + ', official video on YouTube') : ((t.title || 'Untitled track') + ' has no audio file yet'));
+          if (yt) {
+            var watch = document.createElement('a');
+            watch.href = yt;
+            watch.target = '_blank';
+            watch.rel = 'noopener noreferrer';
+            watch.textContent = 'Watch official video';
+            watch.style.cssText = 'display:inline-flex;align-items:center;min-height:48px;margin:.25rem 0 .25rem .5rem;font-weight:700;';
+            li.dataset.watch = '1';
+            li._watch = watch;
+          }
         }
         if (i === index) {
           btn.style.borderColor = '#a855f7';
@@ -88,6 +109,7 @@
           btn.setAttribute('aria-current', 'true');
         }
         li.appendChild(btn);
+        if (li._watch) li.appendChild(li._watch);
         listEl.appendChild(li);
       })(tracks[i], i);
     }

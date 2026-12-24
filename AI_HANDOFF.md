@@ -1,3 +1,7 @@
+# Official videos + games hub — 2026-12-24 — draft only
+
+Eight Shane Cooper x Sana Vale official videos (oEmbed 200, titles checked) added with lazy YouTube thumbnails and youtu.be links on music, home and Sanity Cinema. Catalogue ids updated; earlier radio ids kept as previous_youtube. Music player no longer treats a YouTube URL as an audio file. Games hub local links all resolved in git; remote NASA journey photos swapped for local SVGs, phone blur dropped, relative game links made root-absolute. Draft PR only. No merge, no deploy, no delete, £0.
+
 # Roll-up next — 2026-12-21 — exact10 anthem brain logo
 
 Branch rollup-next-20261221 from main a61e0d8. Breaking Free v2, canonical exact10 radio data click-to-play no autoplay, anthem section home+music, brain logo wired old logo kept fallback, .htmlvalidate.json mirror for Netlify plugin. PR #506/#504 substance verified already on main (files + [previews]); not closed by this draft. Crisis exact untouched. Draft PR only, Shane merge tap, no spend/delete.
