@@ -1,6 +1,6 @@
 {
   "station": "Sanity AI Radio \u2014 Pleading Socially",
-  "as_of": "2026-12-21",
+  "as_of": "2026-12-24",
   "autoplay": false,
   "playlist": "PLTI8R-dR6unI",
   "playlist_url": "https://www.youtube.com/playlist?list=PLTI8R-dR6unI",
@@ -11,7 +11,8 @@
     "click-to-play only, no autoplay",
     "pending tracks have no invented YouTube link until uploaded",
     "Christmas Merged songs not downloaded yet, queued seasonal, not in downloaded list",
-    "Muse/Grok/all-AI created songs included once, pending audio honest"
+    "Muse/Grok/all-AI created songs included once, pending audio honest",
+    "official Shane Cooper x Sana Vale videos checked 24 Dec 2026; earlier youtube ids kept as previous_youtube"
   ],
   "advert": {
     "only_advert": true,
@@ -40,40 +41,60 @@
       "title": "WAR INSIDE MY HEAD",
       "section": "songs",
       "status": "live-youtube",
-      "youtube": "lKyK6gP_HKY",
-      "url": "https://youtu.be/lKyK6gP_HKY"
+      "youtube": "lxkcWEqGLYs",
+      "url": "https://youtu.be/lxkcWEqGLYs",
+      "previous_youtube": "lKyK6gP_HKY",
+      "previous_url": "https://youtu.be/lKyK6gP_HKY",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/lxkcWEqGLYs/hqdefault.jpg"
     },
     {
       "n": 4,
       "title": "BUILT DIFFERENT",
       "section": "songs",
       "status": "live-youtube",
-      "youtube": "q0JStFsPCzI",
-      "url": "https://youtu.be/q0JStFsPCzI"
+      "youtube": "gLpSl9hOy20",
+      "url": "https://youtu.be/gLpSl9hOy20",
+      "previous_youtube": "q0JStFsPCzI",
+      "previous_url": "https://youtu.be/q0JStFsPCzI",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/gLpSl9hOy20/hqdefault.jpg"
     },
     {
       "n": 5,
       "title": "Breaking Free",
       "section": "songs",
       "status": "live-youtube",
-      "youtube": "3txZG1V9Ta4",
-      "url": "https://youtu.be/3txZG1V9Ta4"
+      "youtube": "ymF5AnLs73I",
+      "url": "https://youtu.be/ymF5AnLs73I",
+      "previous_youtube": "3txZG1V9Ta4",
+      "previous_url": "https://youtu.be/3txZG1V9Ta4",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/ymF5AnLs73I/hqdefault.jpg"
     },
     {
       "n": 6,
       "title": "If I Go Tomorrow",
       "section": "songs",
       "status": "live-youtube",
-      "youtube": "K7jY29PNYRo",
-      "url": "https://youtu.be/K7jY29PNYRo"
+      "youtube": "Jj0EP_ox3OM",
+      "url": "https://youtu.be/Jj0EP_ox3OM",
+      "previous_youtube": "K7jY29PNYRo",
+      "previous_url": "https://youtu.be/K7jY29PNYRo",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/Jj0EP_ox3OM/hqdefault.jpg"
     },
     {
       "n": 7,
       "title": "Big Men Can Cry (clean)",
       "section": "songs",
       "status": "live-youtube",
-      "youtube": "SgAYE0mNNU8",
-      "url": "https://youtu.be/SgAYE0mNNU8"
+      "youtube": "z6z7RbWJjNM",
+      "url": "https://youtu.be/z6z7RbWJjNM",
+      "previous_youtube": "SgAYE0mNNU8",
+      "previous_url": "https://youtu.be/SgAYE0mNNU8",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/z6z7RbWJjNM/hqdefault.jpg"
     },
     {
       "n": 8,
@@ -155,11 +176,13 @@
       "n": 17,
       "title": "Queens Cry Too (Remix)",
       "section": "songs",
-      "status": "suno-published-vote-next",
-      "youtube": null,
-      "url": null,
+      "status": "live-youtube",
+      "youtube": "Ar2U3cRguZI",
+      "url": "https://youtu.be/Ar2U3cRguZI",
       "suno": "https://suno.com/song/e113afa4-275f-49d2-b0b3-921dfba59ab1",
-      "suno_embed": "https://suno.com/embed/e113afa4-275f-49d2-b0b3-921dfba59ab1"
+      "suno_embed": "https://suno.com/embed/e113afa4-275f-49d2-b0b3-921dfba59ab1",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/Ar2U3cRguZI/hqdefault.jpg"
     },
     {
       "title": "Yess, I Am Him",
@@ -202,7 +225,27 @@
       "n": 22
     },
     {
-      "n": 23,
+      "title": "Tiles in the Rain",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "KX-blrhDRo4",
+      "url": "https://youtu.be/KX-blrhDRo4",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/KX-blrhDRo4/hqdefault.jpg",
+      "n": 23
+    },
+    {
+      "title": "We Linked Up",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "CkyJ1nqWWQ8",
+      "url": "https://youtu.be/CkyJ1nqWWQ8",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/CkyJ1nqWWQ8/hqdefault.jpg",
+      "n": 24
+    },
+    {
+      "n": 25,
       "title": "Check on your mates",
       "section": "talking-with-beat",
       "status": "talking-bottom-pending-link",
@@ -210,7 +253,7 @@
       "url": null
     },
     {
-      "n": 24,
+      "n": 26,
       "title": "Check Your Mate (talking intro)",
       "section": "talking-with-beat",
       "status": "talking-bottom-in-playlist",
