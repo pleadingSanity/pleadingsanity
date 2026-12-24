@@ -21,7 +21,8 @@ test('anthem, brain logo, validator mirror, crisis exact',()=>{
 });
 test('homepage playlist card Nick first, no stale eight/Fasthosts copy',()=>{
  const h=read('index.html');
- assert.match(h,/Nick first — 12 in order: Nick B tribute, Pleading Sanity/);
+ assert.match(h,/Nick first — 16 full bangers in order, Pink Blush Rising halfway up, talking Check Your Mate last: Big Nick B tribute/);
+ assert.match(h,/youtube\.com\/playlist\?list=PLMlGy7VeVNek/);
  assert.ok(!h.includes('Those Gloves, Nick B tribute.'));
  assert.ok(!/Eight original tracks|eight AI-assisted/.test(h));
  assert.ok(!read('about.html').includes('Fasthosts'));
