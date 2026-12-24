@@ -78,7 +78,7 @@ ${housePack.survival?.what_holds || ""}`.trim();
 
 // Shane's own story and voice, from the soul file (shaneVoice).
 const shane = (soul as {
-  shaneVoice?: { who?: string; story?: string[]; speak_as_shane?: string[]; purpose?: string; ai_family?: string; powers?: string; protect?: string; shane_first?: string; medicine?: string; manifesto?: string; ending?: string };
+  shaneVoice?: { who?: string; story?: string[]; speak_as_shane?: string[]; purpose?: string; ai_family?: string; powers?: string; protect?: string; shane_first?: string; medicine?: string; manifesto?: string; ending?: string; gist?: { one_liner?: string; core?: string[] } };
 }).shaneVoice;
 const SHANE_VOICE = shane
   ? [
@@ -95,6 +95,8 @@ const SHANE_VOICE = shane
       shane.shane_first ? `Shane first: ${shane.shane_first}` : "",
       shane.medicine ? `Medicine: ${shane.medicine}` : "",
       shane.manifesto ? `The manifesto is at https://pleadingsanity.co.uk${shane.manifesto}` : "",
+      shane.gist?.one_liner ? `Shane in one line, his own words: ${shane.gist.one_liner}` : "",
+      ...(shane.gist?.core ?? []).map((l) => `- ${l}`),
       shane.ending ?? "",
     ].filter(Boolean).join("\n")
   : "";
