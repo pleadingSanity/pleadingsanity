@@ -1,3 +1,11 @@
+# PR #523 audit fix — 2026-12-24 — draft only, no merge
+
+Full audit of draft PR #523 (roll-up #520 #521 #522, base main 8f54ba3). Homepage order logo, Main Album playlist PLMlGy7VeVNek, ONE combined Start Here intro card, then hero. Real START HERE thumbnail added via binary-src base64 + materialized WebP (960x540, no faces), replacing generic cosmic image whose alt described a different picture. Audio players labelled, combined 8:19, preload none, originals kept fallback. Start Here test rewritten to combined-card reality (was failing 2/3 against old two-card design); playlist-card test updated 12 to 16 bangers + Main Album. /crisis changed 301 to 200 rewrite to stop Cloudflare Pages pretty-url redirect loop; crisis footer byte-unchanged, small bottom, exact numbers. Draft only. Shane merges after Claude gate. No spend, no delete, nothing merged or live from this branch yet.
+
+# Official videos + games hub — 2026-12-24 — draft only
+
+Eight Shane Cooper x Sana Vale official videos (oEmbed 200, titles checked) added with lazy YouTube thumbnails and youtu.be links on music, home and Sanity Cinema. Catalogue ids updated; earlier radio ids kept as previous_youtube. Music player no longer treats a YouTube URL as an audio file. Games hub local links all resolved in git; remote NASA journey photos swapped for local SVGs, phone blur dropped, relative game links made root-absolute. Draft PR only. No merge, no deploy, no delete, £0.
+
 # Roll-up next — 2026-12-21 — exact10 anthem brain logo
 
 Branch rollup-next-20261221 from main a61e0d8. Breaking Free v2, canonical exact10 radio data click-to-play no autoplay, anthem section home+music, brain logo wired old logo kept fallback, .htmlvalidate.json mirror for Netlify plugin. PR #506/#504 substance verified already on main (files + [previews]); not closed by this draft. Crisis exact untouched. Draft PR only, Shane merge tap, no spend/delete.

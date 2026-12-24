@@ -1,0 +1,72 @@
+{
+  "checked": "2026-12-24",
+  "channel": "Pleading Socially | Shane Cooper",
+  "channel_url": "https://www.youtube.com/@PleadingSocially",
+  "method": "YouTube oEmbed returned HTTP 200 and these exact titles. No autoplay embed on the site.",
+  "videos": [
+    {
+      "title": "Queens Cry Too (Remix)",
+      "youtube": "Ar2U3cRguZI",
+      "url": "https://youtu.be/Ar2U3cRguZI",
+      "thumb": "https://i.ytimg.com/vi/Ar2U3cRguZI/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Tiles in the Rain",
+      "youtube": "KX-blrhDRo4",
+      "url": "https://youtu.be/KX-blrhDRo4",
+      "thumb": "https://i.ytimg.com/vi/KX-blrhDRo4/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "We Linked Up",
+      "youtube": "CkyJ1nqWWQ8",
+      "url": "https://youtu.be/CkyJ1nqWWQ8",
+      "thumb": "https://i.ytimg.com/vi/CkyJ1nqWWQ8/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Breaking Free",
+      "youtube": "ymF5AnLs73I",
+      "url": "https://youtu.be/ymF5AnLs73I",
+      "thumb": "https://i.ytimg.com/vi/ymF5AnLs73I/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Built Different",
+      "youtube": "gLpSl9hOy20",
+      "url": "https://youtu.be/gLpSl9hOy20",
+      "thumb": "https://i.ytimg.com/vi/gLpSl9hOy20/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "If I Go Tomorrow",
+      "youtube": "Jj0EP_ox3OM",
+      "url": "https://youtu.be/Jj0EP_ox3OM",
+      "thumb": "https://i.ytimg.com/vi/Jj0EP_ox3OM/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "War Inside My Head",
+      "youtube": "lxkcWEqGLYs",
+      "url": "https://youtu.be/lxkcWEqGLYs",
+      "thumb": "https://i.ytimg.com/vi/lxkcWEqGLYs/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Big Men Can Cry",
+      "youtube": "z6z7RbWJjNM",
+      "url": "https://youtu.be/z6z7RbWJjNM",
+      "thumb": "https://i.ytimg.com/vi/z6z7RbWJjNM/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    }
+  ]
+}
