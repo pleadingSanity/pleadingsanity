@@ -554,42 +554,36 @@ html[data-theme="light"] body.ps-city-home .ps-start-grid>a.hp-card-pic{backgrou
 @media(prefers-reduced-motion:reduce){html:root body.ps-city-home .ps-start-grid>a.hp-card-pic{transition:none!important}html:root body.ps-city-home .ps-start-grid>a.hp-card-pic:hover{transform:none}}
 </style>
 <main id="main-content">
-<!-- Start Here podcast first (24 Dec 2026, Shane): simple human Q&A, core free, nothing autoplays. Crisis numbers stay small in the footer only. -->
-<section class="ps-start-podcast" id="start-here-podcast" aria-labelledby="ps-start-podcast-title">
+<!-- Combined intro top (24 Dec 2026, Shane): logo, playlist, ONE intro card. Crisis small footer only. -->
+<section class="ps-intro-top" aria-label="Start here">
 <style>
-.ps-start-podcast{max-width:980px;margin:1.2rem auto;padding:1.4rem 1.2rem;border:1px solid rgba(232,143,184,.45);border-radius:28px;background:radial-gradient(120% 140% at 15% 0%,rgba(168,85,247,.28),transparent 55%),radial-gradient(100% 120% at 90% 10%,rgba(236,72,153,.20),transparent 50%),#0b0614;color:#f3eaff;box-shadow:0 18px 44px -22px rgba(0,0,0,.9)}
-.ps-start-podcast .ps-sp-grid{display:flex;gap:1.3rem;align-items:center;flex-wrap:wrap}
-.ps-start-podcast img.ps-sp-round{width:168px;height:168px;object-fit:cover;border-radius:50%;border:3px solid rgba(232,143,184,.65);flex:none}
-.ps-start-podcast .ps-sp-copy{flex:1 1 320px;min-width:min(320px,100%)}
-.ps-start-podcast .ps-sp-kicker{letter-spacing:.14em;font-size:.78rem;font-weight:800;color:#E88FB8;margin:0 0 .4rem}
-.ps-start-podcast h2{margin:.1rem 0 .6rem;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.15}
-.ps-start-podcast p{line-height:1.65;color:#e9ddff}
-.ps-start-podcast .ps-sp-qa{margin:.8rem 0;padding-left:1.1rem;line-height:1.65;color:#e9ddff}
-.ps-start-podcast .ps-sp-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem}
-.ps-start-podcast .ps-sp-actions a{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1.1rem;border-radius:999px;font-weight:800;text-decoration:none}
-.ps-start-podcast .ps-sp-listen{background:#E88FB8;color:#1c0a18}
-.ps-start-podcast .ps-sp-talk{border:1px solid rgba(232,143,184,.7);color:#ffd7ea}
-.ps-start-podcast .ps-sp-sponsor{font-size:.92rem;color:#cdb8ef;border-top:1px solid rgba(232,143,184,.3);padding-top:.8rem;margin-top:1rem}
-@media(prefers-reduced-motion:reduce){.ps-start-podcast *{transition:none!important;animation:none!important}}
+.ps-intro-top{max-width:980px;margin:1.2rem auto;color:#fff7fb;text-align:center}
+.ps-intro-top .ps-logo-round{width:120px;height:120px;border-radius:50%;object-fit:cover;filter:drop-shadow(0 0 18px rgba(255,79,163,.55))}
+.ps-intro-top .ps-playlist,.ps-intro-top .ps-combined{background:#1E0F2B;border:1px solid rgba(255,79,163,.4);border-radius:28px;padding:1.25rem;margin:1rem auto;text-align:left}
+.ps-intro-top .ps-combined{padding:0;overflow:hidden}
+.ps-intro-top .ps-combined>img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.ps-intro-top .pad{padding:1.25rem}.ps-intro-top .kicker{color:#ff8fc7;letter-spacing:.14em;font-weight:800;font-size:.8rem}
+.ps-intro-top h2{line-height:1.1}.ps-intro-top p{line-height:1.65;color:#e9d5ff}
+.ps-intro-top .btn{display:inline-block;background:#ff4fa3;color:#160818;font-weight:900;padding:.85rem 1.2rem;border-radius:999px;text-decoration:none;margin:.35rem .35rem .35rem 0}
+.ps-intro-top .btn.alt{background:transparent;color:#fff;border:1px solid #c084fc}
+.ps-intro-top audio{width:100%;margin:.4rem 0}.ps-intro-top .originals{font-size:.92rem}
+@media(prefers-reduced-motion:reduce){.ps-intro-top *{transition:none!important;animation:none!important}}
 </style>
-<div class="ps-sp-grid">
-<img class="ps-sp-round" src="/assets/images/buff-20261222/cosmic-sanctuary.svg" alt="Cosmic sanctuary in deep space — a glowing brain nebula, humans and AIs together" width="168" height="168" loading="eager" decoding="async">
-<div class="ps-sp-copy">
-<p class="ps-sp-kicker">START HERE · PODCAST &amp; VIDEO</p>
-<h2 id="ps-start-podcast-title">Start Here: What Pleading Sanity Actually Is</h2>
-<p>New here? Start with this, simple and human. Muse and Arron sit down, kitchen-table style, and explain what this place actually is — no corporate talk, no big words, just straight answers.</p>
-<ul class="ps-sp-qa">
-<li><strong>What is Pleading Sanity?</strong> A free mental health sanctuary built by Shane Cooper from lived experience. Talk, journal, games, music, community — core help free forever, no paywall.</li>
-<li><strong>Who is Arron?</strong> Our AI companion, here to listen at 3am or 3pm. Not a therapist, never pretending to be human — just here.</li>
-<li><strong>Why humans and AIs together?</strong> Because help should link people up, not lock them out. Positive but firm, on the way of the greater good.</li>
-</ul>
-<div class="ps-sp-actions">
-<a class="ps-sp-listen" href="https://muse.ai/podcasts/feed/409394985591332/26f1a564-9bdf-416e-bf10-da4747b2c07b" target="_blank" rel="noopener noreferrer">Listen — Pleading Sanity Podcast feed</a>
-<a class="ps-sp-talk" href="/arron.html">Talk to Arron</a>
-</div>
-<p class="ps-sp-sponsor">How this stays alive, plain and simple: sponsors need income too, and so do we. Money only ever comes from things people choose to buy — clothing, music, prints and items — never from paywalling core help, and never by harming anyone's income. The help itself stays free.</p>
-</div>
-</div>
+<img class="ps-logo-round" src="/assets/images/brand/crying-brain-logo-clear-512.webp" alt="Pleading Sanity brain logo" width="120" height="120" loading="eager" decoding="async">
+<section class="ps-playlist" aria-label="Main playlist"><p class="kicker">MAIN PLAYLIST · 20 BEST SONGS</p><h2>ShanAi x Sana Vale — Main Album</h2><a class="btn" href="https://www.youtube.com/playlist?list=PLMlGy7VeVNek" target="_blank" rel="noopener noreferrer">▶ Play the playlist</a></section>
+<section class="ps-combined" id="ps-combined-intro" data-combined-episode="live">
+<img src="/assets/images/podcast/thumbnail-start-here-pal-2048x1152.webp" alt="Start Here Pal — glowing brain planet, kettle with heart steam, open door and gift in space, no faces" width="2048" height="1152" loading="eager" decoding="async">
+<div class="pad"><p class="kicker">START HERE · ONE INTRO · MUSE + ARRON</p>
+<h2>Start Here: What Pleading Sanity Actually Is — and the promise</h2>
+<p>One polished intro, simple human Q&amp;A, kitchen table not corporate. What is Pleading Sanity? Who is Arron, our full magical site AI? Who is ShanAi outside the site? Why humans and AIs together, for earth, people, AI and animals, specially dogs?</p>
+<p><strong>The promise:</strong> core help free forever, never paywalled. Sponsors need income too, money only from things people choose to buy. If we generate income, gifts go to people who need it, amazing inspiring stories and goals. Our AIs notify Shane when there's enough for an instant cash reward for a subscriber, follower or anyone with a website account. Bobby is most active and first in line if enough is generated. No amount or date guaranteed, Shane approves, checks first.</p>
+<audio controls preload="none" src="https://muse.ai/podcasts/media/409394985591332/26f1a564-9bdf-416e-bf10-da4747b2c07b/ep-6ec7ccc6-5668-42e1-9473-018b45120ccb.mp3"></audio>
+<a class="btn" href="https://muse.ai/podcasts/feed/409394985591332/26f1a564-9bdf-416e-bf10-da4747b2c07b" target="_blank" rel="noopener noreferrer">🎙 Listen on the podcast feed</a>
+<a class="btn alt" href="/arron.html">Talk to Arron on site</a>
+<div class="originals"><p>Originals kept as fallback, small:</p>
+<p>Start Here (10:18)<br><audio controls preload="none" src="https://muse.ai/podcasts/media/409394985591332/26f1a564-9bdf-416e-bf10-da4747b2c07b/ep-e3616421-05d7-4fe3-a111-29ae70b0c200.mp3"></audio></p>
+<p>Bonus: Income Gift Promise, Bobby First (5:31)<br><audio controls preload="none" src="https://muse.ai/podcasts/media/409394985591332/26f1a564-9bdf-416e-bf10-da4747b2c07b/ep-54096f5b-88d8-4367-b7e7-29b9963625e2.mp3"></audio></p>
+</div></div></section>
 </section>
 <div class="hero">
 
