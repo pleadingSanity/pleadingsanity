@@ -1,6 +1,6 @@
 {
-  "station": "Sanity AI Radio \u2014 Pleading Socially",
-  "as_of": "2026-12-24",
+  "station": "Sanity AI Radio — Pleading Socially",
+  "as_of": "2026-12-26",
   "autoplay": false,
   "playlist": "PLTI8R-dR6unI",
   "playlist_url": "https://www.youtube.com/playlist?list=PLTI8R-dR6unI",
@@ -12,11 +12,12 @@
     "pending tracks have no invented YouTube link until uploaded",
     "Christmas Merged songs not downloaded yet, queued seasonal, not in downloaded list",
     "Muse/Grok/all-AI created songs included once, pending audio honest",
-    "official Shane Cooper x Sana Vale videos checked 24 Dec 2026; earlier youtube ids kept as previous_youtube"
+    "official Shane Cooper x Sana Vale videos checked 24 Dec 2026; earlier youtube ids kept as previous_youtube",
+    "five new Main Album songs added 26 Dec 2026 (Stay (Remastered), My Best I Got, Voltage Pulse, Still Building, Still Here, Manic Trying), talking tracks stay at the bottom"
   ],
   "advert": {
     "only_advert": true,
-    "text": "Our only advert: Muse, with Shane's referral code 7LJH7R. Shane's idea is free help for everyone \u2014 no billion-data claim, nothing promised beyond the code.",
+    "text": "Our only advert: Muse, with Shane's referral code 7LJH7R. Shane's idea is free help for everyone — no billion-data claim, nothing promised beyond the code.",
     "code": "7LJH7R"
   },
   "tracks": [
@@ -246,6 +247,56 @@
     },
     {
       "n": 25,
+      "title": "Stay (Remastered)",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "ZyNJg77jzfw",
+      "url": "https://youtu.be/ZyNJg77jzfw",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/ZyNJg77jzfw/hqdefault.jpg"
+    },
+    {
+      "n": 26,
+      "title": "My Best I Got",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "JZuwlL2RiaA",
+      "url": "https://youtu.be/JZuwlL2RiaA",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/JZuwlL2RiaA/hqdefault.jpg"
+    },
+    {
+      "n": 27,
+      "title": "Voltage Pulse",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "ENWSR5Hniis",
+      "url": "https://youtu.be/ENWSR5Hniis",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/ENWSR5Hniis/hqdefault.jpg"
+    },
+    {
+      "n": 28,
+      "title": "Still Building, Still Here",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "g0tuIXsQfzk",
+      "url": "https://youtu.be/g0tuIXsQfzk",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/g0tuIXsQfzk/hqdefault.jpg"
+    },
+    {
+      "n": 29,
+      "title": "Manic Trying",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "frdUKfLbqTE",
+      "url": "https://youtu.be/frdUKfLbqTE",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/frdUKfLbqTE/hqdefault.jpg"
+    },
+    {
+      "n": 30,
       "title": "Check on your mates",
       "section": "talking-with-beat",
       "status": "talking-bottom-pending-link",
@@ -253,7 +304,7 @@
       "url": null
     },
     {
-      "n": 26,
+      "n": 31,
       "title": "Check Your Mate (talking intro)",
       "section": "talking-with-beat",
       "status": "talking-bottom-in-playlist",

@@ -1,9 +1,49 @@
 {
-  "checked": "2026-12-24",
+  "checked": "2026-12-26",
   "channel": "Pleading Socially | Shane Cooper",
   "channel_url": "https://www.youtube.com/@PleadingSocially",
-  "method": "YouTube oEmbed returned HTTP 200 and these exact titles. No autoplay embed on the site.",
+  "method": "YouTube oEmbed returned HTTP 200 and these exact titles (five newest checked 26 Dec 2026). No autoplay embed on the site.",
   "videos": [
+    {
+      "title": "Manic Trying",
+      "youtube": "frdUKfLbqTE",
+      "url": "https://youtu.be/frdUKfLbqTE",
+      "thumb": "https://i.ytimg.com/vi/frdUKfLbqTE/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Still Building, Still Here",
+      "youtube": "g0tuIXsQfzk",
+      "url": "https://youtu.be/g0tuIXsQfzk",
+      "thumb": "https://i.ytimg.com/vi/g0tuIXsQfzk/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Voltage Pulse",
+      "youtube": "ENWSR5Hniis",
+      "url": "https://youtu.be/ENWSR5Hniis",
+      "thumb": "https://i.ytimg.com/vi/ENWSR5Hniis/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "My Best I Got",
+      "youtube": "JZuwlL2RiaA",
+      "url": "https://youtu.be/JZuwlL2RiaA",
+      "thumb": "https://i.ytimg.com/vi/JZuwlL2RiaA/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Stay (Remastered)",
+      "youtube": "ZyNJg77jzfw",
+      "url": "https://youtu.be/ZyNJg77jzfw",
+      "thumb": "https://i.ytimg.com/vi/ZyNJg77jzfw/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
     {
       "title": "Queens Cry Too (Remix)",
       "youtube": "Ar2U3cRguZI",

@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 const read = (p) => readFileSync(new URL('../' + p, import.meta.url), 'utf8');
-const ids = ['Ar2U3cRguZI','KX-blrhDRo4','CkyJ1nqWWQ8','ymF5AnLs73I','gLpSl9hOy20','Jj0EP_ox3OM','lxkcWEqGLYs','z6z7RbWJjNM'];
-test('eight official videos have thumbs and links, no autoplay', () => {
+const ids = ['frdUKfLbqTE','g0tuIXsQfzk','ENWSR5Hniis','JZuwlL2RiaA','ZyNJg77jzfw','Ar2U3cRguZI','KX-blrhDRo4','CkyJ1nqWWQ8','ymF5AnLs73I','gLpSl9hOy20','Jj0EP_ox3OM','lxkcWEqGLYs','z6z7RbWJjNM'];
+test('thirteen official videos have thumbs and links, no autoplay', () => {
   const data = JSON.parse(read('data/official-videos.json'));
   assert.deepEqual(data.videos.map(v => v.youtube), ids);
   for (const file of ['music/index.html','index.html','videos.html']) {
@@ -13,7 +13,7 @@ test('eight official videos have thumbs and links, no autoplay', () => {
       assert.ok(html.includes('https://youtu.be/' + id), file + ' ' + id);
       assert.ok(html.includes('https://i.ytimg.com/vi/' + id + '/hqdefault.jpg'), file + ' thumb ' + id);
     }
-    const block = html.split('id="official-videos"')[1].slice(0, 8000);
+    const block = html.split('id="official-videos"')[1].slice(0, 16000);
     assert.doesNotMatch(block, /autoplay=1/);
   }
 });
