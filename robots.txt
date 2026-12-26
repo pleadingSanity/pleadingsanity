@@ -11,4 +11,16 @@ Disallow: /scripts/
 Disallow: /.netlify/
 Disallow: /api/
 
+Disallow: /admin.html
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /reset-password.html
+Disallow: /owner.html
+Disallow: /settings.html
+Disallow: /profile.html
+Disallow: /member.html
+Disallow: /builder.html
+Disallow: /ai-sync.html
+Disallow: /binary-src/
+
 Sitemap: https://pleadingsanity.co.uk/sitemap.xml

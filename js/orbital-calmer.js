@@ -1,6 +1,8 @@
 /* Orbital Calmer View — Phase 1A
  * Persists a low-glow, static alternative for people overwhelmed by motion.
  * No network calls, no analytics, no personal data. Key: localStorage.ps-calm.
+ * Roll-in 24 Dec 2026 from evolve/full-consolidation-20261215 (67c7af9):
+ * also toggle body.ps-calm, which site CSS keys off.
  */
 (function () {
   'use strict';
@@ -13,6 +15,7 @@
 
   function paint(on) {
     root.classList.toggle('calm-view', on);
+    if (document.body) document.body.classList.toggle('ps-calm', on);
     var btn = document.getElementById('orbitalCalmToggle');
     if (btn) {
       btn.setAttribute('aria-pressed', String(on));
@@ -28,6 +31,7 @@
   paint(stored() || (prefersReduced && !localStorage.getItem(KEY)));
 
   document.addEventListener('DOMContentLoaded', function () {
+    paint(stored() || (prefersReduced && !localStorage.getItem(KEY)));
     var btn = document.getElementById('orbitalCalmToggle');
     if (!btn) return;
     btn.addEventListener('click', function () {
