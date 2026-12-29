@@ -14,18 +14,18 @@
     "audit:site": "node scripts/audit-ecosystem.mjs --strict"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^1.20.0",
+    "@anthropic-ai/sdk": "^1.25.0",
     "@google/genai": "^3.12.0",
     "@libsql/client": "^0.18.0",
     "@netlify/blobs": "^11.1.13",
     "@netlify/database": "^1.1.0",
-    "@netlify/functions": "^6.1.1",
+    "@netlify/functions": "^7.1.1",
     "@netlify/identity": "^2.0.1",
     "cheerio": "^1.0.0",
     "csso": "^5.0.5",
     "drizzle-kit": "^1.0.0-rc.6",
     "drizzle-orm": "^1.0.0-rc.6",
-    "glob": "^15.0.8",
+    "glob": "^15.0.13",
     "openai": "^7.57.0",
     "pg": "^8.23.1",
     "terser": "^5.51.4"
