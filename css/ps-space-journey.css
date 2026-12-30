@@ -179,3 +179,14 @@ img.ps-round {
 /* Space backdrop credit line (same styling as the music page). */
 .ps-space-credit { color: #cbd5e1; font-size: .8rem; }
 .ps-space-credit a { color: #7dd3fc; }
+
+
+/* Rollup polish (Dec 2026): beautiful space, round images. Additive only; crisis content untouched. */
+.ps-journey-layer{transition:transform .18s linear}
+body.ps-calm .ps-journey-layer{transition:none}
+main figure img,main .card img,main article img{border-radius:28px;box-shadow:0 10px 34px rgba(10,4,24,.45),0 0 0 1px rgba(232,212,242,.14)}
+main img.ps-round,main .ps-round img,main figure.ps-round img{border-radius:50%;aspect-ratio:1/1;object-fit:cover}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){main a img{transition:transform .35s ease,box-shadow .35s ease}main a:hover img,main a:focus-visible img{transform:translateY(-3px) scale(1.015);box-shadow:0 16px 42px rgba(10,4,24,.55),0 0 24px rgba(232,143,184,.28)}}
+main a:focus-visible{outline:3px solid #E88FB8;outline-offset:4px;border-radius:28px}
+body.ps-journey main .card,body.ps-journey main article{backdrop-filter:blur(3px)}
+@media (prefers-reduced-motion:reduce){.ps-journey-layer,main a img{transition:none!important}main a:hover img,main a:focus-visible img{transform:none}}

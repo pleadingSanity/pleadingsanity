@@ -1,6 +1,6 @@
 {
   "station": "Sanity AI Radio — Pleading Socially",
-  "as_of": "2026-12-26",
+  "as_of": "2026-12-28",
   "autoplay": false,
   "playlist": "PLTI8R-dR6unI",
   "playlist_url": "https://www.youtube.com/playlist?list=PLTI8R-dR6unI",
@@ -13,7 +13,8 @@
     "Christmas Merged songs not downloaded yet, queued seasonal, not in downloaded list",
     "Muse/Grok/all-AI created songs included once, pending audio honest",
     "official Shane Cooper x Sana Vale videos checked 24 Dec 2026; earlier youtube ids kept as previous_youtube",
-    "five new Main Album songs added 26 Dec 2026 (Stay (Remastered), My Best I Got, Voltage Pulse, Still Building, Still Here, Manic Trying), talking tracks stay at the bottom"
+    "five new Main Album songs added 26 Dec 2026 (Stay (Remastered), My Best I Got, Voltage Pulse, Still Building, Still Here, Manic Trying), talking tracks stay at the bottom",
+    "five newest songs added 28 Dec 2026 (Try Me Reply, Let It Shine, Silk & Sawdust, Our Time To Shine, Where We Go), talking tracks stay at the bottom; earlier It's Our Time To Shine entry kept as fallback pending Shane confirm it is the same song"
   ],
   "advert": {
     "only_advert": true,
@@ -297,6 +298,56 @@
     },
     {
       "n": 30,
+      "title": "Try Me Reply",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "xqrke-s7Bi4",
+      "url": "https://youtu.be/xqrke-s7Bi4",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/xqrke-s7Bi4/hqdefault.jpg"
+    },
+    {
+      "n": 31,
+      "title": "Let It Shine",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "lOVR85aviQ4",
+      "url": "https://youtu.be/lOVR85aviQ4",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/lOVR85aviQ4/hqdefault.jpg"
+    },
+    {
+      "n": 32,
+      "title": "Silk & Sawdust",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "MJao8-h_1HE",
+      "url": "https://youtu.be/MJao8-h_1HE",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/MJao8-h_1HE/hqdefault.jpg"
+    },
+    {
+      "n": 33,
+      "title": "Our Time To Shine",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "9ljpyk_GP3A",
+      "url": "https://youtu.be/9ljpyk_GP3A",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/9ljpyk_GP3A/hqdefault.jpg"
+    },
+    {
+      "n": 34,
+      "title": "Where We Go",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "HjeJ2xi02o0",
+      "url": "https://youtu.be/HjeJ2xi02o0",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/HjeJ2xi02o0/hqdefault.jpg"
+    },
+    {
+      "n": 35,
       "title": "Check on your mates",
       "section": "talking-with-beat",
       "status": "talking-bottom-pending-link",
@@ -304,7 +355,7 @@
       "url": null
     },
     {
-      "n": 31,
+      "n": 36,
       "title": "Check Your Mate (talking intro)",
       "section": "talking-with-beat",
       "status": "talking-bottom-in-playlist",

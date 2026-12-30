@@ -1,9 +1,49 @@
 {
-  "checked": "2026-12-26",
+  "checked": "2026-12-28",
   "channel": "Pleading Socially | Shane Cooper",
   "channel_url": "https://www.youtube.com/@PleadingSocially",
-  "method": "YouTube oEmbed returned HTTP 200 and these exact titles (five newest checked 26 Dec 2026). No autoplay embed on the site.",
+  "method": "Five newest master videos published 28 Dec 2026 on Pleading Socially; Where We Go, Silk & Sawdust and Our Time To Shine titles verified live 28 Dec, Try Me Reply and Let It Shine from the recorded publish report (YouTube rate-limited the re-check). No autoplay embed on the site.",
   "videos": [
+    {
+      "title": "Where We Go",
+      "youtube": "HjeJ2xi02o0",
+      "url": "https://youtu.be/HjeJ2xi02o0",
+      "thumb": "https://i.ytimg.com/vi/HjeJ2xi02o0/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Our Time To Shine",
+      "youtube": "9ljpyk_GP3A",
+      "url": "https://youtu.be/9ljpyk_GP3A",
+      "thumb": "https://i.ytimg.com/vi/9ljpyk_GP3A/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Silk & Sawdust",
+      "youtube": "MJao8-h_1HE",
+      "url": "https://youtu.be/MJao8-h_1HE",
+      "thumb": "https://i.ytimg.com/vi/MJao8-h_1HE/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Let It Shine",
+      "youtube": "lOVR85aviQ4",
+      "url": "https://youtu.be/lOVR85aviQ4",
+      "thumb": "https://i.ytimg.com/vi/lOVR85aviQ4/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Try Me Reply",
+      "youtube": "xqrke-s7Bi4",
+      "url": "https://youtu.be/xqrke-s7Bi4",
+      "thumb": "https://i.ytimg.com/vi/xqrke-s7Bi4/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
     {
       "title": "Manic Trying",
       "youtube": "frdUKfLbqTE",
