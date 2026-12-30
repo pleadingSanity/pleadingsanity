@@ -3,6 +3,8 @@
 # One Source. One Family. Evolution, Not Erasure.
 # Primary domain: https://pleadingsanity.co.uk
 # (HTTP → HTTPS is handled automatically by Netlify once HTTPS is on.)
+# Clean URLs are canonical on BOTH Netlify and Cloudflare Pages mirror:
+# never redirect /page -> /page.html (Cloudflare 308s back = loop, fixed 30 Dec 2026).
 # ==============================================================
 
 # ─── CANONICAL DOMAIN — www and .uk → pleadingsanity.co.uk ───
@@ -22,56 +24,47 @@ http://www.pleadingsanity.uk/*       https://pleadingsanity.co.uk/:splat   301!
 # ─── OLD / ALTERNATE URLS FROM PREVIOUS SITES ───
 /home                 /                       301
 /index                /                       301
-/journal.html         /journal-vault.html     301
-/journal              /journal-vault.html     301
-/aisanityhub.html     /sanityhub.html         301
-/portal.html          /sanityhub.html         301
+/journal.html         /journal-vault     301
+/journal              /journal-vault     301
+/aisanityhub.html     /sanityhub         301
+/portal.html          /sanityhub         301
 /index_portal.html    /                       301
-/crying-hoodie.html   /shop.html              301
-/tracksuit.html       /shop.html              301
-/contact.html         /about.html#contact     301
-/legacy               /about.html#legacy      301
-/legacy.html          /about.html#legacy      301
-/manifesto            /about.html#manifesto   301
-/manifesto.html       /about.html#manifesto   301
-/manifest.html       /the-way.html           301
-/contact              /about.html#contact     301
-/feedback             /about.html#contact     301
-/help                 /crisis.html            301
-/crisis               /crisis.html            200
-/ai-family            /ai-ecosystem.html      301
-/stories              /ai-stories.html        301
-/leaderboard.html     /games.html             301
-/podcast.html         /podcast/index.html     301
-/supporters.html      /about.html             301
-/plan.html            /movement.html          301
+/crying-hoodie.html   /shop              301
+/tracksuit.html       /shop              301
+/contact.html         /about#contact     301
+/legacy               /about#legacy      301
+/legacy.html          /about#legacy      301
+/manifesto            /about#manifesto   301
+/manifesto.html       /about#manifesto   301
+/manifest.html       /the-way           301
+/contact              /about#contact     301
+/feedback             /about#contact     301
+/help                 /crisis            301
+/ai-family            /ai-ecosystem      301
+/stories              /ai-stories        301
+/leaderboard.html     /games             301
+/podcast.html         /podcast/     301
+/supporters.html      /about             301
+/plan.html            /movement          301
 
-/safety.html          /crisis.html             301
+/safety.html          /crisis             301
 
-/support               /about.html#support      301
-/finance               /finance.html            301
-/kids                  /kids.html               301
+/support               /about#support      301
 
-/live                 /live.html               301
-/music.html           /music/index.html        301
-/songs                /sanity-songs.html       301
+/music.html           /music/        301
+/songs                /sanity-songs       301
 
 # ─── CLEAN HUMAN-FRIENDLY PAGE ROUTES ───
-/arron                  /arron.html                301
-/frequencies            /frequencies.html          301
-/privacy                /privacy.html              301
-/journal-vault          /journal-vault.html        301
-/games                  /games.html                301
 
 # ─── THE ARRON APP ───
-/app                  /arron-app.html         301
-/app/*                /arron-app.html         301
+/app                  /arron-app         301
+/app/*                /arron-app         301
 
 # ─── ONE APP — no second Grok app ───
-/apps                 /app.html               301
-/grok                 /app.html               301
-/grok-apps            /app.html               301
-/grok-app             /app.html               301
+/apps                 /app               301
+/grok                 /app               301
+/grok-apps            /app               301
+/grok-app             /app               301
 
 # ─── REPOSITORY / SOURCE FILES — NEVER SERVE ───
 /.env                /404.html 404!
@@ -92,35 +85,26 @@ http://www.pleadingsanity.uk/*       https://pleadingsanity.co.uk/:splat   301!
 # Missing pages show the cosmic 404 page (404.html) automatically.
 
 # ─── v3.0 THE SANCTUARY — friendly short links ───
-/sanctuary            /sanctuary.html         301
-/create               /creations.html#create  301
-/gallery              /creations.html         301
-/creations            /creations.html         301
-/blueprint            /blueprint.html         301
-/write                /write.html             301
-/wisdom               /wisdom.html            301
-/words                /wisdom.html            301
-/mind-mode            /mind-mode.html         301
-/mood-journey         /mood-journey.html      301
-/truth-tag            /truth-tag.html         301
-/cosmic-connect       /cosmic-connect.html    301
+/create               /creations#create  301
+/gallery              /creations         301
+/words                /wisdom            301
 
 # === Consolidation 2026-11-08: thin pages merged into hubs (Evolution Not Erasure) ===
-/sources.html         /about.html#sources            301
-/sources              /about.html#sources            301
-/transparency.html    /about.html#transparency       301
-/transparency         /about.html#transparency       301
-/developers.html      /about.html#developers         301
-/developers           /about.html#developers         301
-/support.html         /about.html#support            301
-/safety               /crisis.html                   301
-/arron-intro.html     /ai-family.html#arron-intro    301
-/arron-intro          /ai-family.html#arron-intro    301
-/ai-welcome.html      /ai-family.html#welcome        301
-/ai-welcome           /ai-family.html#welcome        301
-/play-listing.html    /games.html#play-listing       301
-/play-listing         /games.html#play-listing       301
-/kids-series.html     /kids.html#kids-series         301
-/kids-series          /kids.html#kids-series         301
-/offer.html           /about.html#offer              301
-/offer                /about.html#offer              301
+/sources.html         /about#sources            301
+/sources              /about#sources            301
+/transparency.html    /about#transparency       301
+/transparency         /about#transparency       301
+/developers.html      /about#developers         301
+/developers           /about#developers         301
+/support.html         /about#support            301
+/safety               /crisis                   301
+/arron-intro.html     /ai-family#arron-intro    301
+/arron-intro          /ai-family#arron-intro    301
+/ai-welcome.html      /ai-family#welcome        301
+/ai-welcome           /ai-family#welcome        301
+/play-listing.html    /games#play-listing       301
+/play-listing         /games#play-listing       301
+/kids-series.html     /kids#kids-series         301
+/kids-series          /kids#kids-series         301
+/offer.html           /about#offer              301
+/offer                /about#offer              301

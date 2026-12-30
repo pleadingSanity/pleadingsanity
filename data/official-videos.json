@@ -1,9 +1,25 @@
 {
-  "checked": "2026-12-28",
+  "checked": "2026-12-30",
   "channel": "Pleading Socially | Shane Cooper",
   "channel_url": "https://www.youtube.com/@PleadingSocially",
-  "method": "Five newest master videos published 28 Dec 2026 on Pleading Socially; Where We Go, Silk & Sawdust and Our Time To Shine titles verified live 28 Dec, Try Me Reply and Let It Shine from the recorded publish report (YouTube rate-limited the re-check). No autoplay embed on the site.",
+  "method": "Manic Till He Stops and Manic Till He Stops — Door Wide Open published 30 Dec 2026 on Pleading Socially, exact titles verified live via YouTube oEmbed 30 Dec 2026. Earlier entries kept. No autoplay embed on the site.",
   "videos": [
+    {
+      "title": "Manic Till He Stops",
+      "youtube": "6KR4mDlQ7fk",
+      "url": "https://youtu.be/6KR4mDlQ7fk",
+      "thumb": "https://i.ytimg.com/vi/6KR4mDlQ7fk/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Manic Till He Stops — Door Wide Open",
+      "youtube": "eqN6SioVxkM",
+      "url": "https://youtu.be/eqN6SioVxkM",
+      "thumb": "https://i.ytimg.com/vi/eqN6SioVxkM/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
     {
       "title": "Where We Go",
       "youtube": "HjeJ2xi02o0",

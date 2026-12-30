@@ -1,6 +1,35 @@
+# Security headers duplicated from netlify.toml so Cloudflare Pages mirror matches live (30 Dec 2026).
 # Report-only Content-Security-Policy.
 # netlify.toml already sets Cache-Control for HTML, the service worker, CSS,
 # JS, images, fonts and audio. That file takes precedence for the same header,
 # so those cache rules are not repeated here.
 /*
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
   Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net https://cdn.tailwindcss.com https://www.paypal.com https://www.gstatic.com https://www.youtube.com https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.tailwindcss.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https: wss:; media-src 'self' blob: data: https:; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.facebook.com https://webmention.io https://www.paypal.com; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.paypal.com https://www.sandbox.paypal.com; frame-ancestors 'self'
+
+# Mic/camera exceptions (Claude re-gate FIXES, 30 Dec 2026): these creator
+# pages record with getUserMedia, so the global camera=()/microphone=()
+# above must not block them. Self only; geolocation/payment stay off.
+# ! detaches the global Permissions-Policy before setting the exception.
+/music-creator
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=()
+/music-creator.html
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=()
+/creator-studio-music
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=()
+/creator-studio-music.html
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=()
+/muse-forge
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=()
+/muse-forge/*
+  ! Permissions-Policy
+  Permissions-Policy: camera=(self), microphone=(self), geolocation=(), payment=()

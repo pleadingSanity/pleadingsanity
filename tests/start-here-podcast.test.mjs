@@ -48,5 +48,6 @@ test("crisis footer exact, small, at the bottom — unchanged; no crisis block u
   }
   assert.doesNotMatch(top(), /116 123|85258|0800 1111/, "no big crisis block up top");
   const redirects = readFileSync(new URL("../_redirects", import.meta.url), "utf8");
-  assert.match(redirects, /^\/crisis\s+\/crisis\.html\s+200$/m, "crisis rewrite, no pretty-url redirect loop");
+  assert.match(redirects, /^\/help\s+\/crisis\s+301$/m, "help goes to clean crisis route");
+  assert.doesNotMatch(redirects, /^\/crisis\s+\/crisis\.html\b/m, "no crisis pretty-url redirect loop (Cloudflare 308s back)");
 });

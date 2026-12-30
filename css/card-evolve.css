@@ -1,0 +1,22 @@
+/* Card Evolve — in-space, any amazing colours, round cards, parallax-ready */
+:root{--ce-bg:#05070f;--ce-panel:rgba(13,20,38,.88);--ce-line:rgba(0,255,240,.35);--ce-text:#eef6ff;--ce-accent:#00fff0;--ce-gold:#ffce6a}
+body.ce{background:radial-gradient(1200px 700px at 80% -10%,#2b1055 0,transparent 60%),radial-gradient(900px 600px at 0 110%,#063b4d 0,transparent 55%),var(--ce-bg);color:var(--ce-text);font-family:system-ui,sans-serif;margin:0}
+.ce-wrap{width:min(980px,calc(100% - 24px));margin:0 auto;padding:24px 0 40px}
+.ce-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.ce-card{background:var(--ce-panel);border:1px solid var(--ce-line);border-radius:24px;padding:20px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.ce-card a{color:var(--ce-accent);font-weight:800}
+.ce-orb{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 32% 28%,#fff8,#00fff055 42%,#12082e);border:1px solid var(--ce-line)}
+.ce button{min-height:48px;border-radius:14px;border:1px solid var(--ce-line);background:#0c2b3d;color:var(--ce-text);padding:10px 16px;font-weight:700;cursor:pointer}
+.ce button:focus-visible,.ce a:focus-visible{outline:3px solid var(--ce-gold);outline-offset:2px}
+.ps-ce-note{opacity:1;color:#dbeafe}
+.ce a{display:inline-flex;align-items:center;min-height:48px;padding:4px 6px}
+.ce-crisis a{display:inline-flex;align-items:center;min-height:48px;padding:2px 4px}
+.ce button[disabled]{opacity:.65;cursor:default}
+.ce-crisis{font-size:.9rem;text-align:center;opacity:1;color:#eef6ff;padding:14px 10px calc(14px + env(safe-area-inset-bottom))}
+.ce-crisis a{color:inherit}
+@media(prefers-reduced-motion:reduce){.ce *{animation:none!important;transition:none!important}}
+
+.ps-ce-panel{background:var(--ce-panel);border:1px solid var(--ce-line);border-radius:24px;padding:20px;color:var(--ce-text);box-shadow:0 18px 50px rgba(0,0,0,.45);margin:16px auto;max-width:720px;font-family:system-ui,sans-serif}
+.ps-ce-panel button{min-height:48px;border-radius:14px;border:1px solid var(--ce-line);background:#0c2b3d;color:var(--ce-text);padding:10px 16px;font-weight:700;cursor:pointer}
+.ps-ce-panel button:focus-visible{outline:3px solid var(--ce-gold);outline-offset:2px}
+#ps-coach{min-height:1.4rem;text-align:center;color:#ffe9c9;font-weight:700}
