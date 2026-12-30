@@ -106,7 +106,7 @@ test('new AI studio posts and podcasts start hidden for human review', () => {
 });
 
 test('podcast route, nav and sitemap point at the new page', () => {
-  assert.match(redirects, /\/podcast\.html\s+\/podcast\/index\.html\s+301/);
+  assert.match(redirects, /^\/podcast\.html\s+\/podcast\/\s+301$/m);
   assert.match(sitemap, /https:\/\/pleadingsanity\.co.uk\/podcast\//);
   assert.doesNotMatch(sitemap, /review\.html/);
   assert.match(site, /ensureNavLink\('\/podcast\/',\s*'Podcast'\)/);
