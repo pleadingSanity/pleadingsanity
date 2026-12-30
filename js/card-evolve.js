@@ -1,8 +1,8 @@
 /* Pleading Sanity — Card Evolve (additive, ethical engagement)
    Play chips / points only. No real money, no buy-in, no cash-out,
    no paid loot, no ads, no timed pressure, no streak punishment.
-   Works standalone on cards.html and can be dropped into poker.html,
-   sanity-solitaire.html and shed-card-game.html with one script tag. */
+   Panel + quest/XP wired into cards.html, poker.html, sanity-solitaire.html
+   and shed-card-game.html; games report real events via recordEvent(). */
 (function (global) {
   "use strict";
   var KEY = "ps-card-evolve-v1";
@@ -51,10 +51,10 @@
     return { pct: Math.round(pct * 10) / 10, text: "You need to win about " + Math.round(pct) + "% of the time to break even (play chips)." };
   }
   var QUESTS = [
-    { game: "poker", text: "Win one Night Table hand, or fold three weak hands like a pro." },
-    { game: "solitaire", text: "Clear one TriPeaks peak, or finish any Klondike foundation suit." },
-    { game: "shed", text: "Shed your hand before two AI opponents, or burn a pile with a 10." },
-    { game: "any", text: "Play any card game for ten calm minutes. Stopping counts as winning." }
+    { game: "poker", need: 3, text: "Win one Night Table hand (3 pts), or fold three weak hands like a pro (1 pt each)." },
+    { game: "solitaire", need: 1, text: "Clear any Sanity Solitaire game — TriPeaks, Klondike, FreeCell or Pyramid." },
+    { game: "shed", need: 1, text: "Get out (shed every card), or burn a pile with a 10 or four of a kind." },
+    { game: "any", need: 1, text: "Finish any card hand or game. Stopping afterwards counts as winning." }
   ];
   function dailyQuest(dateStr) { return QUESTS[hashSeed("quest:" + dateStr) % QUESTS.length]; }
   function levelFor(xp) { return Math.floor(Math.sqrt(Math.max(0, xp) / 100)) + 1; }
@@ -63,10 +63,10 @@
     { id: "ten-hands", name: "Table Regular", xp: 50, test: function (s) { return s.hands >= 10; } },
     { id: "first-win", name: "First Win", xp: 25, test: function (s) { return s.wins >= 1; } },
     { id: "calm-streak", name: "Calm Week", xp: 100, test: function (s) { return s.days >= 7; } },
-    { id: "all-games", name: "Full Deck", xp: 75, test: function (s) { return Object.keys(s.games || {}).length >= 3; } },
+    { id: "all-games", name: "Full Deck", xp: 75, test: function (s) { return ["poker","solitaire","shed"].filter(function(g){return s.games && s.games[g];}).length >= 3; } },
     { id: "good-fold", name: "Good Fold Club", xp: 30, test: function (s) { return (s.folds || 0) >= 10; } }
   ];
-  function fresh() { return { xp: 0, hands: 0, wins: 0, folds: 0, days: 0, lastDay: "", games: {}, unlocked: {} }; }
+  function fresh() { return { xp: 0, hands: 0, wins: 0, folds: 0, days: 0, lastDay: "", questDay: "", questProgress: 0, questDoneDay: "", games: {}, unlocked: {} }; }
   function load(store) {
     try { var raw = (store || global.localStorage).getItem(KEY); return raw ? Object.assign(fresh(), JSON.parse(raw)) : fresh(); }
     catch (e) { return fresh(); }
@@ -85,11 +85,31 @@
     return { state: state, newly: newly, level: levelFor(state.xp) };
   }
   function breakDue(startedAt, now) { return now - startedAt >= 20 * 60 * 1000; }
+  function todayKey(d) { d = d || new Date();
+    return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+  /* Real game events only. Quest XP (+25) awarded once per day, proven by play. */
+  function recordEvent(event, today, store) {
+    today = today || todayKey();
+    var state = load(store), quest = dailyQuest(today), questAwarded = false;
+    var out = record(state, event, today); state = out.state;
+    if (state.questDoneDay !== today && event.questPoints > 0 &&
+        (quest.game === "any" || quest.game === event.game)) {
+      if (state.questDay !== today) { state.questDay = today; state.questProgress = 0; }
+      state.questProgress += event.questPoints;
+      if (state.questProgress >= (quest.need || 1)) {
+        state.questDoneDay = today; state.xp += 25; questAwarded = true;
+      }
+    }
+    save(state, store);
+    if (typeof document !== "undefined") document.dispatchEvent(
+      new CustomEvent("ps-card-evolve", { detail: { questAwarded: questAwarded, newly: out.newly } }));
+    return { state: state, newly: out.newly, questAwarded: questAwarded, level: levelFor(state.xp) };
+  }
 
   var api = { KEY: KEY, hashSeed: hashSeed, dailySeed: dailySeed, shuffledDeck: shuffledDeck,
     chenScore: chenScore, handLabel: handLabel, potOdds: potOdds, dailyQuest: dailyQuest,
     levelFor: levelFor, ACHIEVEMENTS: ACHIEVEMENTS, fresh: fresh, load: load, save: save,
-    record: record, breakDue: breakDue };
+    record: record, breakDue: breakDue, recordEvent: recordEvent, todayKey: todayKey };
   global.PSCardEvolve = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
@@ -98,29 +118,26 @@
     document.addEventListener("DOMContentLoaded", function () {
       var mount = document.getElementById("ps-card-evolve");
       if (!mount) return;
-      var today = new Date().toISOString().slice(0, 10);
+      var today = todayKey();
       var state = load(); var quest = dailyQuest(today);
       var started = Date.now();
       function paint(msg) {
         mount.innerHTML =
-          "<h2>Today at the table</h2><p><strong>Daily quest:</strong> " + quest.text + "</p>" +
+          "<h2>Today at the table</h2><p><strong>Daily quest:</strong> " + quest.text + " " +
+          (state.questDoneDay === today ? "<strong>Done today ✓ (+25 XP)</strong>" :
+           "(" + (state.questDay === today ? state.questProgress : 0) + "/" + (quest.need || 1) + " — progress comes from real play in the games)") + "</p>" +
           "<p>Level " + levelFor(state.xp) + " · " + state.xp + " XP · " + state.days +
           " calm day" + (state.days === 1 ? "" : "s") + " · " + state.wins + " wins · " + state.hands + " hands</p>" +
           "<p class=\"ps-ce-note\">Play chips and points only. No real money, no buy-in, no cash-out, " +
           "no paid loot, no countdowns. Rest days never punish you — progress only grows.</p>" +
           (msg ? "<p role=\"status\">" + msg + "</p>" : "") +
-          "<button type=\"button\" id=\"ps-ce-done\">Quest done (+XP)</button> " +
           "<button type=\"button\" id=\"ps-ce-break\">Take a breather</button>";
-        document.getElementById("ps-ce-done").addEventListener("click", function () {
-          var out = record(state, { game: quest.game, hands: 1, wins: 1 }, today);
-          state = save(out.state);
-          paint(out.newly.length ? "Unlocked: " + out.newly.join(", ") + ". Lovely work." : "Quest logged. One more hand, or stop while it feels good.");
-        });
         document.getElementById("ps-ce-break").addEventListener("click", function () {
           paint("Good call. Stretch, water, fresh air — the table will keep your seat, no timer running.");
         });
       }
       paint("");
+      document.addEventListener("ps-card-evolve", function (e) { state = load(); paint(e.detail && e.detail.questAwarded ? "Quest complete — +25 XP. Lovely work." : ""); });
       setInterval(function () {
         if (breakDue(started, Date.now())) { started = Date.now(); paint("Twenty calm minutes in. Fancy a breather? Stopping counts as winning."); }
       }, 60000);

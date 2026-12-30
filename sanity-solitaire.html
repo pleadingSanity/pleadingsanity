@@ -404,6 +404,7 @@ body[data-theme] button:focus-visible, body[data-theme] a:focus-visible, body[da
 <link rel="stylesheet" href="/css/shard-copy.css">
 <link rel="stylesheet" href="/css/legion-buff.css">
 <link rel="stylesheet" href="/css/ps-in-space.css">
+<link rel="stylesheet" href="/css/card-evolve.css">
 </head>
 <body class="night ps-art ps-art-solitaire ps-game-page">
 <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -668,12 +669,12 @@ window.PSTable = (function () {
     function play(card){ if(!canPlay(card)) return; if(window.PSSolSession) PSSolSession(); snap(); card.gone=true; waste=card; combo+=1; calm+=10*combo; if (window.PSBook) PSBook.card("peaks"); board.forEach((c)=>{ if(!c.gone&&!covered(c.i)) c.up=true; }); const note=combo>1?combo+" in a row.":""; $("status").textContent = window.PSFriend ? PSFriend.pass(note) : note; if (window.PSTable) PSTable.play(); paint(); keepFocus(); if(window.PSGames){ PSGames.sfx("good", combo); PSGames.pulse($("waste"), "good"); } }
     function keepFocus(){ const next = $("peaks").querySelector(".playable") || $("draw"); if (next && document.activeElement === document.body) next.focus({ preventScroll: true }); }
     function draw(){ if(!deck.length){ $("status").textContent="No more draws. New peaks when you are ready."; return; } if(window.PSSolSession) PSSolSession(); snap(); waste=deck.pop(); combo=0; if (window.PSTable) PSTable.draw(); paint(); if (window.PSFriend) $("status").textContent = PSFriend.pass("Drew."); }
-    function win(){ wins+=1; localStorage.setItem("ps-sol-wins",String(wins)); if (window.PSGuest) PSGuest.record("solitaire", level()); if (window.PSBook) PSBook.win("peaks", calm); const flash=$("flash"); if(flash){ flash.textContent="Peaks clear. You rose."; flash.className="flash show"; } if (window.PSTable) PSTable.win(); $("status").textContent="You rose. Peaks clear. Level "+level()+". Another deal is waiting."; if(window.PSGames){ PSGames.record("solitaire",{score:calm,level:level(),maxCombo:combo}); PSGames.markWeekly("solitaire"); if(PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); } if(window.PSVoice) PSVoice.speak("You rose. Another deal is waiting."); if(window.PSShowResult) PSShowResult("peaks", calm, true); psSolNote("peaks"); paintMeta(); }
+    function win(){ try { if (window.PSCardEvolve) PSCardEvolve.recordEvent({game:"solitaire",hands:1,wins:1,questPoints:1}); } catch(e) {} wins+=1; localStorage.setItem("ps-sol-wins",String(wins)); if (window.PSGuest) PSGuest.record("solitaire", level()); if (window.PSBook) PSBook.win("peaks", calm); const flash=$("flash"); if(flash){ flash.textContent="Peaks clear. You rose."; flash.className="flash show"; } if (window.PSTable) PSTable.win(); $("status").textContent="You rose. Peaks clear. Level "+level()+". Another deal is waiting."; if(window.PSGames){ PSGames.record("solitaire",{score:calm,level:level(),maxCombo:combo}); PSGames.markWeekly("solitaire"); if(PSGames.confetti) PSGames.confetti(); PSGames.sfx("level"); } if(window.PSVoice) PSVoice.speak("You rose. Another deal is waiting."); if(window.PSShowResult) PSShowResult("peaks", calm, true); psSolNote("peaks"); paintMeta(); }
     let deferred; window.addEventListener("beforeinstallprompt",(e)=>{ e.preventDefault(); deferred=e; });
     $("newdeal").onclick=()=>fresh();
     $("seat").onclick=()=>{ seatOn=!seatOn; seat=0; $("seat").textContent = seatOn ? "Friend seat on" : "Friend seat off"; $("seat").classList.toggle("seat-on", seatOn); $("status").textContent = seatOn ? "Pass the phone. Your go, then your friend." : "Solo table."; };
     window.PSFriend = { pass(msg){ if(!seatOn) return msg||""; seat = seat ? 0 : 1; return (seat ? "Friend's go." : "Your go.") + (msg ? " " + msg : ""); } };
-    window.PSClear = function (mode, score) {
+    window.PSClear = function (mode, score) { try { if (window.PSCardEvolve) PSCardEvolve.recordEvent({game:"solitaire",hands:1,wins:1,questPoints:1}); } catch(e) {}
       const flash = document.getElementById("flash");
       if (flash) { flash.textContent = "Cleared. You rose."; flash.className = "flash show"; }
       if (window.PSTable) PSTable.win();
@@ -972,6 +973,7 @@ window.PSTable = (function () {
     <a class="ps-donate-btn ps-donate-btn-amber" href="/shop.html">Shop activewear</a>
   </div>
 </aside>
+<section class="ps-ce-panel" id="ps-card-evolve" aria-live="polite" style="max-width:980px;margin:16px auto"><h2>Today at the table</h2><p>Loading today's quest…</p></section>
 <footer class="ps-crisis-footer" aria-label="Crisis and emergency help"><p style="margin:0"><strong>If you're in crisis:</strong> Emergency <a href="tel:999">999</a> &middot; Samaritans free <a href="tel:116123">116 123</a> (24/7) &middot; Text <a href="sms:85258&amp;body=SHOUT">SHOUT to 85258</a> &middot; NHS <a href="tel:111">111</a> &middot; Childline <a href="tel:08001111">0800 1111</a> &middot; DA Helpline <a href="tel:08082000247">0808 2000 247</a> &middot; <a href="/crisis.html">More help</a> &middot; <a href="https://findahelpline.com/" rel="noopener">findahelpline.com</a></p></footer>
 <p class="ps-copyright">Pleading Sanity · A calm space, not a substitute for professional care.</p>
 <div id="ps-result" class="ps-result-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="ps-result-title">
@@ -1066,5 +1068,6 @@ window._psDealAnimate = function(container){
 <script src="/js/music-player.js" defer></script>
 <script src="/js/reveal.js" defer></script>
 <div style="text-align:center;font-size:.75rem;color:#475569;padding:8px;">© 2026 Pleading Sanity. All rights reserved. Built by survivors, for survivors.</div><script src="/js/ps-in-space.js" defer></script>
+<script src="/js/card-evolve.js"></script>
 </body>
 </html>

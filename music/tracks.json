@@ -1,6 +1,6 @@
 {
   "station": "Sanity AI Radio — Pleading Socially",
-  "as_of": "2026-12-28",
+  "as_of": "2026-12-30",
   "autoplay": false,
   "playlist": "PLTI8R-dR6unI",
   "playlist_url": "https://www.youtube.com/playlist?list=PLTI8R-dR6unI",
@@ -14,7 +14,8 @@
     "Muse/Grok/all-AI created songs included once, pending audio honest",
     "official Shane Cooper x Sana Vale videos checked 24 Dec 2026; earlier youtube ids kept as previous_youtube",
     "five new Main Album songs added 26 Dec 2026 (Stay (Remastered), My Best I Got, Voltage Pulse, Still Building, Still Here, Manic Trying), talking tracks stay at the bottom",
-    "five newest songs added 28 Dec 2026 (Try Me Reply, Let It Shine, Silk & Sawdust, Our Time To Shine, Where We Go), talking tracks stay at the bottom; earlier It's Our Time To Shine entry kept as fallback pending Shane confirm it is the same song"
+    "five newest songs added 28 Dec 2026 (Try Me Reply, Let It Shine, Silk & Sawdust, Our Time To Shine, Where We Go), talking tracks stay at the bottom; earlier It's Our Time To Shine entry kept as fallback pending Shane confirm it is the same song",
+    "Manic Till He Stops and Manic Till He Stops — Door Wide Open added 30 Dec 2026, talking tracks stay at the bottom"
   ],
   "advert": {
     "only_advert": true,
@@ -348,6 +349,26 @@
     },
     {
       "n": 35,
+      "title": "Manic Till He Stops",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "6KR4mDlQ7fk",
+      "url": "https://youtu.be/6KR4mDlQ7fk",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/6KR4mDlQ7fk/hqdefault.jpg"
+    },
+    {
+      "n": 36,
+      "title": "Manic Till He Stops — Door Wide Open",
+      "section": "songs",
+      "status": "live-youtube",
+      "youtube": "eqN6SioVxkM",
+      "url": "https://youtu.be/eqN6SioVxkM",
+      "official": "Shane Cooper x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/eqN6SioVxkM/hqdefault.jpg"
+    },
+    {
+      "n": 37,
       "title": "Check on your mates",
       "section": "talking-with-beat",
       "status": "talking-bottom-pending-link",
@@ -355,7 +376,7 @@
       "url": null
     },
     {
-      "n": 36,
+      "n": 38,
       "title": "Check Your Mate (talking intro)",
       "section": "talking-with-beat",
       "status": "talking-bottom-in-playlist",

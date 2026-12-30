@@ -1,8 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createRequire } from "node:module";
-const require = createRequire(import.meta.url);
-const CE = require("../js/card-evolve.js");
+await import("../js/card-evolve.js");
+const CE = globalThis.PSCardEvolve;
 
 test("daily seed is stable and game-specific", () => {
   assert.equal(CE.dailySeed("2026-12-30", "poker"), CE.dailySeed("2026-12-30", "poker"));
@@ -40,4 +39,24 @@ test("achievements unlock once", () => {
 test("break reminder after twenty minutes", () => {
   assert.equal(CE.breakDue(0, 19 * 60 * 1000), false);
   assert.equal(CE.breakDue(0, 20 * 60 * 1000), true);
+});
+test("quest XP awarded once per day from real events", () => {
+  const store = { v: null, getItem() { return this.v; }, setItem(k, v) { this.v = v; } };
+  // find a poker-quest date deterministically
+  let day = null;
+  for (let i = 1; i <= 28 && !day; i++) { const d = "2026-12-" + String(i).padStart(2, "0"); if (CE.dailyQuest(d).game === "poker") day = d; }
+  assert.ok(day, "poker quest day exists");
+  const wrong = CE.recordEvent({ game: "shed", questPoints: 9 }, day, store);
+  assert.equal(wrong.questAwarded, false);
+  const f1 = CE.recordEvent({ game: "poker", folds: 1, questPoints: 1 }, day, store);
+  assert.equal(f1.questAwarded, false);
+  const win = CE.recordEvent({ game: "poker", hands: 1, wins: 1, questPoints: 3 }, day, store);
+  assert.equal(win.questAwarded, true);
+  const xp = win.state.xp;
+  const again = CE.recordEvent({ game: "poker", questPoints: 3 }, day, store);
+  assert.equal(again.questAwarded, false);
+  assert.equal(again.state.xp, xp);
+});
+test("todayKey is local-date shaped", () => {
+  assert.match(CE.todayKey(new Date(2026, 11, 30)), /^2026-12-30$/);
 });

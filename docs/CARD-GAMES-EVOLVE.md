@@ -22,7 +22,7 @@ timed pressure that fights the calm ethos, "coming soon" cards dilute trust.
 - `cards.html` — one Card Table hub linking poker / solitaire / Shed,
   daily quest panel, ethical-engagement rules in plain words, crisis
   footer small at bottom with exact numbers.
-- `js/card-evolve.js` — seeded daily deals (same deal for everyone),
+- `js/card-evolve.js` — seeded daily quest (same quest for everyone; seeded-deck API ready, not yet dealing in games),
   daily quest rotation, XP/levels, achievements, calm-day counter that
   only grows (rest days never punish), Chen-formula hand coach + labels,
   pot-odds in plain words, 20-minute breather nudge. Drop-in: one script
@@ -35,7 +35,7 @@ timed pressure that fights the calm ethos, "coming soon" cards dilute trust.
 
 Ethical line (never bend): play chips/points only, no real money, no
 buy-in/cash-out, no paid loot or unlocks, no ads, no countdowns, no streak
-loss. Addictive = daily ritual + mastery + coach + shared deal, not
+loss. Addictive = daily ritual + mastery + coach + shared quest, not
 gambling mechanics. Poker stays clearly a game, not a clinic, not a casino.
 
 ## Next steps (follow-up PRs, Shane verdict + Claude gate each)
@@ -75,3 +75,6 @@ deleted, never merge #506 wholesale). This draft is additive on main
 6e49ffb, crisis untouched, no secrets/private data, CI billing-lock red
 is not claimed green. Games merge gate: fuller/better + Claude has seen
 all of it and agrees + Shane merges. Draft only.
+
+
+Update 2026-12-30 (Claude FIXES): quest XP once daily (claimQuest), panel wired into poker/solitaire/Shed, coach (Chen + pot odds) live on cards.html, seeded deals/good-fold XP relabelled not-yet-connected, canonical crisis footer on cards.html.

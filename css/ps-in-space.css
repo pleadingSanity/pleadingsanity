@@ -5,7 +5,7 @@
 :root{--ps-space-bg:#030409;--ps-orb-radius:28px}
 html{background:var(--ps-space-bg)}
 body{position:relative;background:transparent}
-body::before{content:"";position:fixed;inset:-12% 0;z-index:-2;pointer-events:none;
+body::before{content:"";position:fixed;inset:-15% 0;z-index:-2;pointer-events:none;
   background:
     radial-gradient(1px 1px at 12% 22%,#fff 50%,transparent 51%),
     radial-gradient(1.5px 1.5px at 78% 12%,#cfe8ff 50%,transparent 51%),
@@ -15,11 +15,18 @@ body::before{content:"";position:fixed;inset:-12% 0;z-index:-2;pointer-events:no
     radial-gradient(1px 1px at 62% 38%,#fff 50%,transparent 51%),
     url("/images/space/pillars-800.webp") center/cover no-repeat,
     var(--ps-space-bg);
-  opacity:.55;transform:translate3d(0,var(--ps-parallax-y,0),0);will-change:transform}
+  opacity:.42;transform:translate3d(0,var(--ps-parallax-y,0),0);will-change:transform}
 body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
-  background:linear-gradient(180deg,rgba(3,4,9,.55),rgba(3,4,9,.88) 55%,rgba(3,4,9,.96))}
-/* Round, alive imagery everywhere — any amazing colours welcome */
-img{border-radius:var(--ps-orb-radius)}
+  background:linear-gradient(180deg,rgba(3,4,9,.78),rgba(3,4,9,.92) 55%,rgba(3,4,9,.97))}
+/* Round, alive content imagery — logos/icons/avatars keep their own shape */
+:where(main,article,section,figure) img:not(.logo,.logo-mark,.mark,.sx-hero-mark,.u-photo,.suit,.suit-band,.ps-seat-avatar,.chips),
+.ps-round,.ps-expansion-hero,.ps-world-hero,.ps-show-img,.ps-join-thumb,.ps-click-thumb,.ps-theme-pic{border-radius:min(var(--ps-orb-radius),12%)}
+img.logo,img[class*="logo"],img[class*="icon"],img[class*="avatar"],header img,nav img{border-radius:0}
+/* Light themes: pale veil, dark text stays readable; dark pages keep space */
+html[data-theme="light"],body.light-mode{--ps-space-bg:#f4f8fb}
+html[data-theme="light"] body::before,body.light-mode::before{opacity:.12}
+html[data-theme="light"] body::after,body.light-mode::after{background:linear-gradient(180deg,rgba(244,248,251,.88),rgba(244,248,251,.97))}
+@media print{body::before,body::after{display:none!important}}
 a img,figure img,.card img,[class*="tile"] img{transition:transform .45s ease,box-shadow .45s ease}
 a:hover img,a:focus-visible img{transform:scale(1.03);
   box-shadow:0 12px 44px rgba(80,180,255,.35),0 0 0 2px rgba(255,255,255,.25)}

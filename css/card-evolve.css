@@ -8,7 +8,15 @@ body.ce{background:radial-gradient(1200px 700px at 80% -10%,#2b1055 0,transparen
 .ce-orb{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font-size:2rem;background:radial-gradient(circle at 32% 28%,#fff8,#00fff055 42%,#12082e);border:1px solid var(--ce-line)}
 .ce button{min-height:48px;border-radius:14px;border:1px solid var(--ce-line);background:#0c2b3d;color:var(--ce-text);padding:10px 16px;font-weight:700;cursor:pointer}
 .ce button:focus-visible,.ce a:focus-visible{outline:3px solid var(--ce-gold);outline-offset:2px}
-.ps-ce-note{opacity:.88}
-.ce-crisis{font-size:.82rem;text-align:center;opacity:.92;padding:14px 10px calc(14px + env(safe-area-inset-bottom))}
+.ps-ce-note{opacity:1;color:#dbeafe}
+.ce a{display:inline-flex;align-items:center;min-height:48px;padding:4px 6px}
+.ce-crisis a{display:inline-flex;align-items:center;min-height:48px;padding:2px 4px}
+.ce button[disabled]{opacity:.65;cursor:default}
+.ce-crisis{font-size:.9rem;text-align:center;opacity:1;color:#eef6ff;padding:14px 10px calc(14px + env(safe-area-inset-bottom))}
 .ce-crisis a{color:inherit}
 @media(prefers-reduced-motion:reduce){.ce *{animation:none!important;transition:none!important}}
+
+.ps-ce-panel{background:var(--ce-panel);border:1px solid var(--ce-line);border-radius:24px;padding:20px;color:var(--ce-text);box-shadow:0 18px 50px rgba(0,0,0,.45);margin:16px auto;max-width:720px;font-family:system-ui,sans-serif}
+.ps-ce-panel button{min-height:48px;border-radius:14px;border:1px solid var(--ce-line);background:#0c2b3d;color:var(--ce-text);padding:10px 16px;font-weight:700;cursor:pointer}
+.ps-ce-panel button:focus-visible{outline:3px solid var(--ce-gold);outline-offset:2px}
+#ps-coach{min-height:1.4rem;text-align:center;color:#ffe9c9;font-weight:700}
