@@ -1,9 +1,17 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "channel": "Pleading Socially | Shane Cooper",
   "channel_url": "https://www.youtube.com/@PleadingSocially",
-  "method": "Manic Till He Stops and Manic Till He Stops — Door Wide Open published 30 Dec 2026 on Pleading Socially, exact titles verified live via YouTube oEmbed 30 Dec 2026. Earlier entries kept. No autoplay embed on the site.",
+  "method": "Pleading Sanity (Lyrics all by Shane Cooper) title song published 31 Dec 2026 on Pleading Socially, exact title verified live 31 Dec 2026. Manic Till He Stops and Manic Till He Stops — Door Wide Open published 30 Dec 2026 on Pleading Socially, exact titles verified live via YouTube oEmbed 30 Dec 2026. Earlier entries kept. No autoplay embed on the site.",
   "videos": [
+    {
+      "title": "Pleading Sanity",
+      "youtube": "9z_YEmT3gXg",
+      "url": "https://youtu.be/9z_YEmT3gXg",
+      "thumb": "https://i.ytimg.com/vi/9z_YEmT3gXg/hqdefault.jpg",
+      "credit": "ShanAi x Sana Vale",
+      "official": true
+    },
     {
       "title": "Manic Till He Stops",
       "youtube": "6KR4mDlQ7fk",

@@ -1,6 +1,6 @@
 {
   "station": "Sanity AI Radio — Pleading Socially",
-  "as_of": "2026-12-30",
+  "as_of": "2026-12-31",
   "autoplay": false,
   "playlist": "PLTI8R-dR6unI",
   "playlist_url": "https://www.youtube.com/playlist?list=PLTI8R-dR6unI",
@@ -15,7 +15,8 @@
     "official Shane Cooper x Sana Vale videos checked 24 Dec 2026; earlier youtube ids kept as previous_youtube",
     "five new Main Album songs added 26 Dec 2026 (Stay (Remastered), My Best I Got, Voltage Pulse, Still Building, Still Here, Manic Trying), talking tracks stay at the bottom",
     "five newest songs added 28 Dec 2026 (Try Me Reply, Let It Shine, Silk & Sawdust, Our Time To Shine, Where We Go), talking tracks stay at the bottom; earlier It's Our Time To Shine entry kept as fallback pending Shane confirm it is the same song",
-    "Manic Till He Stops and Manic Till He Stops — Door Wide Open added 30 Dec 2026, talking tracks stay at the bottom"
+    "Manic Till He Stops and Manic Till He Stops — Door Wide Open added 30 Dec 2026, talking tracks stay at the bottom",
+    "Pleading Sanity title song lead cut added 31 Dec 2026 at radio #2, earlier cut kept as previous_youtube fallback, talking tracks stay at the bottom"
   ],
   "advert": {
     "only_advert": true,
@@ -36,8 +37,12 @@
       "title": "Pleading Sanity",
       "section": "songs",
       "status": "live-youtube",
-      "youtube": "wtza9X-0PxA",
-      "url": "https://youtu.be/wtza9X-0PxA"
+      "youtube": "9z_YEmT3gXg",
+      "url": "https://youtu.be/9z_YEmT3gXg",
+      "previous_youtube": "wtza9X-0PxA",
+      "previous_url": "https://youtu.be/wtza9X-0PxA",
+      "official": "ShanAi x Sana Vale",
+      "thumb": "https://i.ytimg.com/vi/9z_YEmT3gXg/hqdefault.jpg"
     },
     {
       "n": 3,
