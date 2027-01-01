@@ -1,9 +1,33 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2027-01-01",
   "channel": "Pleading Socially | Shane Cooper",
   "channel_url": "https://www.youtube.com/@PleadingSocially",
-  "method": "Manic Till He Stops and Manic Till He Stops — Door Wide Open published 30 Dec 2026 on Pleading Socially, exact titles verified live via YouTube oEmbed 30 Dec 2026. Earlier entries kept. No autoplay embed on the site.",
+  "method": "New Year 2027 songs Happy New Year — Good Shall Rise, Good Shall Come (eeQl39Ejsh8) and New Year, New Year — Hands Up Girls Party Remastered (7Byq4O9AyO4) published 31 Dec 2026 on Pleading Socially, exact titles verified 1 Jan 2027. Pleading Sanity (Lyrics all by Shane Cooper) title song published 31 Dec 2026 on Pleading Socially, exact title verified live 31 Dec 2026. Manic Till He Stops and Manic Till He Stops — Door Wide Open published 30 Dec 2026 on Pleading Socially, exact titles verified live via YouTube oEmbed 30 Dec 2026. Earlier entries kept. No autoplay embed on the site.",
   "videos": [
+    {
+      "title": "New Year, New Year — Hands Up Girls Party Remastered",
+      "youtube": "7Byq4O9AyO4",
+      "url": "https://youtu.be/7Byq4O9AyO4",
+      "thumb": "https://i.ytimg.com/vi/7Byq4O9AyO4/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Happy New Year — Good Shall Rise, Good Shall Come",
+      "youtube": "eeQl39Ejsh8",
+      "url": "https://youtu.be/eeQl39Ejsh8",
+      "thumb": "https://i.ytimg.com/vi/eeQl39Ejsh8/hqdefault.jpg",
+      "credit": "Shane Cooper x Sana Vale",
+      "official": true
+    },
+    {
+      "title": "Pleading Sanity",
+      "youtube": "9z_YEmT3gXg",
+      "url": "https://youtu.be/9z_YEmT3gXg",
+      "thumb": "https://i.ytimg.com/vi/9z_YEmT3gXg/hqdefault.jpg",
+      "credit": "ShanAi x Sana Vale",
+      "official": true
+    },
     {
       "title": "Manic Till He Stops",
       "youtube": "6KR4mDlQ7fk",
